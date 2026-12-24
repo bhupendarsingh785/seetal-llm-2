@@ -1,4 +1,4 @@
-name: kaggle-push
+name: kaggle-push  # single push after sessions closed
 
 on:
   push:
