@@ -41,7 +41,17 @@ python3 -m unittest discover -s tests
 `data/corpus-open.txt` 6.26 MB (53,389 docs) · `corpus-open-val.txt` 718 KB.
 **Data git me nahi** — gitignored.
 
+## Models (24 Dec 2026)
+
+| model | params | val loss | ppl |
+|---|---|---|---|
+| v2 small (dim 128, 4 layers) | 846,976 | 3.261 | 26.1 |
+| **grown from v1** (bridge) | 971,904 | **3.231** | **25.3** |
+| big (dim 256, 8 layers) | 4,972,800 | 3.330 | 27.9 |
+
+Corpus: 14.3 MB train (145,537 docs) — Hindi + Hinglish + Hindi Wikipedia.
+Big model 3000 steps me undertrained hai (grown se peeche).
+
 ## Honest note
 
-Chhota model (847k params), chhota corpus (1.78M tokens) — **baseline hai,
-competence ka saboot nahi**. v1 se 2.2x bada aur PyTorch-native.
+Chhote model, chhota corpus — **baseline hai, competence ka saboot nahi**.

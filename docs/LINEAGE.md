@@ -66,5 +66,8 @@ Dono 2000 BPE, wahi text par train — isliye token id ka matlab dono me
 3. ✅ bridge — v1 → v2 growth (zero-padding)
 4. ✅ **grown model trained** (v1 ke weights se, 971,904 params) —
    val loss 3.477 → **3.231** (ppl 32.4 → 25.3), 3000 steps
-5. ⏳ aur bada: layers 8, dim 256 (~5M) — **train chal raha**
+5. ✅ **big model** (dim 256, layers 8, 4,972,800 params) — 3000 steps
+   val 7.641 → **3.330** (ppl 27.9) · 677s
+   ⚠️ 3000 steps me grown (971k, 3.231) se thoda peeche — 5M params ko
+   zyada steps chahiye (undertrained)
 6. ✅ data 6.26 MB → **14.3 MB** (hinglish 151k + wiki 2k docs)
