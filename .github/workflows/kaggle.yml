@@ -1,6 +1,10 @@
 name: kaggle
 
 on:
+  push:
+    paths:
+      - '.github/workflows/kaggle.yml'
+      - 'kaggle/**'
   workflow_dispatch:
     inputs:
       action:
