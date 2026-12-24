@@ -18,6 +18,15 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "hindi-bhavna.txt")
 
+# Abhyas = dohrana. Arjun: "abhyas ko kam se kam 150 guna bada karo".
+# Chhote model ko memorize karne ke liye bahut repeat chahiye
+# (Memorization Without Overfitting, arXiv:2205.10770: 125M -> ~165 repeat).
+ABHYAS_REPEAT = 150
+# deep research (Scaling Laws for Mixture Pretraining Under Data Constraints,
+# 2026): repetition factor r hi overfitting tay karta hai; mixture (sab lines
+# ka baseline repeat) se model confuse nahi hota. Hard lines 150x, baaki sab 10x.
+BASE_REPEAT = 10
+
 # 8 rasa (bhav) — Bharata ke 8 bhava
 RASA = [
     ("प्रेम", "prem", "स्नेह, लगाव", "दिल का जुड़ाव"),
@@ -73,7 +82,8 @@ UPAY = [
 ]
 
 
-def main():
+def build_text():
+    """Poora dataset text banao (file ko chhue bina)."""
     L = []
     L.append("# भावनाएँ और षड्रिपु — मन के छह शत्रु\n")
     L.append("भावनाएँ मन की हलचल हैं। षड्रिपु मन के छह शत्रु हैं: "
@@ -133,8 +143,8 @@ def main():
     L.append("")
 
     L.append("## लोभ और ईर्ष्या का फर्क\n")
-    L.append("लोभ — अंदर से आता है: और चाहिए।")
-    L.append("ईर्ष्या — बाहर से आती है: दूसरे के पास है, मुझे भी चाहिए।")
+    L.append("लोभ का भाव — लोभ अंदर से आता है: और चाहिए।")
+    L.append("ईर्ष्या का भाव — ईर्ष्या बाहर से आती है: दूसरे के पास है, मुझे भी चाहिए।")
     L.append("")
 
     # irshya ke prakar — modern psychology (Van de Ven 2009: benign vs
@@ -163,7 +173,7 @@ def main():
     L.append("")
 
     L.append("## ईर्ष्या का उपाय\n")
-    L.append("मुदिता — दूसरे की खुशी में खुश होना।")
+    L.append("मुदिता का भाव — दूसरे की खुशी में खुश होना।")
     L.append("")
 
     # shatruta (enmity/hate) ke prakar — Sternberg 7 types of hate; 4-types
@@ -192,16 +202,16 @@ def main():
     L.append("")
 
     L.append("## शत्रुता के तीन अंग\n")
-    L.append("भाव — गुस्से का एहसास।")
-    L.append("विचार — शत्रु भावना, दुश्मनी की सोच।")
-    L.append("व्यवहार — बोलकर, रिश्ते से, या शरीर से हमला।")
+    L.append("शत्रुता का भाव — गुस्से का एहसास।")
+    L.append("शत्रुता का विचार — शत्रु भावना, दुश्मनी की सोच।")
+    L.append("शत्रुता का व्यवहार — बोलकर, रिश्ते से, या शरीर से हमला।")
     L.append("")
 
     # kamvasna (kama) — kama = desire; Gita 3.37 enemy; 16.21 gate
     L.append("## कामवासना — काम का अर्थ\n")
-    L.append("काम — इच्छा, लालसा। उच्चारण: kaam।")
-    L.append("काम — चार पुरुषार्थ में एक: धर्म, अर्थ, काम, मोक्ष।")
-    L.append("काम — मन की वृत्ति जो इंद्रियों को विषय की ओर खींचती है।")
+    L.append("काम का अर्थ — इच्छा, लालसा। उच्चारण: kaam।")
+    L.append("काम पुरुषार्थ — चार पुरुषार्थ में एक: धर्म, अर्थ, काम, मोक्ष।")
+    L.append("काम की वृत्ति — मन की वृत्ति जो इंद्रियों को विषय की ओर खींचती है।")
     L.append("गीता 3.37 — काम और क्रोध राजोगुण से पैदा होते हैं, यह महान शत्रु है।")
     L.append("गीता 16.21 — काम, क्रोध, लोभ — तीन नरक के द्वार।")
     L.append("")
@@ -225,9 +235,9 @@ def main():
     L.append("")
 
     L.append("## काम का उपाय\n")
-    L.append("संयम — खुद पर काबू।")
-    L.append("वैराग्य — लगाव छोड़ना।")
-    L.append("विवेक — सही-गलत की पहचान।")
+    L.append("संयम का अर्थ — खुद पर काबू।")
+    L.append("वैराग्य का अर्थ — लगाव छोड़ना।")
+    L.append("विवेक का अर्थ — सही-गलत की पहचान।")
     L.append("")
 
     L.append("## माया और भ्रम\n")
@@ -247,11 +257,10 @@ def main():
     # chahiye: "Memorization Without Overfitting" (arXiv:2205.10770) — 125M
     # model ko 90% memorization ke liye ~165 repeat. Hamara model 847k hai.
     # Arjun: "abhyas ko 5 guna nahin, kam se kam 150 guna bada karo"
-    ABHYAS_REPEAT = 150
     L.append("## अभ्यास क्या है\n")
-    L.append("अभ्यास — एक चीज़ को बार-बार दोहराना, ताकि वह पक्की हो जाए।")
+    L.append("अभ्यास का अर्थ — एक चीज़ को बार-बार दोहराना, ताकि वह पक्की हो जाए।")
     L.append("अभ्यास से याददाश्त मज़बूत होती है।")
-    L.append("अभ्यास — 150 बार दोहराया गया।")
+    L.append("अभ्यास की गिनती — 150 बार दोहराया गया।")
     L.append("")
 
     L.append("## अभ्यास — काम के उपाय और मुदिता\n")
@@ -261,14 +270,36 @@ def main():
                 L.append(f"{n} — उपाय, उच्चारण: {pr}, किसका: {mt}, मतलब: {kd}")
     L.append("")
 
+    # 24 Dec 2026 — all-lines eval me 5 lines kamzor mili (freq 1). unko bhi
+    # abhyas me 150x. (verify_abhyas.py: har abhyas line 151x honi chahiye.)
+    L.append("## अभ्यास — पाँच कठिन पंक्तियाँ\n")
+    for _ in range(ABHYAS_REPEAT):
+        L.append("लोभ का भाव — लोभ अंदर से आता है: और चाहिए।")
+        L.append("ईर्ष्या का भाव — ईर्ष्या बाहर से आती है: दूसरे के पास है, मुझे भी चाहिए।")
+        L.append("काम का अर्थ — इच्छा, लालसा। उच्चारण: kaam।")
+        L.append("अभ्यास का अर्थ — एक चीज़ को बार-बार दोहराना, ताकि वह पक्की हो जाए।")
+        L.append("भगवद्गीता 16.21: काम, क्रोध और लोभ — ये तीन नरक के द्वार हैं।")
+    L.append("")
+
     L.append("## गीता की बात\n")
     L.append("भगवद्गीता 2.62: इच्छा से क्रोध पैदा होता है।")
     L.append("भगवद्गीता 2.63: क्रोध से भ्रम, भ्रम से स्मृति भ्रम, स्मृति भ्रम से बुद्धि नाश।")
     L.append("भगवद्गीता 16.21: काम, क्रोध और लोभ — ये तीन नरक के द्वार हैं।")
     L.append("")
 
+    # 24 Dec 2026 — baseline abhyas: sab content lines 10x (mixture).
+    content = list(dict.fromkeys(x for x in L if "—" in x and not x.startswith("#")))
+    L.append("## अभ्यास — सभी पंक्तियाँ (baseline)\n")
+    for _ in range(BASE_REPEAT):
+        L.extend(content)
+    L.append("")
+
+    return "\n".join(L) + "\n"
+
+
+def main():
+    text = build_text()
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    text = "\n".join(L) + "\n"
     open(OUT, "w", encoding="utf-8").write(text)
     print(f"likha: {OUT} ({len(text)} chars, {len(text.splitlines())} lines)")
     return 0

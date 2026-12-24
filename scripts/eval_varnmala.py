@@ -31,6 +31,8 @@ def main():
     ap.add_argument("--n", type=int, default=0, help="kitni lines (0 = sab)")
     ap.add_argument("--data", default=VAR)
     ap.add_argument("--marker", default="उदाहरण:")
+    ap.add_argument("--all-lines", action="store_true",
+                    help="saari content lines (marker wali + baki '—' wali)")
     a = ap.parse_args()
 
     m = SEETAL2.load(a.ckpt)
@@ -41,7 +43,11 @@ def main():
     m.eval()
     tok = BPE.load(a.tok)
 
-    lines = [l.strip() for l in open(a.data, encoding="utf-8") if a.marker in l]
+    if a.all_lines:
+        lines = [l.strip() for l in open(a.data, encoding="utf-8")
+                 if "—" in l and not l.startswith("#")]
+    else:
+        lines = [l.strip() for l in open(a.data, encoding="utf-8") if a.marker in l]
     lines = list(dict.fromkeys(lines))   # abhyas lines duplicate hain — ek baar gino
     if a.n:
         lines = lines[:a.n]
@@ -49,8 +55,9 @@ def main():
     ok = 0
     bad = []
     for line in lines:
-        head, _, tail = line.partition(a.marker)
-        prompt = head + a.marker
+        mk = a.marker if a.marker in line else "—"
+        head, _, tail = line.partition(mk)
+        prompt = head + mk
         ids = torch.tensor([tok.encode(prompt)], dtype=torch.long)
         with torch.no_grad():
             out = m.generate(ids, max_new_tokens=100, temperature=0.01, top_k=None)
