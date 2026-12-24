@@ -167,6 +167,26 @@ class TestNoDuplicates(unittest.TestCase):
         self.assertIs(m2.SwiGLU, seetal_llm_shared.SwiGLU)
 
 
+class TestSelfCheck(unittest.TestCase):
+    def test_same_answers_zero_entropy(self):
+        from seetal_llm_v3.selfcheck import semantic_entropy
+        self.assertEqual(semantic_entropy(["5", "5", "5"]), 0.0)
+
+    def test_numeric_normalisation(self):
+        from seetal_llm_v3.selfcheck import semantic_entropy
+        self.assertEqual(semantic_entropy(["5", "5.0", " 5 "]), 0.0)
+
+    def test_all_different(self):
+        import math
+        from seetal_llm_v3.selfcheck import semantic_entropy
+        self.assertAlmostEqual(semantic_entropy(["a", "b", "c"]), math.log(3), places=3)
+
+    def test_uncertain_flag(self):
+        from seetal_llm_v3.selfcheck import is_uncertain
+        self.assertFalse(is_uncertain(["5", "5", "5"]))
+        self.assertTrue(is_uncertain(["a", "b", "c"]))
+
+
 class TestV3Train(unittest.TestCase):
     def test_wsd_schedule(self):
         t = TrainConfig(max_steps=100, schedule="wsd", lr=3e-4, min_lr=3e-5)

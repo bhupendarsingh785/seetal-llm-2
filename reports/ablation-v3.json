@@ -1,0 +1,62 @@
+{
+ "steps": 800,
+ "seed": 7,
+ "variants": [
+  {
+   "name": "baseline",
+   "params": 846976,
+   "val_ce": 4.0152,
+   "val_ppl": 55.43,
+   "seconds": 32.6,
+   "delta_vs_baseline": 0.0
+  },
+  {
+   "name": "qk_norm",
+   "params": 847232,
+   "val_ce": 3.9602,
+   "val_ppl": 52.47,
+   "seconds": 33.4,
+   "delta_vs_baseline": -0.055
+  },
+  {
+   "name": "mtp1",
+   "params": 863488,
+   "val_ce": 3.9959,
+   "val_ppl": 54.38,
+   "seconds": 36.3,
+   "delta_vs_baseline": -0.0193
+  },
+  {
+   "name": "moe",
+   "params": 2028672,
+   "val_ce": 3.9436,
+   "val_ppl": 51.61,
+   "seconds": 50.5,
+   "delta_vs_baseline": -0.0716
+  },
+  {
+   "name": "loops2",
+   "params": 846976,
+   "val_ce": 4.279,
+   "val_ppl": 72.17,
+   "seconds": 51.9,
+   "delta_vs_baseline": 0.2638
+  },
+  {
+   "name": "rope_ntk",
+   "params": 846976,
+   "val_ce": 4.031,
+   "val_ppl": 56.32,
+   "seconds": 30.0,
+   "delta_vs_baseline": 0.0158
+  },
+  {
+   "name": "sliding16",
+   "params": 846976,
+   "val_ce": 3.9664,
+   "val_ppl": 52.79,
+   "seconds": 30.2,
+   "delta_vs_baseline": -0.0488
+  }
+ ]
+}
