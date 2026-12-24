@@ -21,6 +21,8 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
+from seetal_llm_shared import RMSNorm, SwiGLU  # noqa: F401 (ek hi jagah)
+
 # torch CPU threads — 24 Dec 2026 dobara naapa:
 #   1 CPU par model step: threads 1 = 40ms, 2 = 46ms, 4 = 53ms
 #   -> 1 CPU par zyada threads OVERHEAD hai, dheema.
@@ -67,15 +69,7 @@ class ModelConfig:
             raise ValueError("heads % kv_heads == 0 hona chahiye")
 
 
-class RMSNorm(nn.Module):
-    def __init__(self, dim: int, eps: float = 1e-6):
-        super().__init__()
-        self.eps = eps
-        self.weight = nn.Parameter(torch.ones(dim))
-
-    def forward(self, x):
-        rms = x.pow(2).mean(-1, keepdim=True).add(self.eps).sqrt()
-        return x / rms * self.weight
+# RMSNorm/SwiGLU ab seetal_llm_shared me (duplicate hataya)
 
 
 def rope_cache(max_seq: int, head_dim: int, theta: float, device=None):
@@ -153,15 +147,7 @@ class Attention(nn.Module):
         return (out, new_cache) if return_cache else out
 
 
-class SwiGLU(nn.Module):
-    def __init__(self, dim: int, hidden: int):
-        super().__init__()
-        self.gate = nn.Linear(dim, hidden, bias=False)
-        self.up = nn.Linear(dim, hidden, bias=False)
-        self.down = nn.Linear(hidden, dim, bias=False)
 
-    def forward(self, x):
-        return self.down(F.silu(self.gate(x)) * self.up(x))
 
 
 class ReLU2MLP(nn.Module):

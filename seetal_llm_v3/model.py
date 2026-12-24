@@ -25,6 +25,8 @@ from typing import Any, Dict, List, Optional, Tuple
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+
+from seetal_llm_shared import RMSNorm, SwiGLU  # noqa: F401 (ek hi jagah)
 from torch.utils.checkpoint import checkpoint as grad_checkpoint
 
 
@@ -96,17 +98,7 @@ class SeetalConfig:
         return asdict(self)
 
 
-class RMSNorm(nn.Module):
-    def __init__(self, dim: int, eps: float = 1e-6) -> None:
-        super().__init__()
-        self.eps = eps
-        self.weight = nn.Parameter(torch.ones(dim))
 
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
-        orig_dtype = x.dtype
-        x_f = x.float()
-        normed = x_f * torch.rsqrt(x_f.pow(2).mean(dim=-1, keepdim=True) + self.eps)
-        return (normed.to(orig_dtype)) * self.weight
 
 
 class RotaryEmbedding(nn.Module):
@@ -279,16 +271,7 @@ class GQAAttention(nn.Module):
         return self.o_proj(out)
 
 
-class SwiGLU(nn.Module):
-    def __init__(self, dim: int, hidden: int, dropout: float = 0.0) -> None:
-        super().__init__()
-        self.w_gate = nn.Linear(dim, hidden, bias=False)
-        self.w_up = nn.Linear(dim, hidden, bias=False)
-        self.w_down = nn.Linear(hidden, dim, bias=False)
-        self.drop = nn.Dropout(dropout) if dropout > 0 else nn.Identity()
 
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
-        return self.w_down(self.drop(F.silu(self.w_gate(x)) * self.w_up(x)))
 
 
 class SparseMoE(nn.Module):

@@ -14,6 +14,11 @@ karta hai (zero-padding, function-preserving). Dekho `docs/LINEAGE.md`.
 entropy-gated loops · MTP · BPB). Dekho `docs/V3.md`.
 `python3 -m unittest tests.test_v3` · `python3 -m seetal_llm_v3.smoke_test`
 
+- `seetal_llm_shared.py` — RMSNorm/SwiGLU ek jagah (v2+v3, koi duplicate nahi)
+- `scripts/check_duplicates.py` — duplicate check (0 hona chahiye)
+- `scripts/train_v3.py` · `scripts/generate_v3.py` — v3 train/generate
+- `scripts/build_dashboard.py` → `docs/dashboard.html` · `node scripts/browser_check.js` (Chromium)
+
 ## Kya hai
 
 | | |

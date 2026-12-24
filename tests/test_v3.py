@@ -148,6 +148,25 @@ class TestV2ToV3Bridge(unittest.TestCase):
         self.assertTrue(any("tie_weights" in str(x.message) for x in w))
 
 
+class TestNoDuplicates(unittest.TestCase):
+    def test_no_duplicate_defs(self):
+        """v2 aur v3 ek LLM hain — same def do jagah nahi hona chahiye."""
+        import subprocess
+        r = subprocess.run(
+            [sys.executable, os.path.join(ROOT, "scripts", "check_duplicates.py")],
+            capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout[-500:])
+
+    def test_shared_module_used(self):
+        import seetal_llm_shared
+        import seetal_llm_v3.model as m3
+        import seetal_llm_2.model as m2
+        self.assertIs(m3.RMSNorm, seetal_llm_shared.RMSNorm)
+        self.assertIs(m2.RMSNorm, seetal_llm_shared.RMSNorm)
+        self.assertIs(m3.SwiGLU, seetal_llm_shared.SwiGLU)
+        self.assertIs(m2.SwiGLU, seetal_llm_shared.SwiGLU)
+
+
 class TestV3Train(unittest.TestCase):
     def test_wsd_schedule(self):
         t = TrainConfig(max_steps=100, schedule="wsd", lr=3e-4, min_lr=3e-5)

@@ -33,7 +33,7 @@ def grow_model(src_model: SeetalLLM, dst_cfg: SeetalConfig) -> SeetalLLM:
     """
     Creates a larger SeetalLLM initialized from `src_model` weights.
     Extra dimensions are zero-padded; extra transformer layers have zero-initialized
-    output projections (`o_proj`, `w_down`) so new layers initially act as pure identity
+    output projections (`o_proj`, `down`) so new layers initially act as pure identity
     residual passes, preserving the source model's function closely at step 0.
     """
     src_cfg = src_model.cfg
@@ -81,7 +81,7 @@ def grow_model(src_model: SeetalLLM, dst_cfg: SeetalConfig) -> SeetalLLM:
                 parts = key.split(".")
                 layer_idx = int(parts[1])
                 if layer_idx >= src_cfg.layers:
-                    if key.endswith("o_proj.weight") or key.endswith("w_down.weight"):
+                    if key.endswith("o_proj.weight") or key.endswith("down.weight"):
                         dst_tensor.zero_()
 
         # BUG FIX (24 Dec 2026): RMSNorm dim growth.
@@ -112,7 +112,7 @@ def grow_model(src_model: SeetalLLM, dst_cfg: SeetalConfig) -> SeetalLLM:
 # ---------------------------------------------------------------------------
 # v2 -> v3 bridge (24 Dec 2026) — "ekikrit": v2 ke checkpoint v3 me chalein.
 # v2 = seetal_llm_2. Naam alag hain (embed->tok_emb, norm1->attn_norm,
-# mlp.gate->mlp.w_gate) aur v2 ka RoPE interleaved hai, v3 ka half-split —
+# mlp.gate->mlp.gate (same)) aur v2 ka RoPE interleaved hai, v3 ka half-split —
 # isliye q_proj/k_proj ke rows per-head permute karne padte hain.
 # ---------------------------------------------------------------------------
 
@@ -134,12 +134,6 @@ def state_v2_to_v3(state: Dict[str, torch.Tensor], dst_cfg: SeetalConfig) -> Dic
             nk = k[: -len(".norm1.weight")] + ".attn_norm.weight"
         elif k.endswith(".norm2.weight"):
             nk = k[: -len(".norm2.weight")] + ".mlp_norm.weight"
-        elif k.endswith(".mlp.gate.weight"):
-            nk = k[: -len(".mlp.gate.weight")] + ".mlp.w_gate.weight"
-        elif k.endswith(".mlp.up.weight"):
-            nk = k[: -len(".mlp.up.weight")] + ".mlp.w_up.weight"
-        elif k.endswith(".mlp.down.weight"):
-            nk = k[: -len(".mlp.down.weight")] + ".mlp.w_down.weight"
         else:
             nk = k
         if k.endswith(".attn.q_proj.weight") or k.endswith(".attn.k_proj.weight"):

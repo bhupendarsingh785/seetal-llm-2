@@ -1,0 +1,43 @@
+{
+ "ok": true,
+ "fails": [],
+ "desktop": {
+  "name": "desktop",
+  "width": 1280,
+  "height": 800,
+  "errs": [],
+  "extReq": [],
+  "dom": {
+   "h1": 1,
+   "h2": 4,
+   "tables": 2,
+   "rows": 12,
+   "text": 1245,
+   "overflow": 0,
+   "title": "SEETAL-LLM — dashboard (v2 + v3)",
+   "lang": "hi"
+  }
+ },
+ "mobile": {
+  "name": "mobile",
+  "width": 390,
+  "height": 844,
+  "errs": [],
+  "extReq": [],
+  "dom": {
+   "h1": 1,
+   "h2": 4,
+   "tables": 2,
+   "rows": 12,
+   "text": 1245,
+   "overflow": 0,
+   "title": "SEETAL-LLM — dashboard (v2 + v3)",
+   "lang": "hi"
+  }
+ },
+ "nojs": {
+  "text": 1245,
+  "tables": 2
+ },
+ "screenshot": 95693
+}
