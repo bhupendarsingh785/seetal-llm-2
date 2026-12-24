@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""eval_varnmala.py — varnmala model ki asli jaanch: line complete karta hai?
+
+Har content line ka pehla hissa prompt banta hai -> model se aage generate ->
+asli line se match. Accuracy = kitni lines sahi.
+
+    python3 scripts/eval_varnmala.py [--ckpt checkpoints/varnmala.pt]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+
+import torch
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+
+from seetal_llm_2.model import SEETAL2      # noqa: E402
+from seetal_llm_2.tokenizer import BPE      # noqa: E402
+
+VAR = os.path.join(ROOT, "data", "hindi-varnmala.txt")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ckpt", default=os.path.join(ROOT, "checkpoints", "varnmala.pt"))
+    ap.add_argument("--tok", default=os.path.join(ROOT, "checkpoints", "tokenizer.json"))
+    ap.add_argument("--n", type=int, default=0, help="kitni lines (0 = sab)")
+    a = ap.parse_args()
+
+    m = SEETAL2.load(a.ckpt)
+    if m.cfg.max_seq_len < 128:
+        from seetal_llm_2.model import rope_cache
+        m.cfg.max_seq_len = 128
+        m.cos, m.sin = rope_cache(128, m.cfg.dim // m.cfg.heads, m.cfg.rope_theta)
+    m.eval()
+    tok = BPE.load(a.tok)
+
+    lines = [l.strip() for l in open(VAR, encoding="utf-8") if "उदाहरण:" in l]
+    if a.n:
+        lines = lines[:a.n]
+
+    ok = 0
+    bad = []
+    for line in lines:
+        head, _, tail = line.partition("उदाहरण:")
+        prompt = head + "उदाहरण:"
+        ids = torch.tensor([tok.encode(prompt)], dtype=torch.long)
+        with torch.no_grad():
+            out = m.generate(ids, max_new_tokens=100, temperature=0.01, top_k=None)
+        got = tok.decode(out[0].tolist())[len(prompt):].strip()
+        want = tail.strip()
+        if got.split("\n")[0].strip() == want:
+            ok += 1
+        else:
+            bad.append({"prompt": prompt[:40], "want": want[:50], "got": got[:50]})
+    acc = ok / len(lines) if lines else 0.0
+    print(f"varnmala accuracy: {ok}/{len(lines)} = {acc*100:.1f}%")
+    for b in bad[:8]:
+        print(f"  FAIL {b['prompt']!r}\n       want {b['want']!r}\n       got  {b['got']!r}")
+    rep = os.path.join(ROOT, "reports", "eval-varnmala.json")
+    json.dump({"ok": ok, "total": len(lines), "accuracy": round(acc, 4),
+               "bad": bad[:20]}, open(rep, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    print("report:", rep)
+    return 0 if acc >= 0.9 else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

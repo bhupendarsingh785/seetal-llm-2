@@ -32,11 +32,13 @@ OUT = os.path.join(ROOT, "checkpoints", "varnmala.pt")
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--steps", type=int, default=600)
-    ap.add_argument("--block", type=int, default=64)
+    ap.add_argument("--block", type=int, default=128)
     ap.add_argument("--batch", type=int, default=8)
     ap.add_argument("--lr", type=float, default=1e-3)
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--out", default=OUT)
+    ap.add_argument("--max-seq", type=int, default=128,
+                    help="context length (base 64 tha; varnmala line lambi hoti hai)")
     a = ap.parse_args()
 
     tok = BPE.load(os.path.join(ROOT, "checkpoints", "tokenizer.json"))
@@ -47,6 +49,11 @@ def main():
     print(f"varnmala: {len(text)} chars | {len(ids)} tokens | train {len(tr)} val {len(va)}")
 
     m = SEETAL2.load(BASE)
+    if a.max_seq > m.cfg.max_seq_len:
+        from seetal_llm_2.model import rope_cache
+        m.cfg.max_seq_len = a.max_seq
+        m.cos, m.sin = rope_cache(a.max_seq, m.cfg.dim // m.cfg.heads, m.cfg.rope_theta)
+        print(f"context {a.max_seq} tak badhaya (RoPE tables dobara)")
     v0, p0 = val_loss(m, va, a.block, a.batch)
     print(f"val (pehle): loss {v0:.3f} ppl {p0:.1f}")
 

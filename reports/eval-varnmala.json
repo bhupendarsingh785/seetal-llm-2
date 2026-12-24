@@ -1,0 +1,32 @@
+{
+ "ok": 58,
+ "total": 63,
+ "accuracy": 0.9206,
+ "bad": [
+  {
+   "prompt": "ो — ओ की मात्रा, उच्चारण: o, उदाहरण:",
+   "want": "को (ko), मोर (mor), सोना (sona)",
+   "got": "ओखली (okhli), ओस (os), ओज (oj)\nऔ — स्वर, उच्चारण: "
+  },
+  {
+   "prompt": "ौ — औ की मात्रा, उच्चारण: au, उदाहरण:",
+   "want": "कौ (kau), कौन (kaun), दौड़ (daud)",
+   "got": "औरत (aurat), औषधि (aushadhi), औज़ार (auz)\nअं — स्व"
+  },
+  {
+   "prompt": "ं — अनुस्वार, उच्चारण: an, उदाहरण:",
+   "want": "रंग (rang), चंदा (chanda), गंगा (ganga)",
+   "got": "अंगूर (angoor), अंक (ank), अंधेरा (andhera)\nअः — स"
+  },
+  {
+   "prompt": "ँ — चंद्रबिंदु, उच्चारण: an (नाक से), उद",
+   "want": "चाँद (chaand), गाँव (gaanv), पाँच (paanch)",
+   "got": "अंगूर (angoor), अंक (ank), अंधेरा (andhera)\nअः — स"
+  },
+  {
+   "prompt": "ः — विसर्ग, उच्चारण: ah, उदाहरण:",
+   "want": "रामः (raamah), अतः (atah), प्रातः (praatah)",
+   "got": "अतः (atah), अंतः (antah), प्रातः (praatah)\n\n## व्य"
+  }
+ ]
+}
