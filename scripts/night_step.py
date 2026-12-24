@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""night_step.py — raat ka rotation: agla dataset chuno, train karo, report likho.
+
+State: reports/night-state.json (index), Log: reports/night-log.json
+Har ghante ek alag dataset (corpus, sab, varnmala, bhavna, behaviour, physics-math).
+"""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+import time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+STATE = os.path.join(ROOT, "reports", "night-state.json")
+LOG = os.path.join(ROOT, "reports", "night-log.json")
+OUT = os.path.join(ROOT, "checkpoints-v3-night")
+
+DATASETS = [
+    ("corpus-open", "data/corpus-open.txt"),
+    ("sab", "data/hindi-sab.txt"),
+    ("varnmala", "data/hindi-varnmala.txt"),
+    ("bhavna", "data/hindi-bhavna.txt"),
+    ("behaviour", "data/hindi-behaviour.txt"),
+    ("physics-math", "data/hindi-physics-math.txt"),
+]
+STEPS = int(os.environ.get("NIGHT_STEPS", "6000"))
+
+
+def main() -> int:
+    state = {"index": 0}
+    if os.path.exists(STATE):
+        state = json.load(open(STATE, encoding="utf-8"))
+    name, path = DATASETS[int(state.get("index", 0)) % len(DATASETS)]
+    print(f"night round: dataset={name} path={path} steps={STEPS}")
+
+    cmd = [sys.executable, os.path.join(ROOT, "scripts", "train_v3.py"),
+           "--data", os.path.join(ROOT, path),
+           "--val", os.path.join(ROOT, "data", "corpus-open-val.txt"),
+           "--steps", str(STEPS), "--block", "128", "--batch", "16",
+           "--d-model", "128", "--layers", "4", "--heads", "4",
+           "--kv-heads", "2", "--hidden", "256",
+           "--qk-norm", "--moe", "--sliding", "16", "--mtp", "1",
+           "--out", OUT]
+    t0 = time.time()
+    r = subprocess.run(cmd, cwd=ROOT)
+    secs = round(time.time() - t0, 1)
+
+    entry = {"when": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+             "dataset": name, "steps": STEPS, "exit": r.returncode,
+             "seconds": secs}
+    rep = os.path.join(OUT, "train_report.json")
+    if r.returncode == 0 and os.path.exists(rep):
+        d = json.load(open(rep, encoding="utf-8"))
+        f = d.get("final", {})
+        entry.update({"val_ce": f.get("val_ce"), "val_ppl": f.get("val_ppl"),
+                      "train_loss": f.get("train_loss"),
+                      "params": d.get("model_params")})
+
+    log = []
+    if os.path.exists(LOG):
+        log = json.load(open(LOG, encoding="utf-8"))
+    log.append(entry)
+    json.dump(log, open(LOG, "w", encoding="utf-8"), indent=1)
+
+    if r.returncode == 0:
+        state["index"] = (int(state.get("index", 0)) + 1) % len(DATASETS)
+        json.dump(state, open(STATE, "w", encoding="utf-8"), indent=1)
+
+    print("night entry:", json.dumps(entry))
+    return r.returncode
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

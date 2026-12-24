@@ -1,0 +1,46 @@
+name: night
+
+on:
+  schedule:
+    - cron: '13 * * * *'    # har ghante :13 par — raat bhar rotation
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/night.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  night:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: install
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q 'tokenizers<1.0' numpy kaggle
+      - name: data (kaggle dataset)
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          kaggle datasets download singh7850/seetal-data -p data --unzip
+          mkdir -p checkpoints && cp data/tokenizer.json checkpoints/tokenizer.json
+      - name: train next dataset (rotation)
+        run: python3 scripts/night_step.py
+      - name: checks (tests + chromium)
+        run: |
+          python3 -m unittest discover -s tests 2>&1 | tail -3
+          npm i --no-save puppeteer-core >/dev/null 2>&1
+          node scripts/browser_check.js
+      - name: commit night result
+        run: |
+          git config user.email "bhupendarsingh785@gmail.com"
+          git config user.name "bhupendarsingh785"
+          git add reports/night-state.json reports/night-log.json
+          git commit -m "night: round $(date -u +%FT%TZ)" || echo "no change"
+          git push
