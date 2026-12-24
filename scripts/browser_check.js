@@ -9,7 +9,10 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const PAGE = 'file://' + path.join(ROOT, 'docs', 'dashboard.html');
-const EXE = '/usr/local/bin/chromium';
+const CANDIDATES = [process.env.CHROME_PATH, '/usr/local/bin/chromium',
+  '/usr/bin/chromium', '/usr/bin/chromium-browser', '/usr/bin/google-chrome',
+  '/usr/bin/google-chrome-stable'].filter(Boolean);
+const EXE = CANDIDATES.find(p => fs.existsSync(p)) || CANDIDATES[0];
 const SHOT = path.join(ROOT, 'reports', 'browser-check.png');
 
 async function checkViewport(browser, name, width, height) {

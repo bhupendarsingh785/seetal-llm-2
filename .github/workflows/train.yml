@@ -1,0 +1,42 @@
+name: train
+
+on:
+  push:
+    paths:
+      - '.github/workflows/train.yml'
+  workflow_dispatch:
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: install
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q 'tokenizers<1.0' numpy kaggle
+      - name: data (kaggle dataset)
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          kaggle datasets download singh7850/seetal-data -p data --unzip
+          mkdir -p checkpoints && cp data/tokenizer.json checkpoints/tokenizer.json
+          ls -la data | head -12
+      - name: browser check (chromium)
+        run: |
+          npm i --no-save puppeteer-core >/dev/null 2>&1
+          node scripts/browser_check.js
+      - name: train v3 combo (qk_norm + moe + sliding16 + mtp1)
+        run: |
+          python3 scripts/train_v3.py --steps 30000 --block 128 --batch 16 \
+            --d-model 128 --layers 4 --heads 4 --kv-heads 2 --hidden 256 \
+            --qk-norm --moe --sliding 16 --mtp 1 --out checkpoints-v3-gh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: train-v3-gh
+          path: checkpoints-v3-gh/
