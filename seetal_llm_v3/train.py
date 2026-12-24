@@ -52,6 +52,10 @@ class TrainConfig:
     compile_model: bool = False
     device: str = "auto"
 
+    # Validation: kitne batches ka average (v2 jaisa 20 — warna 1 random
+    # batch se val noisy hota tha; 24 Dec 2026 fix)
+    val_batches: int = 20
+
     # Logging & checkpoints
     eval_every: int = 200
     save_every: int = 1000
@@ -261,18 +265,22 @@ def train_loop(
         is_eval = ((step + 1) % train_cfg.eval_every == 0) or (step + 1 == train_cfg.max_steps)
         if is_eval:
             model.eval()
+            n_val = max(1, int(train_cfg.val_batches))
+            tot_ce = 0.0
             with torch.no_grad():
-                vx, vy = get_batch("val")
-                vx = vx.to(device, non_blocking=True)
-                vy = vy.to(device, non_blocking=True)
-                if amp_dtype is not None:
-                    with torch.autocast(device_type=device.type, dtype=amp_dtype):
+                for _ in range(n_val):
+                    vx, vy = get_batch("val")
+                    vx = vx.to(device, non_blocking=True)
+                    vy = vy.to(device, non_blocking=True)
+                    if amp_dtype is not None:
+                        with torch.autocast(device_type=device.type, dtype=amp_dtype):
+                            vout = model(vx, targets=vy)
+                    else:
                         vout = model(vx, targets=vy)
-                else:
-                    vout = model(vx, targets=vy)
-                val_ce = float(vout["ce_loss"].item())
-                val_ppl = math.exp(min(20.0, val_ce))
-                val_bpb = compute_bpb(val_ce, train_cfg.avg_bytes_per_token)
+                    tot_ce += float(vout["ce_loss"].item())
+            val_ce = tot_ce / n_val
+            val_ppl = math.exp(min(20.0, val_ce))
+            val_bpb = compute_bpb(val_ce, train_cfg.avg_bytes_per_token)
 
             record = {
                 "step": step + 1,

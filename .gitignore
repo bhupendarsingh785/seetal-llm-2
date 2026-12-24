@@ -234,3 +234,6 @@ data/open-raw/
 
 # bade model ka checkpoint (24 Dec 2026)
 checkpoints-big/
+checkpoints-v3*/
+checkpoints-v3-smoke/
+checkpoints-v2-cmp/

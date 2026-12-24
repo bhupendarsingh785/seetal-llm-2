@@ -50,6 +50,11 @@ def main():
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--out", default=os.path.join(ROOT, "checkpoints-v3"))
     ap.add_argument("--qk-norm", action="store_true")
+    ap.add_argument("--schedule", choices=["wsd", "cosine"], default="wsd")
+    ap.add_argument("--weight-decay", type=float, default=0.1)
+    ap.add_argument("--beta2", type=float, default=0.95)
+    ap.add_argument("--init-std", type=float, default=0.02,
+                    help="<=0 -> PyTorch default init (v2 jaisa)")
     ap.add_argument("--moe", action="store_true")
     a = ap.parse_args()
 
@@ -64,7 +69,7 @@ def main():
 
     cfg = SeetalConfig(vocab_size=tok.vocab_size, dim=a.d_model, layers=a.layers,
                        heads=a.heads, kv_heads=a.kv_heads, hidden=a.hidden,
-                       max_seq_len=max(a.block, 64), qk_norm=a.qk_norm,
+                       max_seq_len=max(a.block, 64), qk_norm=a.qk_norm, init_std=a.init_std,
                        mlp_type="moe" if a.moe else "swiglu")
     model = SeetalLLM(cfg)
     print("params:", model.count_parameters())
@@ -72,7 +77,8 @@ def main():
     gen = torch.Generator().manual_seed(a.seed)
     gb = make_get_batch(tr, va, a.block, a.batch, gen)
     tcfg = TrainConfig(max_steps=a.steps, batch_size=a.batch, seq_len=a.block,
-                       lr=a.lr, schedule="wsd", out_dir=a.out, seed=a.seed,
+                       lr=a.lr, schedule=a.schedule, weight_decay=a.weight_decay,
+                       beta2=a.beta2, out_dir=a.out, seed=a.seed,
                        eval_every=max(1, a.steps // 5),
                        save_every=max(1, a.steps // 2))
     summary = train_loop(model, tcfg, gb)

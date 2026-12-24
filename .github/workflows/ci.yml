@@ -1,0 +1,34 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: install
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+          pip install tokenizers
+
+      - name: tests
+        run: python -m unittest discover -s tests -v
+
+      - name: v3 smoke
+        run: python -m seetal_llm_v3.smoke_test
+
+      - name: duplicate check
+        run: python scripts/check_duplicates.py
+
+      - name: abhyas invariant
+        run: python scripts/verify_abhyas.py

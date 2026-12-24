@@ -1,0 +1,19 @@
+{
+ "when": "2026-12-24",
+ "model": "seetal-llm-v3",
+ "params": 846976,
+ "steps": 3000,
+ "block": 64,
+ "batch": 8,
+ "lr": 0.00165,
+ "schedule": "wsd",
+ "weight_decay": 0.01,
+ "beta2": 0.999,
+ "init_std": 0.02,
+ "val_ce": 3.2165,
+ "val_ppl": 24.9,
+ "val_ce_same_batches_v2": 3.1375,
+ "val_ppl_same_batches_v2": 23.0,
+ "diff_vs_v2": 0.079,
+ "note": "v3 baseline \u2014 same corpus, same val batches; v2 se 0.079 peeche (hyperparameter-level, architecture nahi). v3 ke extra options (MoE, MTP, sliding window, entropy loops) is run me off the."
+}

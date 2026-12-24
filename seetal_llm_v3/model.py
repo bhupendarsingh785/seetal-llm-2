@@ -73,6 +73,11 @@ class SeetalConfig:
     mtp_tokens: int = 0  # 0 = standard next-token; >=1 adds auxiliary future-token heads
     mtp_loss_coef: float = 0.1
 
+    # Weight init: 0.02 = v3 default (normal). <= 0 -> PyTorch default init
+    # (v2 jaisa — 24 Dec 2026: v2 vs v3 same-val par 0.079 ka farak isi se
+    # ho sakta hai, isliye option).
+    init_std: float = 0.02
+
     # Memory optimization
     grad_checkpointing: bool = False
 
@@ -385,7 +390,8 @@ class SeetalLLM(nn.Module):
             ]
         )
 
-        self.apply(self._init_weights)
+        if cfg.init_std > 0:
+            self.apply(self._init_weights)
 
     def _init_weights(self, module: nn.Module) -> None:
         if isinstance(module, nn.Linear):
