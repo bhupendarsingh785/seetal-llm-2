@@ -46,6 +46,9 @@ class ModelConfig:
     # softmax saturate nahi hota, activation kurtosis girta hai.
     # Paper: sabse bada individual architectural gain (-0.63% train loss).
     qk_norm: bool = False
+    # MLP ka type — "swiglu" (default, v1/v2) ya "relu2"
+    # (modded-nanogpt speedrun: ReLU² — ReLU ka square, gate nahi)
+    mlp: str = "swiglu"
 
     def __post_init__(self):
         if self.dim % self.heads != 0:
@@ -151,13 +154,28 @@ class SwiGLU(nn.Module):
         return self.down(F.silu(self.gate(x)) * self.up(x))
 
 
+class ReLU2MLP(nn.Module):
+    """ReLU² — modded-nanogpt speedrun ka MLP (gate nahi, ek hi up)."""
+
+    def __init__(self, dim: int, hidden: int):
+        super().__init__()
+        self.up = nn.Linear(dim, hidden, bias=False)
+        self.down = nn.Linear(hidden, dim, bias=False)
+
+    def forward(self, x):
+        return self.down(F.relu(self.up(x)).square())
+
+
 class Block(nn.Module):
     def __init__(self, cfg: ModelConfig):
         super().__init__()
         self.norm1 = RMSNorm(cfg.dim)
         self.attn = Attention(cfg)
         self.norm2 = RMSNorm(cfg.dim)
-        self.mlp = SwiGLU(cfg.dim, cfg.hidden)
+        if getattr(cfg, "mlp", "swiglu") == "relu2":
+            self.mlp = ReLU2MLP(cfg.dim, cfg.hidden)
+        else:
+            self.mlp = SwiGLU(cfg.dim, cfg.hidden)
 
     def forward(self, x, cos, sin, cache=None, return_cache=False):
         if return_cache:
@@ -264,5 +282,5 @@ class SEETAL2(nn.Module):
         return m
 
 
-__all__ = ["ModelConfig", "SEETAL2", "RMSNorm", "Attention", "SwiGLU", "Block",
-           "rope_cache", "apply_rope"]
+__all__ = ["ModelConfig", "SEETAL2", "RMSNorm", "Attention", "SwiGLU", "ReLU2MLP",
+           "Block", "rope_cache", "apply_rope"]

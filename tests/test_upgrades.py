@@ -95,3 +95,26 @@ class TestDeterminism(unittest.TestCase):
         with torch.no_grad():
             _, l1 = m(x, x)
         self.assertLess(float(l1), float(l0))
+
+
+class TestReLU2(unittest.TestCase):
+    def test_forward_and_cache(self):
+        from seetal_llm_2.model import SEETAL2, ModelConfig
+        torch.manual_seed(0)
+        c = ModelConfig(vocab_size=64, dim=32, layers=2, heads=4, kv_heads=2,
+                        hidden=64, max_seq_len=32, mlp="relu2")
+        m = SEETAL2(c).eval()
+        x = torch.randint(0, 64, (1, 12))
+        with torch.no_grad():
+            full = m(x)
+            _, cc = m.forward_with_cache(x[:, :8])
+            step, _ = m.forward_with_cache(x[:, 8:], cc)
+        self.assertTrue(torch.allclose(step, full[:, 8:], atol=1e-5, rtol=1e-5))
+
+    def test_relu2_has_fewer_params_than_swiglu(self):
+        from seetal_llm_2.model import SEETAL2, ModelConfig
+        kw = dict(vocab_size=64, dim=32, layers=1, heads=4, kv_heads=2,
+                  hidden=64, max_seq_len=16)
+        a = SEETAL2(ModelConfig(**kw, mlp="swiglu")).n_params()
+        b = SEETAL2(ModelConfig(**kw, mlp="relu2")).n_params()
+        self.assertLess(b, a)
