@@ -137,6 +137,35 @@ def main():
     L.append("ईर्ष्या — बाहर से आती है: दूसरे के पास है, मुझे भी चाहिए।")
     L.append("")
 
+    # irshya ke prakar — modern psychology (Van de Ven 2009: benign vs
+    # malicious) + Indian tradition (matsarya, asuya, irshya)
+    L.append("## ईर्ष्या के प्रकार — आधुनिक (दो)\n")
+    for n, pr, mt in [
+        ("सौम्य ईर्ष्या", "saumya irshya", "benign envy — आगे बढ़ने की चाह, खुद को ऊपर उठाना"),
+        ("द्वेषपूर्ण ईर्ष्या", "dveshpurna irshya", "malicious envy — दूसरे को नीचे गिराने की चाह"),
+    ]:
+        L.append(f"{n} — ईर्ष्या का प्रकार, उच्चारण: {pr}, मतलब: {mt}")
+    L.append("")
+
+    L.append("## ईर्ष्या के प्रकार — भारतीय\n")
+    for n, pr, mt in [
+        ("मात्सर्य", "matsarya", "दूसरे की उन्नति देखकर जलना — षड्रिपु का छठा"),
+        ("असूया", "asuya", "दूसरे के गुण में दोष ढूँढना, प्रशंसा सहन न करना"),
+        ("ईर्ष्या", "irshya", "दूसरे को सुख देखकर जलना — उसे भी वैसा दुख न होने का बुरा लगना"),
+    ]:
+        L.append(f"{n} — ईर्ष्या का रूप, उच्चारण: {pr}, मतलब: {mt}")
+    L.append("")
+
+    L.append("## ईर्ष्या के मेल\n")
+    L.append("ईर्ष्या + घमंड = असूया।")
+    L.append("ईर्ष्या + लोभ = मात्सर्य।")
+    L.append("ईर्ष्या + काम = क्रोध।")
+    L.append("")
+
+    L.append("## ईर्ष्या का उपाय\n")
+    L.append("मुदिता — दूसरे की खुशी में खुश होना।")
+    L.append("")
+
     L.append("## माया और भ्रम\n")
     for n, pr, mt, kd in MAYA:
         L.append(f"{n} — उच्चारण: {pr}, मतलब: {mt}, कैसा: {kd}")
