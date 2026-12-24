@@ -166,6 +166,70 @@ def main():
     L.append("मुदिता — दूसरे की खुशी में खुश होना।")
     L.append("")
 
+    # shatruta (enmity/hate) ke prakar — Sternberg 7 types of hate; 4-types
+    # model 2021; hostility structure PLOS 2020; bharatiya: dvesha
+    L.append("## शत्रुता के प्रकार — द्वेष के सात रूप (Sternberg)\n")
+    for n, pr, mt in [
+        ("शीतल द्वेष", "sheetal dvesh", "cool hate — सिर्फ घृणा"),
+        ("गरम द्वेष", "garam dvesh", "hot hate — क्रोध या डर"),
+        ("ठंडा द्वेष", "thanda dvesh", "cold hate — अवमूल्यन, नीचा दिखाना"),
+        ("उबलता द्वेष", "ubalta dvesh", "boiling hate — घृणा + क्रोध"),
+        ("सुलगता द्वेष", "sulagta dvesh", "simmering hate — घृणा + अवमूल्यन"),
+        ("दहकता द्वेष", "dahakta dvesh", "seething hate — क्रोध + अवमूल्यन"),
+        ("जलता द्वेष", "jalta dvesh", "burning hate — मिटाने की चाह"),
+    ]:
+        L.append(f"{n} — शत्रुता का प्रकार, उच्चारण: {pr}, मतलब: {mt}")
+    L.append("")
+
+    L.append("## शत्रुता के प्रकार — चार (2021)\n")
+    for n, pr, mt in [
+        ("नैतिक शत्रुता", "naitik shatruta", "normative — नियम तोड़ने वालों से"),
+        ("वैचारिक शत्रुता", "vaicharik shatruta", "ideological — विचार से"),
+        ("प्रतिशोध की शत्रुता", "pratishodh ki shatruta", "retributive — नुकसान का बदला"),
+        ("दुर्भावनापूर्ण शत्रुता", "durbhavnapurna shatruta", "malicious — बिना वजह जलन से"),
+    ]:
+        L.append(f"{n} — शत्रुता का प्रकार, उच्चारण: {pr}, मतलब: {mt}")
+    L.append("")
+
+    L.append("## शत्रुता के तीन अंग\n")
+    L.append("भाव — गुस्से का एहसास।")
+    L.append("विचार — शत्रु भावना, दुश्मनी की सोच।")
+    L.append("व्यवहार — बोलकर, रिश्ते से, या शरीर से हमला।")
+    L.append("")
+
+    # kamvasna (kama) — kama = desire; Gita 3.37 enemy; 16.21 gate
+    L.append("## कामवासना — काम का अर्थ\n")
+    L.append("काम — इच्छा, लालसा। उच्चारण: kaam।")
+    L.append("काम — चार पुरुषार्थ में एक: धर्म, अर्थ, काम, मोक्ष।")
+    L.append("काम — मन की वृत्ति जो इंद्रियों को विषय की ओर खींचती है।")
+    L.append("गीता 3.37 — काम और क्रोध राजोगुण से पैदा होते हैं, यह महान शत्रु है।")
+    L.append("गीता 16.21 — काम, क्रोध, लोभ — तीन नरक के द्वार।")
+    L.append("")
+
+    L.append("## कामवासना के प्रकार\n")
+    for n, pr, mt in [
+        ("संतान काम", "santan kaam", "संतान और परिवार की चाह"),
+        ("धन काम", "dhan kaam", "धन और समृद्धि की चाह"),
+        ("स्वर्ग काम", "swarg kaam", "मरने के बाद स्वर्ग की चाह"),
+        ("इंद्रिय काम", "indriya kaam", "इंद्रियों के सुख की चाह"),
+        ("कला काम", "kala kaam", "कला, संगीत, नृत्य का सुख — कामसूत्र में 64 कलाएँ"),
+    ]:
+        L.append(f"{n} — काम का प्रकार, उच्चारण: {pr}, मतलब: {mt}")
+    L.append("")
+
+    L.append("## काम के दो भेद\n")
+    L.append("धर्म के साथ काम — ठीक है।")
+    L.append("धर्म के विरुद्ध काम — बुरा है।")
+    L.append("तुरंत का सुख — क्षणिक।")
+    L.append("आगे का सुख — धैर्य से मिलता है।")
+    L.append("")
+
+    L.append("## काम का उपाय\n")
+    L.append("संयम — खुद पर काबू।")
+    L.append("वैराग्य — लगाव छोड़ना।")
+    L.append("विवेक — सही-गलत की पहचान।")
+    L.append("")
+
     L.append("## माया और भ्रम\n")
     for n, pr, mt, kd in MAYA:
         L.append(f"{n} — उच्चारण: {pr}, मतलब: {mt}, कैसा: {kd}")
@@ -179,10 +243,10 @@ def main():
     # 24 Dec 2026 — research (Memory Dial ACL 2026: frequent seq easier to
     # memorize). 2 upay lines (वैराग्य, संयम) dono "किसका: काम का उपाय" ->
     # near-duplicate -> confuse. abhyas me 3x repeat.
-    L.append("## अभ्यास — काम के दो उपाय\n")
-    for _ in range(3):
+    L.append("## अभ्यास — काम के उपाय और मुदिता\n")
+    for _ in range(5):
         for n, pr, mt, kd in UPAY:
-            if mt.startswith("काम"):
+            if mt.startswith("काम") or n == "मुदिता":
                 L.append(f"{n} — उपाय, उच्चारण: {pr}, किसका: {mt}, मतलब: {kd}")
     L.append("")
 

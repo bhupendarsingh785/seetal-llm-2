@@ -1,16 +1,16 @@
 {
- "when": "2026-12-24T10:29:15",
+ "when": "2026-12-24T10:43:18",
  "model": "seetal-llm-2-varnmala",
  "base": "checkpoints/model.pt",
  "params": 846976,
- "tokens": 4240,
+ "tokens": 6312,
  "steps": 3000,
  "block": 128,
  "batch": 8,
  "lr": 0.001,
- "val_loss_before": 3.7779,
- "val_ppl_before": 43.7,
- "val_loss_after": 2.2147,
- "val_ppl_after": 9.2,
- "seconds": 243.4
+ "val_loss_before": 3.768,
+ "val_ppl_before": 43.3,
+ "val_loss_after": 0.9337,
+ "val_ppl_after": 2.5,
+ "seconds": 242.1
 }
