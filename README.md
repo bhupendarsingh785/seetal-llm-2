@@ -8,6 +8,12 @@ v2 = yeh — PyTorch, RoPE + GQA + SwiGLU + KV cache.
 **Dono jude hue hain** — `seetal_llm_2/bridge.py` v1 ke weights se v2 "grow"
 karta hai (zero-padding, function-preserving). Dekho `docs/LINEAGE.md`.
 
+## v3 — uncapped transformer
+
+`seetal_llm_v3/` — v3 package (NTK RoPE · SDPA · sliding window · sparse MoE ·
+entropy-gated loops · MTP · BPB). Dekho `docs/V3.md`.
+`python3 -m unittest tests.test_v3` · `python3 -m seetal_llm_v3.smoke_test`
+
 ## Kya hai
 
 | | |
