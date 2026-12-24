@@ -26,5 +26,6 @@ jobs:
             case "$s" in *COMPLETE*|*ERROR*|*CANCEL*) break;; esac
           done
           mkdir -p k && kaggle kernels pull singh7850/seetal-gpu-train -m -p k >/dev/null 2>&1; grep -E "enable_gpu|enable_internet|machine_shape" k/kernel-metadata.json
+          mkdir -p k && kaggle kernels pull singh7850/seetal-gpu-train -m -p k >/dev/null 2>&1; grep -E "enable_gpu|enable_internet|machine_shape" k/kernel-metadata.json
           echo "--- logs:"
           kaggle kernels logs singh7850/seetal-gpu-train 2>&1 | tail -12
