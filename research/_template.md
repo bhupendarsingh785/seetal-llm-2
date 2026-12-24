@@ -2,6 +2,9 @@
 
 **Date:** {date}
 **Status:** in-progress
+**Confidence:** (high / medium / low)
+**Reproducible:** (kaise — command)
+**Verified:** (no / yes — kya check hua)
 
 ## Kya sawaal hai
 

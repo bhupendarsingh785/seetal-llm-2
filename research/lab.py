@@ -12,6 +12,7 @@ Research karna aasan ho — queue, template, check, index, aur fetch tools.
     python3 research/lab.py hf "query"           # HuggingFace dataset search
     python3 research/lab.py wiki "title"         # Hindi Wikipedia summary
     python3 research/lab.py browser              # Chromium: docs render + source links
+    python3 research/lab.py verify               # Independent verification (docs + 278 formulas)
 
 Niyam (research/README.md): yahan sirf research — code baad me.
 """
@@ -117,7 +118,9 @@ def cmd_done(a):
 def check_doc(path):
     """Ek doc ke problems (list of str). Khaali list = theek."""
     name = os.path.basename(path)
-    if name in ("README.md", "INDEX.md", "QUEUE.md", "_template.md"):
+    # archive/charter docs — research note nahi, structure rule alag
+    if name in ("README.md", "INDEX.md", "QUEUE.md", "_template.md",
+                "FAILED.md", "LAB-CHARTER.md"):
         return []
     s = _read(path)
     probs = []
@@ -225,6 +228,13 @@ def cmd_browser(_a):
     return r.returncode
 
 
+def cmd_verify(_a):
+    """Independent Verification Department — docs + 278 formula bank."""
+    import subprocess
+    r = subprocess.run([sys.executable, os.path.join(LAB, "verify.py")], cwd=LAB)
+    return r.returncode
+
+
 def main(argv=None):
     import argparse
     ap = argparse.ArgumentParser(prog="lab.py")
@@ -238,6 +248,7 @@ def main(argv=None):
     p = sub.add_parser("hf"); p.add_argument("query", nargs="+"); p.set_defaults(fn=cmd_hf)
     p = sub.add_parser("wiki"); p.add_argument("query", nargs="+"); p.set_defaults(fn=cmd_wiki)
     sub.add_parser("browser").set_defaults(fn=cmd_browser)
+    sub.add_parser("verify").set_defaults(fn=cmd_verify)
     a = ap.parse_args(argv)
     return a.fn(a)
 

@@ -12,6 +12,17 @@ kuchh aage kadam badhaya karna, nahin dikkat ho jayegi"*
 3. **Har doc me**: kya mila, kahan se (source), kya humare kaam ka hai.
 4. **Naapa nahi = nahi liya.**
 
+## Lab ka dhancha (charter — `LAB-CHARTER.md`)
+
+| hissa | kya |
+|---|---|
+| `LAB-CHARTER.md` | charter — departments, research engine (10 steps), verification, rules |
+| `departments/` | 8 departments — AI Research, Physics, Chemistry, Mathematics, Engineering, Technology Intelligence, Security, Learning |
+| `FAILED.md` | failed experiments archive |
+| `verify.py` | Independent Verification Department (docs + 278 formula bank) |
+| `QUEUE.md` | research queue |
+| `lab.py` | toolkit |
+
 ## Kaun kaun se doc
 
 | doc | kya |
