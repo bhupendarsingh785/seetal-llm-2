@@ -63,3 +63,16 @@ de use default me nahi lagayenge.**
 
 **Sabak:** paper ka number apne scale par verify karna zaroori hai —
 70M/9000-step ka recipe 847k/800-step par same nahi chalta.
+
+---
+
+## Sources
+
+- IMU-1: Sample-Efficient Pre-training of Small Language Models — arXiv:2602.02522
+- Anytime Pretraining (weight averaging) — arXiv:2602.03702
+- WSD — Wen et al. 2024; IMU-1 §7.3
+
+## Humare liye matlab
+
+Ablation (800 steps, 847k params): **WSD −0.2116 val loss** → default.
+QK-Norm +0.0244, EMA +0.0022 → off. Paper ka number apne scale par verify karo.

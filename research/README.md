@@ -31,3 +31,19 @@ kuchh aage kadam badhaya karna, nahin dikkat ho jayegi"*
 | GITHUB-SURVEY | ✅ complete |
 | ENTROPY-IN-BIG-MODELS | ✅ complete (24 Dec) |
 | OWN-TECH | 🔄 plan bana; ① loop + entropy gate test ho gaya (from-scratch loop kharab), ② tool-verified bacha |
+
+## Toolkit — `research/lab.py`
+
+```bash
+python3 research/lab.py list              # queue
+python3 research/lab.py new "topic"       # naya note (template se) + queue
+python3 research/lab.py done <slug>       # complete mark
+python3 research/lab.py check             # docs ki sehat (title, sources, humare liye, date)
+python3 research/lab.py index             # INDEX.md banao
+python3 research/lab.py gh "query"        # GitHub repo search (stars, license)
+python3 research/lab.py hf "query"        # HuggingFace dataset search
+python3 research/lab.py wiki "title"      # Hindi Wikipedia summary
+```
+
+`check` ke rules: title · Sources · "humare liye" · date · 500+ chars.
+`QUEUE.md` — research queue (baaki/complete). `_template.md` — naya note ka format.

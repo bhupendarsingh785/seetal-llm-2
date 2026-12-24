@@ -87,3 +87,19 @@ faltu. Entropy se pata chalta hai kab rukna hai.
 
 **Sabse kaam ka:** semantic entropy (shak naapne ke liye) + entropy-gated
 compute (kahan kharch karna hai).
+
+---
+
+## Sources
+
+- Revisiting Entropy in RL — ACL 2026 findings 1266 · GTPO — TACL 2026 ·
+  Entropy-Preserving RL — ICLR 2026 · OPEFO — ACL 2026 findings 879 ·
+  SCOPE — ACL 2026 findings 641 · STEER — ACL 2026 long 1436
+- MoE theory — arXiv:2601.03577 · Three Phases of Routing — arXiv:2604.04230 ·
+  Misrouted Experts — arXiv:2605.07260 · ASET — arXiv:2505.03531 ·
+  GC-MoE K3 — arXiv:2611.30542
+- EASD — EMNLP 2026 findings 278 · EDSD — ACL 2026 long 2145 ·
+  EntMTP — arXiv:2606.27550 · AdaEDL — PMLR v262 · SAGE — arXiv:2602.00523 ·
+  HeteroSpec — ACL 2026 long 589
+- ConfLayers — arXiv:2604.14612 · SimLens — EMNLP 2026 main 1568 ·
+  RKSC — arXiv:2606.09937 · TIDE — arXiv:2603.21365 · block pruning — ICLR 2026

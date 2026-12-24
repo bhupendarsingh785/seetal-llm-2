@@ -38,3 +38,12 @@ hai kya, deep research karke acche se, bekar cheezon ko mat uthana"*
 Speedrun tricks **8×H100** ke liye tune hain (FP8, batch size schedule,
 multi-token prediction). Chhote 847k model par unka fayda naapa nahi gaya —
 isliye **jo verify hua wahi liya**: QK-Norm, ReLU², EMA, WSD.
+
+---
+
+## Sources
+
+- github.com/karpathy/nanoGPT (MIT) · github.com/karpathy/llm.c (MIT)
+- github.com/KellerJordan/modded-nanogpt (MIT)
+- github.com/karpathy/nanochat (MIT) · github.com/rasbt/LLMs-from-scratch
+- github.com/jingyaogong/minimind (Apache-2.0) · github.com/karpathy/minbpe (MIT)

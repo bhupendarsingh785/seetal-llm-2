@@ -122,3 +122,12 @@ Sahi baat thi. Pehle sirf 5 repo dekhe the. Ab **GitHub search API** se
 
 **Sabak:** GitHub par hazaron repo hain. Sab padhna nahi — **apne scale
 (847k params, 1 CPU) par jo chalta hai** wahi lena.
+
+---
+
+## Humare liye matlab
+
+- **Lena:** minimind ka hidden rule (`ceil(hidden·π/64)·64`), rope_theta 1e6,
+  QK-Norm/ReLU²/EMA (modded-nanogpt), WSD (IMU-1), minbpe (padhne ke liye)
+- **Nahi lena:** GPU-only repos, post-training, eval frameworks, MoE, 3-star repos
+- **Sabak:** 847k params / 1 CPU par jo chalta hai wahi lena

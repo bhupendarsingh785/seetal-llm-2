@@ -136,3 +136,18 @@ pehle normal model train karo, phir loop me adapt karo (GLM-5.4 ka tareeka).
 bana hai + test hai (31 tests pass).
 
 **Kya bacha:** tool-verified generation (②) — 278 formula bank se verify.
+
+---
+
+## Sources
+
+- TokenRouter — aclanthology.org/2026.findings-emnlp.1891
+- Semantic entropy SLM — arXiv:2609.20824
+- EDRM — arXiv:2605.22873
+- Quantum tensor network UQ — ICLR 2026 (proceedings.iclr.cc)
+- T1 tool-integrated verification — ICLR 2026
+- s1: Simple Test-Time Scaling — Stanford (arXiv)
+- Select to Think — arXiv:2604.26940
+- Looped transformer — GLM-5.4 blog (z.ai/blog/glm-5.4), BabyLM 2026,
+  arXiv:2604.21106 (φ=0.46), DeepLoop arXiv:2607.13491
+- LFM2 — arXiv:2511.23404
