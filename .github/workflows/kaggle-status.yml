@@ -9,13 +9,21 @@ jobs:
   status:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - run: pip install -q kaggle
-      - name: pull metadata
+      - name: push + wait + logs
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: |
-          mkdir -p k && kaggle kernels pull singh7850/seetal-gpu-train -m -p k 2>&1 | tail -2
-          cat k/kernel-metadata.json 2>/dev/null | head -30
+          kaggle kernels push -p kaggle/kernel 2>&1 | tail -1
+          for i in $(seq 1 30); do
+            sleep 20
+            s=$(kaggle kernels status singh7850/seetal-gpu-train 2>&1 | tail -1)
+            echo "$i: $s"
+            case "$s" in *COMPLETE*|*ERROR*|*CANCEL*) break;; esac
+          done
+          echo "--- logs:"
+          kaggle kernels logs singh7850/seetal-gpu-train 2>&1 | tail -25
