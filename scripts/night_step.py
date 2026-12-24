@@ -24,6 +24,7 @@ DATASETS = [
     ("bhavna", "data/hindi-bhavna.txt"),
     ("behaviour", "data/hindi-behaviour.txt"),
     ("physics-math", "data/hindi-physics-math.txt"),
+    ("wiki-extra", "data-collected/wiki-extra.txt"),
 ]
 STEPS = int(os.environ.get("NIGHT_STEPS", "6000"))
 
@@ -43,7 +44,18 @@ def main() -> int:
     state = {"index": 0}
     if os.path.exists(STATE):
         state = json.load(open(STATE, encoding="utf-8"))
-    name, path = DATASETS[int(state.get("index", 0)) % len(DATASETS)]
+    n = len(DATASETS)
+    start = int(state.get("index", 0)) % n
+    name, path = None, None
+    for k in range(n):
+        nm, pth = DATASETS[(start + k) % n]
+        full = os.path.join(ROOT, pth)
+        if os.path.exists(full) and os.path.getsize(full) > 5000:
+            name, path = nm, pth
+            break
+    if name is None:
+        print("koi dataset file nahi mili")
+        return 1
     print(f"night round: dataset={name} path={path} steps={STEPS}")
 
     cmd = [sys.executable, os.path.join(ROOT, "scripts", "train_v3.py"),
