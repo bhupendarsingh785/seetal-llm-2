@@ -1,0 +1,27 @@
+name: kaggle
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "check | status"
+        default: "check"
+
+jobs:
+  kaggle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q kaggle
+      - name: token check
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          kaggle --version
+          echo "--- my datasets:"
+          kaggle datasets list -m 2>&1 | head -5
+          echo "--- my kernels:"
+          kaggle kernels list -m 2>&1 | head -5
