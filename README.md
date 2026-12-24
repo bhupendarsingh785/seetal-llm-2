@@ -31,6 +31,11 @@ python3 scripts/train.py --steps 3000
 python3 -m unittest discover -s tests
 ```
 
+## Research lab — alag folder
+
+`research/` — sirf research (padhna, samajhna, likhna). Research complete
+hone ke baad hi code me kadam. Niyam: `research/README.md`.
+
 ## Data (open, license ke saath)
 
 | dataset | license | kitna |
