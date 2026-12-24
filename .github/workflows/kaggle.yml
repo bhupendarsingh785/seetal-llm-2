@@ -25,7 +25,7 @@ jobs:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: |
           kaggle datasets list -m >/dev/null 2>&1 || true
-          echo "cache:"; cat ~/.kaggle/access_token_cache.json 2>/dev/null || echo "(no cache file)"
+          echo "cache:"; cat ~/.config/kaggle/access_token_cache.json 2>/dev/null || cat ~/.kaggle/access_token_cache.json 2>/dev/null || echo "(no cache file)"; echo; kaggle config view 2>&1 | head -20
           ls -la ~/.kaggle 2>/dev/null || true
       - name: token check
         env:
