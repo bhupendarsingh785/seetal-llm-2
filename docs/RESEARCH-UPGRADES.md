@@ -43,3 +43,23 @@ baseline · qk_norm · wsd · ema · qk_norm+wsd
 
 Report: `reports/ablation.json`. **Jo naapa jaye wahi upgrade — jo fayda na
 de use default me nahi lagayenge.**
+
+## Ablation ka natija (800 steps, same seed/data, 847k params)
+
+| variant | val loss | Δ vs baseline |
+|---|---|---|
+| baseline | 4.2595 | — |
+| qk_norm | 4.2839 | **+0.0244** (thoda kharab) |
+| **wsd** | **4.0479** | **−0.2116** ✅ |
+| ema | 4.2617 | +0.0022 (neutral) |
+| **qk_norm+wsd** | **4.0232** | **−0.2363** ✅ |
+
+**Faisla (naape ke hisaab se):**
+- **WSD → default.** 800-step budget par bhi −0.21 val loss (ppl 70.8 → 57.3).
+- **QK-Norm → off by default.** Paper (70M model, 9000 steps) me −0.63% tha;
+  hamare 847k / 800-step par **+0.02** — ulta. Chhote budget par uska fayda
+  nahi dikha. Option bana rehta hai (config flag), default nahi.
+- **EMA → off.** Neutral (+0.0022) — 100-step tail averaging se fayda nahi.
+
+**Sabak:** paper ka number apne scale par verify karna zaroori hai —
+70M/9000-step ka recipe 847k/800-step par same nahi chalta.

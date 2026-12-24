@@ -1,0 +1,46 @@
+{
+ "steps": 800,
+ "seed": 7,
+ "variants": [
+  {
+   "name": "baseline",
+   "val_loss": 4.2595,
+   "val_ppl": 70.77,
+   "params": 846976,
+   "seconds": 124.6,
+   "delta_vs_baseline": 0.0
+  },
+  {
+   "name": "qk_norm",
+   "val_loss": 4.2839,
+   "val_ppl": 72.52,
+   "params": 847232,
+   "seconds": 110.7,
+   "delta_vs_baseline": 0.0244
+  },
+  {
+   "name": "wsd",
+   "val_loss": 4.0479,
+   "val_ppl": 57.28,
+   "params": 846976,
+   "seconds": 103.8,
+   "delta_vs_baseline": -0.2116
+  },
+  {
+   "name": "ema",
+   "val_loss": 4.2617,
+   "val_ppl": 70.93,
+   "params": 846976,
+   "seconds": 115.6,
+   "delta_vs_baseline": 0.0022
+  },
+  {
+   "name": "qk_norm+wsd",
+   "val_loss": 4.0232,
+   "val_ppl": 55.88,
+   "params": 847232,
+   "seconds": 114.1,
+   "delta_vs_baseline": -0.2363
+  }
+ ]
+}

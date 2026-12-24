@@ -42,6 +42,9 @@ def main():
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--out", default=os.path.join(ROOT, "checkpoints"))
     ap.add_argument("--compile", action="store_true", help="torch.compile (dheema compile, tez run)")
+    ap.add_argument("--schedule", choices=["cosine", "wsd"], default="wsd",
+                    help="lr schedule (ablation: wsd -0.21 val loss vs cosine)")
+    ap.add_argument("--qk-norm", action="store_true", help="QK-Norm (ablation: neutral)")
     a = ap.parse_args()
 
     torch.manual_seed(a.seed)
@@ -65,7 +68,7 @@ def main():
 
     cfg = ModelConfig(vocab_size=tok.vocab_size, dim=a.d_model, layers=a.layers,
                       heads=a.heads, kv_heads=a.kv_heads, hidden=a.hidden,
-                      max_seq_len=a.block)
+                      max_seq_len=a.block, qk_norm=a.qk_norm)
     m = SEETAL2(cfg)
     print(f"params: {m.n_params():,} | {cfg}")
 
@@ -75,7 +78,7 @@ def main():
     model = torch.compile(m) if a.compile else m
     hist = train(model, ids, steps=a.steps, block=a.block, batch_size=a.batch,
                  lr=a.lr, seed=a.seed, log_every=max(1, a.steps // 10),
-                 val_ids=vids)
+                 val_ids=vids, schedule=a.schedule)
 
     v1, p1 = val_loss(m, vids, a.block, a.batch)
     print(f"val (baad me): loss {v1:.3f} ppl {p1:.1f} | time {hist['seconds']}s")
