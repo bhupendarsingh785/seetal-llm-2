@@ -43,11 +43,12 @@ OUT_VAL = os.path.join(ROOT, "data", "corpus-open-val.txt")
 
 HINDI_PARQUET = ("https://huggingface.co/datasets/mgks/hindi-text-corpus-24M-cleaned"
                  "/resolve/main/sample.parquet")
+WIKI_HI = os.path.join(RAW, "wiki_hi_clean.txt")   # fetch_wiki.py + quality filter
 HINGLISH_JSONL = ("https://huggingface.co/datasets/findnitai/english-to-hinglish"
                   "/resolve/main/hinglish_upload_v1.json")
 
 MIN_LEN = 20          # isse chhota line = kachra
-MAX_HINGLISH = 60000  # 189k me se itna (deterministic slice)
+MAX_HINGLISH = 200000  # poora 189k (24 Dec 2026: pehle 60k tha)
 VAL_FRAC = 0.10
 
 
@@ -71,6 +72,13 @@ def load_hindi():
     p = _download(HINDI_PARQUET, os.path.join(RAW, "hindi_sample.parquet"))
     df = pd.read_parquet(p)
     return [str(t).strip() for t in df["text"].tolist()]
+
+
+def load_wiki():
+    """Hindi Wikipedia paragraphs (CC BY-SA 4.0) — fetch_wiki.py se."""
+    if not os.path.exists(WIKI_HI):
+        return []
+    return [ln.strip() for ln in open(WIKI_HI, encoding="utf-8") if ln.strip()]
 
 
 def load_hinglish():
@@ -112,11 +120,13 @@ def main():
     print("1. load")
     hi = clean(load_hindi())
     ng = clean(load_hinglish())
+    wk = clean(load_wiki())
     print(f"   hindi   {len(hi):6d} docs  {sum(map(len, hi)):>10,} chars")
     print(f"   hinglish{len(ng):6d} docs  {sum(map(len, ng)):>10,} chars")
+    print(f"   wiki-hi {len(wk):6d} docs  {sum(map(len, wk)):>10,} chars")
 
     # document-level split — har doc poora train ya poora val me
-    docs = [("hi", d) for d in hi] + [("ng", d) for d in ng]
+    docs = [("hi", d) for d in hi] + [("ng", d) for d in ng] + [("wk", d) for d in wk]
     train, val = [], []
     for i, (_k, d) in enumerate(docs):
         # deterministic: hash se

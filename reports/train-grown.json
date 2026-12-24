@@ -1,0 +1,29 @@
+{
+ "when": "2026-12-24T06:27:39",
+ "model": "seetal-llm-2-grown",
+ "v1": "model.npz",
+ "cfg": {
+  "vocab_size": 2000,
+  "dim": 128,
+  "layers": 4,
+  "heads": 8,
+  "kv_heads": 2,
+  "hidden": 192,
+  "max_seq_len": 64,
+  "rope_theta": 10000.0,
+  "dropout": 0.0,
+  "tie_weights": false,
+  "qk_norm": false,
+  "mlp": "swiglu"
+ },
+ "params": 971904,
+ "steps": 3000,
+ "batch": 8,
+ "lr": 0.001,
+ "seconds": 109.9,
+ "val_loss_after_grow": 3.4774,
+ "val_ppl_after_grow": 32.38,
+ "val_loss_after_train": 3.2311,
+ "val_ppl_after_train": 25.31,
+ "note": "v1 ke weights se grow kiya, phir aage train — ek hi lineage"
+}

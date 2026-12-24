@@ -64,5 +64,7 @@ Dono 2000 BPE, wahi text par train — isliye token id ka matlab dono me
 1. ✅ v1 (numpy, 388k) — mechanics samajhne ke liye
 2. ✅ v2 (torch, 847k) — RoPE + GQA + SwiGLU + KV cache
 3. ✅ bridge — v1 → v2 growth (zero-padding)
-4. ⏳ v2 ko grown config par aage train karo (v1 ke weights se shuru)
-5. ⏳ aur bada: layers 8, dim 256, data 10x
+4. ✅ **grown model trained** (v1 ke weights se, 971,904 params) —
+   val loss 3.477 → **3.231** (ppl 32.4 → 25.3), 3000 steps
+5. ⏳ aur bada: layers 8, dim 256 (~5M) — **train chal raha**
+6. ✅ data 6.26 MB → **14.3 MB** (hinglish 151k + wiki 2k docs)

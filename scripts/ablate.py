@@ -19,7 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
 from seetal_llm_2.model import SEETAL2, ModelConfig   # noqa: E402
-from seetal_llm_2.tokenizer import BPE                # noqa: E402
+from seetal_llm_2.tokenizer import BPE, encode_chunks  # noqa: E402
 from seetal_llm_2.train import train, val_loss        # noqa: E402
 
 
@@ -41,8 +41,8 @@ def main():
     tok = BPE.load(os.path.join(ROOT, "checkpoints", "tokenizer.json"))
     text = open(os.path.join(ROOT, "data", "corpus-open.txt"), encoding="utf-8").read()
     vtext = open(os.path.join(ROOT, "data", "corpus-open-val.txt"), encoding="utf-8").read()
-    ids = torch.tensor(tok.encode(text), dtype=torch.long)
-    vids = torch.tensor(tok.encode(vtext), dtype=torch.long)
+    ids = torch.tensor(encode_chunks(tok, text), dtype=torch.long)
+    vids = torch.tensor(encode_chunks(tok, vtext), dtype=torch.long)
 
     variants = [
         ("baseline", dict(qk_norm=False), "cosine", 0),

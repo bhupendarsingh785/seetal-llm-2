@@ -24,7 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
 from seetal_llm_2.bridge import expand          # noqa: E402
-from seetal_llm_2.tokenizer import BPE          # noqa: E402
+from seetal_llm_2.tokenizer import BPE, encode_chunks  # noqa: E402
 from seetal_llm_2.train import train, val_loss  # noqa: E402
 
 
@@ -48,8 +48,8 @@ def main():
 
     text = open(a.data, encoding="utf-8").read()
     vtext = open(a.val, encoding="utf-8").read()
-    ids = torch.tensor(tok.encode(text), dtype=torch.long)
-    vids = torch.tensor(tok.encode(vtext), dtype=torch.long)
+    ids = torch.tensor(encode_chunks(tok, text), dtype=torch.long)
+    vids = torch.tensor(encode_chunks(tok, vtext), dtype=torch.long)
 
     m = expand(a.v1)
     print(f"grown: params {m.n_params():,} | {m.cfg}")

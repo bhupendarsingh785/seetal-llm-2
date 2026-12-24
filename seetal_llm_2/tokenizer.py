@@ -41,4 +41,16 @@ class BPE:
         return cls(Tokenizer.from_file(path))
 
 
-__all__ = ["BPE"]
+def encode_chunks(tok, text: str, chunk: int = 200_000):
+    """Chunk me encode — poora 10M char ek saath OOM kar deta hai (exit 137).
+
+    24 Dec 2026: 9.95M char corpus par BPE.encode(text) -> OOM kill.
+    200k chunk -> 4.15M tokens, 5.1s, memory theek.
+    """
+    out = []
+    for i in range(0, len(text), chunk):
+        out.extend(tok.encode(text[i:i + chunk]))
+    return out
+
+
+__all__ = ["BPE", "encode_chunks"]

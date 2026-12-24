@@ -231,3 +231,6 @@ data/*.jsonl
 data/*.json
 data/open-raw/
 !data/.gitkeep
+
+# bade model ka checkpoint (24 Dec 2026)
+checkpoints-big/

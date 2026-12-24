@@ -20,7 +20,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
 from seetal_llm_2.model import SEETAL2, ModelConfig   # noqa: E402
-from seetal_llm_2.tokenizer import BPE                # noqa: E402
+from seetal_llm_2.tokenizer import BPE, encode_chunks  # noqa: E402
 from seetal_llm_2.train import train, val_loss        # noqa: E402
 
 
@@ -62,8 +62,9 @@ def main():
         tok.save(tokp)
         print(f"tokenizer: train ({tok.vocab_size} vocab)")
 
-    ids = torch.tensor(tok.encode(text), dtype=torch.long)
-    vids = torch.tensor(tok.encode(vtext), dtype=torch.long)
+    # chunked — poora text ek saath encode karne se OOM (exit 137)
+    ids = torch.tensor(encode_chunks(tok, text), dtype=torch.long)
+    vids = torch.tensor(encode_chunks(tok, vtext), dtype=torch.long)
     print(f"tokens: train {len(ids):,} | val {len(vids):,}")
 
     cfg = ModelConfig(vocab_size=tok.vocab_size, dim=a.d_model, layers=a.layers,
