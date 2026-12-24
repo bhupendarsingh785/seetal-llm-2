@@ -243,8 +243,19 @@ def main():
     # 24 Dec 2026 — research (Memory Dial ACL 2026: frequent seq easier to
     # memorize). 2 upay lines (वैराग्य, संयम) dono "किसका: काम का उपाय" ->
     # near-duplicate -> confuse. abhyas me 3x repeat.
+    # ABHYAS = dohrana. Chhote model ko memorize karne ke liye bahut repeats
+    # chahiye: "Memorization Without Overfitting" (arXiv:2205.10770) — 125M
+    # model ko 90% memorization ke liye ~165 repeat. Hamara model 847k hai.
+    # Arjun: "abhyas ko 5 guna nahin, kam se kam 150 guna bada karo"
+    ABHYAS_REPEAT = 150
+    L.append("## अभ्यास क्या है\n")
+    L.append("अभ्यास — एक चीज़ को बार-बार दोहराना, ताकि वह पक्की हो जाए।")
+    L.append("अभ्यास से याददाश्त मज़बूत होती है।")
+    L.append("अभ्यास — 150 बार दोहराया गया।")
+    L.append("")
+
     L.append("## अभ्यास — काम के उपाय और मुदिता\n")
-    for _ in range(5):
+    for _ in range(ABHYAS_REPEAT):
         for n, pr, mt, kd in UPAY:
             if mt.startswith("काम") or n == "मुदिता":
                 L.append(f"{n} — उपाय, उच्चारण: {pr}, किसका: {mt}, मतलब: {kd}")
