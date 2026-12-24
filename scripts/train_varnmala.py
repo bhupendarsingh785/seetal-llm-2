@@ -38,6 +38,7 @@ def main():
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--out", default=OUT)
     ap.add_argument("--data", default=VAR, help="training text (default varnmala)")
+    ap.add_argument("--base", default=BASE, help="kis checkpoint se shuru (default base model)")
     ap.add_argument("--max-seq", type=int, default=128,
                     help="context length (base 64 tha; varnmala line lambi hoti hai)")
     a = ap.parse_args()
@@ -49,7 +50,7 @@ def main():
     tr, va = ids[:cut], ids[cut:]
     print(f"varnmala: {len(text)} chars | {len(ids)} tokens | train {len(tr)} val {len(va)}")
 
-    m = SEETAL2.load(BASE)
+    m = SEETAL2.load(a.base)
     if a.max_seq > m.cfg.max_seq_len:
         from seetal_llm_2.model import rope_cache
         m.cfg.max_seq_len = a.max_seq
@@ -67,7 +68,7 @@ def main():
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
     m.save(a.out)
     rep = {"when": time.strftime("%Y-%m-%dT%H:%M:%S"), "model": "seetal-llm-2-varnmala",
-           "base": "checkpoints/model.pt", "params": int(m.n_params()),
+           "base": a.base, "params": int(m.n_params()),
            "tokens": int(len(ids)), "steps": a.steps, "block": a.block,
            "batch": a.batch, "lr": a.lr,
            "val_loss_before": round(float(v0), 4), "val_ppl_before": round(float(p0), 1),

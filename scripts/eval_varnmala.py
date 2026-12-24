@@ -33,6 +33,7 @@ def main():
     ap.add_argument("--marker", default="उदाहरण:")
     ap.add_argument("--all-lines", action="store_true",
                     help="saari content lines (marker wali + baki '—' wali)")
+    ap.add_argument("--tag", default="", help="report naam me suffix (eval-<data>-<tag>.json)")
     a = ap.parse_args()
 
     m = SEETAL2.load(a.ckpt)
@@ -72,7 +73,8 @@ def main():
     for b in bad[:8]:
         print(f"  FAIL {b['prompt']!r}\n       want {b['want']!r}\n       got  {b['got']!r}")
     dstem = os.path.splitext(os.path.basename(a.data))[0]
-    rep = os.path.join(ROOT, "reports", f"eval-{dstem}.json")
+    suffix = f"-{a.tag}" if a.tag else ""
+    rep = os.path.join(ROOT, "reports", f"eval-{dstem}{suffix}.json")
     json.dump({"ok": ok, "total": len(lines), "accuracy": round(acc, 4),
                "bad": bad[:20]}, open(rep, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print("report:", rep)

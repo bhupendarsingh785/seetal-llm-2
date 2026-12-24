@@ -16,6 +16,7 @@ import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "hindi-varnmala.txt")
+ABHYAS_REPEAT = 150
 
 # (akshar, naam, uchcharan, [(shabd, uchcharan), ...])
 SWAR = [
@@ -154,6 +155,15 @@ def main():
     L.append("## क्रम\n")
     L.append("वर्णमाला का क्रम: क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल व श ष स ह।")
     L.append("स्वर का क्रम: अ आ इ ई उ ऊ ऋ ए ऐ ओ औ अं अः।")
+    L.append("")
+
+    # 24 Dec 2026 — sab datasets ke saath train karte waqt varnmala ka abhyas
+    # chahiye tha (sirf 4854 tokens = 0.22% tha -> model ne seekha hi nahi).
+    # Baaki datasets jaisa: sab content lines barabar 150x.
+    content = list(dict.fromkeys(x for x in L if "—" in x and not x.startswith("#")))
+    L.append("## अभ्यास — सभी पंक्तियाँ\n")
+    for _ in range(ABHYAS_REPEAT):
+        L.extend(content)
     L.append("")
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

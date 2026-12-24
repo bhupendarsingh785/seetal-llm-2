@@ -263,34 +263,18 @@ def build_text():
     L.append("अभ्यास की गिनती — 150 बार दोहराया गया।")
     L.append("")
 
-    L.append("## अभ्यास — काम के उपाय और मुदिता\n")
-    for _ in range(ABHYAS_REPEAT):
-        for n, pr, mt, kd in UPAY:
-            if mt.startswith("काम") or n == "मुदिता":
-                L.append(f"{n} — उपाय, उच्चारण: {pr}, किसका: {mt}, मतलब: {kd}")
-    L.append("")
-
-    # 24 Dec 2026 — all-lines eval me 5 lines kamzor mili (freq 1). unko bhi
-    # abhyas me 150x. (verify_abhyas.py: har abhyas line 151x honi chahiye.)
-    L.append("## अभ्यास — पाँच कठिन पंक्तियाँ\n")
-    for _ in range(ABHYAS_REPEAT):
-        L.append("लोभ का भाव — लोभ अंदर से आता है: और चाहिए।")
-        L.append("ईर्ष्या का भाव — ईर्ष्या बाहर से आती है: दूसरे के पास है, मुझे भी चाहिए।")
-        L.append("काम का अर्थ — इच्छा, लालसा। उच्चारण: kaam।")
-        L.append("अभ्यास का अर्थ — एक चीज़ को बार-बार दोहराना, ताकि वह पक्की हो जाए।")
-        L.append("भगवद्गीता 16.21: काम, क्रोध और लोभ — ये तीन नरक के द्वार हैं।")
-    L.append("")
-
     L.append("## गीता की बात\n")
     L.append("भगवद्गीता 2.62: इच्छा से क्रोध पैदा होता है।")
     L.append("भगवद्गीता 2.63: क्रोध से भ्रम, भ्रम से स्मृति भ्रम, स्मृति भ्रम से बुद्धि नाश।")
     L.append("भगवद्गीता 16.21: काम, क्रोध और लोभ — ये तीन नरक के द्वार हैं।")
     L.append("")
 
-    # 24 Dec 2026 — baseline abhyas: sab content lines 10x (mixture).
+    # 24 Dec 2026 — sab content lines BARABAR 150x (behaviour/physics-math/
+    # varnmala jaisa). Pehle hard lines 150x aur baaki 10x thi -> sab-skill
+    # training me bhavna 43/95 = 45% par reh gaya (10x wali lines kam dikhi).
     content = list(dict.fromkeys(x for x in L if "—" in x and not x.startswith("#")))
-    L.append("## अभ्यास — सभी पंक्तियाँ (baseline)\n")
-    for _ in range(BASE_REPEAT):
+    L.append("## अभ्यास — सभी पंक्तियाँ\n")
+    for _ in range(ABHYAS_REPEAT):
         L.extend(content)
     L.append("")
 

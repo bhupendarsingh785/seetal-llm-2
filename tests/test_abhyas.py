@@ -29,17 +29,17 @@ class TestAbhyas(unittest.TestCase):
         self.assertTrue(self.ab, "koi abhyas line nahi")
 
     def test_abhyas_count_exact(self):
-        want = bb.ABHYAS_REPEAT + bb.BASE_REPEAT + 1
-        hard = [l for l in self.c if self.c[l] >= want]
+        """24 Dec 2026: sab content lines barabar 150x (bhed hata)."""
+        want = bb.ABHYAS_REPEAT + 1
+        hard = [l for l in self.c if self.c[l] > 1]
         self.assertTrue(hard)
         for l in hard:
             self.assertEqual(self.c[l], want, f"abhyas count galat: {l[:40]}")
 
-    def test_baseline_repeat(self):
-        """Baaki content lines ka baseline repeat (mixture) — 10x."""
-        want = bb.BASE_REPEAT + 1
-        others = [l for l in self.c if self.c[l] not in (1, want, )]
-        bad = [l for l in others if self.c[l] < bb.ABHYAS_REPEAT]
+    def test_no_partial_repeat(self):
+        """Koi line 150x se kam par 1 se zyada nahi honi chahiye."""
+        want = bb.ABHYAS_REPEAT + 1
+        bad = [l for l in self.c if self.c[l] not in (1, want)]
         self.assertEqual(bad, [], f"count galat: {bad[:2]}")
 
     def test_abhyas_explained(self):
