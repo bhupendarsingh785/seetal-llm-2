@@ -12,8 +12,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import build_behaviour as bb  # noqa: E402
+import os as _os
+_DATA = _os.path.join(ROOT, 'data', 'hindi-behaviour.txt')
 
 
+@unittest.skipUnless(_os.path.exists(_DATA), 'data/hindi-behaviour.txt repo me nahi (gitignored)')
 class TestBehaviourData(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

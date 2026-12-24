@@ -11,6 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data", "hindi-physics-math.txt")
 
 
+@unittest.skipUnless(os.path.exists(DATA), 'data/hindi-physics-math.txt repo me nahi (gitignored)')
 class TestPhysicsMathData(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

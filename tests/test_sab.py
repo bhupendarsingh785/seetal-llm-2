@@ -12,6 +12,7 @@ PARTS = ["hindi-varnmala.txt", "hindi-bhavna.txt", "hindi-behaviour.txt",
          "hindi-physics-math.txt"]
 
 
+@unittest.skipUnless(os.path.exists(SAB), 'data/hindi-sab.txt repo me nahi (gitignored)')
 class TestSabData(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
