@@ -1,34 +1,36 @@
-name: kaggle-status
+name: kaggle-push
 
 on:
   push:
     paths:
       - '.github/workflows/kaggle-status.yml'
-  schedule:
-    - cron: '0 * * * *'   # har ghante: jab tak GPU na mile, retry
 
 jobs:
-  status:
+  push:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install -q kaggle
-      - name: retry until GPU
+      - name: CLI update
+        run: pip install -U -q kaggle && kaggle --version
+      - name: push once + wait + output
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: |
-          if kaggle kernels logs singh7850/seetal-gpu-train 2>&1 | grep -q "Tesla T4"; then
-            echo "GPU already worked — training chala"; exit 0
-          fi
-          kaggle kernels push -p kaggle/kernel --accelerator NvidiaTeslaT4 2>&1 | tail -1
+          echo "== metadata"; cat kaggle/kernel/kernel-metadata.json
+          echo "== push"
+          kaggle kernels push -p kaggle/kernel --accelerator NvidiaTeslaT4 2>&1 | tee push.out
+          echo "== wait"
           for i in $(seq 1 30); do
             sleep 20
             s=$(kaggle kernels status singh7850/seetal-gpu-train 2>&1 | tail -1)
             echo "$i: $s"
             case "$s" in *COMPLETE*|*ERROR*|*CANCEL*) break;; esac
           done
-          echo "--- logs:"
-          kaggle kernels logs singh7850/seetal-gpu-train 2>&1 | tail -6
+          echo "== output"
+          rm -rf out; kaggle kernels output singh7850/seetal-gpu-train -p out 2>&1 | tail -3
+          ls -la out 2>/dev/null | head
+          echo "== logs"
+          kaggle kernels logs singh7850/seetal-gpu-train 2>&1 | tail -30
