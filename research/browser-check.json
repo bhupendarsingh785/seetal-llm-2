@@ -1,0 +1,60 @@
+{
+ "when": "2026-12-24T07:23:41.202Z",
+ "docs": 6,
+ "stats": {
+  "h1": 6,
+  "h2": 40,
+  "sections": 6,
+  "textLen": 27872
+ },
+ "page_errors": [],
+ "urls_total": 25,
+ "urls_checked": 7,
+ "urls_skipped_allowlist": 18,
+ "url_results": [
+  {
+   "url": "https://github.com/karpathy/nanoGPT",
+   "status": 200,
+   "title": "GitHub - karpathy/nanoGPT: The simplest, fastest repository for training/finetun",
+   "ok": true
+  },
+  {
+   "url": "https://github.com/karpathy/llm.c",
+   "status": 200,
+   "title": "GitHub - karpathy/llm.c: LLM training in simple, raw C/CUDA · GitHub",
+   "ok": true
+  },
+  {
+   "url": "https://github.com/KellerJordan/modded-nanogpt",
+   "status": 200,
+   "title": "GitHub - KellerJordan/modded-nanogpt: NanoGPT (124M) in 90 seconds · GitHub",
+   "ok": true
+  },
+  {
+   "url": "https://github.com/karpathy/nanochat",
+   "status": 200,
+   "title": "GitHub - karpathy/nanochat: The best ChatGPT that $100 can buy. · GitHub",
+   "ok": true
+  },
+  {
+   "url": "https://github.com/rasbt/LLMs-from-scratch",
+   "status": 200,
+   "title": "GitHub - rasbt/LLMs-from-scratch: Implement a ChatGPT-like LLM in PyTorch from s",
+   "ok": true
+  },
+  {
+   "url": "https://github.com/jingyaogong/minimind",
+   "status": 200,
+   "title": "GitHub - jingyaogong/minimind: 🧠 两小时从 0 训出你的 64M 大模型。Train your own 64M LLM fro",
+   "ok": true
+  },
+  {
+   "url": "https://github.com/karpathy/minbpe",
+   "status": 200,
+   "title": "GitHub - karpathy/minbpe: Minimal, clean code for the Byte Pair Encoding (BPE) a",
+   "ok": true
+  }
+ ],
+ "problems": [],
+ "ok": true
+}

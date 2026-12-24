@@ -43,7 +43,26 @@ python3 research/lab.py index             # INDEX.md banao
 python3 research/lab.py gh "query"        # GitHub repo search (stars, license)
 python3 research/lab.py hf "query"        # HuggingFace dataset search
 python3 research/lab.py wiki "title"      # Hindi Wikipedia summary
+python3 research/lab.py browser           # Chromium: docs render + source links
 ```
 
 `check` ke rules: title · Sources · "humare liye" · date · 500+ chars.
 `QUEUE.md` — research queue (baaki/complete). `_template.md` — naya note ka format.
+
+## Chromium — `research/browser_check.js`
+
+`lab.py browser` ye chalata hai (puppeteer-core + Chromium 158):
+1. research/*.md → ek HTML page (markdown render) → local HTTP server
+2. Chromium se kholta hai → page error, h1/h2, sections, text length
+3. allowlisted hosts (github.com, huggingface.co, wikipedia.org) ke URLs
+   Chromium se kholta hai → status + title
+4. report: `research/browser-check.json`
+
+**Naapa (24 Dec):** docs 6 · page errors 0 · h2 40 · text 27872 ·
+25 URLs (7 allowlisted checked → 200, 18 allowlist se bahar = skip)
+
+Notes:
+- proxy apna cert lagata hai → `--ignore-certificate-errors` chahiye
+  (warna ERR_CERT_AUTHORITY_INVALID)
+- bahar ke page ke console errors count nahi hote (sirf local render page)
+- allowlist se bahar (arxiv.org, aclanthology.org) → skip, bug nahi

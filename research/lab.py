@@ -11,6 +11,7 @@ Research karna aasan ho — queue, template, check, index, aur fetch tools.
     python3 research/lab.py gh "query"           # GitHub repo search
     python3 research/lab.py hf "query"           # HuggingFace dataset search
     python3 research/lab.py wiki "title"         # Hindi Wikipedia summary
+    python3 research/lab.py browser              # Chromium: docs render + source links
 
 Niyam (research/README.md): yahan sirf research — code baad me.
 """
@@ -213,6 +214,17 @@ def cmd_wiki(a):
     return 0
 
 
+def cmd_browser(_a):
+    """Chromium se research docs + allowlisted sources jaancho."""
+    import subprocess
+    js = os.path.join(LAB, "browser_check.js")
+    if not os.path.exists(js):
+        print("browser_check.js nahi mila")
+        return 1
+    r = subprocess.run(["node", js], cwd=LAB)
+    return r.returncode
+
+
 def main(argv=None):
     import argparse
     ap = argparse.ArgumentParser(prog="lab.py")
@@ -225,6 +237,7 @@ def main(argv=None):
     p = sub.add_parser("gh"); p.add_argument("query", nargs="+"); p.set_defaults(fn=cmd_gh)
     p = sub.add_parser("hf"); p.add_argument("query", nargs="+"); p.set_defaults(fn=cmd_hf)
     p = sub.add_parser("wiki"); p.add_argument("query", nargs="+"); p.set_defaults(fn=cmd_wiki)
+    sub.add_parser("browser").set_defaults(fn=cmd_browser)
     a = ap.parse_args(argv)
     return a.fn(a)
 
