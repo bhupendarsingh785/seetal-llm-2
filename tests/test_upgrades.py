@@ -118,3 +118,43 @@ class TestReLU2(unittest.TestCase):
         a = SEETAL2(ModelConfig(**kw, mlp="swiglu")).n_params()
         b = SEETAL2(ModelConfig(**kw, mlp="relu2")).n_params()
         self.assertLess(b, a)
+
+
+class TestLoops(unittest.TestCase):
+    """Looped transformer (OWN-TECH ①) — weight-tied, same params."""
+
+    def _cfg(self, loops):
+        from seetal_llm_2.model import ModelConfig
+        return ModelConfig(vocab_size=64, dim=32, layers=2, heads=4, kv_heads=2,
+                           hidden=64, max_seq_len=32, loops=loops)
+
+    def test_same_params_different_output(self):
+        from seetal_llm_2.model import SEETAL2
+        torch.manual_seed(0)
+        a = SEETAL2(self._cfg(1)); b = SEETAL2(self._cfg(2))
+        self.assertEqual(a.n_params(), b.n_params())
+        x = torch.randint(0, 64, (1, 8))
+        with torch.no_grad():
+            self.assertFalse(torch.allclose(a(x), b(x)))
+
+    def test_cache_matches_full_loops2(self):
+        from seetal_llm_2.model import SEETAL2
+        torch.manual_seed(1)
+        m = SEETAL2(self._cfg(2)).eval()
+        x = torch.randint(0, 64, (1, 12))
+        with torch.no_grad():
+            full = m(x)
+            _, c = m.forward_with_cache(x[:, :8])
+            step, _ = m.forward_with_cache(x[:, 8:], c)
+        self.assertTrue(torch.allclose(step, full[:, 8:], atol=1e-5, rtol=1e-5))
+
+    def test_adaptive_returns_passes(self):
+        from seetal_llm_2.model import SEETAL2
+        torch.manual_seed(2)
+        m = SEETAL2(self._cfg(2)).eval()
+        x = torch.randint(0, 64, (1, 8))
+        logits, passes = m.forward_adaptive(x, entropy_threshold=0.0)
+        self.assertEqual(passes, 2)          # threshold 0 -> hamesha loop
+        logits2, passes2 = m.forward_adaptive(x, entropy_threshold=99.0)
+        self.assertEqual(passes2, 1)         # threshold badi -> ek pass
+        self.assertEqual(tuple(logits.shape), tuple(logits2.shape))

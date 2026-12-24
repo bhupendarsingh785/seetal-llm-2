@@ -56,6 +56,9 @@ class ModelConfig:
     # MLP ka type — "swiglu" (default, v1/v2) ya "relu2"
     # (modded-nanogpt speedrun: ReLU² — ReLU ka square, gate nahi)
     mlp: str = "swiglu"
+    # Looped transformer (GLM-5.4, BabyLM 2026): wahi blocks kai baar —
+    # naye params nahi, zyada "soch". 1 = normal, 2 = do baar.
+    loops: int = 1
 
     def __post_init__(self):
         if self.dim % self.heads != 0:
@@ -236,8 +239,9 @@ class SEETAL2(nn.Module):
         if T > self.cfg.max_seq_len:
             raise ValueError(f"seq {T} > max_seq_len {self.cfg.max_seq_len}")
         x = self.embed(ids)
-        for blk in self.blocks:
-            x = blk(x, self.cos, self.sin)
+        for _ in range(self.cfg.loops):
+            for blk in self.blocks:
+                x = blk(x, self.cos, self.sin)
         x = self.norm(x)
         logits = self.lm_head(x)
         if targets is None:
@@ -251,10 +255,13 @@ class SEETAL2(nn.Module):
         B, T = ids.shape
         x = self.embed(ids)
         new_caches = []
-        for i, blk in enumerate(self.blocks):
-            c = None if cache is None else cache[i]
-            x, nc = blk(x, self.cos, self.sin, c, return_cache=True)
-            new_caches.append(nc)
+        for _ in range(self.cfg.loops):
+            for i, blk in enumerate(self.blocks):
+                # BUG THA: cache[i] — loops>1 me dono loop wahi index lete.
+                # Sahi: new_caches ki lambai = (loop*blocks + i).
+                c = None if cache is None else cache[len(new_caches)]
+                x, nc = blk(x, self.cos, self.sin, c, return_cache=True)
+                new_caches.append(nc)
         x = self.norm(x)
         return self.lm_head(x), new_caches
 
@@ -277,6 +284,32 @@ class SEETAL2(nn.Module):
                 break
             logits, cache = self.forward_with_cache(nxt, cache)
         return ids
+
+    @torch.no_grad()
+    def forward_adaptive(self, ids, entropy_threshold=2.0, max_loops=None):
+        """Entropy-gated loop — apna idea (OWN-TECH ①).
+
+        Pass 1 chalao -> har token ki entropy naapo.
+        Agar sequence ki mean entropy threshold se zyada ho -> ek aur loop.
+        Confident sequence: 1 pass (sasta). Mushkil: 2 pass (zyada soch).
+        Returns: (logits, passes_used)
+        """
+        if not hasattr(self, "_logits_from_x"):
+            pass
+        x = self.embed(ids)
+        passes = 0
+        max_loops = max_loops or self.cfg.loops
+        for _ in range(max_loops):
+            for blk in self.blocks:
+                x = blk(x, self.cos, self.sin)
+            passes += 1
+            logits = self.lm_head(self.norm(x))
+            # per-token entropy (nats)
+            p = torch.softmax(logits, dim=-1)
+            ent = -(p * p.clamp_min(1e-12).log()).sum(-1)     # (B, T)
+            if float(ent.mean()) < entropy_threshold:
+                break
+        return logits, passes
 
     def save(self, path):
         torch.save({"cfg": self.cfg.__dict__, "state": self.state_dict()}, path)
