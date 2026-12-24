@@ -40,6 +40,7 @@ def main():
     tok = BPE.load(a.tok)
 
     lines = [l.strip() for l in open(VAR, encoding="utf-8") if "उदाहरण:" in l]
+    lines = list(dict.fromkeys(lines))   # abhyas lines duplicate hain — ek baar gino
     if a.n:
         lines = lines[:a.n]
 

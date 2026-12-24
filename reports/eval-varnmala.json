@@ -1,22 +1,6 @@
 {
- "ok": 60,
+ "ok": 63,
  "total": 63,
- "accuracy": 0.9524,
- "bad": [
-  {
-   "prompt": "ं — मात्रा, अनुस्वार, उच्चारण: an, उदाहर",
-   "want": "रंग (rang), चंदा (chanda), गंगा (ganga)",
-   "got": "अंगूर (angoor), अंक (ank), अंधेरा (andhera)\nअः — स"
-  },
-  {
-   "prompt": "ँ — मात्रा, चंद्रबिंदु, उच्चारण: an (नाक",
-   "want": "चाँद (chaand), गाँव (gaanv), पाँच (paanch)",
-   "got": "u, उदाहरण: उल्लू (ulloo), उजला (ujla), उपहार (upah"
-  },
-  {
-   "prompt": "ः — मात्रा, विसर्ग, उच्चारण: ah, उदाहरण:",
-   "want": "रामः (raamah), अतः (atah), प्रातः (praatah)",
-   "got": "अतः (atah), अंतः (antah), प्रातः (praatah)\n\n## व्य"
-  }
- ]
+ "accuracy": 1.0,
+ "bad": []
 }

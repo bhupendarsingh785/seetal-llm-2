@@ -141,6 +141,16 @@ def main():
         L.append(f"{d} — {nm}, उच्चारण: {pr}")
     L.append("")
 
+    # 24 Dec 2026 — research: frequent sequences easier to memorize
+    # (Memory Dial ACL 2026); skewed frequency hurts (Cram Less to Fit More).
+    # 3 matra lines (ं ँ ः) swar अं/अः se near-duplicate -> confuse.
+    # unko abhyas me 3 baar dohrao (frequency up).
+    L.append("## अभ्यास — अनुस्वार, चंद्रबिंदु, विसर्ग\n")
+    for _ in range(3):
+        for m, nm, pr, ex in MATRA[-3:]:
+            L.append(f"{m} — मात्रा, {nm}, उच्चारण: {pr}, उदाहरण: {_ex(ex)}")
+    L.append("")
+
     L.append("## क्रम\n")
     L.append("वर्णमाला का क्रम: क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल व श ष स ह।")
     L.append("स्वर का क्रम: अ आ इ ई उ ऊ ऋ ए ऐ ओ औ अं अः।")
