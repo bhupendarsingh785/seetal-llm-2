@@ -80,3 +80,10 @@ Chhote model, chhota corpus — **baseline hai, competence ka saboot nahi**.
 - `python3 scripts/train_varnmala.py --data data/hindi-behaviour.txt --out checkpoints/behaviour.pt --steps 3000 --max-seq 128`
 - eval: `python3 scripts/eval_varnmala.py --ckpt checkpoints/behaviour.pt --data data/hindi-behaviour.txt --marker "—" --all-lines` → **65/65 = 100%**
 - docs: `docs/BEHAVIOUR.md` · tests: `tests/test_behaviour.py`
+
+## Kaggle GPU
+
+- `kaggle/README.md` — steps (5 min)
+- `kaggle/seetal_kaggle.ipynb` — notebook
+- `kaggle/seetal_train_gpu.py` — GPU training (sizes: small/mid/big/big-moe)
+- data: `seetal-kaggle-data.zip` → Kaggle Dataset `seetal-data`

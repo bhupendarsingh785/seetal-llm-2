@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""seetal_train_gpu.py — Kaggle GPU par SEETAL-LLM v3 train karo.
+
+Kaggle notebook me:
+    !git clone https://github.com/bhupendarsingh785/seetal-llm-2.git
+    %cd seetal-llm-2
+    !python kaggle/seetal_train_gpu.py --steps 20000 --size mid
+
+Data: Kaggle Dataset `seetal-data` attach karo (data/*.txt + tokenizer.json)
+      → /kaggle/input/seetal-data/ me milta hai. Ya ./data me rakho.
+
+Sizes (params):
+    small    0.85M   (CPU jitna — test ke liye)
+    mid      4.6M
+    big      13.8M
+    big-moe  79.8M   (MoE 8 experts, top-2)
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+
+import torch
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+
+from seetal_llm_2.tokenizer import BPE, encode_chunks     # noqa: E402
+from seetal_llm_v3 import SeetalConfig, SeetalLLM          # noqa: E402
+from seetal_llm_v3.train import TrainConfig, train_loop    # noqa: E402
+
+SIZES = {
+    "small": dict(dim=128, layers=4, heads=4, kv_heads=2, hidden=256),
+    "mid": dict(dim=256, layers=6, heads=8, kv_heads=4, hidden=640),
+    "big": dict(dim=384, layers=8, heads=8, kv_heads=4, hidden=1024),
+    "big-moe": dict(dim=384, layers=8, heads=8, kv_heads=4, hidden=1024,
+                    mlp_type="moe", num_experts=8, top_k_experts=2),
+}
+
+
+def find_data_dir(explicit: str = "") -> str:
+    """Data folder dhoondho: explicit → /kaggle/input/seetal-data → ./data."""
+    cands = [explicit] if explicit else []
+    cands += ["/kaggle/input/seetal-data", os.path.join(ROOT, "data")]
+    for c in cands:
+        if c and os.path.exists(os.path.join(c, "corpus-open.txt")):
+            return c
+    raise SystemExit("data nahi mili — Kaggle Dataset seetal-data attach karo "
+                     "(corpus-open.txt + tokenizer.json chahiye)")
+
+
+def find_tokenizer(data_dir: str) -> str:
+    for p in (os.path.join(data_dir, "tokenizer.json"),
+              os.path.join(ROOT, "checkpoints", "tokenizer.json")):
+        if os.path.exists(p):
+            return p
+    raise SystemExit("tokenizer.json nahi mila — Kaggle Dataset me bhejo")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--size", choices=list(SIZES), default="mid")
+    ap.add_argument("--steps", type=int, default=20000)
+    ap.add_argument("--block", type=int, default=128)
+    ap.add_argument("--batch", type=int, default=32)
+    ap.add_argument("--lr", type=float, default=3e-4)
+    ap.add_argument("--seed", type=int, default=7)
+    ap.add_argument("--data-dir", default="")
+    ap.add_argument("--out", default="/kaggle/working/out")
+    ap.add_argument("--push", action="store_true",
+                    help="GITHUB_TOKEN (Kaggle Secret) ho to result repo me push karo")
+    a = ap.parse_args()
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    print(f"device: {device} | torch {torch.__version__} | "
+          f"{torch.cuda.get_device_name(0) if device.type == 'cuda' else 'CPU'}")
+
+    data_dir = find_data_dir(a.data_dir)
+    tok = BPE.load(find_tokenizer(data_dir))
+    text = open(os.path.join(data_dir, "corpus-open.txt"), encoding="utf-8").read()
+    vtext = open(os.path.join(data_dir, "corpus-open-val.txt"), encoding="utf-8").read()
+    tr = torch.tensor(encode_chunks(tok, text), dtype=torch.long)
+    va = torch.tensor(encode_chunks(tok, vtext), dtype=torch.long)
+    print(f"data: {data_dir} | train {len(tr):,} tok | val {len(va):,} tok")
+
+    torch.manual_seed(a.seed)
+    cfg = SeetalConfig(vocab_size=tok.vocab_size, max_seq_len=a.block,
+                       qk_norm=True, **SIZES[a.size])
+    model = SeetalLLM(cfg)
+    print(f"size {a.size}: {model.count_parameters():,} params")
+
+    gen = torch.Generator().manual_seed(a.seed)
+
+    def get_batch(split):
+        data = tr if split == "train" else va
+        ix = torch.randint(0, len(data) - a.block - 1, (a.batch,), generator=gen)
+        return (torch.stack([data[i:i + a.block] for i in ix]),
+                torch.stack([data[i + 1:i + a.block + 1] for i in ix]))
+
+    tcfg = TrainConfig(max_steps=a.steps, batch_size=a.batch, seq_len=a.block,
+                       lr=a.lr, schedule="wsd", weight_decay=0.01, beta2=0.999,
+                       out_dir=a.out, seed=a.seed,
+                       eval_every=max(1, a.steps // 10),
+                       save_every=max(1, a.steps // 2), device=str(device))
+    t0 = time.time()
+    summary = train_loop(model, tcfg, get_batch)
+    fin = summary["final"]
+    print(f"final: {json.dumps(fin, indent=1)}")
+
+    os.makedirs(a.out, exist_ok=True)
+    rep = {"when": time.strftime("%Y-%m-%dT%H:%M:%S"), "device": str(device),
+           "size": a.size, "params": int(model.count_parameters()),
+           "steps": a.steps, "block": a.block, "batch": a.batch, "lr": a.lr,
+           "val_ce": fin["val_ce"], "val_ppl": fin["val_ppl"],
+           "seconds": round(time.time() - t0, 1)}
+    json.dump(rep, open(os.path.join(a.out, "kaggle_report.json"), "w"), indent=1)
+    print("report:", os.path.join(a.out, "kaggle_report.json"))
+
+    if a.push and os.environ.get("GITHUB_TOKEN"):
+        token = os.environ["GITHUB_TOKEN"]
+        for f in ("model.pt", "kaggle_report.json"):
+            src = os.path.join(a.out, f)
+            if os.path.exists(src):
+                shutil.copy(src, os.path.join(ROOT, "reports", f"kaggle-{a.size}-{f}"))
+        subprocess.run(["git", "add", "-A"], cwd=ROOT, check=False)
+        subprocess.run(["git", "-c", "user.email=bhupendarsingh785@gmail.com",
+                        "-c", "user.name=bhupendarsingh785", "commit", "-m",
+                        f"kaggle GPU: {a.size} {a.steps} steps val {fin['val_ce']:.4f}"],
+                       cwd=ROOT, check=False)
+        subprocess.run(["git", "push",
+                        f"https://x-access-token:{token}@github.com/"
+                        "bhupendarsingh785/seetal-llm-2.git", "HEAD:main"], cwd=ROOT)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
