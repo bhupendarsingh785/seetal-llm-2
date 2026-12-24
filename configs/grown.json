@@ -1,0 +1,16 @@
+{
+  "name": "seetal-llm-2-grown-from-v1",
+  "status": "WARMSTART_FROM_V1_VIA_BRIDGE",
+  "source": "seetal-llm/checkpoints/model.npz (v1, 388,544 params)",
+  "model": {
+    "vocab_size": 2000, "dim": 128, "layers": 4, "heads": 8,
+    "kv_heads": 2, "hidden": 192, "max_seq_len": 64,
+    "rope_theta": 10000.0, "tie_weights": false
+  },
+  "params": 971904,
+  "notes": [
+    "bridge.expand(): zero-padding growth — v1 ke logits se max diff 0.0055",
+    "v1: dim 64 heads 4 kv 1 layers 3 hidden 176",
+    "extra layer identity (o_proj=0, down=0)"
+  ]
+}
