@@ -131,7 +131,9 @@ def main():
 
     L.append("## मात्राएँ (13)\n")
     for m, nm, pr, ex in MATRA:
-        L.append(f"{m} — {nm}, उच्चारण: {pr}, उदाहरण: {_ex(ex)}")
+        # "मात्रा," category — warna swar line se confuse hota hai
+        # (uchcharan same: o, au, an, ah)
+        L.append(f"{m} — मात्रा, {nm}, उच्चारण: {pr}, उदाहरण: {_ex(ex)}")
     L.append("")
 
     L.append("## अंक (0-9)\n")
