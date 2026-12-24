@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ── SEETAL-LLM-2 ──
+# model weights aur training data repo me KABHI nahi (data leak)
+checkpoints/
+*.pt
+data/*.txt
+data/*.jsonl
+data/*.json
+data/open-raw/
+!data/.gitkeep
