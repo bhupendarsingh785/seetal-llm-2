@@ -73,3 +73,10 @@ Big model 3000 steps me undertrained hai (grown se peeche).
 ## Honest note
 
 Chhote model, chhota corpus — **baseline hai, competence ka saboot nahi**.
+
+## Behaviour training (24 Dec 2026)
+
+- `scripts/build_behaviour.py` → `data/hindi-behaviour.txt` (12 sections, 65 lines)
+- `python3 scripts/train_varnmala.py --data data/hindi-behaviour.txt --out checkpoints/behaviour.pt --steps 3000 --max-seq 128`
+- eval: `python3 scripts/eval_varnmala.py --ckpt checkpoints/behaviour.pt --data data/hindi-behaviour.txt --marker "—" --all-lines` → **65/65 = 100%**
+- docs: `docs/BEHAVIOUR.md` · tests: `tests/test_behaviour.py`
