@@ -94,8 +94,10 @@ def train(model, ids, steps=2000, block=64, batch_size=8, lr=3e-3,
 
         if s % log_every == 0 or s == steps - 1:
             hist["step"].append(s)
-            hist["loss"].append(float(loss))
-            msg = f"  step {s:5d}  loss {float(loss):.4f}  lr {opt.param_groups[0]['lr']:.2e}"
+            # detach — warna PyTorch warning: requires_grad tensor -> scalar
+            _lv = float(loss.detach())
+            hist["loss"].append(_lv)
+            msg = f"  step {s:5d}  loss {_lv:.4f}  lr {opt.param_groups[0]['lr']:.2e}"
             if val_ids is not None and (s % max(1, log_every * 5) == 0 or s == steps - 1):
                 vl, vp = val_loss(model, val_ids, block, batch_size)
                 hist["val_loss"].append(vl)

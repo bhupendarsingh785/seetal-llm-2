@@ -66,3 +66,32 @@ class TestSchedules(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestDeterminism(unittest.TestCase):
+    def test_same_seed_same_init(self):
+        from seetal_llm_2.model import SEETAL2, ModelConfig
+        c = ModelConfig(vocab_size=64, dim=32, layers=1, heads=4, kv_heads=2,
+                        hidden=64, max_seq_len=16)
+        torch.manual_seed(3); a = SEETAL2(c)
+        torch.manual_seed(3); b = SEETAL2(c)
+        x = torch.randint(0, 64, (1, 5))
+        with torch.no_grad():
+            self.assertTrue(torch.allclose(a(x), b(x)))
+
+    def test_training_reduces_loss_on_fixed_batch(self):
+        """Chhote fixed batch par train -> loss girna chahiye."""
+        from seetal_llm_2.model import SEETAL2, ModelConfig
+        torch.manual_seed(0)
+        c = ModelConfig(vocab_size=32, dim=32, layers=1, heads=4, kv_heads=2,
+                        hidden=64, max_seq_len=8)
+        m = SEETAL2(c)
+        x = torch.randint(0, 32, (2, 8))
+        with torch.no_grad():
+            _, l0 = m(x, x)
+        opt = torch.optim.AdamW(m.parameters(), lr=3e-3)
+        for _ in range(30):
+            opt.zero_grad(); _, l = m(x, x); l.backward(); opt.step()
+        with torch.no_grad():
+            _, l1 = m(x, x)
+        self.assertLess(float(l1), float(l0))
