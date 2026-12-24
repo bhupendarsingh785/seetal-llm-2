@@ -1,5 +1,5 @@
 {
- "when": "2026-12-24T04:51:53",
+ "when": "2026-12-24T04:59:20",
  "model": "seetal-llm-2",
  "cfg": {
   "vocab_size": 2000,
@@ -16,17 +16,17 @@
  "params": 846976,
  "train_tokens": 1776920,
  "val_tokens": 203565,
- "steps": 20,
+ "steps": 3000,
  "block": 64,
  "batch": 8,
  "lr": 0.003,
  "seed": 7,
- "seconds": 5.1,
+ "seconds": 418.7,
  "val_loss_before": 7.6232,
  "val_ppl_before": 2045.18,
- "val_loss_after": 5.6994,
- "val_ppl_after": 298.7,
+ "val_loss_after": 3.2611,
+ "val_ppl_after": 26.08,
  "train_loss_first": 7.6248,
- "train_loss_final": 5.3372,
+ "train_loss_final": 3.0478,
  "note": "chhota model + chhota open corpus — baseline, competence ka saboot nahi"
 }
