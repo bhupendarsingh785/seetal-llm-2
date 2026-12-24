@@ -41,6 +41,11 @@ class ModelConfig:
     rope_theta: float = 10000.0
     dropout: float = 0.0
     tie_weights: bool = True
+    # QK-Norm (24 Dec 2026 research — IMU-1 arXiv:2602.02522):
+    # Q aur K ko per-head RMS-normalize karo -> attention logits bounded,
+    # softmax saturate nahi hota, activation kurtosis girta hai.
+    # Paper: sabse bada individual architectural gain (-0.63% train loss).
+    qk_norm: bool = False
 
     def __post_init__(self):
         if self.dim % self.heads != 0:
@@ -90,12 +95,21 @@ class Attention(nn.Module):
         self.k_proj = nn.Linear(cfg.dim, cfg.kv_heads * self.head_dim, bias=False)
         self.v_proj = nn.Linear(cfg.dim, cfg.kv_heads * self.head_dim, bias=False)
         self.o_proj = nn.Linear(cfg.dim, cfg.dim, bias=False)
+        self.qk_norm = bool(getattr(cfg, "qk_norm", False))
+        if self.qk_norm:
+            self.q_norm = RMSNorm(self.head_dim)
+            self.k_norm = RMSNorm(self.head_dim)
 
     def forward(self, x, cos, sin, cache=None, return_cache=False):
         B, T, D = x.shape
         q = self.q_proj(x).view(B, T, self.heads, self.head_dim).transpose(1, 2)
         k = self.k_proj(x).view(B, T, self.kv_heads, self.head_dim).transpose(1, 2)
         v = self.v_proj(x).view(B, T, self.kv_heads, self.head_dim).transpose(1, 2)
+
+        if self.qk_norm:
+            # per-head RMS norm — softmax saturation se bachao
+            q = self.q_norm(q)
+            k = self.k_norm(k)
 
         # RoPE — cache ho to offset se position
         # BUG THA: cos[:T] liya tha -> cache me purani position aa jaati thi.

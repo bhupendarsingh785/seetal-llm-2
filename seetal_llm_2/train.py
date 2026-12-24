@@ -18,11 +18,36 @@ def get_batch(data, block, batch_size, gen):
     return x, y
 
 
-def lr_at(step, total, base_lr, warmup):
+def lr_at(step, total, base_lr, warmup, schedule="cosine"):
+    """Cosine ya WSD (warmup-stable-decay).
+
+    WSD (Wen et al. 2024; IMU-1 arXiv:2602.02522): warmup -> stable ->
+    last 20% me linear decay. Paper: 20% decay cosine ke barabar aata hai,
+    aur stable checkpoint aage continue karne ke kaam aata hai.
+    """
     if step < warmup:
         return base_lr * (step + 1) / max(1, warmup)
+    if schedule == "wsd":
+        decay_frac = 0.2
+        decay_start = int(total * (1 - decay_frac))
+        if step < decay_start:
+            return base_lr * 0.55
+        prog = (step - decay_start) / max(1, total - decay_start)
+        return base_lr * 0.55 * (1 - 0.9 * prog)
     prog = (step - warmup) / max(1, total - warmup)
     return base_lr * 0.5 * (1 + math.cos(math.pi * prog))
+
+
+def ema_state(states):
+    """Kai checkpoints ka average (weight averaging — anytime schedule)."""
+    out = {}
+    for k in states[0]:
+        t = states[0][k]
+        if t.is_floating_point():
+            out[k] = sum(s[k] for s in states) / len(states)
+        else:
+            out[k] = t
+    return out
 
 
 @torch.no_grad()
@@ -44,7 +69,7 @@ def val_loss(model, ids, block, batch_size, n_batches=20, seed=123):
 
 def train(model, ids, steps=2000, block=64, batch_size=8, lr=3e-3,
           warmup=None, weight_decay=0.01, grad_clip=1.0, seed=7,
-          log_every=100, val_ids=None):
+          log_every=100, val_ids=None, schedule="cosine", ema_last=0):
     """AdamW + warmup/cosine + grad clip. History return karta hai."""
     warmup = warmup if warmup is not None else max(10, steps // 20)
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay)
@@ -52,16 +77,20 @@ def train(model, ids, steps=2000, block=64, batch_size=8, lr=3e-3,
     hist = {"step": [], "loss": [], "val_loss": []}
     t0 = time.time()
 
+    ema_states = []
     model.train()
     for s in range(steps):
         x, y = get_batch(ids, block, batch_size, g)
         for pg in opt.param_groups:
-            pg["lr"] = lr_at(s, steps, lr, warmup)
+            pg["lr"] = lr_at(s, steps, lr, warmup, schedule)
         opt.zero_grad(set_to_none=True)
         _, loss = model(x, y)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), grad_clip)
         opt.step()
+
+        if ema_last and s >= steps - ema_last:
+            ema_states.append({k: v.detach().clone() for k, v in model.state_dict().items()})
 
         if s % log_every == 0 or s == steps - 1:
             hist["step"].append(s)
@@ -74,7 +103,10 @@ def train(model, ids, steps=2000, block=64, batch_size=8, lr=3e-3,
             print(msg, flush=True)
 
     hist["seconds"] = round(time.time() - t0, 1)
-    hist["final"] = float(loss)
+    hist["final"] = float(loss.detach())
+    if ema_states:
+        model.load_state_dict(ema_state(ema_states))
+        hist["ema_used"] = len(ema_states)
     return hist
 
 
