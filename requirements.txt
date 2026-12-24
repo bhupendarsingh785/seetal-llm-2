@@ -1,3 +1,3 @@
 # SEETAL-LLM (v2 + v3)
 torch>=2.0
-tokenizers>=0.15
+tokenizers>=0.15,<1.0
