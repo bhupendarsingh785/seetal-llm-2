@@ -27,6 +27,22 @@ jobs:
           kaggle datasets list -m >/dev/null 2>&1 || true
           echo "cache:"; cat ~/.config/kaggle/access_token_cache.json 2>/dev/null || cat ~/.kaggle/access_token_cache.json 2>/dev/null || echo "(no cache file)"; echo; kaggle config view 2>&1 | head -20
           ls -la ~/.kaggle 2>/dev/null || true
+      - name: dataset upload
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          mkdir -p ds && cd ds
+          unzip -oq ../kaggle/data/seetal-kaggle-data.zip
+          cat > dataset-metadata.json <<'JSON'
+          {
+            "title": "seetal-data",
+            "id": "singh7850/seetal-data",
+            "subtitle": "SEETAL skill + corpus training data",
+            "licenses": [{"name": "CC0-1.0"}]
+          }
+          JSON
+          kaggle datasets create -p . --dir-mode zip 2>&1 | tail -5 || kaggle datasets version -p . -m "update" 2>&1 | tail -5
+          kaggle datasets list -m 2>&1 | head -5
       - name: token check
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
