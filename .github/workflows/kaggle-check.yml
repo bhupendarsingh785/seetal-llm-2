@@ -1,0 +1,21 @@
+name: kaggle-check
+
+on:
+  push:
+    paths:
+      - '.github/workflows/kaggle-check.yml'
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -U -q kaggle && kaggle --version
+      - name: status only (no push)
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          kaggle kernels status singh7850/seetal-gpu-train 2>&1 | tail -1
+          kaggle kernels list -m 2>&1 | head -8
