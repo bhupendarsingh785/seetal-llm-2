@@ -31,10 +31,12 @@ python3 scripts/train.py --steps 3000
 python3 -m unittest discover -s tests
 ```
 
-## Research lab — alag folder
+## Research lab — alag repo
 
-`research/` — sirf research (padhna, samajhna, likhna). Research complete
-hone ke baad hi code me kadam. Niyam: `research/README.md`.
+Research lab ab apni repo me hai: **WorldResearchLab**
+https://github.com/bhupendarsingh785/WorldResearchLab
+
+`research/` folder yahan se hata diya gaya hai (wahan transfer ho gaya).
 
 ## Data (open, license ke saath)
 
