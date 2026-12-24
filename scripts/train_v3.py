@@ -56,6 +56,10 @@ def main():
     ap.add_argument("--init-std", type=float, default=0.02,
                     help="<=0 -> PyTorch default init (v2 jaisa)")
     ap.add_argument("--moe", action="store_true")
+    ap.add_argument("--experts", type=int, default=4)
+    ap.add_argument("--top-k", type=int, default=2)
+    ap.add_argument("--sliding", type=int, default=0, help="sliding window (0 = off)")
+    ap.add_argument("--mtp", type=int, default=0, help="MTP heads (0 = off)")
     a = ap.parse_args()
 
     torch.manual_seed(a.seed)
@@ -70,7 +74,9 @@ def main():
     cfg = SeetalConfig(vocab_size=tok.vocab_size, dim=a.d_model, layers=a.layers,
                        heads=a.heads, kv_heads=a.kv_heads, hidden=a.hidden,
                        max_seq_len=max(a.block, 64), qk_norm=a.qk_norm, init_std=a.init_std,
-                       mlp_type="moe" if a.moe else "swiglu")
+                       mlp_type="moe" if a.moe else "swiglu",
+                       num_experts=a.experts, top_k_experts=a.top_k,
+                       sliding_window=a.sliding or None, mtp_tokens=a.mtp)
     model = SeetalLLM(cfg)
     print("params:", model.count_parameters())
 

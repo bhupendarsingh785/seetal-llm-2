@@ -1,0 +1,21 @@
+{
+ "steps": 800,
+ "seed": 7,
+ "baseline": 4.0152,
+ "variants": [
+  {
+   "name": "combo3 (qk_norm+moe+sliding16)",
+   "val_ce": 3.9031,
+   "val_ppl": 49.55,
+   "params": 2028928,
+   "seconds": 51.1
+  },
+  {
+   "name": "combo4 (+mtp1)",
+   "val_ce": 3.8822,
+   "val_ppl": 48.53,
+   "params": 2045440,
+   "seconds": 56.7
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "when": "2026-12-24",
+ "model": "seetal-llm-v3-combo",
+ "config": {
+  "qk_norm": true,
+  "mlp_type": "moe",
+  "num_experts": 4,
+  "top_k_experts": 2,
+  "sliding_window": 16,
+  "mtp_tokens": 1,
+  "dim": 128,
+  "layers": 4,
+  "heads": 4,
+  "kv_heads": 2,
+  "hidden": 256,
+  "block": 64,
+  "batch": 8,
+  "lr": 0.00165,
+  "schedule": "wsd",
+  "weight_decay": 0.01,
+  "beta2": 0.999,
+  "seed": 7,
+  "steps": 3000
+ },
+ "params": 2045440,
+ "seconds": 211.6,
+ "val_ce": 3.1927,
+ "val_ppl": 24.35,
+ "same_val_batches": {
+  "v2": 3.1375,
+  "v3_plain": 3.2165,
+  "v3_combo": 3.1383
+ },
+ "delta_vs_v2": 0.0008,
+ "delta_vs_v3_plain": -0.0782,
+ "note": "ablation ke 4 winners ka combo: qk_norm + moe + sliding16 + mtp1. v2 ke barabar (0.0008), plain v3 se -0.0782 behtar."
+}
