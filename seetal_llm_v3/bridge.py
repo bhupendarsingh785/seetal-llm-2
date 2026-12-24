@@ -98,6 +98,78 @@ def grow_model(src_model: SeetalLLM, dst_cfg: SeetalConfig) -> SeetalLLM:
                     param[:d1] *= (d1 / d2) ** 0.5
 
         if dst_cfg.tie_weights:
+            if not src_cfg.tie_weights:
+                warnings.warn(
+                    "grow_model: src tie_weights=False, dst tie_weights=True — "
+                    "lm_head weight tok_emb se tie ho jayega, logits preserve nahi honge.",
+                    stacklevel=2,
+                )
             dst_model.lm_head.weight = dst_model.tok_emb.weight
 
     return dst_model
+
+
+# ---------------------------------------------------------------------------
+# v2 -> v3 bridge (24 Dec 2026) — "ekikrit": v2 ke checkpoint v3 me chalein.
+# v2 = seetal_llm_2. Naam alag hain (embed->tok_emb, norm1->attn_norm,
+# mlp.gate->mlp.w_gate) aur v2 ka RoPE interleaved hai, v3 ka half-split —
+# isliye q_proj/k_proj ke rows per-head permute karne padte hain.
+# ---------------------------------------------------------------------------
+
+def _interleaved_to_halfsplit(weight: torch.Tensor, head_dim: int) -> torch.Tensor:
+    """(n_heads*head_dim, dim) ke rows ko [even, odd] kram me badlo (per head)."""
+    n = weight.shape[0] // head_dim
+    w = weight.view(n, head_dim, -1)
+    perm = torch.cat([torch.arange(0, head_dim, 2), torch.arange(1, head_dim, 2)])
+    return w[:, perm, :].reshape(-1, w.shape[-1]).contiguous()
+
+
+def state_v2_to_v3(state: Dict[str, torch.Tensor], dst_cfg: SeetalConfig) -> Dict[str, torch.Tensor]:
+    """v2 state_dict -> v3 state_dict (naam + RoPE permutation)."""
+    out: Dict[str, torch.Tensor] = {}
+    for k, v in state.items():
+        if k == "embed.weight":
+            nk = "tok_emb.weight"
+        elif k.endswith(".norm1.weight"):
+            nk = k[: -len(".norm1.weight")] + ".attn_norm.weight"
+        elif k.endswith(".norm2.weight"):
+            nk = k[: -len(".norm2.weight")] + ".mlp_norm.weight"
+        elif k.endswith(".mlp.gate.weight"):
+            nk = k[: -len(".mlp.gate.weight")] + ".mlp.w_gate.weight"
+        elif k.endswith(".mlp.up.weight"):
+            nk = k[: -len(".mlp.up.weight")] + ".mlp.w_up.weight"
+        elif k.endswith(".mlp.down.weight"):
+            nk = k[: -len(".mlp.down.weight")] + ".mlp.w_down.weight"
+        else:
+            nk = k
+        if k.endswith(".attn.q_proj.weight") or k.endswith(".attn.k_proj.weight"):
+            v = _interleaved_to_halfsplit(v, dst_cfg.head_dim)
+        out[nk] = v
+    return out
+
+
+def v2_config_to_v3(cfg_v2: Dict[str, object], **over) -> SeetalConfig:
+    """v2 ModelConfig dict -> v3 SeetalConfig."""
+    mlp = str(cfg_v2.get("mlp", "swiglu"))
+    if mlp != "swiglu":
+        raise ValueError(f"v2 mlp={mlp!r} ka v3 me conversion nahi (v3: swiglu/moe)")
+    kw = dict(
+        vocab_size=int(cfg_v2["vocab_size"]), dim=int(cfg_v2["dim"]),
+        layers=int(cfg_v2["layers"]), heads=int(cfg_v2["heads"]),
+        kv_heads=int(cfg_v2["kv_heads"]), hidden=int(cfg_v2["hidden"]),
+        max_seq_len=int(cfg_v2["max_seq_len"]), rope_theta=float(cfg_v2["rope_theta"]),
+        dropout=float(cfg_v2.get("dropout", 0.0)),
+        tie_weights=bool(cfg_v2.get("tie_weights", True)),
+        qk_norm=bool(cfg_v2.get("qk_norm", False)),
+    )
+    kw.update(over)
+    return SeetalConfig(**kw)
+
+
+def load_v2_into_v3(path: str, **over) -> SeetalLLM:
+    """v2 checkpoint (seetal_llm_2 ka model.pt) ko v3 model me load karo."""
+    ckpt = torch.load(path, map_location="cpu", weights_only=False)
+    cfg = v2_config_to_v3(ckpt["cfg"], **over)
+    model = SeetalLLM(cfg)
+    model.load_state_dict(state_v2_to_v3(ckpt["state"], cfg))
+    return model

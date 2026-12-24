@@ -201,6 +201,10 @@ def train_loop(
 
     if train_cfg.compile_model and hasattr(torch, "compile"):
         model = torch.compile(model)  # type: ignore[assignment]
+    # 24 Dec 2026: compiled model ke state_dict me "_orig_mod." prefix aata hai
+    # aur count_parameters() wrapper par nahi chalta -> save/summary ke liye
+    # asli model nikalo.
+    raw_model = getattr(model, "_orig_mod", model)
 
     optimizer = build_adamw(model, train_cfg)
     scaler = torch.cuda.amp.GradScaler(enabled=use_scaler)
@@ -285,7 +289,7 @@ def train_loop(
         if ((step + 1) % train_cfg.save_every == 0) or (step + 1 == train_cfg.max_steps):
             save_checkpoint(
                 out_dir / "model.pt",
-                model,
+                raw_model,
                 optimizer,
                 step + 1,
                 train_cfg,
@@ -293,7 +297,7 @@ def train_loop(
             )
 
     summary = {
-        "model_params": model.count_parameters(),
+        "model_params": raw_model.count_parameters(),
         "final": history[-1] if history else {},
         "history": history,
     }

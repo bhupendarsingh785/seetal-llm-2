@@ -16,6 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
 from seetal_llm_v3 import SeetalConfig, SeetalLLM, KVCache, grow_model  # noqa: E402
+from seetal_llm_v3.bridge import state_v2_to_v3, v2_config_to_v3  # noqa: E402
 from seetal_llm_v3.train import TrainConfig, compute_bpb, compute_lr  # noqa: E402
 
 BASE = dict(vocab_size=64, dim=32, layers=2, heads=4, kv_heads=2,
@@ -118,6 +119,33 @@ class TestV3Bridge(unittest.TestCase):
             warnings.simplefilter("always")
             grow_model(m0, cfg(dim=48, heads=6))  # kv_heads 2 -> n_rep 2->3
         self.assertTrue(any("n_rep" in str(x.message) for x in w))
+
+
+class TestV2ToV3Bridge(unittest.TestCase):
+    def test_v2_to_v3_logits_match(self):
+        """v2 (seetal_llm_2) state -> v3: naam + RoPE permutation sahi ho."""
+        from seetal_llm_2.model import SEETAL2, ModelConfig as V2Config
+        torch.manual_seed(0)
+        cfg2 = V2Config(vocab_size=64, dim=32, layers=2, heads=4,
+                        kv_heads=2, hidden=64, max_seq_len=32)
+        m2 = SEETAL2(cfg2).eval()
+        cfg3 = v2_config_to_v3(cfg2.__dict__)
+        m3 = SeetalLLM(cfg3)
+        m3.load_state_dict(state_v2_to_v3(m2.state_dict(), cfg3))
+        m3.eval()
+        x = torch.randint(0, 64, (1, 8))
+        with torch.no_grad():
+            a = m2(x)
+            b = m3(x)["logits"]
+        self.assertLess(float((a - b).abs().max()), 1e-4)
+
+    def test_tie_weights_mismatch_warns(self):
+        torch.manual_seed(0)
+        m0 = SeetalLLM(cfg(tie_weights=False)).eval()
+        with warnings.catch_warnings(record=True) as w:
+            warnings.simplefilter("always")
+            grow_model(m0, cfg(layers=3, tie_weights=True))
+        self.assertTrue(any("tie_weights" in str(x.message) for x in w))
 
 
 class TestV3Train(unittest.TestCase):
