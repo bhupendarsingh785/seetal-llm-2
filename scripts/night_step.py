@@ -28,6 +28,17 @@ DATASETS = [
 STEPS = int(os.environ.get("NIGHT_STEPS", "6000"))
 
 
+def make_val(name: str, path: str) -> str:
+    """corpus ke liye fixed val; baaki datasets ke liye last 5% held-out split."""
+    if name == "corpus-open":
+        return os.path.join(ROOT, "data", "corpus-open-val.txt")
+    vp = os.path.join(ROOT, "data", f"night-val-{name}.txt")
+    lines = open(path, encoding="utf-8").read().splitlines()
+    cut = int(len(lines) * 0.95)
+    open(vp, "w", encoding="utf-8").write("\n".join(lines[cut:]) + "\n")
+    return vp
+
+
 def main() -> int:
     state = {"index": 0}
     if os.path.exists(STATE):
@@ -37,7 +48,7 @@ def main() -> int:
 
     cmd = [sys.executable, os.path.join(ROOT, "scripts", "train_v3.py"),
            "--data", os.path.join(ROOT, path),
-           "--val", os.path.join(ROOT, "data", "corpus-open-val.txt"),
+           "--val", make_val(name, os.path.join(ROOT, path)),
            "--steps", str(STEPS), "--block", "128", "--batch", "16",
            "--d-model", "128", "--layers", "4", "--heads", "4",
            "--kv-heads", "2", "--hidden", "256",
