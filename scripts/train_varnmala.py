@@ -37,12 +37,13 @@ def main():
     ap.add_argument("--lr", type=float, default=1e-3)
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--out", default=OUT)
+    ap.add_argument("--data", default=VAR, help="training text (default varnmala)")
     ap.add_argument("--max-seq", type=int, default=128,
                     help="context length (base 64 tha; varnmala line lambi hoti hai)")
     a = ap.parse_args()
 
     tok = BPE.load(os.path.join(ROOT, "checkpoints", "tokenizer.json"))
-    text = open(VAR, encoding="utf-8").read()
+    text = open(a.data, encoding="utf-8").read()
     ids = torch.tensor(encode_chunks(tok, text), dtype=torch.long)
     cut = int(len(ids) * 0.9)
     tr, va = ids[:cut], ids[cut:]
@@ -72,7 +73,8 @@ def main():
            "val_loss_before": round(float(v0), 4), "val_ppl_before": round(float(p0), 1),
            "val_loss_after": round(float(v1), 4), "val_ppl_after": round(float(p1), 1),
            "seconds": hist["seconds"]}
-    rp = os.path.join(ROOT, "reports", "train-varnmala.json")
+    stem = os.path.splitext(os.path.basename(a.out))[0]
+    rp = os.path.join(ROOT, "reports", f"train-{stem}.json")
     os.makedirs(os.path.dirname(rp), exist_ok=True)
     json.dump(rep, open(rp, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print(f"saved: {a.out}\nreport: {rp}")

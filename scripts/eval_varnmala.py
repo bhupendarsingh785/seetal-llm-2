@@ -29,6 +29,8 @@ def main():
     ap.add_argument("--ckpt", default=os.path.join(ROOT, "checkpoints", "varnmala.pt"))
     ap.add_argument("--tok", default=os.path.join(ROOT, "checkpoints", "tokenizer.json"))
     ap.add_argument("--n", type=int, default=0, help="kitni lines (0 = sab)")
+    ap.add_argument("--data", default=VAR)
+    ap.add_argument("--marker", default="उदाहरण:")
     a = ap.parse_args()
 
     m = SEETAL2.load(a.ckpt)
@@ -39,7 +41,7 @@ def main():
     m.eval()
     tok = BPE.load(a.tok)
 
-    lines = [l.strip() for l in open(VAR, encoding="utf-8") if "उदाहरण:" in l]
+    lines = [l.strip() for l in open(a.data, encoding="utf-8") if a.marker in l]
     lines = list(dict.fromkeys(lines))   # abhyas lines duplicate hain — ek baar gino
     if a.n:
         lines = lines[:a.n]
@@ -47,8 +49,8 @@ def main():
     ok = 0
     bad = []
     for line in lines:
-        head, _, tail = line.partition("उदाहरण:")
-        prompt = head + "उदाहरण:"
+        head, _, tail = line.partition(a.marker)
+        prompt = head + a.marker
         ids = torch.tensor([tok.encode(prompt)], dtype=torch.long)
         with torch.no_grad():
             out = m.generate(ids, max_new_tokens=100, temperature=0.01, top_k=None)
@@ -62,7 +64,8 @@ def main():
     print(f"varnmala accuracy: {ok}/{len(lines)} = {acc*100:.1f}%")
     for b in bad[:8]:
         print(f"  FAIL {b['prompt']!r}\n       want {b['want']!r}\n       got  {b['got']!r}")
-    rep = os.path.join(ROOT, "reports", "eval-varnmala.json")
+    dstem = os.path.splitext(os.path.basename(a.data))[0]
+    rep = os.path.join(ROOT, "reports", f"eval-{dstem}.json")
     json.dump({"ok": ok, "total": len(lines), "accuracy": round(acc, 4),
                "bad": bad[:20]}, open(rep, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print("report:", rep)
