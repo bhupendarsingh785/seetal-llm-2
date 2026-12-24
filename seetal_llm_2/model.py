@@ -21,10 +21,17 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-# torch CPU threads (24 Dec 2026 naapa: 512x512 matmul 1->4 threads 35% tez)
-if torch.get_num_threads() < 4:
+# torch CPU threads — 24 Dec 2026 dobara naapa:
+#   1 CPU par model step: threads 1 = 40ms, 2 = 46ms, 4 = 53ms
+#   -> 1 CPU par zyada threads OVERHEAD hai, dheema.
+#   (Pehla naap "threads 4 tez" ek stuck node process ki wajah se galat tha —
+#     woh 58.8% CPU kha raha tha, kill kiya.)
+# Ab cpu_count ke hisaab se: 1 CPU -> 1 thread.
+import os as _os
+_cpus = _os.cpu_count() or 1
+if torch.get_num_threads() != _cpus:
     try:
-        torch.set_num_threads(4)
+        torch.set_num_threads(_cpus)
     except Exception:
         pass
 
