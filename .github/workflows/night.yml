@@ -50,4 +50,5 @@ jobs:
           git config user.name "bhupendarsingh785"
           git add reports/night-state.json reports/night-log.json data-collected/ 2>/dev/null || true
           git commit -m "night: round $(date -u +%FT%TZ)" || echo "no change"
+          git pull --rebase -q origin main || true
           git push
