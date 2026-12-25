@@ -1,0 +1,34 @@
+name: kaggle-fresh
+
+on:
+  push:
+    paths:
+      - '.github/workflows/kaggle-fresh.yml'
+      - 'kaggle/kernel2/**'
+
+jobs:
+  fresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: CLI update
+        run: pip install -U -q kaggle && kaggle --version
+      - name: fresh kernel push (shuru se)
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          echo "== metadata"; cat kaggle/kernel2/kernel-metadata.json
+          echo "== push"
+          kaggle kernels push -p kaggle/kernel2 --accelerator NvidiaTeslaT4 2>&1 | tee push.out
+          echo "== wait"
+          for i in $(seq 1 30); do
+            sleep 20
+            s=$(kaggle kernels status singh7850/seetal-gpu-v2 2>&1 | tail -1)
+            echo "$i: $s"
+            case "$s" in *COMPLETE*|*ERROR*|*CANCEL*) break;; esac
+          done
+          echo "== logs"
+          kaggle kernels logs singh7850/seetal-gpu-v2 2>&1 | tail -20
