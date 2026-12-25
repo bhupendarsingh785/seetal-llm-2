@@ -1,4 +1,4 @@
-name: kaggle-push  # single push after sessions closed
+name: kaggle-push  # check after ~7h phone verify  # single push after sessions closed
 
 on:
   push:
