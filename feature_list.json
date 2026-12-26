@@ -61,6 +61,18 @@
    "title": "Loop detection (same file N edits -> reconsider)",
    "status": "todo",
    "done_when": "test ke saath"
+  },
+  {
+   "id": "vision-v0",
+   "title": "Vision Perception Engine v0 (motion, blobs, tracker, events, ask)",
+   "status": "done",
+   "done_when": "tests/test_vision.py pass"
+  },
+  {
+   "id": "vision-v1",
+   "title": "Vision v1 — scene graph, event memory, direction-change, stationary",
+   "status": "todo",
+   "done_when": "tests + real video"
   }
  ]
 }
