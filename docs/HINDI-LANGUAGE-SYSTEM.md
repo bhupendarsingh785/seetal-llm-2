@@ -114,3 +114,19 @@ Swag: "kamjori, natural TTS nahi, bhav vyakt nahi" → research: **prakriti**
 - Delivery: `SEETAL-BHAV-PRAKRITI.wav` (18.9 s)
 - Sach: prakriti khud kehta hai "emotion is moderate" — sad/surprised clear, baaki subtle.
   Agla: Indic-Mio (0.6B, 44 kHz, 22 bhasha) ya Orpheus-3B-Hindi (GPU chahiye).
+
+## Bhav ka vistaar — up-bhav + shabd + intensity (27 Dec 2026)
+Swag: "gussa ke kai prakar, khushi ke prakar — har tarah ki details, bhav ke hisab se shabdon ke hisab se."
+
+- **data/hindi-bhav-vistar.jsonl** — 36 up-bhav, 9 bhav:
+  - krodh: चिढ़ (0.4) · रोष (0.6) · जलन (0.5) · तमतमाहट (0.8) · दबा गुस्सा (0.7) · प्रतिशोध (0.9)
+  - khushi: हर्ष (0.8) · संतोष (0.5) · उत्साह (0.7) · गर्व (0.6) · कृतज्ञता (0.6) · हल्की मुस्कान (0.3)
+  - bhay: सहम (0.6) · घबराहट (0.7) · आतंक (0.9) · शंका (0.4) · अधीरता (0.5)
+  - shok: उदासी (0.5) · विषाद (0.7) · निराशा (0.7) · पछतावा (0.6) · अकेलापन (0.5)
+  - prem: स्नेह · ममता · करुणा · श्रद्धा · आसक्ति
+  - vismay: आश्चर्य · चमत्कार · jugupsa: घृणा · अरुचि · तिरस्कार
+  - lajja (नया): शर्म · झिझक · chinta (नया): फ़िक्र · घबराना
+- har up-bhav: words (4–6) + phrases (2) + **intensity 0–1**
+- `scripts/bhav_vistar.py` — `--list`, `<bhav>`, `--gen`
+- **data/vaani-vistar-sentences.jsonl** — 107 sentences (upbhav + intensity label) → VAANI training data
+- `tests/test_bhav_vistar.py` — 3/3 pass
