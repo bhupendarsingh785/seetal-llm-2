@@ -79,6 +79,14 @@ class TestRegistry(unittest.TestCase):
             self.assertEqual(names, ["demo"])
             self.assertEqual(self.reg.call("demo"), {"ok": 1})
 
+    def test_repo_plugins_textstats(self):
+        names = pr.load_dir(os.path.join(ROOT, "plugins"), self.reg)
+        self.assertIn("textstats", names)
+        out = self.reg.call("textstats", text="a b c\nd")
+        self.assertEqual(out["words"], 4)
+        self.assertEqual(out["chars"], 7)
+        self.assertEqual(out["lines"], 2)
+
     def test_no_network_code(self):
         src = open(os.path.join(ROOT, "plugin_registry.py"), encoding="utf-8").read()
         for bad in ("urllib", "requests", "socket", "subprocess"):
