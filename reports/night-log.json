@@ -341,6 +341,16 @@
   "params": 2045440
  },
  {
+  "when": "2026-12-26T17:45:31Z",
+  "dataset": "bhavna",
+  "steps": 6000,
+  "exit": 0,
+  "seconds": 1288.4,
+  "val_ce": 0.03502412931993604,
+  "val_ppl": 1.0356,
+  "restored": "union merge me kho gaya tha (stale origin/main) - wapas daala"
+ },
+ {
   "when": "2026-12-26T18:01:01Z",
   "dataset": "ai-engineer",
   "steps": 6000,
