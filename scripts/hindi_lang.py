@@ -31,8 +31,8 @@ TEMPLATES = {
 }
 
 DEFAULT_TOPIC = {
-    "prem": "तुम्हारी बात", "haasya": "ये बात", "shok": "ये खबर", "krodh": "ये बात",
-    "utsaah": "नया काम", "bhay": "ये रात", "jugupsa": "ये बात", "vismay": "ये नज़ारा",
+    "prem": "तुम्हारी बात", "haasya": "इस बात", "shok": "इस खबर", "krodh": "इस बात",
+    "utsaah": "इस काम", "bhay": "इस रात", "jugupsa": "इस बात", "vismay": "इस नज़ारे",
 }
 
 

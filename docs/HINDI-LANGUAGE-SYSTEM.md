@@ -54,3 +54,16 @@ bhav (emotion) → training. Ye file plan + shuruaat hai.
 - `seed` se wahi vakya (deterministic) — test ke liye
 - Tests: `tests/test_hindi_lang.py` 7/7 pass (8 rasa, shabd, phrases, Devanagari,
   no dupes, sentence basic, deterministic+topic, unique n)
+
+## Bhav -> avatar ki awaaz (27 Dec 2026)
+- avatar.html me naya **bhav row** (`#bhavrow`) — 8 rasa ke buttons (प्रेम, हास्य, शोक, क्रोध, उत्साह, भय, जुगुप्सा, विस्मय)
+- Click -> `hindi_lang.py` ka wahi lexicon + templates JS me (BHAV object) -> vakya banta hai
+  -> text box me -> `__speak(s)` (chat bypass)
+- **Emotion prosody**: `window.__emoR` / `__emoP` -> speak() me `u.rate`/`u.pitch`
+  prem 0.95/1.05 · haasya 1.08/1.12 · shok 0.85/0.92 · krodh 1.05/1.02 ·
+  utsaah 1.10/1.12 · bhay 1.08/1.15 · jugupsa 0.95/0.95 · vismay 1.05/1.12
+- Grammar fix: topic oblique ("इस बात में" — "ये बात में" galat tha) — python + JS dono me
+- Verified (Chromium): 8 buttons, click -> text "इस बात में खालीपन है।", emoR 0.85, JS error 0
+- Deploy: hash 5078ed32 -> deployment 6fdc5dec -> success
+- Deploy trick: page gzip (7.4 KB) -> base64 9.9 KB -> execute me DecompressionStream se khola
+  -> Pages upload (context bachta hai)
