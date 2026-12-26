@@ -1,5 +1,6 @@
 """Unified agent (agent.py) — CLI, night split (val leak band), kaggle parse."""
 import importlib.util
+import json
 import os
 import subprocess
 import sys
@@ -52,3 +53,15 @@ class TestUnifiedAgent(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestNightPush(unittest.TestCase):
+    def test_union_helpers(self):
+        np = _load("scripts/night_push.py")
+        a = np.union_txt("line1\nline2\n", "line2\nline3\n")
+        self.assertEqual(a.strip().splitlines(), ["line2", "line3", "line1"])
+        log = np.union_log(json.dumps([{"when": "b", "x": 1}]),
+                           json.dumps([{"when": "a", "x": 2}]))
+        self.assertEqual([e["when"] for e in json.loads(log)], ["a", "b"])
+        st = np.union_state('{"index": 5}', '{"index": 7}')
+        self.assertEqual(json.loads(st)["index"], 7)
