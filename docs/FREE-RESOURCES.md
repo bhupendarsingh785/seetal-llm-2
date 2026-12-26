@@ -1,0 +1,62 @@
+# GLOBAL FREE DIGITAL INFRASTRUCTURE — SEETAL directory (26 Dec 2026)
+
+Source: paste-1-33 (master research prompt) + paste-2-6 (first pass) + apna verification.
+Legend: ✅ = maine khud try kiya (is session) · 📄 = official docs/verified source (Dec 2026)
+
+## 1. Website / static hosting
+| Platform | Free limit (verified) | Status |
+|---|---|---|
+| Cloudflare Pages | 500 builds/month (1 at a time), 20,000 files, 25 MiB per file, 100 custom domains; static requests/bandwidth unlimited; Workers Functions 100k req/day 📄 | best for HTML hosting (account chahiye) |
+| GitHub Pages | site ≤1 GB, soft 100 GB/month bandwidth, soft 10 builds/hour, 10 min deploy timeout; commercial/SaaS not allowed; public repo on Free plan 📄 | ⚠️ is repo me Pages create 403 (workflow token ko admin permission nahi) — repo settings se enable karna hoga |
+| raw.githack.com | GitHub file ko proper content-type se deta hai | ✅ text/html, CSP nahi; `/main/` cached purana — commit-SHA URL fresh |
+| jsDelivr | GitHub CDN | ✅ .html ko `text/plain` deta hai -> render nahi hota |
+| Supabase Edge Function | HTML serve kiya | ✅ `text/plain` + CSP `default-src 'none'; sandbox` -> render nahi hota |
+| Supabase Storage public URL | HTML upload kiya | ✅ wahi `text/plain` |
+| Hugging Face Spaces (static) | free | ⚠️ space create -> rights nahi (403) |
+| Replit | free app | ⚠️ create_app -> active plan chahiye |
+| Netlify / Vercel / Render | free tier | 📄 (account link karna hoga; Netlify MCP ko existing siteId chahiye) |
+
+## 2. Backend, database, storage
+- Supabase Free: 500 MB DB, 5 GB egress (+5 GB cached), 1 GB storage, 50k MAU, 2 active projects,
+  500k edge function invocations, max upload 50 MB, **1 hafte inactivity par pause** 📄 ✅ (project chala)
+- Neon (serverless Postgres), Turso (SQLite), MongoDB Atlas, Firebase, Appwrite, PocketBase,
+  Cloudflare Workers — 📄 list (doc me; try nahi kiya)
+
+## 3. Android APK distribution (Play ke bina)
+F-Droid (open-source only, inclusion policy), IzzyOnDroid, GitHub Releases, Obtainium (releases se
+auto-update), itch.io. Google Play: $25 one-time. 📄
+
+## 4. AI / ML / datasets
+- Hugging Face Hub — models, datasets, Spaces 📄
+- Kaggle — datasets, notebooks, free GPU quota (30h/week) 📄 ✅ (account bana; GPU account-level blocked)
+- Google Colab — limited free compute 📄
+- Zenodo — research files + DOI; ~50 GB/record 📄
+- GitHub Actions — CPU training/CI ✅ (night training 6000 steps/round chalta hai)
+
+## 5. File / media hosting
+Internet Archive, Zenodo, HF Hub, GitHub Releases, Codeberg, itch.io (games) 📄
+
+## 6. No-code / low-code
+Appsmith, Budibase, ToolJet, n8n (Sustainable Use License — OSI open source nahi), Penpot 📄
+
+## 7. Packages
+npm, PyPI, crates.io, Packagist, Docker Hub, GitHub Packages, Maven Central 📄
+
+## 8. Games / creative
+itch.io, OpenGameArt, Sketchfab, Blender Artists, Wikimedia Commons, Internet Archive 📄
+
+## 9. Free subdomains
+github.io, pages.dev, vercel.app, netlify.app, onrender.com, Read the Docs, GitBook, Discourse 📄
+
+## 10. ₹0 setups (jo humne banaye)
+- **A. Static page (HTML)**: GitHub repo → raw.githack.com commit-SHA URL ✅ (aaj device-connect page isi se chala)
+- **B. Data + API**: Supabase project (DB + edge function) ✅ (live_frames table + live-frame function)
+- **C. Compute**: GitHub Actions (CPU) ✅ · Kaggle GPU ⚠️ (account-level block)
+- **D. Files**: GitHub repo ✅ · HF Hub (upload) — not tried
+
+## 11. Rules (aaj ke experience se)
+- HTML hosting ke liye content-type check karo (curl -I) — `text/plain` = page source dikhega.
+- Cache-busted / commit-SHA URL use karo; `/main/` purana cache de sakta hai.
+- Free project pause ho sakta hai (Supabase 1 week) — activity chahiye.
+- Free GPU/storage "unlimited" kabhi nahi maanna — docs ke numbers hi maano.
+- Repo settings wale kaam (Pages enable) user/admin hi kar sakta hai.
