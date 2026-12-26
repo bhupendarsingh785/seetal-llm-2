@@ -137,3 +137,12 @@ wahi 404 ka karan tha; thoda ruk kar test karo.
 - Structure: `updated_at` column, UNIQUE index (kind,topic,content), FTS5 `memories_fts` + 3 sync triggers;
   MATCH 'camera' -> 4 hits. Total rows 30.
 - Repo bug found in audit: test_no_external_network purana tha (live-frame URL add hone ke baad fail) -> fixed.
+
+### Memory — 3 baaki kaam complete (26 Dec 2026)
+- category column: prefs 7 · infra 8 · project 8 · lessons 7 (worker /memory?category=).
+- review_at column: sab par 2027-03-26 (90 din); worker GET /memory/stale (abhi []).
+- FTS: /memory/search ab memories_fts MATCH use karta hai (multi-word AND, mode:"fts"), error par LIKE fallback.
+- GET /memory/:id -> single memory (category + review_at ke saath).
+- Verified: category filter 200, fts "camera" 200 mode fts, "worker token" 200, stale [], /memory/1 -> category prefs,
+  stats total 30. Token rotate ke baad purana token 401.
+- Note: category update ke turant baad ek read me "" aaya tha (transient) — dobara read par sahi.
