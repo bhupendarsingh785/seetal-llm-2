@@ -89,3 +89,17 @@ https://seetal-api.seetal-sw.workers.dev
 - Verified via Supabase probe: /health 200; POST /notes -> id 2; GET /notes -> dono;
   GET /config -> {"version":1,"owner":"swag",...}. Test note (id 2) delete kar diya.
 - Note: sandbox se workers.dev reachable nahi (egress allowlist) — verify probe se hua.
+
+### Worker API routes — v2 (26 Dec 2026)
+- GET  /health
+- GET  /notes?limit=50&kind=...        (D1 list; optional kind filter)
+- POST /notes {kind,text,meta}         -> {ok, id}
+- GET  /notes/:id                      -> {note} / 404
+- DELETE /notes/:id                    -> {ok, deleted}
+- GET  /search?q=...                   -> LIKE %q% (notes)
+- GET  /stats                          -> {notes, kinds:[{kind,n}]}
+- GET  /kv?key=...  |  POST|PUT /kv {key, value}
+- GET  /config                         -> KV seetal:config
+All verified 200 via probe (POST -> id 4, /notes/4, /search, /stats, /kv put+get, DELETE deleted:1).
+Note: deploy ke turant baad kuch seconds tak purana version bhi serve hota hai (propagation) —
+wahi 404 ka karan tha; thoda ruk kar test karo.
