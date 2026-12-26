@@ -33,3 +33,18 @@ Test: `scripts/device_check.js` (Chromium, puppeteer-core) + `tests/test_device_
 ## Baaki (aage)
 - Android Companion App (WebView + native permissions) — abhi ye web page hai.
 - MediaRecorder se recording + upload; audio level meter.
+
+## Live URL (26 Dec 2026)
+https://urvhrcyuqepzpbklonrz.supabase.co/functions/v1/device-connect
+
+- Supabase project: `seetal-trader` (urvhrcyuqepzpbklonrz) -> Edge Function `device-connect`
+  (verify_jwt = false, version 1, status ACTIVE).
+- Function: `Deno.serve(() => new Response(HTML, {"Content-Type": "text/html; charset=utf-8"}))`
+  — HTML `web/device-connect.html` se embed kiya gaya hai.
+- Kyon: GitHub Pages create 403 (workflow token ko pages banane ka permission nahi),
+  Replit — account par active plan nahi. Supabase edge function sabse seedha raasta tha.
+- Redeploy: `web/device-connect.html` badlo -> Supabase deploy_edge_function
+  (name device-connect, project_id urvhrcyuqepzpbklonrz, verify_jwt false) -> HTML
+  ko JSON-escape karke index.ts me daalo.
+- Note: sandbox se Supabase host reachable nahi (egress allowlist) — live page
+  web_get_contents se verify kiya; local Chromium test (device_check.js) wahi HTML par pass hai.
