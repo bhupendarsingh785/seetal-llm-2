@@ -35,3 +35,15 @@ kaam hai — sab stdlib-first, tests ke saath.
 - H — final acceptance (sab phases ka end-to-end).
 - Real provider keys (gateway adapters live test), embeddings-based retrieval,
   ASR/vision model training, multi-node deployment.
+
+## Plugin registry — `plugin_registry.py` (26 Dec 2026)
+- DeepSeek Harness (dsh) ke "everything-is-a-plugin" idea se.
+- Plugin = name, fn, kind, description, version, capabilities, enabled, source.
+- Registry: register / get / call / names(kind) / by_kind / enable / unregister / save (atomic).
+- Decorator: @plugin(name, kind, description, capabilities). Directory load: plugins/*.py me
+  PLUGIN = {"name","kind","fn",...}. CLI: list | load <dir> | call <name> '<json>'.
+- Control audit (koi limit nahi): kind whitelist hataya (ab koi bhi non-empty kind);
+  koi plugin-count cap nahi (test: 500); koi network/subprocess import nahi (test assert);
+  sirf 3 design constraints: duplicate name error, disabled plugin error, fn callable hona chahiye.
+- Tests: tests/test_plugin_registry.py (11) — suite 161 -> 172 OK.
+- Bug fixed: CLI `call` naye process me load bhool jata tha -> auto-load plugins/ dir.
