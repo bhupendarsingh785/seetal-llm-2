@@ -1,0 +1,54 @@
+# Avatar — spec audit (paste-1-35, 499 lines) + jo fix hua (27 Dec 2026)
+
+Spec: "SEETAL NATURAL HUMAN-LIKE VOICE & CONVERSATIONAL AVATAR" — 12 phases.
+Ye doc: spec me kya galat/possible nahi, hamare code me kya gap tha, kya theek hua,
+aur kya abhi bhi baaki hai (PASS / PARTIAL / NOT TESTED).
+
+## 1. Spec me jo galat ya is setup me possible nahi
+- "Existing conversation history" / "D1 conversation storage" — **pehle nahi tha**:
+  /chat har message ko akela bhejta tha (koi history nahi), D1 me sirf log hota tha (kind=chat).
+  Ab history add ho gayi (localStorage → request body → Worker messages).
+- "Why SEETAL repeats the microphone button requirement" — sahi: mic button hi tha (koi
+  continuous listening nahi). Ab "sunte raho" checkbox (jawab ke baad mic auto-on).
+- "Why it hears its own speaker output" — hamare page me mic sirf button se chalta hai aur
+  bolne ke waqt listening band rehti hai. Ab mic dabate hi `speechSynthesis.cancel()` (barge-in).
+- "Why the Hindi voice changes across devices" — **sach hai**: browser TTS voice device/browser
+  par depend karta hai. Kokoro/Piper jaise model se hi fix hoga (model + hosting chahiye) →
+  abhi NOT TESTED.
+- "Why responses are short" — sahi: system prompt "2-4 line" + `max_tokens: 220`.
+  Ab adaptive prompt + `max_tokens: 500`.
+- "Why emotional speech is missing" — browser `speechSynthesis` me emotion control nahi →
+  NOT IMPLEMENTED (spec khud kehta hai: jhooth mat bolo).
+- "Why avatar animation is disconnected from speech" — partly connected: orb par
+  `speaking` class lagti hai (pulse animation). Lip sync nahi.
+- "Silero VAD / WebRTC VAD", "wake-word SEETAL", "echoCancellation constraints",
+  "full-duplex", "streaming TTS", "latency/WER metrics" — abhi implement nahi.
+- Spec ka "do not delete working functions / do not duplicate" — follow kiya (koi module nahi hata).
+
+## 2. Is turn me kya theek hua
+| Fix | Kahan | Status |
+|---|---|---|
+| Conversation history (last 8 msgs, localStorage, 12 tak save) | avatar.html + Worker | **PASS** — probe6: reply me "Swag" aaya |
+| Adaptive system prompt (2-4 line hata) + max_tokens 500 | Worker /chat | **PASS** — jawab lamba aaya |
+| History validation (sirf user/assistant roles, 800 char cap) | Worker | **PASS** |
+| Barge-in: mic dabate hi bolna band (`speechSynthesis.cancel()`) | avatar.html | **PASS** (code; phone par test baaki) |
+| "sunte raho" continuous listening toggle (onend → mic auto) | avatar.html | **PARTIAL** — code hai, phone par test nahi |
+| "Naya chat" (history clear) | avatar.html | **PASS** |
+| D1 chat log meta me hist count | Worker | **PASS** |
+| Worker /chat test | probe6 → 200, reply me history ka naam | **PASS** |
+| Page load + click test (Chromium) | JS error 0, POST body me history [] | **PASS** |
+
+## 3. Abhi bhi baaki (honest)
+- VAD (Silero/WebRTC), wake-word "SEETAL" — **NOT IMPLEMENTED**
+- Echo cancellation constraints (getUserMedia constraints) — **NOT IMPLEMENTED**
+  (SpeechRecognition khud mic leta hai — constraints dena alag rasta hai)
+- Lip sync / viseme, emotion-based face — **NOT IMPLEMENTED**
+- Neural TTS (Kokoro/Piper) — **NOT TESTED** (model + hosting chahiye)
+- Phone par asli test (mic permission, speaker echo, Bluetooth) — **NOT TESTED**
+  (sandbox me mic/voice nahi)
+- Metrics: latency, WER, time-to-first-audio — **NOT TESTED**
+
+## 4. Deploy
+- Worker `seetal-api`: /chat ab {message, history} leta hai (max_tokens 500, naya prompt).
+- Page: avatar.html hash `8d6b6c23ea2f2c54b6cf56adacb4abf2` → deployment `1af2271d` → success.
+- Live: https://seetal-device.pages.dev/avatar.html
