@@ -12,6 +12,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: night-rotation
+  cancel-in-progress: false
+
 jobs:
   night:
     runs-on: ubuntu-latest
@@ -55,7 +59,11 @@ jobs:
           git config user.name "bhupendarsingh785"
           git add -A reports data-collected 2>/dev/null || true
           git commit -m "night: round $(date -u +%FT%TZ)" || echo "no change"
-          git pull --rebase -q origin main || true
+          for i in 1 2 3; do
+            git pull --rebase -q origin main && break
+            git rebase --abort || true
+            sleep 10
+          done
           git push
       - name: fail if training failed
         if: steps.train.outcome == 'failure'
