@@ -1,0 +1,10 @@
+[project]
+name = "seetal-llm-2"
+version = "0.3.0"
+description = "SEETAL — PyTorch-native multilingual (Hindi/Hinglish) language model + agent platform"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+
+[tool.setuptools.packages.find]
+include = ["seetal_llm_2*", "seetal_llm_v3*"]
