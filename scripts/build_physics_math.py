@@ -19,7 +19,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "hindi-physics-math.txt")
-BANK = os.environ.get("SEETAL_BANK", "/tmp/big/vfy")
+BANK = os.environ.get("SEETAL_BANK", os.path.join(ROOT, "bank"))
 
 ABHYAS_REPEAT = 150   # sab content lines barabar (behaviour ka sabak)
 
