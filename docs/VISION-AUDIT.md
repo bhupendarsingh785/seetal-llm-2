@@ -41,3 +41,13 @@
 - CLI: `python3 vision.py graph <video>`
 - Tests: 8 (zone, scene graph edges+trend, analyze me scene_graph, ask scene).
 - Limitation (sach): background subtraction se **stationary** object detect nahi hota (wo background ban jaata hai).
+
+## v1.1 — stationary object detection (27 Dec 2026)
+- Track me `state`: "moving" | "stationary" (speed < 1.0 px for 2+ updates) + `still` counter.
+- `stayed_objects(frames)` — median bg vs pehla frame diff; har region ka `kind`:
+  - **new** = object aaya aur ruk gaya (bg region bright)
+  - **removed** = object chala gaya, jagah khali
+- analyze_video output me `stayed` add; `ask("kya ruka hai")` -> stationary tracks + stayed objects.
+- Test: box 5 frames chalta hai phir 7 frames rukta hai -> stayed "new" blob at x=54.5 ✓
+- Note: ye "arrived & stayed" wala tarika hai; har static object (jo shuru se tha) nahi pakda jaata
+  (uske liye object detection model chahiye).

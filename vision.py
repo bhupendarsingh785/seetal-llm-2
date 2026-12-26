@@ -60,6 +60,8 @@ class Track:
     vy: float = 0.0
     history: List[tuple] = field(default_factory=list)
     alive: bool = True
+    still: int = 0
+    state: str = "moving"
 
     def update(self, b: Blob, t: float) -> None:
         nx, ny = b.cx, b.cy
@@ -69,6 +71,9 @@ class Track:
         self.hits += 1
         self.missing = 0
         self.last_t = t
+        speed = (self.vx ** 2 + self.vy ** 2) ** 0.5
+        self.still = self.still + 1 if speed < 1.0 else 0
+        self.state = "stationary" if self.still >= 2 else "moving"
         self.history.append((round(t, 2), round(nx, 1), round(ny, 1)))
 
     def direction(self) -> str:
@@ -105,6 +110,22 @@ def background(frames) -> np.ndarray:
 
 def fg_mask(cur: np.ndarray, bg: np.ndarray, thresh: int = THRESH) -> np.ndarray:
     return (np.abs(cur.astype(np.int16) - bg.astype(np.int16)) > thresh).astype(bool)
+
+
+def stayed_objects(frames, thresh: int = THRESH, min_area: int = MIN_AREA) -> List[dict]:
+    """Aaya-aur-ruka objects: median bg vs pehla frame.
+    Do tarah ke change: 'new' (object aaya aur ruk gaya) ya 'removed' (chala gaya, jagah khali).
+    (background subtraction me stationary object bg ban jaata hai -> yahan pakda jaata hai)"""
+    bg = background(frames)
+    first = frames[0]
+    diff = (np.abs(bg.astype(np.int16) - first.astype(np.int16)) > thresh).astype(bool)
+    out = []
+    for b in find_blobs(diff, min_area=min_area):
+        reg_bg = float(bg[b.y0:b.y1 + 1, b.x0:b.x1 + 1].mean())
+        reg_first = float(first[b.y0:b.y1 + 1, b.x0:b.x1 + 1].mean())
+        out.append({"x": round(b.cx, 1), "y": round(b.cy, 1), "zone": zone(b.cx, b.cy),
+                    "area": b.area, "kind": "new" if reg_bg > reg_first else "removed"})
+    return out
 
 
 def find_blobs(mask: np.ndarray, min_area: int = MIN_AREA, max_blobs: int = 30) -> List[Blob]:
@@ -191,12 +212,15 @@ def analyze_video(path: str, fps: float = 2.0) -> dict:
         events.append({"t": t.last_t, "type": "leave", "track": tid, "dir": t.direction()})
     events.sort(key=lambda e: e["t"])
     tracks = [{"id": t.id, "first_t": t.first_t, "last_t": t.last_t, "hits": t.hits,
-               "direction": t.direction(), "path": t.history[:40]} for t in tr.tracks.values()]
+               "direction": t.direction(), "state": t.state, "path": t.history[:40]}
+              for t in tr.tracks.values()]
+    stayed = stayed_objects(frames)
     out = {
         "frames": n, "fps": fps,
         "tracks": tracks, "events": events,
         "scene_change": round(abs(brightness[-1] - brightness[0]), 1) if brightness else 0,
         "per_frame": per_frame[:60],
+        "stayed": stayed,
     }
     out["scene_graph"] = build_scene_graph(out)
     return out
@@ -259,6 +283,10 @@ def ask(result: dict, q: str) -> str:
         return "directions: " + ", ".join(f"#{t['id']} {t['direction']}" for t in tr[:10]) if tr else "koi track nahi"
     if "change" in ql or "badla" in ql:
         return f"brightness change: {result['scene_change']}"
+    if any(w in ql for w in ("stationary", "ruka", "still", "khada")):
+        st = [t["id"] for t in tr if t.get("state") == "stationary"]
+        sd = result.get("stayed", [])
+        return f"stationary tracks: {st or 'koi nahi'}; stayed objects: {len(sd)}" + (f" (zone {sd[0]['zone']})" if sd else "")
     if any(w in ql for w in ("scene", "graph", "dikha", "kya hai")):
         return describe_scene(result.get("scene_graph", {"nodes": [], "edges": []}))
     if not tr:

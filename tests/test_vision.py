@@ -106,6 +106,32 @@ class TestVision(unittest.TestCase):
             self.assertEqual(r["scene_graph"]["n"], len(r["tracks"]))
             self.assertIn("scene:", vision.ask(r, "scene kya hai"))
 
+    def test_stayed_objects(self):
+        # box 5 frames chalta hai, phir 7 frames ek jagah ruk jaata hai
+        import imageio_ffmpeg, subprocess
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "stop.mp4")
+            frames = []
+            for i in range(12):
+                f = np.zeros((90, 160), dtype=np.uint8)
+                x = 5 + i * 8 if i < 5 else 45
+                f[30:50, x:x + 20] = 255
+                frames.append(f)
+            rawp = p + ".raw"
+            open(rawp, "wb").write(np.stack(frames).tobytes())
+            subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error",
+                            "-f", "rawvideo", "-pix_fmt", "gray", "-s", "160x90", "-r", "5",
+                            "-i", rawp, p], check=True)
+            os.remove(rawp)
+            fr = vision.read_frames(p, fps=5.0)
+            st = vision.stayed_objects(fr)
+            news = [x for x in st if x["kind"] == "new"]
+            self.assertGreaterEqual(len(news), 1)
+            self.assertEqual(news[0]["x"], 54.5)   # cols 45..64
+            r = vision.analyze_video(p, fps=5.0)
+            self.assertIn("stayed", r)
+            self.assertIn("stayed objects", vision.ask(r, "kya kuch ruka hai?"))
+
 
 if __name__ == "__main__":
     unittest.main()

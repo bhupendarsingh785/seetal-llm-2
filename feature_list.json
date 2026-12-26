@@ -73,6 +73,12 @@
    "title": "Vision v1 — scene graph, event memory, direction-change, stationary",
    "status": "done",
    "done_when": "tests + real video"
+  },
+  {
+   "id": "vision-stationary",
+   "title": "Vision: stationary object detection (state + stayed_objects)",
+   "status": "done",
+   "done_when": "tests/test_vision.py pass (9)"
   }
  ]
 }
