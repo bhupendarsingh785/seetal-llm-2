@@ -48,3 +48,20 @@ Har decision record: when, task, decision, evidence, confidence, result.
 - TIDE (EMNLP 2026): test-time improvement — looping aur memory burden ko maapo.
 - Takeaway: sabse bada lever = **verification** (E) + evidence. Isliye SSIC me
   har decision ke saath evidence + confidence likhna zaroori hai.
+
+## Intelligence Core v2 (26 Dec 2026) — deep research se
+Research (calibration): confidence calibration ke 2 standard metric —
+**Brier score** = mean((confidence − outcome)²), proper scoring rule (chhota = behtar);
+**ECE** = Σ_bins (n_b/N)·|avg_conf_b − avg_acc_b| (reliability diagram).
+ECE binning par depend karta hai; Brier proper hai — dono rakho.
+
+Kya add hua (`smartness.py`):
+1. **Corrupt-line counting** — `load(return_errors=True)` ab kharab JSONL lines chup-chaap
+   chhodta nahi, ginta hai; `metrics()` me `corrupt_lines`.
+2. **`calibration()`** — Brier + ECE + reliability buckets (10 bins); CLI: `python3 smartness.py calibration`.
+3. **Task planner** — `plan(goal, steps)` -> task id; `set_step(id, idx, status)`
+   (pending/in_progress/done/failed); `reports/tasks.json`; CLI: `plan`, `tasks`, `step`.
+4. `kaggle/agent.py` status: **active kernel** (seetal-gpu-v2) hi maayne rakhta hai —
+   purana deprecated kernel ERROR ho to poora system fail nahi dikhta.
+
+Tests: smartness 5 -> 9; total 130 OK.

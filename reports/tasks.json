@@ -1,0 +1,42 @@
+[
+ {
+  "id": 1,
+  "goal": "SEETAL world-class upgrade (paste-1-31 blueprint)",
+  "steps": [
+   {
+    "text": "A: preserve — snapshot+inventory+baseline tests",
+    "status": "pending"
+   },
+   {
+    "text": "B: intelligence core — reasoning/planner/evaluator (started)",
+    "status": "pending"
+   },
+   {
+    "text": "C: model gateway — provider-neutral interface + adapters",
+    "status": "pending"
+   },
+   {
+    "text": "D: agent runtime — DAG scheduler + checkpoints",
+    "status": "pending"
+   },
+   {
+    "text": "E: knowledge/research — hybrid retrieval + evidence graph",
+    "status": "pending"
+   },
+   {
+    "text": "F: training + multimodal",
+    "status": "pending"
+   },
+   {
+    "text": "G: production hardening — security/load/chaos",
+    "status": "pending"
+   },
+   {
+    "text": "H: final acceptance",
+    "status": "pending"
+   }
+  ],
+  "created": "2026-12-26T15:18:09Z",
+  "updated": "2026-12-26T15:18:09Z"
+ }
+]

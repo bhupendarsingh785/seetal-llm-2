@@ -83,10 +83,12 @@ def do_status():
     codes.append(sh(["kaggle", "quota"])[0])
     api_ok = all(c == 0 for c in codes)
     kernels = {OLD_KERNEL: _kernel_state(o1), KERNEL: _kernel_state(o2)}
-    kernels_ok = all(v == "COMPLETE" for v in kernels.values())
-    # ok sirf tab true jab API chali ho AUR dono kernel COMPLETE ho
+    # active kernel hi maayne rakhta hai — purana (deprecated) kernel ERROR ho
+    # to poora system fail nahi dikhna chahiye.
+    kernels_ok = kernels[KERNEL] == "COMPLETE"
     return {"action": "status", "api_ok": api_ok, "kernels": kernels,
-            "kernels_ok": kernels_ok, "ok": bool(api_ok and kernels_ok)}
+            "active_kernel": KERNEL, "kernels_ok": kernels_ok,
+            "ok": bool(api_ok and kernels_ok)}
 
 
 def do_quota():
