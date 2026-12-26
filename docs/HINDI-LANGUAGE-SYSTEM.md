@@ -98,3 +98,19 @@ bhav (emotion) → training. Ye file plan + shuruaat hai.
 - **Limitation (sach):** Tiny Voca browser me nahi chalta (Python/CPU model) —
   isliye avatar me pre-generated clips hain. Live reply ke liye server chahiye
   (Worker par Hindi TTS nahi; Workers AI TTS sirf English/Spanish).
+
+## Prakriti (82M) — zyada natural + emotion (27 Dec 2026)
+Swag: "kamjori, natural TTS nahi, bhav vyakt nahi" → research: **prakriti**
+(github anand34577/prakriti, Apache-2.0, 82M, 10 voices, emotion styles + intensity knob).
+- Sandbox: `pip install git+https://github.com/anand34577/prakriti.git` → espeak via
+  espeakng-loader (PHONEMIZER_ESPEAK_LIBRARY) → `Prakriti.from_pretrained()` (~360 MB) →
+  `synthesize(text, voice="Rasa_F", emotion="happy", intensity=0.8)` → PASS (3.87 s)
+- Rasa_F (studio voice) emotions: neutral, angry, fear, happy, sad, serious, surprised
+- 8 bhav mapping: prem→happy(0.45) · haasya→happy(0.95) · shok→sad(0.9) · krodh→angry(0.9) ·
+  utsaah→happy(1.0) · bhay→fear(0.9) · jugupsa→serious(0.8) · vismay→surprised(0.9)
+- Measured: dur 1.12–2.65 s · f0 209–261 Hz · sab same voice (Rasa_F) → voice identity consistent
+- Whisper: "अस बात मे बूलार है" / "sis ki yeh hi is baat ka bhaav hai" → sahi
+- `web/bhav/*.mp3` (64 kbps, 152 KB total) replace kiye — avatar me wahi URLs, page same
+- Delivery: `SEETAL-BHAV-PRAKRITI.wav` (18.9 s)
+- Sach: prakriti khud kehta hai "emotion is moderate" — sad/surprised clear, baaki subtle.
+  Agla: Indic-Mio (0.6B, 44 kHz, 22 bhasha) ya Orpheus-3B-Hindi (GPU chahiye).
