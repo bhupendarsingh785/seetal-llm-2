@@ -1,0 +1,35 @@
+# SEETAL Device Connection — camera + microphone (26 Dec 2026)
+
+Source: paste-1-32 (SEETAL — Device Connection). Page: `web/device-connect.html`
+Test: `scripts/device_check.js` (Chromium, puppeteer-core) + `tests/test_device_page.py`.
+
+## Kaise chalta hai (real Android permission flow)
+1. SEETAL "Connect Devices" dabata hai -> `getUserMedia({video:true})` -> **Android ka asli
+   permission popup** aata hai (koi fake Allow button nahi).
+2. User Allow dabata hai -> camera stream milta hai -> preview chalu, status "Connected".
+3. Uske baad kramashah microphone: `getUserMedia({audio:true})` -> permission popup ->
+   Allow -> status "Connected".
+4. "Disconnect" -> saare tracks stop (`track.stop()`), preview band, status "Disconnected".
+
+## Research (MDN) — jo dhyan rakha
+- `getUserMedia` sirf **secure context** me: HTTPS ya localhost/127.0.0.1.
+  Isliye page par `window.isSecureContext` check hai (insecure -> warning dikhta hai).
+- Error names: `NotAllowedError` (deny), `NotFoundError` (device nahi),
+  `NotReadableError` (busy), `OverconstrainedError`, `SecurityError`.
+- `enumerateDevices()` se device labels milte hain (permission ke baad hi label aata hai).
+- `navigator.permissions.query({name:'camera'|'microphone'})` se pehle se denied pata chalta hai.
+- Android ka Allow button koi app khud nahi dabaa sakta — user ko dabana padta hai.
+
+## Files
+- `web/device-connect.html` — UI: Camera card, Microphone card, status pills,
+  Connect Camera / Connect Microphone / Connect Devices / Disconnect, video preview,
+  device list, event log. `window.__seetal` test hook.
+- `scripts/device_check.js` — Chromium test (fake camera+mic):
+  allow path (connected, video track live, order camera->mic, disconnect -> tracks null)
+  + deny path (`overridePermissions(origin, [])` -> "Permission denied").
+- `tests/test_device_page.py` — markup contract (6 test, no browser).
+- night.yml checks me `node scripts/device_check.js` add.
+
+## Baaki (aage)
+- Android Companion App (WebView + native permissions) — abhi ye web page hai.
+- MediaRecorder se recording + upload; audio level meter.
