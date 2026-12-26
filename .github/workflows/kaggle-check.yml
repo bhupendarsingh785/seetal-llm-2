@@ -1,4 +1,4 @@
-name: kaggle-check  # re-check
+name: kaggle-check
 
 on:
   push:
@@ -13,12 +13,20 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -U -q kaggle
-      - name: status only (no push)
+      - name: full state
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: |
-          for k in singh7850/seetal-gpu-train singh7850/seetal-gpu-v2; do
-            echo "== $k"
-            kaggle kernels status "$k" 2>&1 | tail -1
-          done
-          kaggle kernels list -m 2>&1 | head -8
+          kaggle --version
+          echo "== datasets"
+          kaggle datasets list -m 2>&1 | head -5
+          echo "== dataset files"
+          kaggle datasets files singh7850/seetal-data 2>&1 | head -20
+          echo "== kernels"
+          kaggle kernels list -m 2>&1 | head -6
+          echo "== status gpu-train"
+          kaggle kernels status singh7850/seetal-gpu-train 2>&1 | tail -1
+          echo "== status gpu-v2"
+          kaggle kernels status singh7850/seetal-gpu-v2 2>&1 | tail -1
+          echo "== quota"
+          kaggle quota 2>&1 | head -8
