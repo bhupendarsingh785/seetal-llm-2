@@ -79,6 +79,12 @@
    "title": "Vision: stationary object detection (state + stayed_objects)",
    "status": "done",
    "done_when": "tests/test_vision.py pass (9)"
+  },
+  {
+   "id": "integration-check",
+   "title": "Integration check + status PLATFORM section",
+   "status": "done",
+   "done_when": "scripts/integration_check.py ALL OK; tests/test_integration.py pass"
   }
  ]
 }
