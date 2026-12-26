@@ -65,3 +65,11 @@ Kya add hua (`smartness.py`):
    purana deprecated kernel ERROR ho to poora system fail nahi dikhta.
 
 Tests: smartness 5 -> 9; total 130 OK.
+
+## prompts/ se juda (27 Dec 2026)
+- `planner_prompt(goal, last_step, state)` → prompts/planner.md render
+- `review_prompt(change, evidence)` → prompts/review.md render
+- `plan()` task me `prompt: {name: planner, version: v}` record
+- CLI: `python3 smartness.py prompt planner --goal "..." --last-step "..." --state "..."`
+  · `python3 smartness.py prompt review --change "..." --evidence "..."`
+- tests: tests/test_prompts.py me 2 aur (suite 197)

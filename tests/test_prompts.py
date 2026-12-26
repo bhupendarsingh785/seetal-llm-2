@@ -39,6 +39,29 @@ class TestPrompts(unittest.TestCase):
         for n in prompts.list_prompts():
             self.assertNotIn("[cite:", prompts.load(n)["text"])
 
+    def test_smartness_prompts_joined(self):
+        import smartness
+        out = smartness.planner_prompt("G", "L", "S")
+        self.assertIn("Goal: G", out)
+        self.assertIn("Pichhla kadam: L", out)
+        rv = smartness.review_prompt("X", "E")
+        self.assertIn("Change: X", rv)
+
+    def test_plan_records_prompt_version(self):
+        import tempfile
+        import smartness
+        old = smartness.TASKS
+        f = tempfile.NamedTemporaryFile(suffix=".json", delete=False)
+        f.close()
+        try:
+            smartness.TASKS = f.name
+            t = smartness.plan("g", ["a", "b"])
+            self.assertEqual(t["prompt"]["name"], "planner")
+            self.assertTrue(t["prompt"]["version"])
+        finally:
+            smartness.TASKS = old
+            os.unlink(f.name)
+
 
 if __name__ == "__main__":
     unittest.main()

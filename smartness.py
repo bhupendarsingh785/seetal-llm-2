@@ -131,6 +131,22 @@ def calibration(rows=None, bins=10):
 
 
 # ---------------- task planner (goal -> steps -> state) ----------------
+def _prompts():
+    """prompts.py loader (prompts/ folder) — lazy import."""
+    import prompts as P
+    return P
+
+
+def planner_prompt(goal: str, last_step: str = "", state: str = "") -> str:
+    """prompts/planner.md se plan prompt (grounded — missing placeholder error)."""
+    return _prompts().render("planner", goal=goal, last_step=last_step or "-", state=state or "-")
+
+
+def review_prompt(change: str, evidence: str) -> str:
+    """prompts/review.md se review prompt."""
+    return _prompts().render("review", change=change, evidence=evidence)
+
+
 TASKS = os.path.join(ROOT, "reports", "tasks.json")
 STEP_STATES = ("pending", "in_progress", "done", "failed")
 
@@ -154,9 +170,13 @@ def plan(goal, steps):
     tasks = _load_tasks()
     tid = max((t.get("id", 0) for t in tasks), default=0) + 1
     now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    try:
+        pv = _prompts().load("planner")["version"]
+    except Exception:
+        pv = None
     t = {"id": tid, "goal": goal,
          "steps": [{"text": x.strip(), "status": "pending"} for x in steps if x.strip()],
-         "created": now, "updated": now}
+         "created": now, "updated": now, "prompt": {"name": "planner", "version": pv}}
     tasks.append(t)
     _save_tasks(tasks)
     return t
@@ -210,6 +230,13 @@ def main(argv=None) -> int:
     pp = sub.add_parser("plan")
     pp.add_argument("--goal", required=True)
     pp.add_argument("--steps", required=True, help="steps ';' se alag karo")
+    pr = sub.add_parser("prompt")
+    pr.add_argument("name", choices=["planner", "review"])
+    pr.add_argument("--goal", default="")
+    pr.add_argument("--last-step", default="")
+    pr.add_argument("--state", default="")
+    pr.add_argument("--change", default="")
+    pr.add_argument("--evidence", default="")
     sp = sub.add_parser("step")
     sp.add_argument("task_id", type=int)
     sp.add_argument("index", type=int)
@@ -228,6 +255,12 @@ def main(argv=None) -> int:
         return 0
     if a.cmd == "plan":
         print(json.dumps(plan(a.goal, a.steps.split(";")), ensure_ascii=False, indent=1))
+        return 0
+    if a.cmd == "prompt":
+        if a.name == "planner":
+            print(planner_prompt(a.goal, a.last_step, a.state))
+        else:
+            print(review_prompt(a.change, a.evidence))
         return 0
     if a.cmd == "tasks":
         print(json.dumps(_load_tasks(), ensure_ascii=False, indent=1))
