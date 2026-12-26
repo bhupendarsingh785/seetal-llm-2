@@ -14,3 +14,6 @@ status:
 
 check:
 	python3 scripts/integration_check.py
+
+eval:
+	python3 scripts/eval_golden.py

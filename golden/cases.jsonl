@@ -1,0 +1,10 @@
+{"id": "prompt-system-1", "tag": "prompt", "kind": "prompt", "input": {"name": "system", "vars": {}}, "expect": {"contains": ["SEETAL"], "not_contains": ["{{"]}}
+{"id": "prompt-planner-1", "tag": "prompt", "kind": "prompt", "input": {"name": "planner", "vars": {"goal": "night rotation", "last_step": "bio-computing", "state": "index 13"}}, "expect": {"contains": ["Goal: night rotation", "Pichhla kadam: bio-computing"], "not_contains": ["{{"]}}
+{"id": "prompt-review-1", "tag": "prompt", "kind": "prompt", "input": {"name": "review", "vars": {"change": "add test", "evidence": "197 tests OK"}}, "expect": {"contains": ["Change: add test", "Evidence: 197 tests OK"]}}
+{"id": "prompt-vision-1", "tag": "prompt", "kind": "prompt", "input": {"name": "vision-ask", "vars": {"scene": "1 track right", "tracks": "1", "stayed": "0", "question": "kitne"}}, "expect": {"contains": ["1 track right", "kitne"], "not_contains": ["{{"]}}
+{"id": "plugin-textstats-1", "tag": "plugin", "kind": "plugin", "input": {"name": "textstats", "args": {"text": "a b c\nd"}}, "expect": {"equals": {"words": 4, "chars": 7, "lines": 2}}}
+{"id": "plugin-wordcount-1", "tag": "plugin", "kind": "plugin", "input": {"name": "wordcount", "args": {"text": "seetal plugin test"}}, "expect": {"equals": {"words": 3}}}
+{"id": "plugin-clock-1", "tag": "plugin", "kind": "plugin", "input": {"name": "clock", "args": {}}, "expect": {"has_keys": ["utc"]}}
+{"id": "knowledge-harness-1", "tag": "knowledge", "kind": "knowledge", "input": {"query": "harness engineering"}, "expect": {"top_source_contains": "HARNESS-ENGINEERING"}}
+{"id": "knowledge-vision-1", "tag": "knowledge", "kind": "knowledge", "input": {"query": "vision perception scene graph"}, "expect": {"top_source_contains": "VISION"}}
+{"id": "knowledge-ecc-1", "tag": "knowledge", "kind": "knowledge", "input": {"query": "Everything Claude Code skills agents"}, "expect": {"top_source_contains": "ECC"}}

@@ -23,7 +23,7 @@ Sources (web research, 27 Dec 2026):
 |---|---|---|---|
 | package layout | src/<pkg>/ | seetal_llm_2/ · seetal_llm_v3/ packages + root modules (model_gateway, vision, ...) | PARTIAL — root modules flat (chhote, chalte hain) |
 | tests | tests/ beside | tests/ (189 tests) | OK |
-| eval | evals/ + golden/ | scripts/eval_*.py + reports/eval-*.json | PARTIAL — golden/ folder nahi |
+| eval | evals/ + golden/ | golden/cases.jsonl (10) + scripts/eval_golden.py + make eval -> reports/eval-golden.json | OK |
 | prompts | prompts/ files | prompts/ (4 files, v1) + prompts.py loader | OK |
 | config | configs/ YAML | configs/ (2 files) | OK |
 | scripts | scripts/ | scripts/ (28) | OK |
@@ -44,6 +44,5 @@ Sources (web research, 27 Dec 2026):
 - ye doc
 
 ## Aage (gaps, honestly)
-- golden/ eval dataset + `make eval`
 - checkpoints-* dirs ko `checkpoints/` ke andar organise karna (bade moves — alag turn)
 - src/ layout me move karna (bada refactor — tests ke bharose, alag turn)

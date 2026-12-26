@@ -91,6 +91,12 @@
    "title": "prompts/ folder + prompts.py loader (versioned, placeholders)",
    "status": "done",
    "done_when": "tests/test_prompts.py pass"
+  },
+  {
+   "id": "golden-eval",
+   "title": "golden/ eval dataset + scripts/eval_golden.py + make eval",
+   "status": "done",
+   "done_when": "tests/test_golden_eval.py pass; eval 10/10"
   }
  ]
 }

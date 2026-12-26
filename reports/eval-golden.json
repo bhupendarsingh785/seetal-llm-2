@@ -1,0 +1,81 @@
+{
+ "total": 10,
+ "passed": 10,
+ "rate": 1.0,
+ "per_tag": {
+  "prompt": {
+   "passed": 4,
+   "total": 4
+  },
+  "plugin": {
+   "passed": 3,
+   "total": 3
+  },
+  "knowledge": {
+   "passed": 3,
+   "total": 3
+  }
+ },
+ "cases": [
+  {
+   "id": "prompt-system-1",
+   "tag": "prompt",
+   "ok": true,
+   "why": "ok"
+  },
+  {
+   "id": "prompt-planner-1",
+   "tag": "prompt",
+   "ok": true,
+   "why": "ok"
+  },
+  {
+   "id": "prompt-review-1",
+   "tag": "prompt",
+   "ok": true,
+   "why": "ok"
+  },
+  {
+   "id": "prompt-vision-1",
+   "tag": "prompt",
+   "ok": true,
+   "why": "ok"
+  },
+  {
+   "id": "plugin-textstats-1",
+   "tag": "plugin",
+   "ok": true,
+   "why": "ok"
+  },
+  {
+   "id": "plugin-wordcount-1",
+   "tag": "plugin",
+   "ok": true,
+   "why": "ok"
+  },
+  {
+   "id": "plugin-clock-1",
+   "tag": "plugin",
+   "ok": true,
+   "why": "ok"
+  },
+  {
+   "id": "knowledge-harness-1",
+   "tag": "knowledge",
+   "ok": true,
+   "why": "top=docs/HARNESS-ENGINEERING.md"
+  },
+  {
+   "id": "knowledge-vision-1",
+   "tag": "knowledge",
+   "ok": true,
+   "why": "top=docs/VISION-AUDIT.md"
+  },
+  {
+   "id": "knowledge-ecc-1",
+   "tag": "knowledge",
+   "ok": true,
+   "why": "top=docs/ECC-RESEARCH.md"
+  }
+ ]
+}
