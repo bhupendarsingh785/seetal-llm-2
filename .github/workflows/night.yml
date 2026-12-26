@@ -35,6 +35,14 @@ jobs:
         run: |
           kaggle datasets download singh7850/seetal-data -p data --unzip
           mkdir -p checkpoints && cp data/tokenizer.json checkpoints/tokenizer.json
+      - name: build datasets (agar missing)
+        run: |
+          python3 scripts/build_varnmala.py
+          python3 scripts/build_bhavna.py
+          python3 scripts/build_behaviour.py
+          python3 scripts/build_physics_math.py
+          python3 scripts/build_sab.py
+          python3 scripts/build_corpus.py
       - name: train next dataset (rotation)
         id: train
         continue-on-error: true
