@@ -50,6 +50,11 @@ def main() -> int:
     r2 = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "collect_more.py"),
                          "--source", pick, "--requests", "3"], cwd=ROOT)
     print(f"night collect: extra source {pick} rc={r2.returncode}")
+
+    # GitHub skills (rotation: ek repo per round -> data-collected/github-skills.txt)
+    r3 = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "night_skills.py"),
+                         "--repos", "1"], cwd=ROOT)
+    print(f"night collect: github skills rc={r3.returncode}")
     return 0
 
 
