@@ -89,3 +89,15 @@ https://seetal-device.pages.dev/
 - Verified: web_get_contents -> page render hota hai (title "SEETAL — Device Connection",
   "Live ON — Seetal ko bhejo" button, "Live: OFF").
 - Ab ye primary link hai; raw.githack wala backup.
+
+## Live frame bug — 26 Dec 2026 (fixed)
+Symptom: page par "Live: ON — sent 0, err 0" (kuch nahi ja raha).
+Root cause: `live_frames` table postgres ne banaya tha; default grants se service_role ko sirf
+REFERENCES/TRIGGER/TRUNCATE mile the — INSERT/SELECT/DELETE nahi. Edge function ka insert
+`42501 permission denied for table live_frames` (HTTP 500) deta tha.
+Fix: `grant select, insert, delete on public.live_frames to service_role;`
++ `grant usage, select on sequence public.live_frames_id_seq to service_role;`
+Verify: probe3 -> insert ok / select ok.
+Page me diagnostics: video na bane to "video taiyaar nahi (WxH)"; fetch par 8s timeout (AbortController);
+"err" ke saath lastErr dikhta hai (HTTP 500 / AbortError / TypeError).
+Cloudflare redeploy: hash e8c66d399f611feb099f556783a4443a, deployment 33542548 (deploy success).

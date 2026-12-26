@@ -151,6 +151,7 @@
       v.srcObject = s;
       try { await v.play(); } catch (e) { /* autoplay block — ignore */ }
       setState('camera', 'connected');
+      try { await v.play(); } catch (e) { /* preview ab visible hai — dobara try */ }
       log('Camera connected');
       await refreshDevices();
       return true;
@@ -199,7 +200,7 @@
   }
 
   var LIVE_URL = 'https://urvhrcyuqezpzbklonrz.supabase.co/functions/v1/live-frame';
-  var live = { on: false, timer: null, sent: 0, err: 0 };
+  var live = { on: false, timer: null, sent: 0, err: 0, lastErr: '' };
   var canvas = document.createElement('canvas');
 
   function grabFrame() {
@@ -212,22 +213,38 @@
     return canvas.toDataURL('image/jpeg', 0.6);
   }
 
+  function liveText() {
+    return 'Live: ON — sent ' + live.sent + ', err ' + live.err + (live.lastErr ? ' — ' + live.lastErr : '');
+  }
+
   async function sendFrame() {
     var img = grabFrame();
-    if (!img) return;
+    if (!img) {
+      var v = el('preview');
+      live.err++;
+      live.lastErr = 'video taiyaar nahi (' + v.videoWidth + 'x' + v.videoHeight + ')';
+      try { v.play(); } catch (e) { /* ignore */ }
+      el('live-state').textContent = liveText();
+      return;
+    }
     try {
+      var ac = new AbortController();
+      var to = setTimeout(function () { ac.abort(); }, 8000);
       var r = await fetch(LIVE_URL, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ image: img, label: 'phone' })
+        body: JSON.stringify({ image: img, label: 'phone' }),
+        signal: ac.signal
       });
-      if (r.ok) live.sent++; else live.err++;
-    } catch (e) { live.err++; }
-    el('live-state').textContent = 'Live: ON — sent ' + live.sent + ', err ' + live.err;
+      clearTimeout(to);
+      if (r.ok) { live.sent++; live.lastErr = ''; }
+      else { live.err++; live.lastErr = 'HTTP ' + r.status; }
+    } catch (e) { live.err++; live.lastErr = (e && e.name) || 'fetch error'; }
+    el('live-state').textContent = liveText();
   }
 
   function startLive() {
     if (live.on || state.camera !== 'connected') return;
-    live.on = true; live.sent = 0; live.err = 0;
+    live.on = true; live.sent = 0; live.err = 0; live.lastErr = '';
     el('btn-live').textContent = 'Live OFF';
     el('live-state').textContent = 'Live: ON — sent 0, err 0';
     sendFrame();
