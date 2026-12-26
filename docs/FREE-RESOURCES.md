@@ -60,3 +60,12 @@ github.io, pages.dev, vercel.app, netlify.app, onrender.com, Read the Docs, GitB
 - Free project pause ho sakta hai (Supabase 1 week) — activity chahiye.
 - Free GPU/storage "unlimited" kabhi nahi maanna — docs ke numbers hi maano.
 - Repo settings wale kaam (Pages enable) user/admin hi kar sakta hai.
+
+## Connected — 26 Dec 2026
+- Supabase: project seetal-trader (region ap-south-1 Mumbai) — DB + edge functions ✅
+- Cloudflare: Pages (seetal-device), D1 database `seetal-db` (uuid 8cdc8e66-5e23-4452-a969-b247d4bced95),
+  KV namespace `seetal-kv` (id 9130e1dd2b994c7285b6464efdfd2f19) ✅ (D1 select 1 ok; KV put/get ok)
+- Cloudflare R2: 403 (code 10042) — R2 subscription on nahi; dashboard se enable karna padega (card).
+- GitHub ✅, Hugging Face ✅ (space create rights nahi), Netlify ✅ (site chahiye), Replit ✅ (plan nahi),
+  Kaggle ✅ token (GPU blocked).
+- Upstash / Neon / IndiaAI portal / Colab — koi integration nahi; user ke account/API key se hi judega.
