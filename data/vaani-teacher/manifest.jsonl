@@ -1,0 +1,21 @@
+{"text": "चुप नहीं रहूँगी।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_5.wav", "dur": 1.16}
+{"text": "तुम्हारी बात में भरोसा है।", "emotion": "prem", "teacher": "piper", "path": "data/vaani-teacher/piper/prem_0.wav", "dur": 2.03}
+{"text": "इस खबर में विरह की झलक है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_2.wav", "dur": 2.18}
+{"text": "इस खबर में विरह की झलक है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_4.wav", "dur": 2.15}
+{"text": "क्या बात है!", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_8.wav", "dur": 1.11}
+{"text": "चुप नहीं रहूँगी।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_6.wav", "dur": 1.19}
+{"text": "तुम्हारी बात में भरोसा है।", "emotion": "prem", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/prem_0.wav", "dur": 2.02}
+{"text": "तुम्हारी बात में भरोसा है।", "emotion": "prem", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/prem_1.wav", "dur": 2.02}
+{"text": "इस खबर में विरह की झलक है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_3.wav", "dur": 2.18}
+{"text": "इस खबर में विरह की झलक है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_5.wav", "dur": 2.18}
+{"text": "क्या बात है!", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_9.wav", "dur": 0.98}
+{"text": "चुप नहीं रहूँगी।", "emotion": "krodh", "teacher": "kokoro", "path": "data/vaani-teacher/kokoro/krodh_7.wav", "dur": 2.27}
+{"text": "तुम्हारी बात में भरोसा है।", "emotion": "prem", "teacher": "kokoro", "path": "data/vaani-teacher/kokoro/prem_1.wav", "dur": 2.95}
+{"text": "तुम्हारी बात में भरोसा है।", "emotion": "prem", "teacher": "kokoro", "path": "data/vaani-teacher/kokoro/prem_2.wav", "dur": 2.95}
+{"text": "इस खबर में विरह की झलक है।", "emotion": "shok", "teacher": "kokoro", "path": "data/vaani-teacher/kokoro/shok_4.wav", "dur": 3.2}
+{"text": "क्या बात है!", "emotion": "vismay", "teacher": "kokoro", "path": "data/vaani-teacher/kokoro/vismay_10.wav", "dur": 1.77}
+{"text": "चुप नहीं रहूँगी।", "emotion": "krodh", "teacher": "prakriti", "path": "data/vaani-teacher/prakriti/krodh_2.wav", "dur": 1.52}
+{"text": "तुम्हारी बात में भरोसा है।", "emotion": "prem", "teacher": "prakriti", "path": "data/vaani-teacher/prakriti/prem_0.wav", "dur": 2.27}
+{"text": "तुम्हारी बात में भरोसा है।", "emotion": "prem", "teacher": "prakriti", "path": "data/vaani-teacher/prakriti/prem_3.wav", "dur": 2.27}
+{"text": "इस खबर में विरह की झलक है।", "emotion": "shok", "teacher": "prakriti", "path": "data/vaani-teacher/prakriti/shok_1.wav", "dur": 2.48}
+{"text": "क्या बात है!", "emotion": "vismay", "teacher": "prakriti", "path": "data/vaani-teacher/prakriti/vismay_3.wav", "dur": 1.35}
