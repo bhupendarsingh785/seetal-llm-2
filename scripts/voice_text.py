@@ -103,7 +103,18 @@ def chunk(text: str, max_len: int = 90) -> list[str]:
                 cur += x
         if cur.strip():
             out.append(cur.strip())
-    return out
+    # koi punctuation hi nahi aur phir bhi lamba -> shabd se todo
+    final = []
+    for c in out:
+        while len(c) > max_len:
+            cut = c.rfind(" ", 0, max_len)
+            if cut <= 0:
+                break
+            final.append(c[:cut].strip())
+            c = c[cut:].strip()
+        if c:
+            final.append(c)
+    return final
 
 
 def main(argv: list[str]) -> int:
