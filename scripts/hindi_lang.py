@@ -30,6 +30,21 @@ TEMPLATES = {
     "vismay": ["{topic} में {word} है।", "{phrase}!", "{topic} में {word} की झलक है।"],
 }
 
+# naye dhanche (variety ke liye) — 27 Dec 2026
+EXTRA = {
+    "prem": ["{topic} से {word} उभरता है।", "{word} — इसी में सुकून है।"],
+    "haasya": ["{topic} में {word} की गूँज है।", "{phrase} — {word} भरा है।"],
+    "shok": ["{topic} में {word} की छाया है।", "{word} — चुपचाप सा भारीपन।"],
+    "krodh": ["{topic} में {word} उबलता है।", "{word} — बात साफ़ है।"],
+    "utsaah": ["{topic} में {word} भरी है।", "{word} — चलो, आगे बढ़ें।"],
+    "bhay": ["{topic} में {word} की हलचल है।", "{word} — सँभल कर।"],
+    "jugupsa": ["{topic} में {word} जागती है।", "{word} — यही सच है।"],
+    "vismay": ["{topic} में {word} है।", "{word} — यकीन नहीं हो रहा।"],
+}
+for _k, _v in EXTRA.items():
+    if _k in TEMPLATES:
+        TEMPLATES[_k] = TEMPLATES[_k] + _v
+
 DEFAULT_TOPIC = {
     "prem": "तुम्हारी बात", "haasya": "इस बात", "shok": "इस खबर", "krodh": "इस बात",
     "utsaah": "इस काम", "bhay": "इस रात", "jugupsa": "इस बात", "vismay": "इस नज़ारे",
