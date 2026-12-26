@@ -72,3 +72,9 @@ https://raw.githack.com/bhupendarsingh785/seetal-llm-2/main/web/device-connect.h
 - `live_frames` par RLS on hai (anon kuch nahi padh sakta; service role bypass).
 - Test: device_check.js — live toggle -> live-frame request jata hai, live.on true,
   disconnect par live off. FAILS 0.
+
+## Live page URL (commit-pinned, fresh) — 26 Dec 2026
+https://raw.githack.com/bhupendarsingh785/seetal-llm-2/78b7b55/web/device-connect.html
+- Probe se verify: status 200, text/html; charset=utf-8, hasBtnLive=true, len 11058.
+- `/main/` URL purana cached version deta tha (len 8960, btn-live nahi) -> commit SHA use karo.
+- Commit 78b7b55 = live camera wala commit (78b7b55...).
