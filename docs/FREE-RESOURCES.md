@@ -75,3 +75,17 @@ github.io, pages.dev, vercel.app, netlify.app, onrender.com, Read the Docs, GitB
   1 seed note (kind=decision); SELECT verified -> id 1.
 - KV `seetal-kv`: key `seetal:config` = {"version":1,"owner":"swag","notes":"d1 seetal-db"} — GET verified.
 - Baaki: R2 (403 — dashboard se enable), Upstash/Neon/IndiaAI/Colab (account/API key chahiye).
+
+## Worker API — `seetal-api` (26 Dec 2026)
+https://seetal-api.seetal-sw.workers.dev
+
+- Bindings: DB = D1 `seetal-db` (8cdc8e66-5e23-4452-a969-b247d4bced95), KV = `seetal-kv`
+  (9130e1dd2b994c7285b6464efdfd2f19). workers.dev subdomain: `seetal-sw`.
+- Routes (CORS `*`, OPTIONS handled):
+  - GET /health -> {ok:true, name:"seetal-api", time}
+  - GET /notes?limit=50 -> {notes:[{id, ts, kind, text, meta}]} (D1)
+  - POST /notes {kind, text, meta} -> {ok:true, id} (insert, text max 4000)
+  - GET /config -> KV `seetal:config`
+- Verified via Supabase probe: /health 200; POST /notes -> id 2; GET /notes -> dono;
+  GET /config -> {"version":1,"owner":"swag",...}. Test note (id 2) delete kar diya.
+- Note: sandbox se workers.dev reachable nahi (egress allowlist) — verify probe se hua.
