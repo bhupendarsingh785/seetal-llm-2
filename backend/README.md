@@ -25,3 +25,11 @@ Video ke "Backend" area ka build project. Stdlib only — koi dependency nahi.
 HTTP & REST · API design (status codes, JSON) · indexes (PRIMARY KEY) ·
 rate limiting (token bucket) · background jobs (queue + worker) · idempotency ·
 timeouts · logging. Baaki (Postgres, Redis, Docker, CI/CD) aage.
+
+## Update (26 Dec 2026) — majbooti
+- **Idempotent shorten** — wahi URL → wahi code (`existing: true`)
+- **Retry + backoff + jitter** — job fail → attempts+1, next_run_at; 3 ke baad `dead`
+- **`GET /metrics`** — requests, by_status, avg_ms, recent
+- **Timeout** 10 s per connection · **`X-API-Key`** (agar `--api-key` set) → 401
+- **405** PUT/DELETE/PATCH · DB migration · `backend/Dockerfile`
+- tests: 19 (dekho `docs/BACKEND.md`)

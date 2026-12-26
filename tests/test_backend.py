@@ -47,6 +47,15 @@ class TestUnits(unittest.TestCase):
         with self.assertRaises(ValueError):
             app.shorten("not-a-url")
 
+    def test_shorten_idempotent(self):
+        app = App()
+        a = app.shorten("https://example.com/same")
+        b = app.shorten("https://example.com/same")
+        self.assertEqual(a["code"], b["code"])
+        self.assertFalse(a["existing"])
+        self.assertTrue(b["existing"])
+        self.assertEqual(app.db.count_urls(), 1)
+
     def test_rate_limiter_token_bucket(self):
         clk = FakeClock()
         tb = TokenBuckets(capacity=2, refill_per_sec=1.0, clock=clk)
@@ -66,13 +75,29 @@ class TestUnits(unittest.TestCase):
         self.assertEqual(row["status"], "done")
         self.assertEqual(json.loads(row["result"]), 49)
 
-    def test_queue_unknown_kind_is_error(self):
+    def test_queue_unknown_kind_retries_then_dead(self):
         app = App()
         jid = app.queue.enqueue("nope", 1)
-        app.queue.run_once()
+        app.queue.run_once(now=0.0)
         row = app.db.get_job(jid)
-        self.assertEqual(row["status"], "error")
+        self.assertEqual(row["status"], "queued")      # retry — dead nahi
+        self.assertEqual(row["attempts"], 1)
         self.assertIn("unknown job kind", json.loads(row["result"])["error"])
+        # max_attempts = 3 -> 2 aur try (next_run_at aage hai, isliye future time)
+        for i in range(5):
+            app.queue.run_once(now=1000.0 + i)
+            row = app.db.get_job(jid)
+            if row["status"] == "dead":
+                break
+        self.assertEqual(row["status"], "dead")
+        self.assertEqual(row["attempts"], 3)
+
+    def test_backoff_jitter_range(self):
+        from backend.queue import backoff_seconds
+        self.assertEqual(backoff_seconds(0, base=1.0, cap=60.0, rng=lambda: 0.0), 0.0)
+        self.assertAlmostEqual(backoff_seconds(0, base=1.0, cap=60.0, rng=lambda: 1.0), 1.0)
+        self.assertAlmostEqual(backoff_seconds(1, base=1.0, cap=60.0, rng=lambda: 1.0), 2.0)
+        self.assertAlmostEqual(backoff_seconds(10, base=1.0, cap=60.0, rng=lambda: 1.0), 60.0)
 
     def test_queue_empty(self):
         app = App()
@@ -148,6 +173,48 @@ class TestHTTP(unittest.TestCase):
             c.close()
             self.assertEqual(r1.status, 200)
             self.assertEqual(r2.status, 429)
+        finally:
+            srv.shutdown(); srv.server_close()
+
+
+    def test_idempotent_over_http(self):
+        st1, raw1, _ = self._req("POST", "/shorten", {"url": "https://example.com/idem"})
+        st2, raw2, _ = self._req("POST", "/shorten", {"url": "https://example.com/idem"})
+        self.assertEqual(st1, 201)
+        self.assertEqual(st2, 201)
+        self.assertEqual(json.loads(raw1)["code"], json.loads(raw2)["code"])
+        self.assertTrue(json.loads(raw2)["existing"])
+
+    def test_metrics(self):
+        self._req("GET", "/health")
+        self._req("GET", "/nope-nope")          # 404
+        st, raw, _ = self._req("GET", "/metrics")
+        self.assertEqual(st, 200)
+        m = json.loads(raw)
+        self.assertGreaterEqual(m["requests"], 2)   # ye request snapshot ke baad count hoti hai
+        self.assertIn("404", m["by_status"])
+        self.assertIn("avg_ms", m)
+
+    def test_method_not_allowed(self):
+        st, _, hdr = self._req("PUT", "/health")
+        self.assertEqual(st, 405)
+        self.assertIn("GET", hdr.get("Allow", ""))
+
+    def test_jobs_auth(self):
+        srv, app = make_server(App(capacity=1000, api_key="secret123"))
+        port = srv.server_address[1]
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        try:
+            c = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
+            c.request("POST", "/jobs", body=json.dumps({"kind": "square", "payload": 3}),
+                      headers={"Content-Type": "application/json"})
+            r = c.getresponse(); r.read()
+            self.assertEqual(r.status, 401)
+            c.request("POST", "/jobs", body=json.dumps({"kind": "square", "payload": 3}),
+                      headers={"Content-Type": "application/json", "X-API-Key": "secret123"})
+            r2 = c.getresponse(); r2.read()
+            self.assertEqual(r2.status, 201)
+            c.close()
         finally:
             srv.shutdown(); srv.server_close()
 
