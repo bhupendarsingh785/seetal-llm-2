@@ -67,3 +67,14 @@ bhav (emotion) → training. Ye file plan + shuruaat hai.
 - Deploy: hash 5078ed32 -> deployment 6fdc5dec -> success
 - Deploy trick: page gzip (7.4 KB) -> base64 9.9 KB -> execute me DecompressionStream se khola
   -> Pages upload (context bachta hai)
+
+## Har bhav ka awaaz test (27 Dec 2026)
+- Chromium: 8/8 bhav buttons click → vakya + apna rate/pitch, JS error 0
+  प्रेम 0.95/1.05 · हास्य 1.08/1.12 · शोक 0.85/0.92 · क्रोध 1.05/1.02 ·
+  उत्साह 1.10/1.12 · भय 1.08/1.15 · जुगुप्सा 0.95/0.95 · विस्मय 1.05/1.12
+- Audio test: Piper hi_IN-rohan-medium, length_scale = 1/rate →
+  8 clips → SEETAL-BHAV-AWAAZ-TEST.wav (18.2 s, 22.05 kHz)
+  durations: prem 1.74 · haasya 2.12 · shok 3.15 · krodh 1.82 · utsaah 1.08 · bhay 1.79 · jugupsa 2.75 · vismay 0.95 s
+- Whisper (hi) wapas: "Is bat me dulard hai | ... krod hai | ... bechani hai | Gheena ... | Sachme" → sahi ✓
+- NOTE: browser speechSynthesis me pitch/rate hi control hai (asli emotion nahi) —
+  emotion effect abhi prosody (rate/pitch) se hai.
