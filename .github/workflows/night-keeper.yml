@@ -1,0 +1,50 @@
+name: night-keeper
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/night-keeper.yml'
+
+permissions:
+  actions: write
+  contents: write
+
+concurrency:
+  group: night-keeper
+  cancel-in-progress: false
+
+jobs:
+  keep:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: ensure night rotation keeps running
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          last=$(gh run list --workflow=night.yml --limit 1 --json createdAt,status -q '.[0]')
+          echo "last night run: $last"
+          ts=$(echo "$last" | jq -r '.createdAt')
+          st=$(echo "$last" | jq -r '.status')
+          now=$(date -u +%s); lt=$(date -u -d "$ts" +%s); age=$(( now - lt ))
+          echo "age=${age}s status=$st"
+          if [ "$st" != "completed" ]; then echo "night already running - skip"; exit 0; fi
+          if [ "$age" -gt 3300 ]; then
+            echo "night stale -> dispatch"
+            if ! gh workflow run night.yml --ref main; then
+              echo "dispatch failed -> fallback tick push"
+              date -u +%FT%TZ > reports/night-tick.txt
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git config user.name "github-actions[bot]"
+              git add reports/night-tick.txt
+              git commit -m "night tick (keeper) $(date -u +%FT%TZ)" || true
+              git push
+            fi
+          else
+            echo "recent enough - no dispatch"
+          fi
