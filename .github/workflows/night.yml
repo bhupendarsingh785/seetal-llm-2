@@ -32,9 +32,12 @@ jobs:
           kaggle datasets download singh7850/seetal-data -p data --unzip
           mkdir -p checkpoints && cp data/tokenizer.json checkpoints/tokenizer.json
       - name: train next dataset (rotation)
-        run: python3 scripts/night_step.py
+        id: train
+        continue-on-error: true
+        run: python3 agent.py night-step
       - name: collect new data (wiki, quality filter)
-        run: python3 scripts/night_collect.py
+        if: steps.train.outcome == 'success'
+        run: python3 agent.py night-collect
 
       - name: checks (tests + chromium + smoke + dup + abhyas)
         run: |
@@ -46,6 +49,7 @@ jobs:
           npm i --no-save puppeteer-core >/dev/null 2>&1
           node scripts/browser_check.js
       - name: commit night result
+        if: always()
         run: |
           git config user.email "bhupendarsingh785@gmail.com"
           git config user.name "bhupendarsingh785"
@@ -53,3 +57,6 @@ jobs:
           git commit -m "night: round $(date -u +%FT%TZ)" || echo "no change"
           git pull --rebase -q origin main || true
           git push
+      - name: fail if training failed
+        if: steps.train.outcome == 'failure'
+        run: exit 1

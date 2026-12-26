@@ -30,15 +30,17 @@ DATASETS = [
 STEPS = int(os.environ.get("NIGHT_STEPS", "6000"))
 
 
-def make_val(name: str, path: str) -> str:
-    """corpus ke liye fixed val; baaki datasets ke liye last 5% held-out split."""
+def make_split(name: str, path: str):
+    """corpus ke liye fixed val; baaki ke liye 95/5 split — val lines train me NAHI jaati."""
     if name == "corpus-open":
-        return os.path.join(ROOT, "data", "corpus-open-val.txt")
-    vp = os.path.join(ROOT, "data", f"night-val-{name}.txt")
+        return path, os.path.join(ROOT, "data", "corpus-open-val.txt")
     lines = open(path, encoding="utf-8").read().splitlines()
     cut = int(len(lines) * 0.95)
+    tr = os.path.join(ROOT, "data", f"night-train-{name}.txt")
+    vp = os.path.join(ROOT, "data", f"night-val-{name}.txt")
+    open(tr, "w", encoding="utf-8").write("\n".join(lines[:cut]) + "\n")
     open(vp, "w", encoding="utf-8").write("\n".join(lines[cut:]) + "\n")
-    return vp
+    return tr, vp
 
 
 def main() -> int:
@@ -59,9 +61,10 @@ def main() -> int:
         return 1
     print(f"night round: dataset={name} path={path} steps={STEPS}")
 
+    tr_path, va_path = make_split(name, os.path.join(ROOT, path))
     cmd = [sys.executable, os.path.join(ROOT, "scripts", "train_v3.py"),
-           "--data", os.path.join(ROOT, path),
-           "--val", make_val(name, os.path.join(ROOT, path)),
+           "--data", tr_path,
+           "--val", va_path,
            "--steps", str(STEPS), "--block", "128", "--batch", "16",
            "--d-model", "128", "--layers", "4", "--heads", "4",
            "--kv-heads", "2", "--hidden", "256",

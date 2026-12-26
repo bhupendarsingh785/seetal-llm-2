@@ -134,8 +134,8 @@ def do_push():
             "blocked_no_gpu": bool(blocked)}
 
 
-def main() -> int:
-    task = read_task()
+def main(task=None) -> int:
+    task = (task or read_task()).strip().lower()
     print(f"task: {task}")
     if task == "quota":
         res = do_quota()
