@@ -382,5 +382,16 @@
   "val_ppl": 64.70109544056118,
   "train_loss": 0.08463271707296371,
   "params": 2045440
+ },
+ {
+  "when": "2026-12-26T19:57:47Z",
+  "dataset": "skill-lead-intelligence",
+  "steps": 6000,
+  "exit": 0,
+  "seconds": 1269.8,
+  "val_ce": 4.371088647842408,
+  "val_ppl": 79.12972923511516,
+  "train_loss": 0.08516482263803482,
+  "params": 2045440
  }
 ]
