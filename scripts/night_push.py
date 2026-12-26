@@ -85,6 +85,8 @@ def main() -> int:
 
     # ---- conflict path ----
     run(["git", "rebase", "--abort"])
+    # shallow clone me origin/main stale ho sakta hai -> merge se pehle explicit fetch
+    run(["git", "fetch", "origin", "main", "-q"])
     tmp = tempfile.mkdtemp()
     for p in ["reports/night-log.json", "reports/night-state.json"] + \
              glob.glob("data-collected/*.txt"):
