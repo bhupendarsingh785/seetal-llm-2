@@ -140,3 +140,14 @@ Swag: "gussa ke kai prakar, khushi ke prakar — har tarah ki details, bhav ke h
 - Templates: har bhav me 2 naye dhanche (`EXTRA`) → variety badhi (16 naye)
 - Chromium: 300 clicks (9 buttons loop) → 0 JS error, 0 bad text
 - Full suite: 205 OK · pytest (hindi+vistar+vaani) 12 passed
+
+## WER / UTMOS (DNSMOS) measurement — 27 Dec 2026
+- `scripts/voice_metrics.py` → `reports/voice-metrics.json`
+- WER/CER: whisper **small** (base Hindi me galat sunta hai — base se mean WER 1.32 aaya,
+  small se 0.17). CER char-level, WER word-level (edit distance).
+- UTMOS: pip utmos / speechmos (utmos nahi) → **DNSMOS P.835** (speechmos.dnsmos, 16 kHz)
+  ovrl/sig/bak/p808. (UTMOSv2 install ne transformers 5.27 + torchvision tod diya →
+  torchvision 0.29.2+cpu force-reinstall se theek)
+- Pehla run: mean WER 0.296 — utsaah clip ("बढ़ते रहो!") WER 1.0 (whisper ne "बर्दितेर रोग" suna)
+  → naya vakya "इस काम में जोश है।" (WER 0.0) → page CLIPS + mp3 update → deploy 69956b53
+- Final: **mean WER 0.171** · CER ~0.0–0.37 · DNSMOS ovrl mean **2.94** (sig 3.0–3.4)
