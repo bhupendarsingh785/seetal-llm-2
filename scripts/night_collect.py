@@ -42,6 +42,14 @@ def main() -> int:
                 fh.write(t + "\n")
     size = os.path.getsize(OUT) if os.path.exists(OUT) else 0
     print(f"night collect: +{len(new)} paragraphs | wiki-extra {size:,} B")
+
+    # extra sources (rotation: simple-en / en-wiki / arxiv) — ek round me ek source
+    import datetime
+    extra = ["simple-en", "en-wiki", "arxiv"]
+    pick = extra[datetime.date.today().toordinal() % len(extra)]
+    r2 = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "collect_more.py"),
+                         "--source", pick, "--requests", "3"], cwd=ROOT)
+    print(f"night collect: extra source {pick} rc={r2.returncode}")
     return 0
 
 
