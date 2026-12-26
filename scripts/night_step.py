@@ -25,6 +25,7 @@ DATASETS = [
     ("behaviour", "data/hindi-behaviour.txt"),
     ("physics-math", "data/hindi-physics-math.txt"),
     ("wiki-extra", "data-collected/wiki-extra.txt"),
+    ("science-notes", "data-collected/science-notes.txt"),
 ]
 STEPS = int(os.environ.get("NIGHT_STEPS", "6000"))
 
