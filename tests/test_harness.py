@@ -36,6 +36,10 @@ class TestHarness(unittest.TestCase):
             r = subprocess.run(["bash", "-n", os.path.join(ROOT, f)], capture_output=True, text=True)
             self.assertEqual(r.returncode, 0, f"{f}: {r.stderr[:200]}")
 
+    def test_verify_runs_golden_eval(self):
+        t = open(os.path.join(ROOT, "verify.sh"), encoding="utf-8").read()
+        self.assertIn("eval_golden.py", t)
+
 
 if __name__ == "__main__":
     unittest.main()
