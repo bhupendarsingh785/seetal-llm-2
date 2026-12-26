@@ -43,3 +43,11 @@ retry→dead flow, metrics, 401/201 auth, 405. Kul suite: 114 tests.
 ## Abhi bhi baaki (agle round)
 - Postgres (SQLite se aage) · Redis cache · webhooks · SSE/WebSocket ·
   per-route rate limits · request ID + structured JSON logs · load test.
+
+## Upgrade roadmap (blueprint — PDF: seetal-backend-blueprint.pdf)
+| Phase | Kaam | Exit gate |
+|---|---|---|
+| P0 | structured logs + request ID; per-route rate limit; GET /urls pagination; URL TTL | naye tests pass; log me request id |
+| P1 | Postgres + migration script; Redis cache for /stats | tests Postgres par bhi pass |
+| P2 | JWT auth (signup/login) + webhooks + SSE job status | auth tests; webhook delivery test |
+| P3 | load test (k6/ab) + latency SLO; docker build CI me | p95 latency number; image build pass |
