@@ -237,3 +237,6 @@ checkpoints-big/
 checkpoints-v3*/
 checkpoints-v3-smoke/
 checkpoints-v2-cmp/
+
+# node_modules repo me nahi
+node_modules/

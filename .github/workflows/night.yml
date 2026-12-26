@@ -48,7 +48,7 @@ jobs:
         run: |
           git config user.email "bhupendarsingh785@gmail.com"
           git config user.name "bhupendarsingh785"
-          git add -A
+          git add -A reports data-collected 2>/dev/null || true
           git commit -m "night: round $(date -u +%FT%TZ)" || echo "no change"
           git pull --rebase -q origin main || true
           git push
