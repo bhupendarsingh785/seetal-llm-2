@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import time
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -162,19 +163,29 @@ def save_checkpoint(
     step: int,
     train_cfg: TrainConfig,
     metrics: Optional[Dict[str, Any]] = None,
+    scaler: Optional[Any] = None,
 ) -> None:
+    """Atomic checkpoint: tmp file -> os.replace (adhoora file kabhi nahi).
+
+    26 Dec 2026: RNG state + scaler state bhi save (blueprint weakness fix —
+    resume ke baad wahi random stream, reproducible).
+    """
+    path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    torch.save(
-        {
-            "step": step,
-            "model_config": model.cfg.to_dict(),
-            "train_config": asdict(train_cfg),
-            "model_state": model.state_dict(),
-            "optimizer_state": optimizer.state_dict(),
-            "metrics": metrics or {},
-        },
-        path,
-    )
+    payload = {
+        "step": step,
+        "model_config": model.cfg.to_dict(),
+        "train_config": asdict(train_cfg),
+        "model_state": model.state_dict(),
+        "optimizer_state": optimizer.state_dict(),
+        "metrics": metrics or {},
+        "rng_state": torch.get_rng_state(),
+    }
+    if scaler is not None:
+        payload["scaler_state"] = scaler.state_dict()
+    tmp = path.with_name(path.name + ".tmp")
+    torch.save(payload, tmp)
+    os.replace(tmp, path)          # atomic
 
 
 def load_checkpoint(
@@ -219,6 +230,10 @@ def train_loop(
         model.load_state_dict(ckpt["model_state"])
         optimizer.load_state_dict(ckpt["optimizer_state"])
         start_step = int(ckpt.get("step", 0))
+        if "rng_state" in ckpt:
+            torch.set_rng_state(ckpt["rng_state"])
+        if "scaler_state" in ckpt and use_scaler:
+            scaler.load_state_dict(ckpt["scaler_state"])
 
     out_dir = Path(train_cfg.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -302,6 +317,7 @@ def train_loop(
                 step + 1,
                 train_cfg,
                 metrics=history[-1] if history else {},
+                scaler=scaler,
             )
 
     summary = {

@@ -74,3 +74,15 @@ Overlay me 2 bug mile — fix kiye:
 Behaviour change: unknown job kind -> PermanentJobError -> seedha dead (pehle retry hota tha).
 Purana test isi hisaab se update kiya.
 Tests: backend 19 -> 31, total 126 OK.
+
+## Remaining weaknesses — check (26 Dec 2026)
+Fixed this round: v3 checkpoint ab RNG state + scaler state save karta hai aur save atomic hai
+(tmp -> os.replace) — resume ke baad wahi random stream (tests/test_checkpoint.py, 3 test).
+Ab bhi baaki (blueprint paste-1-31 ke phases):
+- C Model Gateway (provider-neutral interface + adapters) — nahi bana
+- D Agent Runtime (DAG scheduler, durable checkpoints) — nahi bana
+- E Knowledge/Research (hybrid retrieval, evidence graph) — nahi bana
+- F Multimodal (vision/audio/video pipelines) — nahi bana
+- G Production hardening (load/chaos tests, observability) — adhura
+- ai-engineer aur bio-computing datasets abhi train nahi hue (rotation me hain)
+- Kaggle GPU abhi bhi account-level blocked (nvidia-smi missing)
