@@ -20,8 +20,10 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 
 
 def _load(rel):
-    spec = importlib.util.spec_from_file_location(os.path.basename(rel)[:-3], os.path.join(ROOT, rel))
+    name = os.path.basename(rel)[:-3]
+    spec = importlib.util.spec_from_file_location(name, os.path.join(ROOT, rel))
     m = importlib.util.module_from_spec(spec)
+    sys.modules[name] = m      # dataclass + __future__ annotations ke liye zaroori (warna NoneType.__dict__)
     spec.loader.exec_module(m)
     return m
 
@@ -102,6 +104,27 @@ def tests_section(run=False):
     return {"exit": r.returncode, "tail": tail}
 
 
+PLATFORM_MODULES = ["model_gateway", "agent_runtime", "knowledge", "multimodal",
+                    "plugin_registry", "vision", "smartness", "agent"]
+
+
+def platform_section():
+    """Har platform module: file hai? import hota hai? kitne public functions."""
+    out = {}
+    for name in PLATFORM_MODULES:
+        p = os.path.join(ROOT, name + ".py")
+        if not os.path.exists(p):
+            out[name] = {"ok": False, "why": "file nahi"}
+            continue
+        try:
+            m = _load(name + ".py")
+            api = [k for k, v in vars(m).items() if callable(v) and not k.startswith("_")]
+            out[name] = {"ok": True, "api": len(api)}
+        except Exception as e:
+            out[name] = {"ok": False, "why": str(e)[:80]}
+    return out
+
+
 def system_section():
     out = {"python": sys.version.split()[0], "when": datetime.datetime.now(datetime.timezone.utc)
            .strftime("%Y-%m-%dT%H:%M:%SZ")}
@@ -131,6 +154,8 @@ def text_report(s: dict) -> str:
     sm = s["smartness"]
     L.append(f"SMARTNESS total={sm.get('total')} success={sm.get('success_rate')} "
              f"conf={sm.get('avg_confidence')} fails={sm.get('failures')}")
+    L.append("PLATFORM  " + " ".join(
+        f"{k}={'ok' if v.get('ok') else 'FAIL'}" for k, v in s["platform"].items()))
     L.append(f"TESTS     {s['tests']}")
     L.append(f"SYSTEM    python={s['system'].get('python')} torch={s['system'].get('torch')} "
              f"cuda={s['system'].get('cuda')} docs={s['system'].get('docs')}")
@@ -143,6 +168,7 @@ def build(run_tests=False):
         "data": data_section(),
         "agents": agents_section(),
         "smartness": smartness_section(),
+        "platform": platform_section(),
         "tests": tests_section(run_tests),
         "system": system_section(),
     }

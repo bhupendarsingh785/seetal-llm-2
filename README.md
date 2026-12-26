@@ -87,3 +87,19 @@ Chhote model, chhota corpus — **baseline hai, competence ka saboot nahi**.
 - `kaggle/seetal_kaggle.ipynb` — notebook
 - `kaggle/seetal_train_gpu.py` — GPU training (sizes: small/mid/big/big-moe)
 - data: `seetal-kaggle-data.zip` → Kaggle Dataset `seetal-data`
+
+## Platform modules (status.py ka PLATFORM section)
+
+| Module | Kya |
+|---|---|
+| `model_gateway.py` | provider-neutral LLM gateway (local-first, circuit breaker, retries) |
+| `agent_runtime.py` | DAG agent runtime (topo, JSON checkpoint, resume) |
+| `knowledge.py` | BM25 + char-trigram knowledge search |
+| `multimodal.py` | image stats, video probe/frames, audio → text |
+| `plugin_registry.py` | everything-is-a-plugin registry (tool/provider/skill/hook) |
+| `vision.py` | vision perception v1.1 — motion → blobs → tracks → scene graph → stationary |
+| `smartness.py` | 9-step loop + calibration metrics |
+| `agent.py` | ek agent entry point (night-step, night-collect, kaggle, status) |
+
+Check: `python3 status.py` (PLATFORM line) · `python3 scripts/integration_check.py` (ALL OK)
+Harness: `AGENTS.md` · `./init.sh` · `./verify.sh` · `feature_list.json` · `progress.md`
