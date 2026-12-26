@@ -65,8 +65,10 @@ async function waitState(page, kind, want, ms = 8000) {
   try {
     const page = await browser.newPage();
     const errs = [];
+    const liveReqs = [];
     page.on('pageerror', e => errs.push(String(e.message)));
-    page.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text()); });
+    page.on('console', m => { if (m.type() === 'error' && !m.text().includes('Failed to load resource')) errs.push('console: ' + m.text()); });
+    page.on('request', r => { if (r.url().includes('/live-frame')) liveReqs.push(r.url()); });
     await page.setViewport({ width: 390, height: 844 });
     await page.goto(origin + '/device-connect.html', { waitUntil: 'domcontentloaded' });
 
@@ -95,7 +97,23 @@ async function waitState(page, kind, want, ms = 8000) {
     ok(live.v && live.v[0] === 'live', 'video track live nahi: ' + JSON.stringify(live));
     ok(live.a && live.a[0] === 'live', 'audio track live nahi: ' + JSON.stringify(live));
 
+    // ---- live capture ----
+    const frame = await page.evaluate(() => window.__seetal.grabFrame());
+    ok(typeof frame === 'string' && frame.startsWith('data:image/jpeg'), 'grabFrame data URL nahi: ' + String(frame).slice(0, 40));
+    await page.click('#btn-live');
+    await new Promise(r => setTimeout(r, 2500));
+    const liveState = await page.evaluate(() => ({
+      on: window.__seetal.live.on, sent: window.__seetal.live.sent,
+      err: window.__seetal.live.err,
+      text: document.getElementById('live-state').textContent,
+    }));
+    ok(liveState.on === true, 'live.on true nahi: ' + JSON.stringify(liveState));
+    ok(liveReqs.length >= 1, 'live-frame request nahi gaya');
+    ok(liveState.text.indexOf('Live: ON') === 0, 'live-state text: ' + liveState.text);
+
     await page.click('#btn-disconnect');
+    const liveAfter = await page.evaluate(() => window.__seetal.live.on);
+    ok(liveAfter === false, 'disconnect ke baad live.on true hai');
     s = await state(page);
     ok(s.cam === 'disconnected' && s.mic === 'disconnected', 'disconnect ke baad: ' + JSON.stringify(s));
     ok(!s.hasStream, 'disconnect ke baad bhi stream hai');

@@ -33,6 +33,9 @@
   #conn-state { margin:10px 0 0; font-size:13px; color:var(--dim); }
   .devices { font-size:12px; color:var(--dim); margin:10px 0 0; white-space:pre-line; }
   #log { font-size:12px; color:var(--dim); margin:12px 0 0; padding-left:18px; }
+  .live { margin-top:12px; }
+  .live button { width:100%; }
+  #live-state { margin:6px 0 0; font-size:12px; color:var(--dim); }
   #insecure { background:#3b1d1d; border:1px solid var(--bad); color:#ffd7d7;
               padding:10px 12px; border-radius:10px; font-size:13px; margin-bottom:10px; }
 </style>
@@ -64,6 +67,11 @@
   <div class="actions">
     <button id="btn-connect" class="primary" type="button">Connect Devices</button>
     <button id="btn-disconnect" type="button" disabled>Disconnect</button>
+  </div>
+
+  <div class="live">
+    <button id="btn-live" type="button" disabled>Live ON — Seetal ko bhejo</button>
+    <p id="live-state">Live: OFF</p>
   </div>
 
   <p class="devices" id="devices"></p>
@@ -99,6 +107,8 @@
     var mic = state.mic === 'connected';
     el('btn-disconnect').disabled = !(cam || mic);
     el('preview').hidden = !cam;
+    el('btn-live').disabled = !cam;
+    if (!cam && live.on) stopLive();
     document.body.dataset.camera = state.camera;
     document.body.dataset.mic = state.mic;
     el('conn-state').textContent = (cam && mic) ? 'Camera + Microphone connected'
@@ -188,6 +198,55 @@
     log('Disconnected');
   }
 
+  var LIVE_URL = 'https://urvhrcyuqezpzbklonrz.supabase.co/functions/v1/live-frame';
+  var live = { on: false, timer: null, sent: 0, err: 0 };
+  var canvas = document.createElement('canvas');
+
+  function grabFrame() {
+    var v = el('preview');
+    if (!v.videoWidth) return null;
+    var w = 480;
+    var h = Math.max(1, Math.round(v.videoHeight * w / v.videoWidth));
+    canvas.width = w; canvas.height = h;
+    canvas.getContext('2d').drawImage(v, 0, 0, w, h);
+    return canvas.toDataURL('image/jpeg', 0.6);
+  }
+
+  async function sendFrame() {
+    var img = grabFrame();
+    if (!img) return;
+    try {
+      var r = await fetch(LIVE_URL, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ image: img, label: 'phone' })
+      });
+      if (r.ok) live.sent++; else live.err++;
+    } catch (e) { live.err++; }
+    el('live-state').textContent = 'Live: ON — sent ' + live.sent + ', err ' + live.err;
+  }
+
+  function startLive() {
+    if (live.on || state.camera !== 'connected') return;
+    live.on = true; live.sent = 0; live.err = 0;
+    el('btn-live').textContent = 'Live OFF';
+    el('live-state').textContent = 'Live: ON — sent 0, err 0';
+    sendFrame();
+    live.timer = setInterval(sendFrame, 2000);
+    log('Live ON');
+  }
+
+  function stopLive() {
+    if (!live.on) return;
+    live.on = false;
+    if (live.timer) clearInterval(live.timer);
+    live.timer = null;
+    el('btn-live').textContent = 'Live ON — Seetal ko bhejo';
+    el('live-state').textContent = 'Live: OFF (sent ' + live.sent + ', err ' + live.err + ')';
+    log('Live OFF');
+  }
+
+  el('btn-live').addEventListener('click', function () { live.on ? stopLive() : startLive(); });
+
   el('btn-connect').addEventListener('click', connectDevices);
   el('btn-camera').addEventListener('click', connectCamera);
   el('btn-mic').addEventListener('click', connectMic);
@@ -207,9 +266,9 @@
     render();
   })();
 
-  window.__seetal = { state: state, streams: streams, connectDevices: connectDevices,
+  window.__seetal = { state: state, streams: streams, live: live, connectDevices: connectDevices,
                       connectCamera: connectCamera, connectMic: connectMic,
-                      disconnectAll: disconnectAll };
+                      disconnectAll: disconnectAll, grabFrame: grabFrame };
 })();
 </script>
 </body>

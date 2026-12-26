@@ -59,3 +59,16 @@ https://raw.githack.com/bhupendarsingh785/seetal-llm-2/main/web/device-connect.h
 - Supabase function device-connect ab 302 redirect karta hai isi raw.githack URL par.
 - hdrprobe / setup-device-storage functions disable kar diye (probe kisi bhi URL ko fetch karta tha).
 - raw.githack = GitHub file ko proper content-type ke saath serve karta hai (branch: main).
+
+## Live camera — Seetal live dekh sake (26 Dec 2026)
+- Page par camera connect hone ke baad naya button: **"Live ON — Seetal ko bhejo"**.
+- Har 2 sec: video frame -> canvas (480px wide, JPEG q0.6) -> POST
+  `https://urvhrcyuqepzpbklonrz.supabase.co/functions/v1/live-frame` -> table `public.live_frames`.
+- Edge function `live-frame` (verify_jwt false, CORS `*`) -> service role se insert;
+  10 min se purane frames delete.
+- Seetal kaise dekhti hai: supabase_execute_sql ->
+  `select image from public.live_frames order by id desc limit 1` -> base64 -> file -> view_image.
+  (Round-trip test: SQL insert -> select -> /scratch/work/live_frame_test.jpg -> dikha "SEETAL LIVE TEST".)
+- `live_frames` par RLS on hai (anon kuch nahi padh sakta; service role bypass).
+- Test: device_check.js — live toggle -> live-frame request jata hai, live.on true,
+  disconnect par live off. FAILS 0.
