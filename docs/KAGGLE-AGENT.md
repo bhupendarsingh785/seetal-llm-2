@@ -77,3 +77,18 @@ Quota: GPU 0/30h, TPU 0/20h; refresh 2 Jan 2027.
 ## Agla kadam
 GPU restriction khatam hone par: `kaggle/task.txt` me `push` likh kar push karo —
 agent khud push karega, status ka intezaar karega, logs dekhega aur batayega.
+
+## Audit response (26 Dec 2026) — ChatGPT audit PDF ke baad
+PDF: `Seetal_Autonomous_Kaggle_Agent_Full_Audit_and_Blueprint_2026-12-26.pdf`
+SHAs sab match — audit hamari current files ka tha. Koi hidden instruction nahi mila.
+Jo sach tha aur theek kiya:
+- `do_status` pehle ok=true deta tha chahe kernel ERROR ho -> ab `api_ok`, `kernels`, `kernels_ok` alag; `ok` sirf tab true jab dono kernel COMPLETE.
+- `main()` ab fail par exit code 1 deta hai.
+- `do_quota` ab quota parse karta hai (gpu_used_h / gpu_remaining_h).
+- push: exit code check, 15-min deadline polling, `CUDA_OK` probe se gpu detect, `BLOCKED_NO_GPU`.
+- notebook ka pehla cell ab torch.cuda probe karta hai (CUDA_OK / BLOCKED_NO_GPU) + nvidia-smi + dns diagnostics.
+- `seetal_train_gpu.py`: naya `--require-gpu` flag (GPU na mile to BLOCKED_NO_GPU, CPU par chupchap nahi girta).
+- `night.yml`: `set -o pipefail` (pipe me test failure chhupna band).
+Jo nahi maana (kyunki wo hamari taqat kam karta ya possible nahi):
+- "hourly long-running jobs avoid karo" — nahi; night loop user ke kehne par hourly chalta hai.
+- branch + PR se change — abhi possible nahi (GitHub App ko branch banane ki permission nahi, 403).

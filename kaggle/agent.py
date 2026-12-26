@@ -65,20 +65,38 @@ def read_task():
     return "status"
 
 
+def _kernel_state(out):
+    """'KernelWorkerStatus.ERROR' -> 'ERROR'."""
+    m = re.search(r"KernelWorkerStatus\.(\w+)", out or "")
+    return m.group(1) if m else "UNKNOWN"
+
+
 def do_status():
-    sh(["kaggle", "--version"])
-    sh(["kaggle", "datasets", "list", "-m"])
-    sh(["kaggle", "datasets", "files", DATASET])
-    sh(["kaggle", "kernels", "list", "-m"])
-    sh(["kaggle", "kernels", "status", OLD_KERNEL])
-    sh(["kaggle", "kernels", "status", KERNEL])
-    sh(["kaggle", "quota"])
-    return {"action": "status", "ok": True}
+    codes = []
+    codes.append(sh(["kaggle", "--version"])[0])
+    codes.append(sh(["kaggle", "datasets", "list", "-m"])[0])
+    codes.append(sh(["kaggle", "datasets", "files", DATASET])[0])
+    codes.append(sh(["kaggle", "kernels", "list", "-m"])[0])
+    c1, o1 = sh(["kaggle", "kernels", "status", OLD_KERNEL])
+    c2, o2 = sh(["kaggle", "kernels", "status", KERNEL])
+    codes += [c1, c2]
+    codes.append(sh(["kaggle", "quota"])[0])
+    api_ok = all(c == 0 for c in codes)
+    kernels = {OLD_KERNEL: _kernel_state(o1), KERNEL: _kernel_state(o2)}
+    kernels_ok = all(v == "COMPLETE" for v in kernels.values())
+    # ok sirf tab true jab API chali ho AUR dono kernel COMPLETE ho
+    return {"action": "status", "api_ok": api_ok, "kernels": kernels,
+            "kernels_ok": kernels_ok, "ok": bool(api_ok and kernels_ok)}
 
 
 def do_quota():
-    sh(["kaggle", "quota"])
-    return {"action": "quota", "ok": True}
+    code, out = sh(["kaggle", "quota"])
+    gpu = re.search(r"GPU\s+([\d.]+)h\s+([\d.]+)h\s+([\d.]+)h", out)
+    info = {}
+    if gpu:
+        info = {"gpu_used_h": float(gpu.group(1)),
+                "gpu_remaining_h": float(gpu.group(2))}
+    return {"action": "quota", "ok": code == 0, **info}
 
 
 def do_push():
@@ -92,22 +110,28 @@ def do_push():
                     "--accelerator", "NvidiaTeslaT4"], timeout=300)
     m = re.search(r"Kernel version (\d+) successfully pushed", out)
     version = int(m.group(1)) if m else None
-    if "Kernel push error" in out or version is None:
-        return {"action": "push", "ok": False, "error": out.strip()[-300:], "version": None}
+    if code != 0 or "Kernel push error" in out or version is None:
+        return {"action": "push", "ok": False, "exit": code,
+                "error": out.strip()[-300:], "version": None}
 
+    deadline = time.time() + 15 * 60
+    states = []
     status = ""
-    for i in range(30):
+    while time.time() < deadline:
         time.sleep(20)
         _, s = sh(["kaggle", "kernels", "status", KERNEL], timeout=120)
-        status = s.strip().splitlines()[-1] if s.strip() else ""
-        print(f"{i+1}: {status}")
-        if any(k in status for k in ("COMPLETE", "ERROR", "CANCEL")):
+        status = _kernel_state(s)
+        states.append(status)
+        print(f"{len(states)}: {status}")
+        if status in ("COMPLETE", "ERROR", "CANCEL"):
             break
 
     _, logs = sh(["kaggle", "kernels", "logs", KERNEL], timeout=180)
-    gpu_ok = "Tesla" in logs or ("nvidia-smi" in logs and "not found" not in logs and "FileNotFound" not in logs)
-    return {"action": "push", "ok": True, "version": version, "status": status,
-            "gpu": bool(gpu_ok)}
+    gpu_ok = "CUDA_OK" in logs          # notebook ka torch.cuda probe
+    blocked = "BLOCKED_NO_GPU" in logs
+    return {"action": "push", "ok": status == "COMPLETE", "version": version,
+            "status": status, "states": states[-6:], "gpu": bool(gpu_ok),
+            "blocked_no_gpu": bool(blocked)}
 
 
 def main() -> int:
@@ -125,7 +149,7 @@ def main() -> int:
     log.append(res)
     save_log(log)
     print("RESULT:", json.dumps(res))
-    return 0
+    return 0 if res.get("ok") else 1
 
 
 if __name__ == "__main__":

@@ -38,6 +38,7 @@ jobs:
 
       - name: checks (tests + chromium + smoke + dup + abhyas)
         run: |
+          set -o pipefail
           python3 -m unittest discover -s tests 2>&1 | tail -3
           python3 -m seetal_llm_v3.smoke_test
           python3 scripts/check_duplicates.py | head -1

@@ -72,10 +72,15 @@ def main():
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--data-dir", default="")
     ap.add_argument("--out", default="/kaggle/working/out")
+    ap.add_argument("--require-gpu", action="store_true",
+                    help="GPU na mile to BLOCKED_NO_GPU likh kar ruk jao (CPU par mat giro)")
     ap.add_argument("--push", action="store_true",
                     help="GITHUB_TOKEN (Kaggle Secret) ho to result repo me push karo")
     a = ap.parse_args()
 
+    if args.require_gpu and not torch.cuda.is_available():
+        print("BLOCKED_NO_GPU")
+        raise SystemExit(2)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"device: {device} | torch {torch.__version__} | "
           f"{torch.cuda.get_device_name(0) if device.type == 'cuda' else 'CPU'}")
