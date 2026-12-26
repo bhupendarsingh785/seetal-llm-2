@@ -36,6 +36,7 @@ DATASETS = [
     ("skill-marketing-campaign", "data-collected/skill-marketing-campaign.txt"),
     ("skill-brand-voice", "data-collected/skill-brand-voice.txt"),
     ("skill-seo", "data-collected/skill-seo.txt"),
+    ("skill-investor-materials", "data-collected/skill-investor-materials.txt"),
 ]
 STEPS = int(os.environ.get("NIGHT_STEPS", "6000"))
 
