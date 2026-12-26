@@ -69,3 +69,9 @@ github.io, pages.dev, vercel.app, netlify.app, onrender.com, Read the Docs, GitB
 - GitHub ✅, Hugging Face ✅ (space create rights nahi), Netlify ✅ (site chahiye), Replit ✅ (plan nahi),
   Kaggle ✅ token (GPU blocked).
 - Upstash / Neon / IndiaAI portal / Colab — koi integration nahi; user ke account/API key se hi judega.
+
+## D1 / KV setup — 26 Dec 2026
+- D1 `seetal-db`: table `notes` (id, ts, kind, text, meta) + index idx_notes_kind;
+  1 seed note (kind=decision); SELECT verified -> id 1.
+- KV `seetal-kv`: key `seetal:config` = {"version":1,"owner":"swag","notes":"d1 seetal-db"} — GET verified.
+- Baaki: R2 (403 — dashboard se enable), Upstash/Neon/IndiaAI/Colab (account/API key chahiye).
