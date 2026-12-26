@@ -46,3 +46,55 @@ se calculation parallel universes me hoti hai; quantum interference se final ans
 - S. Lloyd, PRL 88, 237901 (2002) — Computational Capacity of the Universe
 - Ethan Siegel, Big Think (13 Dec 2024) — "Does quantum computation occur in parallel universes?"
 - Qubit trackers (qdaycountdown, tminuslabs, quantummarketcap) — checked Dec 2026
+
+---
+
+## Round 2 — deeper pass (26 Dec 2026, "majboot karo")
+
+### Deutsch ka original (1985)
+- "Quantum theory, the Church–Turing principle and the universal quantum computer",
+  Proc. R. Soc. Lond. A 400, 97–117.
+- Uska line: "The intuitive explanation of these properties places an intolerable
+  strain on all interpretations of quantum theory other than Everett's."
+- Yaani: ye ek **argument** hai, experiment nahi. Critics (Steane, Pitowsky,
+  Duwell, Cuffaro, Aaronson) isi ko nahi maante.
+
+### Quantum supremacy ke numbers — kya verified hai
+- **Sycamore 2019**: 53 qubits, 200 s, claim 10,000 saal. → **Refuted**: 2023 me
+  512 GPU par 15 ghante me wahi samples ban gaye (tensor network).
+- **Willow 2024**: 105 qubits, RCS < 5 minute; claim 10^25 saal (memory limit ke
+  saath), memory free ho to ~300 million saal. Ye **extrapolation** hai, naapa
+  hua nahi. Aaronson: "numbers entirely correct with the caveats" — par
+  **verify karna bhi 10^25 saal** lagega (isliye indirect), aur RCS ka koi
+  practical use nahi.
+- **IBM 2019**: same circuit ~2.5 din me classical simulate ho sakta tha.
+
+### Algorithms (asli tasveer)
+- **Shor** — factoring (RSA) — exponential speedup.
+- **Grover** — search — sirf quadratic speedup.
+- **Quantum simulation** — sabse solid use: molecules, chemistry, materials.
+
+### RSA-2048 resource estimates (kaise girte gaye)
+- 2019 (Gidney–Ekerå): 20 million noisy qubits, 8 ghante.
+- 2025 (Gidney): < 1 million qubits, < 1 hafta.
+- 2026: ~22,593 cat qubits, 3.14 din; range ~11,000–471,000 qubits.
+- Logical qubits: ~1,200–1,400.
+
+### MWI ke asli problems
+- **Preferred basis problem** — duniya kisse banti hai, koi natural basis nahi.
+- **Probability problem** — Born rule ko MWI ke andar se derive karna abhi bhi
+  khula sawal (Vaidman: "no way to derive the Born rule without additional
+  assumptions"; 2026 paper "Against Many Worlds": teeno route band).
+- **Unfalsifiable** — koi experiment MWI ko doosre interpretation se alag nahi
+  kar sakta.
+- **Decoherence** — MWI ka "world" samjhane ke liye istemal hota hai, par wo
+  theory khud MWI se alag hai.
+
+### Naye sources (Round 2)
+- Deutsch 1985 — royalsocietypublishing.org/doi/10.1098/rspa.1985.0070
+- Scott Aaronson, "The Google Willow thing" (10 Dec 2024) — scottaaronson.blog/?p=8525
+- Compute Atlas "Google Willow: what it has and has not shown" (Oct 2026)
+- Quantum Experts "Quantum Advantage Claims: Four Questions to Ask" (Oct 2026)
+- Gidney 2025 arXiv:2505.15917; Gidney–Ekerå 2019 (Quantum 5, 433)
+- 2026 cat-qubit estimate arXiv:2610.37839; Pinnacle arXiv:2602.11457
+- Vaidman "Derivations of the Born Rule" (2020); arXiv:2607.17086 "Against Many Worlds" (2026)
