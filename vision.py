@@ -192,12 +192,60 @@ def analyze_video(path: str, fps: float = 2.0) -> dict:
     events.sort(key=lambda e: e["t"])
     tracks = [{"id": t.id, "first_t": t.first_t, "last_t": t.last_t, "hits": t.hits,
                "direction": t.direction(), "path": t.history[:40]} for t in tr.tracks.values()]
-    return {
+    out = {
         "frames": n, "fps": fps,
         "tracks": tracks, "events": events,
         "scene_change": round(abs(brightness[-1] - brightness[0]), 1) if brightness else 0,
         "per_frame": per_frame[:60],
     }
+    out["scene_graph"] = build_scene_graph(out)
+    return out
+
+
+def zone(cx: float, cy: float, w: int = W, h: int = H) -> str:
+    """Frame ko 3x3 zones me baanto — 'left-middle', 'right-top' etc."""
+    col = "left" if cx < w / 3 else ("centre" if cx < 2 * w / 3 else "right")
+    row = "top" if cy < h / 3 else ("middle" if cy < 2 * h / 3 else "bottom")
+    return f"{col}-{row}"
+
+
+def build_scene_graph(result: dict, w: int = W, h: int = H) -> dict:
+    """Tracks -> scene graph: nodes (zone, direction) + edges (distance, trend, left/right)."""
+    tracks = result.get("tracks", [])
+    nodes = []
+    for t in tracks:
+        path = t.get("path") or []
+        cx, cy = (path[-1][1], path[-1][2]) if path else (0.0, 0.0)
+        nodes.append({"id": t["id"], "x": cx, "y": cy, "zone": zone(cx, cy, w, h),
+                      "dir": t.get("direction", "?"), "hits": t.get("hits", 0)})
+    edges = []
+    for i in range(len(tracks)):
+        for j in range(i + 1, len(tracks)):
+            a, b = tracks[i], tracks[j]
+            pa, pb = a.get("path") or [], b.get("path") or []
+            if not pa or not pb:
+                continue
+            ax, ay = pa[-1][1], pa[-1][2]
+            bx, by = pb[-1][1], pb[-1][2]
+            d = round(((ax - bx) ** 2 + (ay - by) ** 2) ** 0.5, 1)
+            d0 = round(((pa[0][1] - pb[0][1]) ** 2 + (pa[0][2] - pb[0][2]) ** 2) ** 0.5, 1)
+            trend = "approaching" if d < d0 - 5 else ("separating" if d > d0 + 5 else "steady")
+            edges.append({"a": a["id"], "b": b["id"], "dist": d, "d0": d0, "trend": trend,
+                          "rel": "near" if d < 40 else ("far" if d > 100 else "mid"),
+                          "lr": "a-left" if ax < bx else "a-right"})
+    return {"nodes": nodes, "edges": edges, "n": len(nodes)}
+
+
+def describe_scene(graph: dict) -> str:
+    """Scene graph -> ek line ka text (grounded)."""
+    if not graph["nodes"]:
+        return "scene khali — koi moving object nahi."
+    parts = [f"#{n['id']} {n['zone']} ({n['dir']})" for n in graph["nodes"]]
+    s = "scene: " + ", ".join(parts)
+    if graph["edges"]:
+        e = graph["edges"][0]
+        s += f"; #{e['a']} aur #{e['b']} {e['rel']} ({e['trend']}, dist {e['dist']})"
+    return s
 
 
 def ask(result: dict, q: str) -> str:
@@ -211,6 +259,8 @@ def ask(result: dict, q: str) -> str:
         return "directions: " + ", ".join(f"#{t['id']} {t['direction']}" for t in tr[:10]) if tr else "koi track nahi"
     if "change" in ql or "badla" in ql:
         return f"brightness change: {result['scene_change']}"
+    if any(w in ql for w in ("scene", "graph", "dikha", "kya hai")):
+        return describe_scene(result.get("scene_graph", {"nodes": [], "edges": []}))
     if not tr:
         return "koi moving object nahi mila."
     return (f"{len(tr)} tracks; pehla enter t={tr[0]['first_t']}s, last leave t={tr[-1]['last_t']}s; "
@@ -222,12 +272,15 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd")
     a1 = sub.add_parser("analyze"); a1.add_argument("video"); a1.add_argument("--fps", type=float, default=2.0)
     a2 = sub.add_parser("ask"); a2.add_argument("video"); a2.add_argument("q"); a2.add_argument("--fps", type=float, default=2.0)
+    a3 = sub.add_parser("graph"); a3.add_argument("video"); a3.add_argument("--fps", type=float, default=2.0)
     a = ap.parse_args(argv)
     if not a.cmd:
         ap.print_help(); return 0
     r = analyze_video(a.video, fps=a.fps)
     if a.cmd == "ask":
         print(ask(r, a.q)); return 0
+    if a.cmd == "graph":
+        print(json.dumps(r["scene_graph"], indent=1)); return 0
     print(json.dumps(r, indent=1)[:3000]); return 0
 
 

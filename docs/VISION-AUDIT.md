@@ -30,3 +30,14 @@
 - v1: scene graph (relative positions), long-term event memory, direction-change events, stationary detect
 - v2: pose/action/depth — model chahiye (weights + GPU) → NOT TESTED abhi
 - integration: live_frames (Supabase) → vision on frames; camera page se frames
+
+## v1 — scene graph (27 Dec 2026)
+- `zone(cx, cy)` — frame 3x3 zones: left/centre/right × top/middle/bottom.
+- `build_scene_graph(result)` -> `{nodes:[{id,x,y,zone,dir,hits}], edges:[{a,b,dist,d0,trend,rel,lr}], n}`
+  - edge trend: approaching (d < d0-5) | separating (d > d0+5) | steady
+  - rel: near (<40px) | mid | far (>100px); lr: a-left / a-right
+- `describe_scene(graph)` — ek line text (grounded).
+- analyze_video output me `scene_graph` add; `ask(video, "scene kya hai")` -> description.
+- CLI: `python3 vision.py graph <video>`
+- Tests: 8 (zone, scene graph edges+trend, analyze me scene_graph, ask scene).
+- Limitation (sach): background subtraction se **stationary** object detect nahi hota (wo background ban jaata hai).

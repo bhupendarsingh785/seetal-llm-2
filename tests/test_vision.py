@@ -79,6 +79,33 @@ class TestVision(unittest.TestCase):
             self.assertIn("enter", [e["type"] for e in r["events"]])
             self.assertIn("1 moving", vision.ask(r, "kitne objects"))
 
+    def test_zone(self):
+        self.assertEqual(vision.zone(10, 10), "left-top")
+        self.assertEqual(vision.zone(80, 45), "centre-middle")
+        self.assertEqual(vision.zone(150, 80), "right-bottom")
+
+    def test_scene_graph_edges(self):
+        result = {"tracks": [
+            {"id": 1, "direction": "right", "hits": 5, "path": [(0, 20, 45), (1, 60, 45)]},
+            {"id": 2, "direction": "left", "hits": 5, "path": [(0, 100, 45), (1, 90, 45)]},
+        ]}
+        g = vision.build_scene_graph(result)
+        self.assertEqual(g["n"], 2)
+        self.assertEqual(g["nodes"][0]["zone"], "centre-middle")   # x=60/160
+        e = g["edges"][0]
+        self.assertEqual(e["trend"], "approaching")   # d0=80 -> d=30
+        self.assertEqual(e["lr"], "a-left")
+        self.assertIn("scene:", vision.describe_scene(g))
+
+    def test_scene_graph_in_analyze(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "box.mp4")
+            _make_video(p)
+            r = vision.analyze_video(p, fps=5.0)
+            self.assertIn("scene_graph", r)
+            self.assertEqual(r["scene_graph"]["n"], len(r["tracks"]))
+            self.assertIn("scene:", vision.ask(r, "scene kya hai"))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -71,7 +71,7 @@
   {
    "id": "vision-v1",
    "title": "Vision v1 — scene graph, event memory, direction-change, stationary",
-   "status": "todo",
+   "status": "done",
    "done_when": "tests + real video"
   }
  ]
