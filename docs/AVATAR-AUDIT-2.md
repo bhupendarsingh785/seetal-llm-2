@@ -69,3 +69,29 @@ Kaam kaise karta hai (alag `<script>` block):
 - **NOT TESTED**: asli phone mic par threshold tuning (0.02 shor wale kamre me badalna padega),
   barge-in while speaking, Bluetooth/headphone echo.
 - Deploy: avatar hash 142442b9 → deployment 27b84f0d → success.
+
+## Barge-in + lip sync (27 Dec 2026) — add
+- **Barge-in** (VAD script): jab SEETAL bol rahi ho aur rms > `BARGE_THRESH = 0.05`
+  lagataar `BARGE_MS = 350ms` → `speechSynthesis.cancel()` → log "barge-in — bolna band"
+  → turant recognition start. (Normal VAD threshold 0.02 se zyada — echo se bachne ke liye.)
+- **Lip sync**: `<div id="mouth">` orb ke neeche (34x8 px, cyan glow).
+  - `u.onboundary` (word boundary event) → mouth scale 0.45–1.0
+  - boundary event na aaye to fallback: har 110ms random scale (0.35–1.0)
+  - `u.onstart` → mouth dikhta hai; `u.onend`/`u.onerror` → chhup jaata hai
+- Verified (Chromium): page load error 0 · mouth element hai (opacity 0) ·
+  `__speak()` call par error nahi · VAD on/off chal raha hai
+- Deploy: avatar hash f96dd4fc → deployment c93e0a66 → success
+- NOT TESTED: asli phone par boundary events, barge-in echo, threshold tuning
+
+## Phone par VAD test kaise karun (steps)
+1. Phone me **Chrome/Edge** kholo: https://seetal-device.pages.dev/avatar.html (HTTPS hai ✓)
+2. Mic permission **Allow** karo (prompt aayega)
+3. "**VAD continuous listening**" checkbox ON karo → status pill "VAD sun raha hai",
+   log "VAD on — bolo, apne aap sunegi" dikhna chahiye
+4. Bolo (2–3 shabd), phir ~1 sec chup raho → text box me text, phir jawab
+5. **Threshold tuning** (file me ek line): shor wale kamre me baar-baar trigger ho to
+   `VAD_THRESH = 0.02` → `0.04`; awaaz na pakde to `0.01`
+6. **Barge-in test**: jawab chalte waqt tez bolo → bolna band + log "barge-in — bolna band"
+7. Apni awaaz se trigger ho (echo) → headphone lagao ya `BARGE_THRESH` badhao
+8. Tab background me mat chhodo — Android Chrome background me mic band kar deta hai
+   (spec ne bhi ye limitation kahi hai)
