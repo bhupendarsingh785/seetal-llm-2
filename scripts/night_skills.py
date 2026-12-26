@@ -37,7 +37,7 @@ def gh(path: str) -> str:
 def search_repos() -> list[str]:
     out = gh(f"search/repositories?q={SEARCH_Q}&sort=stars&per_page=25")
     d = json.loads(out)
-    return [it["full_name"] for it in d.get("items", [])]
+    return [it["full_name"] for it in d.get("items", []) if it["full_name"] != "affaan-m/ECC"]  # ECC alag se hai
 
 
 def skill_paths(repo: str) -> list[str]:
