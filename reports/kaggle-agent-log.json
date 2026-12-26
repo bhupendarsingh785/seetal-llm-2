@@ -4,5 +4,17 @@
   "ok": true,
   "at": 1798271671,
   "when": "2026-12-26T07:54:31Z"
+ },
+ {
+  "action": "status",
+  "api_ok": true,
+  "kernels": {
+   "singh7850/seetal-gpu-train": "ERROR",
+   "singh7850/seetal-gpu-v2": "ERROR"
+  },
+  "kernels_ok": false,
+  "ok": false,
+  "at": 1798273421,
+  "when": "2026-12-26T08:23:41Z"
  }
 ]
