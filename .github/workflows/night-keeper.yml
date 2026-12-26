@@ -25,6 +25,7 @@ jobs:
       - name: ensure night rotation keeps running
         env:
           GH_TOKEN: ${{ github.token }}
+          STALE_SECS: 0   # TEST: turant dispatch karke verify karna
         run: |
           set -e
           last=$(gh run list --workflow=night.yml --limit 1 --json createdAt,status -q '.[0]')
@@ -34,7 +35,7 @@ jobs:
           now=$(date -u +%s); lt=$(date -u -d "$ts" +%s); age=$(( now - lt ))
           echo "age=${age}s status=$st"
           if [ "$st" != "completed" ]; then echo "night already running - skip"; exit 0; fi
-          if [ "$age" -gt 3300 ]; then
+          if [ "$age" -gt "${STALE_SECS:-3300}" ]; then
             echo "night stale -> dispatch"
             if ! gh workflow run night.yml --ref main; then
               echo "dispatch failed -> fallback tick push"
