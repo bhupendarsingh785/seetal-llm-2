@@ -85,6 +85,12 @@
    "title": "Integration check + status PLATFORM section",
    "status": "done",
    "done_when": "scripts/integration_check.py ALL OK; tests/test_integration.py pass"
+  },
+  {
+   "id": "prompts-folder",
+   "title": "prompts/ folder + prompts.py loader (versioned, placeholders)",
+   "status": "done",
+   "done_when": "tests/test_prompts.py pass"
   }
  ]
 }

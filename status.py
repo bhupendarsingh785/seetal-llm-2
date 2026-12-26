@@ -105,7 +105,7 @@ def tests_section(run=False):
 
 
 PLATFORM_MODULES = ["model_gateway", "agent_runtime", "knowledge", "multimodal",
-                    "plugin_registry", "vision", "smartness", "agent"]
+                    "plugin_registry", "vision", "prompts", "smartness", "agent"]
 
 
 def platform_section():
