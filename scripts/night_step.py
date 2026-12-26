@@ -31,6 +31,7 @@ DATASETS = [
     ("arxiv", "data-collected/arxiv.txt"),
     ("reasoning", "data-collected/reasoning.txt"),
     ("ai-engineer", "data-collected/ai-engineer.txt"),
+    ("bio-computing", "data-collected/bio-computing.txt"),
 ]
 STEPS = int(os.environ.get("NIGHT_STEPS", "6000"))
 
