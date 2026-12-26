@@ -78,3 +78,23 @@ bhav (emotion) → training. Ye file plan + shuruaat hai.
 - Whisper (hi) wapas: "Is bat me dulard hai | ... krod hai | ... bechani hai | Gheena ... | Sachme" → sahi ✓
 - NOTE: browser speechSynthesis me pitch/rate hi control hai (asli emotion nahi) —
   emotion effect abhi prosody (rate/pitch) se hai.
+
+## Asli emotion wala TTS (27 Dec 2026)
+- Research: **Tiny Voca Indic 30M** (RL10x/tiny-voca-indic-30m) — 29.5M params, 14 Indian
+  languages, 1 female voice per language, **8 speaking styles**: neutral, conv, happy, sad,
+  anger, fear, surprise, disgust. CPU: 8x realtime (1.62 s audio in 0.22 s).
+  Doosre options: prakriti (82M, emotion + intensity, Apache-2.0), Indic-Mio (0.6B),
+  Orpheus-3B-Hindi, svara-TTS (19 langs).
+- Sandbox test: clone → pip install -r requirements → download_models.py (118 MB pt) →
+  `python3 speak.py "..." --voice hi --style happy --out x.wav` → **PASS**
+- 8 bhav clips: prem→conv · haasya→happy · shok→sad · krodh→anger · utsaah→happy ·
+  bhay→fear · jugupsa→disgust · vismay→surprise
+  → mp3 48kbps (5.7–17.2 KB each, total 108 KB) → `web/bhav/<emotion>.mp3`
+- Avatar: bhav button → text = clip ka vakya → Audio(raw github URL) play →
+  fail ho to purana `__speak()` (browser TTS prosody) fallback.
+  Naya button "🎲 नया वाक्य" → random sentence via browser TTS.
+- Delivery: `SEETAL-BHAV-ASLI-AWAAZ.wav` (17.2 s, 24 kHz) — 8 styles ek file me.
+- Deploy: hash e38a4812 → deployment 6e408900 → success.
+- **Limitation (sach):** Tiny Voca browser me nahi chalta (Python/CPU model) —
+  isliye avatar me pre-generated clips hain. Live reply ke liye server chahiye
+  (Worker par Hindi TTS nahi; Workers AI TTS sirf English/Spanish).
