@@ -112,3 +112,15 @@ wahi 404 ka karan tha; thoda ruk kar test karo.
 - Verified: no key 401; wrong key 401; valid key 200 (Bearer + x-api-key dono); rotate ke baad purana
   token 401 (~60s KV propagation); 70 rapid requests -> 59x200 + 11x429.
 - Docs: developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/
+
+### SEETAL memory table — D1 `memories` (26 Dec 2026)
+- Columns: id, ts, kind (fact|decision|preference|lesson), topic, content, source, confidence, tags.
+  Index: idx_memories_topic, idx_memories_kind. Seed: 8 rows (4 fact, 2 lesson, 1 decision, 1 preference).
+- Worker routes (auth + rate limit ke peeche):
+  - GET  /memory?limit=50&topic=&kind=
+  - POST /memory {kind, topic, content, source?, confidence?, tags?} -> {ok, id}
+  - GET  /memory/search?q=...     (content / topic / tags LIKE)
+  - GET  /memory/stats            -> {total, kinds:[{kind,n}]}
+  - DELETE /memory/:id
+- Verified via probe: list/topic/search/stats 200; POST id 9; DELETE deleted:1; stats total 8.
+  Token rotate ke baad purana token sab jagah 401.
