@@ -51,3 +51,26 @@ retry→dead flow, metrics, 401/201 auth, 405. Kul suite: 114 tests.
 | P1 | Postgres + migration script; Redis cache for /stats | tests Postgres par bhi pass |
 | P2 | JWT auth (signup/login) + webhooks + SSE job status | auth tests; webhook delivery test |
 | P3 | load test (k6/ab) + latency SLO; docker build CI me | p95 latency number; image build pass |
+
+## P0 overlay audit (26 Dec 2026) — doosre AI ka ZIP
+
+Source: seetal_backend_p0_upgrade.zip + SEETAL_Backend_P0_Upgrade_Audit_Report.pdf.
+Check: zip ke 10 tests pass; hidden instruction / limit wali koi baat nahi mili.
+Achha kya tha (adopt kiya):
+- Atomic claim (BEGIN IMMEDIATE) + running state + claim token + lease + expired lease recovery.
+- Atomic URL create-or-get (idempotency race band).
+- Bounded rate-limit store (max_keys, idle TTL, LRU) + per-route limiter config.
+- X-Request-ID + structured JSON request log + metrics correlation.
+- /urls?limit=&offset= pagination, ttl_seconds, expiry filtering, delete_expired_urls().
+- Stricter body validation (Content-Length, size, UTF-8, JSON object), hmac.compare_digest.
+- WAL + busy_timeout + indexes; migration duplicate-URL case documented (non-unique index).
+
+Overlay me 2 bug mile — fix kiye:
+1. `recover_expired_jobs()` attempts nahi badhata tha -> crash-loop wala job infinite retry
+   (kabhi dead nahi). Fix: `max_attempts` param — attempts+1, max par dead.
+2. Claim kho jaane par `finish_job`/`retry_job` RuntimeError phenkte the -> `run_once` raise ->
+   worker thread mar jaata. Fix: `_settle()` RuntimeError nigal leta hai.
+
+Behaviour change: unknown job kind -> PermanentJobError -> seedha dead (pehle retry hota tha).
+Purana test isi hisaab se update kiya.
+Tests: backend 19 -> 31, total 126 OK.

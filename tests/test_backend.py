@@ -4,6 +4,7 @@ import json
 import os
 import sys
 import threading
+import time
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -75,22 +76,44 @@ class TestUnits(unittest.TestCase):
         self.assertEqual(row["status"], "done")
         self.assertEqual(json.loads(row["result"]), 49)
 
-    def test_queue_unknown_kind_retries_then_dead(self):
+    def test_queue_unknown_kind_dead_immediately(self):
+        """P0 overlay: unknown kind = permanent error -> seedha dead, retry nahi."""
         app = App()
         jid = app.queue.enqueue("nope", 1)
         app.queue.run_once(now=0.0)
         row = app.db.get_job(jid)
-        self.assertEqual(row["status"], "queued")      # retry — dead nahi
+        self.assertEqual(row["status"], "dead")
         self.assertEqual(row["attempts"], 1)
         self.assertIn("unknown job kind", json.loads(row["result"])["error"])
-        # max_attempts = 3 -> 2 aur try (next_run_at aage hai, isliye future time)
-        for i in range(5):
-            app.queue.run_once(now=1000.0 + i)
-            row = app.db.get_job(jid)
-            if row["status"] == "dead":
+
+    def test_lease_recovery_counts_attempts(self):
+        """Bug fix (P0 overlay me mila): lease expiry attempt ginti hai -> dead."""
+        app = App()
+        q = app.queue
+        jid = q.enqueue("echo", "x")
+        ts = time.time()
+        for _ in range(4):
+            job = app.db.next_job(now_ts=ts, worker_id="w", lease_seconds=1)
+            if not job:
                 break
+            ts += 10
+            app.db.recover_expired_jobs(ts=ts, max_attempts=q.max_attempts)
+        row = app.db.get_job(jid)
         self.assertEqual(row["status"], "dead")
         self.assertEqual(row["attempts"], 3)
+
+    def test_lost_claim_does_not_kill_worker(self):
+        """Bug fix: stale claim par _settle RuntimeError nigal jaata hai."""
+        from backend.queue import JobQueue
+        JobQueue._settle(lambda: (_ for _ in ()).throw(RuntimeError("job claim lost")))
+        app = App()
+        app.queue.enqueue("echo", "x")
+        job = app.db.next_job(worker_id="w1", lease_seconds=1)
+        self.assertIsNotNone(job)
+        app.db.recover_expired_jobs(ts=time.time() + 5)
+        app.db.next_job(worker_id="w2", lease_seconds=60)
+        with self.assertRaises(RuntimeError):   # design: stale worker ka result reject
+            app.db.finish_job(job["id"], "done", "x", claim_token=job["_claim_token"])
 
     def test_backoff_jitter_range(self):
         from backend.queue import backoff_seconds

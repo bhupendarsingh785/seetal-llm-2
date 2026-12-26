@@ -1,253 +1,206 @@
-"""backend/app.py — SEETAL ka pehla backend: URL shortener + rate limiter + job queue.
+"""SEETAL starter HTTP backend — hardened P0 edition.
 
-Stdlib only (http.server + sqlite3 + threading). Chalane ke liye:
-
-    python3 -m backend.app            # http://127.0.0.1:8000
-
-Routes:
-  GET  /health
-  GET  /metrics                     -> requests, by_status, avg_ms, recent
-  POST /shorten      {"url": "..."} -> 201 {"code", "short", "existing"}  (idempotent)
-  GET  /<code>                      -> 302 Location (hits +1)
-  GET  /stats/<code>                -> {"code", "url", "hits"}
-  POST /jobs         {"kind": "square", "payload": 7} -> 201 {"id"}  (X-API-Key agar set hai)
-  GET  /jobs/<id>                   -> job JSON (status, attempts, result)
-
-Rate limit: per-IP token bucket (default 20 tokens, 2/sec refill) -> 429 + Retry-After.
-Timeout: har connection par 10 s (slow client se bachao).
+Still stdlib-only and single-process/single-host. Not a substitute for a
+multi-instance Postgres/Redis deployment. See docs/UPGRADE_REPORT_HI.md.
 """
 from __future__ import annotations
-
-import collections
-import json
-import re
-import secrets
-import string
-import threading
-import time
+import collections, json, logging, re, secrets, string, threading, time, uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import urlparse
-
+from urllib.parse import urlparse, parse_qs
 from backend.db import DB
 from backend.queue import JobQueue
 from backend.rate_limit import TokenBuckets
 
-CODE_ALPHABET = string.ascii_lowercase + string.digits
-CODE_RE = re.compile(r"^[a-z0-9]{4,16}$")
-REQUEST_TIMEOUT = 10
+CODE_ALPHABET=string.ascii_lowercase+string.digits
+CODE_RE=re.compile(r"^[a-z0-9]{4,16}$")
+REQUEST_TIMEOUT=10
+MAX_BODY=10_000
+LOG=logging.getLogger("seetal.backend")
 
-
-def new_code(n: int = 6) -> str:
+def new_code(n=6):
     return "".join(secrets.choice(CODE_ALPHABET) for _ in range(n))
 
-
-def valid_url(u) -> bool:
-    if not isinstance(u, str) or not u or len(u) > 2000:
+def valid_url(u):
+    if not isinstance(u,str) or not u or len(u)>2000: return False
+    try:
+        p=urlparse(u)
+        return p.scheme in ("http","https") and bool(p.hostname) and not any(c.isspace() for c in u)
+    except ValueError:
         return False
-    p = urlparse(u)
-    return p.scheme in ("http", "https") and bool(p.netloc)
-
 
 class App:
-    """State: db + queue + rate limiter + metrics + optional api_key."""
+    def __init__(self,db_path=":memory:",capacity=20,refill=2.0,api_key=None,
+                 route_limits=None, default_ttl=None):
+        self.db=DB(db_path); self.queue=JobQueue(self.db)
+        self.limiter=TokenBuckets(capacity,refill)
+        self.route_limits=route_limits or {}
+        self.route_limiters={}
+        for route, cfg in self.route_limits.items():
+            self.route_limiters[route]=TokenBuckets(cfg.get("capacity",capacity),
+                                                    cfg.get("refill",refill))
+        self.api_key=api_key; self.default_ttl=default_ttl
+        self._mlock=threading.Lock()
+        self._metrics={"requests":0,"by_status":{},"total_ms":0.0}
+        self.recent=collections.deque(maxlen=100)
 
-    def __init__(self, db_path: str = ":memory:", capacity: int = 20,
-                 refill: float = 2.0, api_key: str | None = None):
-        self.db = DB(db_path)
-        self.queue = JobQueue(self.db)
-        self.limiter = TokenBuckets(capacity=capacity, refill_per_sec=refill)
-        self.api_key = api_key
-        self._mlock = threading.Lock()
-        self._metrics = {"requests": 0, "by_status": {}, "total_ms": 0.0}
-        self.recent = collections.deque(maxlen=100)
-
-    def shorten(self, url: str) -> dict:
-        """Idempotent: wahi url dobara aaye to wahi code wapas."""
-        if not valid_url(url):
-            raise ValueError("bad url")
-        old = self.db.get_by_url(url)
-        if old:
-            return {"code": old["code"], "short": "/" + old["code"], "existing": True}
+    def shorten(self,url,ttl_seconds=None):
+        if not valid_url(url): raise ValueError("bad url")
+        ttl=self.default_ttl if ttl_seconds is None else ttl_seconds
+        if ttl is not None and (isinstance(ttl,bool) or not isinstance(ttl,(int,float)) or ttl<=0):
+            raise ValueError("ttl must be positive")
+        expires=time.time()+ttl if ttl is not None else None
         for _ in range(20):
-            code = new_code()
-            if self.db.get_url(code) is None:
-                self.db.add_url(code, url)
-                return {"code": code, "short": "/" + code, "existing": False}
+            try:
+                row,existing=self.db.create_or_get_url(new_code(),url,expires)
+                return {"code":row["code"],"short":"/"+row["code"],"existing":existing}
+            except Exception as exc:
+                # Only retry primary-key collisions; surface other database failures.
+                if "UNIQUE constraint failed: urls.code" not in str(exc): raise
         raise RuntimeError("code collision")
 
-    # ---- metrics ----
-    def record(self, method: str, path: str, status: int, ms: float) -> None:
+    def record(self,method,path,status,ms,request_id):
         with self._mlock:
-            self._metrics["requests"] += 1
-            bs = self._metrics["by_status"]
-            bs[str(status)] = bs.get(str(status), 0) + 1
-            self._metrics["total_ms"] += ms
-            self.recent.append({"t": round(time.time(), 1), "method": method,
-                                "path": path[:120], "status": status,
-                                "ms": round(ms, 2)})
+            self._metrics["requests"]+=1
+            bs=self._metrics["by_status"]; bs[str(status)]=bs.get(str(status),0)+1
+            self._metrics["total_ms"]+=ms
+            self.recent.append({"t":round(time.time(),1),"method":method,"path":path[:120],
+                                "status":status,"ms":round(ms,2),"request_id":request_id})
+        LOG.info(json.dumps({"event":"http_request","request_id":request_id,
+                             "method":method,"path":path[:120],"status":status,
+                             "duration_ms":round(ms,2)},separators=(",",":")))
 
-    def metrics_snapshot(self) -> dict:
+    def metrics_snapshot(self):
         with self._mlock:
-            m = {"requests": self._metrics["requests"],
-                 "by_status": dict(self._metrics["by_status"]),
-                 "avg_ms": round(self._metrics["total_ms"] / self._metrics["requests"], 2)
-                 if self._metrics["requests"] else 0.0,
-                 "recent": list(self.recent)[-10:]}
-        return m
+            n=self._metrics["requests"]
+            return {"requests":n,"by_status":dict(self._metrics["by_status"]),
+                    "avg_ms":round(self._metrics["total_ms"]/n,2) if n else 0.0,
+                    "recent":list(self.recent)[-10:]}
 
-
-def make_handler(app: App):
+def make_handler(app):
     class Handler(BaseHTTPRequestHandler):
-        timeout = REQUEST_TIMEOUT      # slow client -> connection band
-
-        def log_message(self, *a):     # default stderr log band
-            pass
-
-        def _send(self, code, obj, headers=None):
-            body = json.dumps(obj).encode("utf-8")
-            self.send_response(code)
-            self.send_header("Content-Type", "application/json")
-            self.send_header("Content-Length", str(len(body)))
-            for k, v in (headers or {}).items():
-                self.send_header(k, v)
+        timeout=REQUEST_TIMEOUT
+        server_version="SEETALBackend/1"
+        sys_version=""
+        def log_message(self,*args): pass
+        def _begin(self):
+            self._t0=time.perf_counter()
+            supplied=self.headers.get("X-Request-ID","")
+            self.request_id=supplied[:128] if supplied and all(32<=ord(c)<127 for c in supplied) else str(uuid.uuid4())
+        def _send(self,status,obj,headers=None):
+            body=json.dumps(obj,separators=(",",":"),ensure_ascii=False).encode()
+            self.send_response(status); self.send_header("Content-Type","application/json; charset=utf-8")
+            self.send_header("Content-Length",str(len(body)))
+            self.send_header("X-Request-ID",self.request_id)
+            for k,v in (headers or {}).items(): self.send_header(k,v)
             self.end_headers()
-            self.wfile.write(body)
-            self._record(code)
-
-        def _record(self, code):
-            t0 = getattr(self, "_t0", None)
-            if t0 is not None:
-                app.record(self.command, self.path, code,
-                           (time.perf_counter() - t0) * 1000)
-
-        def _rate_ok(self):
-            if app.limiter.allow(self.client_address[0]):
-                return True
-            self._send(429, {"error": "rate_limited"}, {"Retry-After": "1"})
-            return False
-
+            try: self.wfile.write(body)
+            except (BrokenPipeError,ConnectionResetError): pass
+            self._record(status)
+        def _record(self,status):
+            app.record(self.command,urlparse(self.path).path,status,
+                       (time.perf_counter()-self._t0)*1000,self.request_id)
+        def _rate_ok(self,path):
+            limiter=app.route_limiters.get(path,app.limiter)
+            if limiter.allow(self.client_address[0]): return True
+            self._send(429,{"error":"rate_limited"},{"Retry-After":"1"}); return False
         def _body(self):
-            n = int(self.headers.get("Content-Length") or 0)
-            if n > 10_000:
-                raise ValueError("body too large")
-            raw = self.rfile.read(n) if n else b"{}"
-            return json.loads(raw or b"{}")
-
+            raw_n=self.headers.get("Content-Length")
+            if raw_n is None: raise ValueError("Content-Length required")
+            try: n=int(raw_n)
+            except (TypeError,ValueError): raise ValueError("invalid Content-Length")
+            if n<0 or n>MAX_BODY: raise ValueError("body too large or invalid")
+            raw=self.rfile.read(n)
+            if len(raw)!=n: raise ValueError("incomplete body")
+            value=json.loads(raw.decode("utf-8"))
+            if not isinstance(value,dict): raise ValueError("JSON object required")
+            return value
         def _auth_ok(self):
-            """api_key set ho to X-API-Key header chahiye."""
-            if not app.api_key:
-                return True
-            if self.headers.get("X-API-Key") == app.api_key:
-                return True
-            self._send(401, {"error": "unauthorized"})
-            return False
-
+            if not app.api_key: return True
+            import hmac
+            if hmac.compare_digest(self.headers.get("X-API-Key",""),app.api_key): return True
+            self._send(401,{"error":"unauthorized"}); return False
         def do_GET(self):
-            self._t0 = time.perf_counter()
-            if not self._rate_ok():
-                return
-            path = urlparse(self.path).path
-            if path == "/health":
-                return self._send(200, {"ok": True, "urls": app.db.count_urls(),
-                                        "jobs": app.db.count_jobs()})
-            if path == "/metrics":
-                return self._send(200, app.metrics_snapshot())
+            self._begin()
+            path=urlparse(self.path).path
+            if not self._rate_ok(path): return
+            if path=="/health":
+                return self._send(200,{"ok":True,"urls":app.db.count_urls(),"jobs":app.db.count_jobs()})
+            if path=="/metrics": return self._send(200,app.metrics_snapshot())
+            if path=="/urls":
+                q=parse_qs(urlparse(self.path).query)
+                try:
+                    limit=int(q.get("limit",["50"])[0]); offset=int(q.get("offset",["0"])[0])
+                    if limit<1 or limit>100 or offset<0: raise ValueError()
+                except ValueError: return self._send(400,{"error":"limit must be 1..100 and offset >= 0"})
+                return self._send(200,{"items":app.db.list_urls(limit,offset),"limit":limit,"offset":offset})
             if path.startswith("/stats/"):
-                row = app.db.get_url(path[len("/stats/"):])
-                if not row:
-                    return self._send(404, {"error": "not found"})
-                return self._send(200, {"code": row["code"], "url": row["url"],
-                                        "hits": row["hits"]})
+                row=app.db.get_url(path[len("/stats/"):])
+                if not row: return self._send(404,{"error":"not found"})
+                return self._send(200,{"code":row["code"],"url":row["url"],"hits":row["hits"],
+                                       "expires_at":row.get("expires_at")})
             if path.startswith("/jobs/"):
-                try:
-                    jid = int(path[len("/jobs/"):])
-                except ValueError:
-                    return self._send(400, {"error": "bad id"})
-                row = app.db.get_job(jid)
-                if not row:
-                    return self._send(404, {"error": "not found"})
-                return self._send(200, {
-                    "id": row["id"], "kind": row["kind"], "status": row["status"],
-                    "attempts": row["attempts"],
-                    "result": json.loads(row["result"]) if row["result"] else None})
-            code = path.lstrip("/")
-            if CODE_RE.match(code):
-                row = app.db.get_url(code)
+                try: jid=int(path[len("/jobs/"):])
+                except ValueError: return self._send(400,{"error":"bad id"})
+                row=app.db.get_job(jid)
+                if not row: return self._send(404,{"error":"not found"})
+                result=json.loads(row["result"]) if row["result"] else None
+                return self._send(200,{"id":row["id"],"kind":row["kind"],"status":row["status"],
+                                       "attempts":row["attempts"],"result":result})
+            code=path.lstrip("/")
+            if CODE_RE.fullmatch(code):
+                row=app.db.get_url(code)
                 if row:
-                    app.db.hit(code)
-                    self.send_response(302)
-                    self.send_header("Location", row["url"])
-                    self.send_header("Content-Length", "0")
-                    self.end_headers()
-                    self._record(302)
-                    return
-            return self._send(404, {"error": "not found"})
-
+                    app.db.hit(code); self.send_response(302)
+                    self.send_header("Location",row["url"]); self.send_header("Content-Length","0")
+                    self.send_header("X-Request-ID",self.request_id); self.end_headers(); self._record(302); return
+            return self._send(404,{"error":"not found"})
         def do_POST(self):
-            self._t0 = time.perf_counter()
-            if not self._rate_ok():
-                return
-            path = urlparse(self.path).path
-            try:
-                body = self._body()
-            except Exception:
-                return self._send(400, {"error": "bad json"})
-            if path == "/shorten":
+            self._begin()
+            path=urlparse(self.path).path
+            if not self._rate_ok(path): return
+            if path=="/jobs" and not self._auth_ok(): return
+            try: body=self._body()
+            except (ValueError,UnicodeDecodeError,json.JSONDecodeError):
+                return self._send(400,{"error":"invalid JSON request body"})
+            if path=="/shorten":
                 try:
-                    out = app.shorten(body.get("url"))
-                except ValueError:
-                    return self._send(400, {"error": "bad url"})
-                return self._send(201, out)
-            if path == "/jobs":
-                if not self._auth_ok():
-                    return
-                kind = body.get("kind")
-                if not isinstance(kind, str) or not kind:
-                    return self._send(400, {"error": "kind chahiye"})
-                jid = app.queue.enqueue(kind, body.get("payload"))
-                return self._send(201, {"id": jid, "status": "queued"})
-            return self._send(404, {"error": "not found"})
-
+                    ttl=body.get("ttl_seconds")
+                    out=app.shorten(body.get("url"),ttl)
+                except ValueError as exc: return self._send(400,{"error":str(exc)})
+                return self._send(201,out)
+            if path=="/jobs":
+                kind=body.get("kind")
+                if not isinstance(kind,str) or not kind: return self._send(400,{"error":"kind required"})
+                try: jid=app.queue.enqueue(kind,body.get("payload"))
+                except ValueError as exc: return self._send(400,{"error":str(exc)})
+                return self._send(201,{"id":jid,"status":"queued"})
+            return self._send(404,{"error":"not found"})
         def _not_allowed(self):
-            self._t0 = time.perf_counter()
-            return self._send(405, {"error": "method not allowed"},
-                              {"Allow": "GET, POST"})
-
-        do_PUT = do_DELETE = do_PATCH = _not_allowed
-
-    Handler.app = app
+            self._begin()
+            return self._send(405,{"error":"method not allowed"},{"Allow":"GET, POST"})
+        do_PUT=do_DELETE=do_PATCH=_not_allowed
+    Handler.app=app
     return Handler
 
+def make_server(app=None,host="127.0.0.1",port=0):
+    app=app or App()
+    srv=ThreadingHTTPServer((host,port),make_handler(app)); srv.daemon_threads=True
+    return srv,app
 
-def make_server(app: App | None = None, host: str = "127.0.0.1", port: int = 0):
-    """Server banao (port=0 -> koi bhi free port). (server, app) wapas."""
-    app = app or App()
-    srv = ThreadingHTTPServer((host, port), make_handler(app))
-    srv.daemon_threads = True
-    return srv, app
-
-
-def main(argv=None) -> int:
+def main(argv=None):
     import argparse
-    ap = argparse.ArgumentParser(description="SEETAL backend (URL shortener)")
-    ap.add_argument("--host", default="127.0.0.1")
-    ap.add_argument("--port", type=int, default=8000)
-    ap.add_argument("--db", default="backend.sqlite3")
-    ap.add_argument("--api-key", default=None, help="X-API-Key chahiye /jobs ke liye")
-    a = ap.parse_args(argv)
-    app = App(db_path=a.db, api_key=a.api_key)
-    app.queue.start()
-    srv, _ = make_server(app, a.host, a.port)
+    ap=argparse.ArgumentParser(description="SEETAL backend")
+    ap.add_argument("--host",default="127.0.0.1"); ap.add_argument("--port",type=int,default=8000)
+    ap.add_argument("--db",default="backend.sqlite3"); ap.add_argument("--api-key",default=None)
+    a=ap.parse_args(argv)
+    logging.basicConfig(level=logging.INFO)
+    app=App(db_path=a.db,api_key=a.api_key); app.queue.start()
+    srv,_=make_server(app,a.host,a.port)
     print(f"SEETAL backend on http://{a.host}:{a.port} (db={a.db})")
-    try:
-        srv.serve_forever()
-    except KeyboardInterrupt:
-        pass
+    try: srv.serve_forever()
+    except KeyboardInterrupt: pass
     finally:
-        app.queue.stop()
-        srv.server_close()
+        srv.shutdown(); srv.server_close(); app.queue.stop(); app.db.close()
     return 0
 
-
-if __name__ == "__main__":
-    raise SystemExit(main())
+if __name__=="__main__": raise SystemExit(main())
