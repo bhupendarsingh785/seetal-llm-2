@@ -1,0 +1,45 @@
+# SEETAL ka apna Hindi bhasha system — plan (27 Dec 2026)
+
+Swag: "apna bhi to language system bana sakte hain or train bhi kar sakte hai
+bilkul hindi language natural tarike se, Hindi shabdawali emotions ke hisab se,
+baaki baad main karna."
+
+Matlab: Hindi ko wrapper ki tarah nahi — apna system: varnmala → shabd → vakya →
+bhav (emotion) → training. Ye file plan + shuruaat hai.
+
+## Jo data pehle se hai (repo me)
+| File | Size | Kya |
+|---|---|---|
+| data/hindi-varnmala.txt | 1.6 MB | akshar, matra, uccharan |
+| data/hindi-bhavna.txt | 2.4 MB | 8 rasa + shadripu (bhav) |
+| data/hindi-behaviour.txt | 1.2 MB | bolne ka tarika |
+| data/hindi-physics-math.txt | 3.6 MB | physics/math Hindi me |
+| data/hindi-sab.txt | 8.9 MB | sab mila kar |
+| scripts/build_varnmala.py, build_bhavna.py, train_varnmala.py, eval_varnmala.py | — | build + train + eval |
+
+## Naya (is turn me) — bhav ke hisab se shabdawali
+- **data/hindi-emotion-lexicon.jsonl** — 8 rasa (prem, haasya, shok, krodh, utsaah,
+  bhay, jugupsa, vismay): har ek ke 8-12 shabd + 3-4 vakya-phrases.
+- **scripts/hindi_lang.py** — `load_lexicon()`, `words_for(emotion)`, `phrases_for(emotion)`;
+  CLI: `python3 scripts/hindi_lang.py prem` · `--list`
+- **tests/test_hindi_lang.py** — 4 test (8 rasa, shabd>=8, phrases>=3, Devanagari, no dupes) ✓
+
+## 6 parat (aage ka kaam)
+1. **ध्वनि / वर्णमाला** — akshar, matra, uccharan — `hindi-varnmala.txt`
+2. **शब्द** — lexicon + shabdawali (emotion tag ke saath) — `hindi-emotion-lexicon.jsonl`
+3. **रूप** — ling / vachan / kaal (राम → राम ने, लड़का → लड़के)
+4. **वाक्य** — SOV vakya, danda (।), sambodhan
+5. **भाव** — 8 rasa + 6 shadripu; ek hi baat 8 tarike se — shabdawali bhav ke hisab se
+6. **प्रशिक्षण** — tokenizer + chhota model + abhyas (hard 150x, baseline 10x)
+
+## Training loop (aage)
+1. `scripts/build_*.py` se data banao (varnmala + bhav + lexicon)
+2. tokenizer (ByteLevel BPE) — fertility naapo (3.68 tok/word tha)
+3. model train — eval: varnmala accuracy, bhav-word hit rate, word error
+4. har change ke baad `python3 -m pytest` + verify
+
+## Agla kadam (baaki baad me)
+- lexicon ko bada karo (har rasa 100+ shabd)
+- `hindi_lang.py` me `sentence(emotion, topic)` — bhav ke hisab se vakya banao
+- train loop me bhav-conditioned sample (emotion tag → shabd choice)
+- Kokoro/Piper Hindi voice se bhav ka pitch/speed map
