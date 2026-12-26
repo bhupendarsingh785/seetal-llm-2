@@ -35,3 +35,25 @@ def test_helpers():
     assert hl.words_for("shok", lex)
     assert hl.phrases_for("vismay", lex)
     assert hl.words_for("nope", lex) == []
+
+
+def test_sentence_basic():
+    for e in hl.load_lexicon():
+        s = hl.sentence(e, seed=1)
+        assert s and DEV.search(s), e
+        assert s[-1] in "।!", e
+        lex = hl.load_lexicon()
+        assert any(w in s for w in lex[e]["words"]) or any(p in s for p in lex[e]["phrases"]), e
+
+
+def test_sentence_deterministic_and_topic():
+    a = hl.sentence("shok", "बारिश", seed=3)
+    b = hl.sentence("shok", "बारिश", seed=3)
+    assert a == b
+    assert any("बारिश" in hl.sentence("shok", "बारिश", seed=i) for i in range(20))
+    assert hl.sentence("nope") is None
+
+
+def test_sentences_unique():
+    out = hl.sentences("prem", 4, seed=1)
+    assert len(out) == 4 and len(set(out)) == 4

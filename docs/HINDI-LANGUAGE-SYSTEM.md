@@ -43,3 +43,14 @@ bhav (emotion) → training. Ye file plan + shuruaat hai.
 - `hindi_lang.py` me `sentence(emotion, topic)` — bhav ke hisab se vakya banao
 - train loop me bhav-conditioned sample (emotion tag → shabd choice)
 - Kokoro/Piper Hindi voice se bhav ka pitch/speed map
+
+## Bhav se vakya (sentence generator) — 27 Dec 2026
+- `scripts/hindi_lang.py` me `TEMPLATES` (per rasa 3-4 dhanche) +
+  `sentence(emotion, topic=None, seed=None)` + `sentences(emotion, n, seed)`
+- CLI: `python3 scripts/hindi_lang.py --sentence shok "बारिश"`
+       `python3 scripts/hindi_lang.py --sentences prem 4`
+- Template gender-neutral rakhe gaye (pehle "नज़दीकी बढ़ जाता है" galat tha) →
+  "{topic} में {word} की झलक है।" / "{word} — यही इस बात का भाव है।" / "{phrase} — {word} के साथ।"
+- `seed` se wahi vakya (deterministic) — test ke liye
+- Tests: `tests/test_hindi_lang.py` 7/7 pass (8 rasa, shabd, phrases, Devanagari,
+  no dupes, sentence basic, deterministic+topic, unique n)

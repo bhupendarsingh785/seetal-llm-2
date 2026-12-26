@@ -1,19 +1,39 @@
 #!/usr/bin/env python3
-"""hindi_lang.py — SEETAL ka apna Hindi bhasha system (shuruaat).
+"""hindi_lang.py — SEETAL ka apna Hindi bhasha system.
 
-Abhi: bhav (emotion) ke hisab se shabdawali (lexicon) load karta hai.
-    python3 scripts/hindi_lang.py prem
-    python3 scripts/hindi_lang.py --list
-Baad me: varnmala -> shabd -> vakya -> bhav (emotion) wala poora training loop.
+    python3 scripts/hindi_lang.py prem            # shabd + phrases
+    python3 scripts/hindi_lang.py --list          # saare bhav
+    python3 scripts/hindi_lang.py --sentence shok "बारिश"
+    python3 scripts/hindi_lang.py --sentences prem 5
+Bhav (emotion) ke hisab se shabdawali + vakya banata hai.
 """
 from __future__ import annotations
 
 import json
 import os
+import random
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEX = os.path.join(ROOT, "data", "hindi-emotion-lexicon.jsonl")
+
+# vakya ke dhanche (template). {word} = bhav ka shabd, {phrase} = bhav ka vaakya,
+# {topic} = jo baat ho rahi hai. Danda (।) Hindi ka poorn viram hai.
+TEMPLATES = {
+    "prem": ["{topic} में {word} की झलक है।", "{word} — यही इस बात का भाव है।", "{phrase} — {word} के साथ।", "{topic} में {word} है।"],
+    "haasya": ["{topic} में {word} है।", "{phrase}!", "{topic} पर {word} की झलक है।"],
+    "shok": ["{topic} में {word} है।", "{word} — यही इस बात का भाव है।", "{phrase}।", "{topic} में {word} की झलक है।"],
+    "krodh": ["{topic} में {word} है।", "{phrase}।", "{topic} में {word} की झलक है।"],
+    "utsaah": ["{topic} में {word} है।", "{phrase}!", "{word} — यही इस बात का भाव है।"],
+    "bhay": ["{topic} में {word} है।", "{phrase}।", "{word} — यही इस बात का भाव है।"],
+    "jugupsa": ["{topic} में {word} है।", "{phrase}।", "{word} — यही इस बात का भाव है।"],
+    "vismay": ["{topic} में {word} है।", "{phrase}!", "{topic} में {word} की झलक है।"],
+}
+
+DEFAULT_TOPIC = {
+    "prem": "तुम्हारी बात", "haasya": "ये बात", "shok": "ये खबर", "krodh": "ये बात",
+    "utsaah": "नया काम", "bhay": "ये रात", "jugupsa": "ये बात", "vismay": "ये नज़ारा",
+}
 
 
 def load_lexicon(path: str = LEX) -> dict:
@@ -41,6 +61,36 @@ def phrases_for(emotion: str, lexicon: dict | None = None) -> list[str]:
     return list(e["phrases"]) if e else []
 
 
+def sentence(emotion: str, topic: str | None = None, seed: int | None = None,
+             lexicon: dict | None = None) -> str | None:
+    """Ek vakya banao — bhav ke shabd + template se. emotion na mile to None."""
+    lex = lexicon or load_lexicon()
+    e = lex.get(emotion)
+    if not e:
+        return None
+    rnd = random.Random(seed)
+    t = rnd.choice(TEMPLATES[emotion])
+    return t.format(
+        word=rnd.choice(e["words"]),
+        phrase=rnd.choice(e["phrases"]),
+        topic=topic or DEFAULT_TOPIC.get(emotion, "ये बात"),
+    )
+
+
+def sentences(emotion: str, n: int = 5, topic: str | None = None, seed: int | None = None) -> list[str]:
+    """n alag-alag vakya (same seed se wahi)."""
+    out, seen = [], set()
+    i = 0
+    base = 0 if seed is None else seed
+    while len(out) < n and i < n * 20:
+        s = sentence(emotion, topic, base + i, )
+        i += 1
+        if s and s not in seen:
+            seen.add(s)
+            out.append(s)
+    return out
+
+
 def main(argv: list[str]) -> int:
     lex = load_lexicon()
     if not argv or argv[0] in ("-h", "--help"):
@@ -48,6 +98,21 @@ def main(argv: list[str]) -> int:
         return 0
     if argv[0] == "--list":
         print(" ".join(lex))
+        return 0
+    if argv[0] == "--sentence":
+        e = argv[1] if len(argv) > 1 else ""
+        topic = argv[2] if len(argv) > 2 else None
+        s = sentence(e, topic, seed=7, lexicon=lex)
+        if not s:
+            print("nahi mila:", e, "| available:", " ".join(lex))
+            return 1
+        print(s)
+        return 0
+    if argv[0] == "--sentences":
+        e = argv[1] if len(argv) > 1 else ""
+        n = int(argv[2]) if len(argv) > 2 else 5
+        for s in sentences(e, n, seed=7):
+            print("·", s)
         return 0
     e = argv[0]
     if e not in lex:
