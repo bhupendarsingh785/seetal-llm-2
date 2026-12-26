@@ -95,3 +95,30 @@ Kaam kaise karta hai (alag `<script>` block):
 7. Apni awaaz se trigger ho (echo) → headphone lagao ya `BARGE_THRESH` badhao
 8. Tab background me mat chhodo — Android Chrome background me mic band kar deta hai
    (spec ne bhi ye limitation kahi hai)
+
+## Wake word "SEETAL" + log copy (27 Dec 2026)
+- Naya checkbox **`#wakeon`** — "Wake word: SEETAL — bolo SEETAL phir sawaal"
+- Alag script block: `SpeechRecognition` (lang hi-IN, continuous, interimResults)
+  - regex `/(seetal|sital|sietal|सीतल|शीतल|सीटल)/i`
+  - wake word + aage kuch text (2+ chars) → seedha `__chatAndSpeak(rest)`
+  - sirf wake word → state "haan bolo" (awaiting), agla final result → command
+  - `onend` → 400ms baad auto-restart (jab tak checkbox on)
+- **`#cpylog`** button — log text clipboard me copy (phone se chat me paste karne ke liye)
+- Verified (Chromium): wake toggle → log "wake on — bolo SEETAL", JS error 0
+- Deploy: avatar hash edd736d3 → deployment 60b4e328 → success
+- NOT TESTED: phone par wake-word detection accuracy (hindi "सीतल" ko "sital" samajh sakta hai)
+
+## Neural TTS — research + try (27 Dec 2026)
+- **Piper** (rhasspy/piper-voices) — Hindi voices:
+  - `hi_IN-rohan-medium` (63.2 MB, male, 22.05 kHz, IITM data, custom license)
+  - `hi_IN-pratham-medium` / `hi_IN-priyamvada-medium` (CC BY-NC-SA 4.0 — non-commercial)
+  - **Sandbox me test kiya**: `pip install piper-tts` → model download → synthesize
+    "नमस्ते। मैं सीतल हूँ। तुम कैसे हो?" → 3.69s wav, rms 0.177 → faster-whisper (hi) se
+    wapas: "Namaste, na sitar ho, tom ka se ho" (base model rough; awaaz saaf) → **PASS**
+  - Hinglish mixed text se whisper ka lang detect ulajhta hai (ja) — pure Hindi me theek
+- **Kokoro** — 4 Hindi voices: `hf_alpha, hf_beta, hm_omega, hm_psi` (Apache-2.0, 82M params,
+  24 kHz; model 326 MB + voices 28 MB) — browser me phonemizer chahiye; abhi use nahi kiya
+- **Workers AI TTS**: sirf `@cf/deepgram/aura-1/aura-2-en/aura-2-es` — Hindi nahi
+  (model list se confirm: Text-to-Speech task = 3 models, sab English/Spanish)
+- Avatar me abhi browser `speechSynthesis` hi chal raha hai (fallback); Piper server/browser
+  me chala kar neural voice lagana next step.
