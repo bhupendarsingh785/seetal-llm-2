@@ -29,6 +29,7 @@ DATASETS = [
     ("simple-en", "data-collected/simple-en.txt"),
     ("wiki-en", "data-collected/wiki-en.txt"),
     ("arxiv", "data-collected/arxiv.txt"),
+    ("reasoning", "data-collected/reasoning.txt"),
 ]
 STEPS = int(os.environ.get("NIGHT_STEPS", "6000"))
 
