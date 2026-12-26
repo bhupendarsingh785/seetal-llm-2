@@ -78,3 +78,14 @@ https://raw.githack.com/bhupendarsingh785/seetal-llm-2/78b7b55/web/device-connec
 - Probe se verify: status 200, text/html; charset=utf-8, hasBtnLive=true, len 11058.
 - `/main/` URL purana cached version deta tha (len 8960, btn-live nahi) -> commit SHA use karo.
 - Commit 78b7b55 = live camera wala commit (78b7b55...).
+
+## Cloudflare Pages — final live URL (26 Dec 2026)
+https://seetal-device.pages.dev/
+
+- Project `seetal-device` (Cloudflare Pages, direct upload) — Cloudflare connect hone ke baad
+  API se deploy: upload-token -> check-missing -> upload -> upsert-hashes -> deployment (manifest).
+- asset hash = sha256(base64(content) + ext).hex[:32]  (Pages direct-upload rule).
+- Deployment id f21695bf-74de-4110-b6d1-bb418a89a60b -> stage deploy: success.
+- Verified: web_get_contents -> page render hota hai (title "SEETAL — Device Connection",
+  "Live ON — Seetal ko bhejo" button, "Live: OFF").
+- Ab ye primary link hai; raw.githack wala backup.
