@@ -34,8 +34,13 @@ class TestDevicePage(unittest.TestCase):
             self.assertIn(name, self.html)
 
     def test_no_external_network(self):
-        self.assertNotIn("http://", self.html.replace("http://www.w3.org", ""))
-        self.assertNotIn("https://", self.html)
+        # live-frame (apna Supabase function) allowed; koi aur external URL nahi
+        html = self.html.replace(
+            "https://urvhrcyuqezpzbklonrz.supabase.co/functions/v1/live-frame", "")
+        self.assertNotIn("http://", html.replace("http://www.w3.org", ""))
+        self.assertNotIn("https://", html)
+        self.assertNotIn("<script src", html)
+        self.assertNotIn("<link rel=\"stylesheet\"", html)
 
 
 if __name__ == "__main__":

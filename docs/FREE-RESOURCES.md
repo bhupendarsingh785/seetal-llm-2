@@ -129,3 +129,11 @@ wahi 404 ka karan tha; thoda ruk kar test karo.
 - D1 `memories`: 26 rows — 13 fact, 7 preference, 5 lesson, 1 decision.
   Topics: user, tone, safety, physics, agents, audio, repo, training, tools, platform,
   supabase, cloudflare, hosting, github, camera, testing, checkpoints, memory, bugs, d1, kaggle, worker.
+
+### Memory audit — 26 Dec 2026
+- Fixed: row 7 (D1 "grant" wali baat galat thi — wo Supabase ka case hai), row 16 (snapshot note),
+  row 17 (12/14 datasets trained, 31 rounds).
+- Added: worker-token rotate, blocked services (R2/Upstash/Neon/IndiaAI/Colab), pages deploy flow, docs row.
+- Structure: `updated_at` column, UNIQUE index (kind,topic,content), FTS5 `memories_fts` + 3 sync triggers;
+  MATCH 'camera' -> 4 hits. Total rows 30.
+- Repo bug found in audit: test_no_external_network purana tha (live-frame URL add hone ke baad fail) -> fixed.
