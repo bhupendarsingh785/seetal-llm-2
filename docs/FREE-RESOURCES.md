@@ -124,3 +124,8 @@ wahi 404 ka karan tha; thoda ruk kar test karo.
   - DELETE /memory/:id
 - Verified via probe: list/topic/search/stats 200; POST id 9; DELETE deleted:1; stats total 8.
   Token rotate ke baad purana token sab jagah 401.
+
+### SEETAL memory bhara (26 Dec 2026)
+- D1 `memories`: 26 rows — 13 fact, 7 preference, 5 lesson, 1 decision.
+  Topics: user, tone, safety, physics, agents, audio, repo, training, tools, platform,
+  supabase, cloudflare, hosting, github, camera, testing, checkpoints, memory, bugs, d1, kaggle, worker.
