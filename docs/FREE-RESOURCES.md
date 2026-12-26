@@ -103,3 +103,12 @@ https://seetal-api.seetal-sw.workers.dev
 All verified 200 via probe (POST -> id 4, /notes/4, /search, /stats, /kv put+get, DELETE deleted:1).
 Note: deploy ke turant baad kuch seconds tak purana version bhi serve hota hai (propagation) —
 wahi 404 ka karan tha; thoda ruk kar test karo.
+
+### Worker auth + rate limit (26 Dec 2026)
+- Auth: header `x-api-key: <token>` ya `Authorization: Bearer <token>`. Token KV `seetal:api_key` me
+  (48 hex, fail-closed: key na ho to 401). `/health` public. `/kv` se `seetal:api_key` overwrite nahi (403).
+- Rate limit: Cloudflare Rate Limiting binding `RATE_LIMITER` (namespace_id 1001, simple 60 req / 60s,
+  per-IP, per-location approximate) -> 429 + `Retry-After: 60`.
+- Verified: no key 401; wrong key 401; valid key 200 (Bearer + x-api-key dono); rotate ke baad purana
+  token 401 (~60s KV propagation); 70 rapid requests -> 59x200 + 11x429.
+- Docs: developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/
