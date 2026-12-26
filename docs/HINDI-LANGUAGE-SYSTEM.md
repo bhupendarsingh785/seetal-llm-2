@@ -151,3 +151,14 @@ Swag: "gussa ke kai prakar, khushi ke prakar — har tarah ki details, bhav ke h
 - Pehla run: mean WER 0.296 — utsaah clip ("बढ़ते रहो!") WER 1.0 (whisper ne "बर्दितेर रोग" suna)
   → naya vakya "इस काम में जोश है।" (WER 0.0) → page CLIPS + mp3 update → deploy 69956b53
 - Final: **mean WER 0.171** · CER ~0.0–0.37 · DNSMOS ovrl mean **2.94** (sig 3.0–3.4)
+
+## Voice text prep — normalization + IPU chunk (27 Dec 2026, research-based)
+- Research: Voice-First Nation (Interspeech 2026) — numerals/acronyms ko verbalize karo;
+  IPU-based TTS (arXiv:2409.11915) — lambe vaakya tukdo me → prosody better, repetition kam;
+  Hindi prosodic boundary (ACL 2026) — 42.6% boundaries me punctuation nahi hota.
+- `scripts/voice_text.py`:
+  - `normalize()`: date (15/08/2025 → पंद्रह अगस्त दो हज़ार पच्चीस), time (5:30 → साढ़े पाँच,
+    5:45 → पौने छह), ₹ (→ रुपये), % (→ प्रतिशत), numbers (Indian लाख/करोड़), acronym (SBI → S B I)
+  - `number_words()`: poora Hindi 0–99 table (25 पच्चीस, 47 सैंतालीस, 99 निन्यानवे)
+  - `chunk(max_len=90)`: sentence → comma/— par IPU tod
+- `tests/test_voice_text.py` 4 pass
