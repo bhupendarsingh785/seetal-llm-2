@@ -1,0 +1,235 @@
+#!/usr/bin/env python3
+"""vision.py — SEETAL Visual Perception Engine v0 (motion -> blobs -> tracks -> events).
+
+Pure numpy + ffmpeg (koi model download nahi). Ye spec (paste-1-34) ka pehla real slice hai:
+  - frames padho (video file -> grayscale numpy)
+  - motion mask (frame diff)
+  - blobs (connected components)
+  - persistent tracks (nearest-centroid + missing-frame tolerance)
+  - events: enter / leave / direction / stationary
+  - scene summary + simple grounded Q&A
+
+CLI:
+  python3 vision.py analyze <video> [--fps 2]
+  python3 vision.py ask <video> "kitne objects" [--fps 2]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+from dataclasses import dataclass, field
+from typing import List, Optional
+
+import numpy as np
+
+W, H = 160, 90          # chhota frame (CPU friendly)
+THRESH = 18             # pixel diff threshold
+MIN_AREA = 12           # blob min area
+MAX_DIST = 45.0         # tracker match distance (pixels)
+
+
+@dataclass
+class Blob:
+    x0: int
+    y0: int
+    x1: int
+    y1: int
+    area: int
+
+    @property
+    def cx(self) -> float:
+        return (self.x0 + self.x1) / 2
+
+    @property
+    def cy(self) -> float:
+        return (self.y0 + self.y1) / 2
+
+
+@dataclass
+class Track:
+    id: int
+    cx: float
+    cy: float
+    first_t: float
+    last_t: float
+    hits: int = 1
+    missing: int = 0
+    vx: float = 0.0
+    vy: float = 0.0
+    history: List[tuple] = field(default_factory=list)
+    alive: bool = True
+
+    def update(self, b: Blob, t: float) -> None:
+        nx, ny = b.cx, b.cy
+        self.vx = nx - self.cx
+        self.vy = ny - self.cy
+        self.cx, self.cy = nx, ny
+        self.hits += 1
+        self.missing = 0
+        self.last_t = t
+        self.history.append((round(t, 2), round(nx, 1), round(ny, 1)))
+
+    def direction(self) -> str:
+        if abs(self.vx) < 1.0 and abs(self.vy) < 1.0:
+            return "stationary"
+        if abs(self.vx) >= abs(self.vy):
+            return "right" if self.vx > 0 else "left"
+        return "down" if self.vy > 0 else "up"
+
+
+def read_frames(path: str, fps: float = 2.0, w: int = W, h: int = H):
+    """Video -> list of grayscale uint8 frames (w x h) via ffmpeg pipe."""
+    import imageio_ffmpeg
+    ff = imageio_ffmpeg.get_ffmpeg_exe()
+    cmd = [ff, "-loglevel", "error", "-i", path, "-vf", f"fps={fps},scale={w}:{h}",
+           "-f", "rawvideo", "-pix_fmt", "gray", "-"]
+    p = subprocess.run(cmd, capture_output=True)
+    if p.returncode != 0:
+        raise RuntimeError(f"ffmpeg fail: {p.stderr[:200]!r}")
+    raw = np.frombuffer(p.stdout, dtype=np.uint8)
+    n = len(raw) // (w * h)
+    return raw[: n * w * h].reshape(n, h, w)
+
+
+def motion_mask(prev: np.ndarray, cur: np.ndarray, thresh: int = THRESH) -> np.ndarray:
+    return (np.abs(cur.astype(np.int16) - prev.astype(np.int16)) > thresh).astype(bool)
+
+
+def background(frames) -> np.ndarray:
+    """Median background — moving object frame-diff me 2 blobs deta hai (naya+purana);
+    background se ek hi blob milta hai."""
+    return np.median(frames, axis=0).astype(np.uint8)
+
+
+def fg_mask(cur: np.ndarray, bg: np.ndarray, thresh: int = THRESH) -> np.ndarray:
+    return (np.abs(cur.astype(np.int16) - bg.astype(np.int16)) > thresh).astype(bool)
+
+
+def find_blobs(mask: np.ndarray, min_area: int = MIN_AREA, max_blobs: int = 30) -> List[Blob]:
+    """Connected components (4-neighbour) -> blobs."""
+    h, w = mask.shape
+    seen = np.zeros_like(mask, dtype=bool)
+    blobs: List[Blob] = []
+    ys, xs = np.nonzero(mask)
+    for y0, x0 in zip(ys, xs):
+        if seen[y0, x0]:
+            continue
+        stack = [(int(y0), int(x0))]
+        seen[y0, x0] = True
+        pts = []
+        while stack:
+            y, x = stack.pop()
+            pts.append((y, x))
+            for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                ny, nx = y + dy, x + dx
+                if 0 <= ny < h and 0 <= nx < w and mask[ny, nx] and not seen[ny, nx]:
+                    seen[ny, nx] = True
+                    stack.append((ny, nx))
+        if len(pts) >= min_area:
+            py = [p[0] for p in pts]
+            px = [p[1] for p in pts]
+            blobs.append(Blob(min(px), min(py), max(px), max(py), len(pts)))
+    blobs.sort(key=lambda b: b.area, reverse=True)
+    return blobs[:max_blobs]
+
+
+class Tracker:
+    """Nearest-centroid tracker with missing-frame tolerance (occlusion/re-entry)."""
+
+    def __init__(self, max_dist: float = MAX_DIST, max_missing: int = 5):
+        self.max_dist = max_dist
+        self.max_missing = max_missing
+        self.tracks: dict[int, Track] = {}
+        self.next_id = 1
+
+    def update(self, blobs: List[Blob], t: float) -> None:
+        free = set(range(len(blobs)))
+        for tr in self.tracks.values():
+            if not tr.alive:
+                continue
+            best, bd = None, 1e9
+            for i in free:
+                d = ((blobs[i].cx - tr.cx) ** 2 + (blobs[i].cy - tr.cy) ** 2) ** 0.5
+                if d < bd:
+                    bd, best = d, i
+            if best is not None and bd <= self.max_dist:
+                tr.update(blobs[best], t)
+                free.discard(best)
+            else:
+                tr.missing += 1
+                if tr.missing > self.max_missing:
+                    tr.alive = False
+        for i in free:
+            tr = Track(id=self.next_id, cx=blobs[i].cx, cy=blobs[i].cy, first_t=t, last_t=t)
+            tr.history.append((round(t, 2), round(tr.cx, 1), round(tr.cy, 1)))
+            self.tracks[self.next_id] = tr
+            self.next_id += 1
+
+
+def analyze_video(path: str, fps: float = 2.0) -> dict:
+    frames = read_frames(path, fps=fps)
+    n = len(frames)
+    if n < 2:
+        return {"frames": n, "fps": fps, "error": "bahut kam frames"}
+    tr = Tracker()
+    events = []
+    brightness = []
+    per_frame = []
+    bg = background(frames)          # median background -> ek object = ek blob
+    for i in range(1, n):
+        cur = frames[i]
+        t = round(i / fps, 2)
+        m = fg_mask(cur, bg)
+        blobs = find_blobs(m)
+        tr.update(blobs, t)
+        brightness.append(round(float(cur.mean()), 1))
+        per_frame.append({"t": t, "moving_px": int(m.sum()), "blobs": len(blobs)})
+    for tid, t in tr.tracks.items():
+        events.append({"t": t.first_t, "type": "enter", "track": tid, "dir": t.direction()})
+        events.append({"t": t.last_t, "type": "leave", "track": tid, "dir": t.direction()})
+    events.sort(key=lambda e: e["t"])
+    tracks = [{"id": t.id, "first_t": t.first_t, "last_t": t.last_t, "hits": t.hits,
+               "direction": t.direction(), "path": t.history[:40]} for t in tr.tracks.values()]
+    return {
+        "frames": n, "fps": fps,
+        "tracks": tracks, "events": events,
+        "scene_change": round(abs(brightness[-1] - brightness[0]), 1) if brightness else 0,
+        "per_frame": per_frame[:60],
+    }
+
+
+def ask(result: dict, q: str) -> str:
+    """Grounded answers — sirf observation se (spec M)."""
+    ql = q.lower()
+    tr = result.get("tracks", [])
+    if any(w in ql for w in ("kitne", "how many", "count")):
+        return f"{len(tr)} moving object/track dikhe ({result['frames']} frames, {result['fps']} fps)."
+    if "direction" in ql or "kis taraf" in ql or "kahan" in ql:
+        dirs = [t["direction"] for t in tr]
+        return "directions: " + ", ".join(f"#{t['id']} {t['direction']}" for t in tr[:10]) if tr else "koi track nahi"
+    if "change" in ql or "badla" in ql:
+        return f"brightness change: {result['scene_change']}"
+    if not tr:
+        return "koi moving object nahi mila."
+    return (f"{len(tr)} tracks; pehla enter t={tr[0]['first_t']}s, last leave t={tr[-1]['last_t']}s; "
+            f"scene_change={result['scene_change']}")
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description="SEETAL vision v0")
+    sub = ap.add_subparsers(dest="cmd")
+    a1 = sub.add_parser("analyze"); a1.add_argument("video"); a1.add_argument("--fps", type=float, default=2.0)
+    a2 = sub.add_parser("ask"); a2.add_argument("video"); a2.add_argument("q"); a2.add_argument("--fps", type=float, default=2.0)
+    a = ap.parse_args(argv)
+    if not a.cmd:
+        ap.print_help(); return 0
+    r = analyze_video(a.video, fps=a.fps)
+    if a.cmd == "ask":
+        print(ask(r, a.q)); return 0
+    print(json.dumps(r, indent=1)[:3000]); return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
