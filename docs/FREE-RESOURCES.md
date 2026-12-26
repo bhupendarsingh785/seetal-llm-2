@@ -146,3 +146,10 @@ wahi 404 ka karan tha; thoda ruk kar test karo.
 - Verified: category filter 200, fts "camera" 200 mode fts, "worker token" 200, stale [], /memory/1 -> category prefs,
   stats total 30. Token rotate ke baad purana token 401.
 - Note: category update ke turant baad ek read me "" aaya tha (transient) — dobara read par sahi.
+
+### Plugin registry → Worker (26 Dec 2026)
+- D1 table `plugins`: name (PK), kind, description, version, capabilities, enabled, source, registered_at.
+  Seed/sync: clock, textstats, wordcount (registry ke 3 plugins).
+- Worker routes: GET /plugins · GET /plugins/:name · POST /plugins (upsert) · DELETE /plugins/:name.
+- Verified via probe: list 200 (3), /plugins/textstats 200, POST testplug 200, GET testplug 200,
+  DELETE deleted:1, list wapas 3; token rotate ke baad purana token 401.
