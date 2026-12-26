@@ -52,3 +52,20 @@ aur kya abhi bhi baaki hai (PASS / PARTIAL / NOT TESTED).
 - Worker `seetal-api`: /chat ab {message, history} leta hai (max_tokens 500, naya prompt).
 - Page: avatar.html hash `8d6b6c23ea2f2c54b6cf56adacb4abf2` → deployment `1af2271d` → success.
 - Live: https://seetal-device.pages.dev/avatar.html
+
+## VAD / continuous listening (27 Dec 2026) — add
+Page me naya: checkbox **"VAD continuous listening — bolo, apne aap sunegi (echo cancel on)"** (`#vadon`).
+Kaam kaise karta hai (alag `<script>` block):
+- `getUserMedia({audio: {echoCancellation: true, noiseSuppression: true, autoGainControl: true}})`
+- `AudioContext` + `AnalyserNode` (fftSize 512) → har 60ms RMS
+- `VAD_THRESH = 0.02` · `SPEECH_MS = 250` · `SILENCE_MS = 900`
+- rms > thresh 250ms → speech → `SpeechRecognition` start (lang hi-IN, continuous)
+- silence 900ms → recognition stop; final result → `window.__chatAndSpeak(t)`
+- SEETAL bol rahi ho (`speechSynthesis.speaking`) → VAD ignore (apni awaaz nahi sunta)
+- checkbox off → tracks stop, AudioContext close, state idle
+- Main script se expose: `window.__log`, `__setState`, `__chatAndSpeak`, `__speak`
+- **Verified (Chromium + fake media device)**: checkbox on → state "VAD sun raha hai",
+  log "VAD on — bolo, apne aap sunegi"; off → "VAD off"; JS error 0 ✓
+- **NOT TESTED**: asli phone mic par threshold tuning (0.02 shor wale kamre me badalna padega),
+  barge-in while speaking, Bluetooth/headphone echo.
+- Deploy: avatar hash 142442b9 → deployment 27b84f0d → success.

@@ -4,8 +4,85 @@
   #log { font-size:11px; color:var(--dim); margin:12px 0 0; white-space:pre-line; } #note { font-size:11px; color:var(--dim); margin-top:10px; line-height:1.5; } .warn { background:#3b1d1d; border:1px solid var(--bad); color:#ffd7d7; padding:10px; border-radius:10px; font-size:12px; margin-bottom:10px; display:none; } </style></head><body><main><header><div><h1>SEETAL — AVATAR</h1><p class="sub">phone browser me bolti hui tasvir (awaaz browser se)</p></div><span id="state" class="pill" data-state="idle">taiyaar</span></header><div id="warn" class="warn">Mic ke liye HTTPS + Chrome/Edge chahiye. Awaaz (TTS) yahan bhi chal sakti hai.</div><div class="stage"><div class="ring"></div><div class="ring ring2"></div><img id="orb" class="orb" src="https://raw.githubusercontent.com/bhupendarsingh785/seetal-llm-2/main/web/seetal-avatar.png" alt="SEETAL avatar"><div id="say" class="say">SEETAL</div></div><div class="quick"><button data-line="Namaste Swag! Kaise ho?">Namaste Swag</button><button data-line="Kaise ho? Aaj kya kiya?">Kaise ho?</button><button data-line="Main phone par bol sakti hoon — awaaz tumhare browser se aati hai.">Ye kaise chalta hai?</button></div><textarea id="text" placeholder="Kuch likho — SEETAL bolegi...">Namaste Swag! Main SEETAL hoon.</textarea><div class="row"><button id="speak" class="primary">Bolo 🔊</button><button id="mic" class="mic">Mic 🎤</button></div>
   <label class="chatrow"><input type="checkbox" id="chaton" checked> SEETAL se chat karke jawab lo (Worker /chat)</label>
   <label class="chatrow"><input type="checkbox" id="cont"> sunte raho (jawab ke baad phir mic on)</label>
+  <label class="chatrow"><input type="checkbox" id="vadon"> VAD continuous listening — bolo, apne aap sunegi (echo cancel on)</label>
   <label class="chatrow"><button id="clr" style="font-size:12px;padding:6px 10px">Naya chat (history clear)</button></label><select id="voice"></select><div id="log"></div><div id="note">
     Awaaz browser ke speechSynthesis se aati hai (koi server nahi, koi key nahi).
     Mic browser ke SpeechRecognition se sunta hai (Chrome/Edge, HTTPS par).
     Ye live streaming nahi hai — har baar tum dabao tab bolti hai.
-  </div></main><script> (function () { var stateEl = document.getElementById('state'); var orb = document.getElementById('orb'); var say = document.getElementById('say'); var text = document.getElementById('text'); var voiceSel = document.getElementById('voice'); var logEl = document.getElementById('log'); var warn = document.getElementById('warn'); var micBtn = document.getElementById('mic'); var speakBtn = document.getElementById('speak'); function log(m) { logEl.textContent = m + "\n" + logEl.textContent.split("\n").slice(0, 5).join("\n"); } function setState(s, label) { stateEl.dataset.state = s; stateEl.textContent = label || s; } var voices = []; function loadVoices() { if (!('speechSynthesis' in window)) { log('speechSynthesis is browser me nahi hai'); return; } voices = window.speechSynthesis.getVoices() || []; voiceSel.innerHTML = ''; voices.forEach(function (v, i) { var o = document.createElement('option'); o.value = i; o.textContent = v.name + ' (' + v.lang + ')'; voiceSel.appendChild(o); }); var hi = voices.findIndex(function (v) { return /hi/i.test(v.lang); }); if (hi >= 0) voiceSel.value = hi; } if ('speechSynthesis' in window) { loadVoices(); window.speechSynthesis.onvoiceschanged = loadVoices; } else { log('is browser me speechSynthesis nahi hai'); } function speak(t) { if (!t || !t.trim()) return; if (!('speechSynthesis' in window)) { log('bol nahi sakti — speechSynthesis nahi'); return; } window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); var vi = parseInt(voiceSel.value || '-1', 10); if (vi >= 0 && voices[vi]) { u.voice = voices[vi]; u.lang = voices[vi].lang; } else { u.lang = 'hi-IN'; } u.rate = 1; u.pitch = 1; u.onstart = function () { setState('speaking', 'bol rahi hoon'); orb.classList.add('speaking'); say.textContent = t.slice(0, 60); }; u.onend = function () { setState('idle', 'taiyaar'); orb.classList.remove('speaking'); var c = document.getElementById('cont'); if (c && c.checked && !listening) { try { micBtn.click(); } catch (e) {} } }; u.onerror = function (e) { setState('error', 'error'); orb.classList.remove('speaking'); log('TTS error: ' + (e.error || e)); }; window.speechSynthesis.speak(u); log('bola: ' + t.slice(0, 40)); } var HIST = []; try { HIST = JSON.parse(localStorage.getItem('seetal_hist') || '[]'); } catch (e) { HIST = []; } function saveHist() { try { localStorage.setItem('seetal_hist', JSON.stringify(HIST.slice(-12))); } catch (e) {} } var chatOn = document.getElementById('chaton'); var API = 'https://seetal-api.seetal-sw.workers.dev'; function chatAndSpeak(t) { if (!t || !t.trim()) return; if (!chatOn || !chatOn.checked) { speak(t); return; } setState('thinking', 'soch rahi hoon'); fetch(API + '/chat', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({message: t, history: HIST.slice(-8)})}) .then(function (r) { return r.json(); }) .then(function (d) { var reply = (d && d.reply) || 'jawab nahi aaya'; log('SEETAL: ' + String(reply).slice(0, 90)); HIST.push({role: 'user', content: t}); HIST.push({role: 'assistant', content: reply}); saveHist(); speak(reply); }) .catch(function (e) { log('chat error: ' + e); speak(t); }); } speakBtn.addEventListener('click', function () { chatAndSpeak(text.value); }); document.querySelectorAll('.quick button').forEach(function (b) { b.addEventListener('click', function () { text.value = b.dataset.line; chatAndSpeak(b.dataset.line); }); }); var Rec = window.SpeechRecognition || window.webkitSpeechRecognition; var rec = null, listening = false; if (!Rec) { micBtn.disabled = true; micBtn.textContent = 'Mic nahi'; warn.style.display = 'block'; } micBtn.addEventListener('click', function () { if (!Rec) return; if (window.speechSynthesis && speechSynthesis.speaking) { speechSynthesis.cancel(); } if (listening && rec) { try { rec.stop(); } catch (e) {} return; } rec = new Rec(); rec.lang = 'hi-IN'; rec.interimResults = true; rec.continuous = false; rec.onstart = function () { listening = true; micBtn.classList.add('on'); setState('listening', 'sun rahi hoon'); orb.classList.add('listening'); }; rec.onresult = function (e) { var t = ''; for (var i = e.resultIndex; i < e.results.length; i++) t += e.results[i][0].transcript; text.value = t; if (e.results[e.results.length - 1].isFinal) { log('suna: ' + t); chatAndSpeak(t); } }; rec.onerror = function (e) { log('mic error: ' + e.error); setState('error', 'mic error'); }; rec.onend = function () { listening = false; micBtn.classList.remove('on'); orb.classList.remove('listening'); if (stateEl.dataset.state === 'listening') setState('idle', 'taiyaar'); }; try { rec.start(); } catch (e) { log('mic start fail: ' + e); } }); if (!window.isSecureContext) { warn.style.display = 'block'; } var clr = document.getElementById('clr'); if (clr) clr.addEventListener('click', function () { HIST = []; saveHist(); log('history clear'); }); log('ready — voices: ' + voices.length); })(); </script></body></html>
+  </div></main><script> (function () { var stateEl = document.getElementById('state'); var orb = document.getElementById('orb'); var say = document.getElementById('say'); var text = document.getElementById('text'); var voiceSel = document.getElementById('voice'); var logEl = document.getElementById('log'); var warn = document.getElementById('warn'); var micBtn = document.getElementById('mic'); var speakBtn = document.getElementById('speak'); function log(m) { logEl.textContent = m + "\n" + logEl.textContent.split("\n").slice(0, 5).join("\n"); } function setState(s, label) { stateEl.dataset.state = s; stateEl.textContent = label || s; } var voices = []; function loadVoices() { if (!('speechSynthesis' in window)) { log('speechSynthesis is browser me nahi hai'); return; } voices = window.speechSynthesis.getVoices() || []; voiceSel.innerHTML = ''; voices.forEach(function (v, i) { var o = document.createElement('option'); o.value = i; o.textContent = v.name + ' (' + v.lang + ')'; voiceSel.appendChild(o); }); var hi = voices.findIndex(function (v) { return /hi/i.test(v.lang); }); if (hi >= 0) voiceSel.value = hi; } if ('speechSynthesis' in window) { loadVoices(); window.speechSynthesis.onvoiceschanged = loadVoices; } else { log('is browser me speechSynthesis nahi hai'); } function speak(t) { if (!t || !t.trim()) return; if (!('speechSynthesis' in window)) { log('bol nahi sakti — speechSynthesis nahi'); return; } window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); var vi = parseInt(voiceSel.value || '-1', 10); if (vi >= 0 && voices[vi]) { u.voice = voices[vi]; u.lang = voices[vi].lang; } else { u.lang = 'hi-IN'; } u.rate = 1; u.pitch = 1; u.onstart = function () { setState('speaking', 'bol rahi hoon'); orb.classList.add('speaking'); say.textContent = t.slice(0, 60); }; u.onend = function () { setState('idle', 'taiyaar'); orb.classList.remove('speaking'); var c = document.getElementById('cont'); if (c && c.checked && !listening) { try { micBtn.click(); } catch (e) {} } }; u.onerror = function (e) { setState('error', 'error'); orb.classList.remove('speaking'); log('TTS error: ' + (e.error || e)); }; window.speechSynthesis.speak(u); log('bola: ' + t.slice(0, 40)); } var HIST = []; try { HIST = JSON.parse(localStorage.getItem('seetal_hist') || '[]'); } catch (e) { HIST = []; } function saveHist() { try { localStorage.setItem('seetal_hist', JSON.stringify(HIST.slice(-12))); } catch (e) {} } var chatOn = document.getElementById('chaton'); var API = 'https://seetal-api.seetal-sw.workers.dev'; function chatAndSpeak(t) { if (!t || !t.trim()) return; if (!chatOn || !chatOn.checked) { speak(t); return; } setState('thinking', 'soch rahi hoon'); fetch(API + '/chat', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({message: t, history: HIST.slice(-8)})}) .then(function (r) { return r.json(); }) .then(function (d) { var reply = (d && d.reply) || 'jawab nahi aaya'; log('SEETAL: ' + String(reply).slice(0, 90)); HIST.push({role: 'user', content: t}); HIST.push({role: 'assistant', content: reply}); saveHist(); speak(reply); }) .catch(function (e) { log('chat error: ' + e); speak(t); }); } speakBtn.addEventListener('click', function () { chatAndSpeak(text.value); }); document.querySelectorAll('.quick button').forEach(function (b) { b.addEventListener('click', function () { text.value = b.dataset.line; chatAndSpeak(b.dataset.line); }); }); var Rec = window.SpeechRecognition || window.webkitSpeechRecognition; var rec = null, listening = false; if (!Rec) { micBtn.disabled = true; micBtn.textContent = 'Mic nahi'; warn.style.display = 'block'; } micBtn.addEventListener('click', function () { if (!Rec) return; if (window.speechSynthesis && speechSynthesis.speaking) { speechSynthesis.cancel(); } if (listening && rec) { try { rec.stop(); } catch (e) {} return; } rec = new Rec(); rec.lang = 'hi-IN'; rec.interimResults = true; rec.continuous = false; rec.onstart = function () { listening = true; micBtn.classList.add('on'); setState('listening', 'sun rahi hoon'); orb.classList.add('listening'); }; rec.onresult = function (e) { var t = ''; for (var i = e.resultIndex; i < e.results.length; i++) t += e.results[i][0].transcript; text.value = t; if (e.results[e.results.length - 1].isFinal) { log('suna: ' + t); chatAndSpeak(t); } }; rec.onerror = function (e) { log('mic error: ' + e.error); setState('error', 'mic error'); }; rec.onend = function () { listening = false; micBtn.classList.remove('on'); orb.classList.remove('listening'); if (stateEl.dataset.state === 'listening') setState('idle', 'taiyaar'); }; try { rec.start(); } catch (e) { log('mic start fail: ' + e); } }); if (!window.isSecureContext) { warn.style.display = 'block'; } var clr = document.getElementById('clr'); if (clr) clr.addEventListener('click', function () { HIST = []; saveHist(); log('history clear'); }); window.__log = log; window.__setState = setState; window.__chatAndSpeak = chatAndSpeak; window.__speak = speak; log('ready — voices: ' + voices.length); })(); </script>
+<script>
+(function () {
+  var VAD_THRESH = 0.02, SPEECH_MS = 250, SILENCE_MS = 900;
+  var stream = null, ctx = null, an = null, buf = null, timer = null;
+  var speaking = false, speechSince = 0, silenceSince = 0;
+  var rec = null, recActive = false;
+  var vadOn = document.getElementById('vadon');
+  var logEl = document.getElementById('log');
+  function log(m) { if (window.__log) window.__log(m); else logEl.textContent = m + '\n' + logEl.textContent; }
+  function st(s, l) { if (window.__setState) window.__setState(s, l); }
+  var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  function startRec() {
+    if (recActive || !Rec) return;
+    rec = new Rec(); rec.lang = 'hi-IN'; rec.interimResults = true; rec.continuous = true;
+    rec.onstart = function () { recActive = true; st('listening', 'sun rahi hoon (VAD)'); };
+    rec.onresult = function (e) {
+      var t = '';
+      for (var i = e.resultIndex; i < e.results.length; i++) t += e.results[i][0].transcript;
+      if (t.trim()) document.getElementById('text').value = t;
+      if (e.results[e.results.length - 1].isFinal) {
+        recActive = false; try { rec.stop(); } catch (x) {}
+        log('suna: ' + t);
+        if (window.__chatAndSpeak) window.__chatAndSpeak(t);
+      }
+    };
+    rec.onerror = function (e) { log('vad mic error: ' + e.error); recActive = false; };
+    rec.onend = function () { recActive = false; };
+    try { rec.start(); } catch (e) { log('vad rec start fail: ' + e); }
+  }
+  function stopRec() { if (rec) { try { rec.stop(); } catch (e) {} } recActive = false; }
+  function tick() {
+    if (!an) return;
+    an.getFloatTimeDomainData(buf);
+    var s = 0; for (var i = 0; i < buf.length; i++) s += buf[i] * buf[i];
+    var rms = Math.sqrt(s / buf.length);
+    var now = Date.now();
+    if (window.speechSynthesis && speechSynthesis.speaking) { speaking = false; speechSince = 0; return; }
+    if (rms > VAD_THRESH) {
+      if (!speechSince) speechSince = now;
+      silenceSince = 0;
+      if (!speaking && now - speechSince > SPEECH_MS) { speaking = true; startRec(); }
+    } else {
+      speechSince = 0;
+      if (speaking) {
+        if (!silenceSince) silenceSince = now;
+        if (now - silenceSince > SILENCE_MS) { speaking = false; silenceSince = 0; stopRec(); }
+      }
+    }
+  }
+  function startVad() {
+    if (stream) return;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { log('getUserMedia nahi (HTTPS chahiye)'); vadOn.checked = false; return; }
+    navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true, autoGainControl: true}})
+      .then(function (st2) {
+        stream = st2;
+        ctx = new (window.AudioContext || window.webkitAudioContext)();
+        var src = ctx.createMediaStreamSource(stream);
+        an = ctx.createAnalyser(); an.fftSize = 512; src.connect(an);
+        buf = new Float32Array(an.fftSize);
+        timer = setInterval(tick, 60);
+        log('VAD on — bolo, apne aap sunegi');
+        st('listening', 'VAD sun raha hai');
+      })
+      .catch(function (e) { log('mic permission: ' + e); vadOn.checked = false; });
+  }
+  function stopVad() {
+    if (timer) { clearInterval(timer); timer = null; }
+    if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; }
+    if (ctx) { try { ctx.close(); } catch (e) {} ctx = null; }
+    an = null; stopRec();
+    st('idle', 'taiyaar'); log('VAD off');
+  }
+  if (vadOn) vadOn.addEventListener('change', function () { if (vadOn.checked) startVad(); else stopVad(); });
+})();
+</script>
+</body></html>
