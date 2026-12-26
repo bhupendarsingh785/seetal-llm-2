@@ -1,0 +1,20 @@
+{
+ "add": {
+  "status": "done",
+  "result": 5,
+  "at": "2026-12-26T15:30:42Z"
+ },
+ "mul": {
+  "status": "done",
+  "result": 50,
+  "at": "2026-12-26T15:30:42Z"
+ },
+ "report": {
+  "status": "done",
+  "result": {
+   "final": 50,
+   "text": "answer = 50"
+  },
+  "at": "2026-12-26T15:30:42Z"
+ }
+}
