@@ -48,3 +48,14 @@ https://urvhrcyuqepzpbklonrz.supabase.co/functions/v1/device-connect
   ko JSON-escape karke index.ts me daalo.
 - Note: sandbox se Supabase host reachable nahi (egress allowlist) — live page
   web_get_contents se verify kiya; local Chromium test (device_check.js) wahi HTML par pass hai.
+
+## Live URL — v2 (26 Dec 2026): jo ASLI render hota hai
+https://raw.githack.com/bhupendarsingh785/seetal-llm-2/main/web/device-connect.html
+
+- Probe se verify: status 200, content-type **text/html; charset=utf-8**, koi CSP nahi, 8960 bytes.
+- Supabase (edge function + storage) HTML ko text/plain + CSP "default-src 'none'; sandbox"
+  deta hai -> browser source dikhata hai (screenshot me yahi hua).
+- HF Space create -> rights nahi (403); GitHub Pages create -> 403; Replit -> plan nahi.
+- Supabase function device-connect ab 302 redirect karta hai isi raw.githack URL par.
+- hdrprobe / setup-device-storage functions disable kar diye (probe kisi bhi URL ko fetch karta tha).
+- raw.githack = GitHub file ko proper content-type ke saath serve karta hai (branch: main).
