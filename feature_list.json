@@ -1,0 +1,66 @@
+{
+ "updated": "2026-12-27",
+ "rule": "ek waqt me ek feature in_progress; naya tabhi jab purana done; status badalna hi evidence hai",
+ "features": [
+  {
+   "id": "core-v3",
+   "title": "seetal_llm_v3 model + train loop",
+   "status": "done",
+   "done_when": "tests + smoke pass"
+  },
+  {
+   "id": "night-rotation",
+   "title": "Night rotation (21 datasets)",
+   "status": "done",
+   "done_when": "night-log rounds > 0, val_ce finite"
+  },
+  {
+   "id": "night-keeper",
+   "title": "Auto dispatch workflow",
+   "status": "done",
+   "done_when": "workflow_dispatch run exists"
+  },
+  {
+   "id": "platform",
+   "title": "model_gateway / agent_runtime / knowledge / multimodal / load_test",
+   "status": "done",
+   "done_when": "tests pass"
+  },
+  {
+   "id": "device-connect",
+   "title": "Device connection page (camera+mic+live)",
+   "status": "done",
+   "done_when": "scripts/device_check.js FAILS 0"
+  },
+  {
+   "id": "worker-api",
+   "title": "Cloudflare Worker API (auth, rate limit, notes, memory, plugins)",
+   "status": "done",
+   "done_when": "probe tests 200"
+  },
+  {
+   "id": "plugin-registry",
+   "title": "Plugin registry",
+   "status": "done",
+   "done_when": "tests/test_plugin_registry.py pass"
+  },
+  {
+   "id": "harness-subsystems",
+   "title": "Harness 5 subsystems (instructions, state, verification, scope, lifecycle)",
+   "status": "done",
+   "done_when": "AGENTS.md + init.sh + progress.md + feature_list.json + verify.sh + tests pass"
+  },
+  {
+   "id": "trace",
+   "title": "Observability — agent trace log",
+   "status": "todo",
+   "done_when": "har agent run ka trace.jsonl likha jaye"
+  },
+  {
+   "id": "loop-detection",
+   "title": "Loop detection (same file N edits -> reconsider)",
+   "status": "todo",
+   "done_when": "test ke saath"
+  }
+ ]
+}
