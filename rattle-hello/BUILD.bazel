@@ -1,0 +1,8 @@
+# SEETAL — Rattle hello-world crate
+# Guide: crate ka naam yahan, root src/main.rt
+load("@rattle//bazel:rules.bzl", "rattle_binary")
+
+rattle_binary(
+    name = "hello",
+    deps = ["@rattle//library/std"],
+)

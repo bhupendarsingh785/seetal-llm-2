@@ -1,0 +1,7 @@
+// SEETAL — Rattle hello-world
+// Rust dialect: koi contract/proof nahi chahiye (guide: "#![dialect(Rust)]")
+#![dialect(Rust)]
+
+fn main() {
+    println!("Namaste SEETAL — Rattle se hello!");
+}
