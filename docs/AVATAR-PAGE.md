@@ -32,3 +32,11 @@ File: web/avatar.html
   Fail ho to jo bola wahi dohra deti hai (fallback).
 - Verified: probe5 -> /chat 200 -> reply "Namaste, main theek hu, dhanyavad! Aap kaise ho?"
 - Deploy: avatar hash 1d6b84977ed429c0f10754a2ea0b365e -> deployment 1010a035.
+
+## SEETAL ki image (27 Dec 2026)
+- `web/seetal-avatar.png` (512x512, ~89 KB) — PIL se banayi: glowing cyan silhouette
+  (head + neck + shoulders + soft hair glow + rings + vignette). Workers AI image-gen MCP me blocked tha.
+- Page me: `<img id="orb" class="orb" src="https://raw.githubusercontent.com/.../web/seetal-avatar.png">`
+  (GitHub raw se serve — Pages asset upload me 89KB PNG inline karna bhaari tha).
+- CSS: img.orb { object-fit:cover } + wahi breathe/speak animation.
+- Deploy: avatar.html hash 7a8d4c6942aad429c8defcd4dcfe95c6 -> deployment 58576b8b -> success.
