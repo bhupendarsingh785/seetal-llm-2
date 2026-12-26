@@ -162,3 +162,15 @@ Swag: "gussa ke kai prakar, khushi ke prakar — har tarah ki details, bhav ke h
   - `number_words()`: poora Hindi 0–99 table (25 पच्चीस, 47 सैंतालीस, 99 निन्यानवे)
   - `chunk(max_len=90)`: sentence → comma/— par IPU tod
 - `tests/test_voice_text.py` 4 pass
+
+## Normalize avatar me (27 Dec 2026)
+- `web/avatar.html` me `__normTTS()` — speak() se pehle: date, time (साढ़े/सवा/पौने), ₹→रुपये,
+  %→प्रतिशत, numbers (Hindi 0–99 table), acronym → S B I. (Chromium test: "25 log, 5:30 par, ₹500"
+  → "पच्चीस log, साढ़े पाँच par, पाँच सौ रुपये" ✓). Git me commit (a29ba9d).
+- **Pages deploy ruk gaya**: gzip base64 (11,884 chars) paste me 1 char missing → atob fail (11883/11884).
+  (Page change repo me hai, deploy baad me.)
+- **Worker /chat me normalize live** (turant asar): reply par `__normTTS` → probe7:
+  "Rs एक लाख पचास हज़ार ka बारह प्रतिशत discount, साढ़े पाँच par, पंद्रह अगस्त दो हज़ार पच्चीस ko SBI se." ✓
+- **Bug mila (worker upload)**: PUT workers/scripts multipart me file part ka content-type
+  `application/javascript+module` hona chahiye — `application/javascript` se "Unexpected token 'export'".
+  (metadata part Blob application/json.)
