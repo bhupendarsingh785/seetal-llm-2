@@ -130,3 +130,13 @@ Swag: "gussa ke kai prakar, khushi ke prakar — har tarah ki details, bhav ke h
 - `scripts/bhav_vistar.py` — `--list`, `<bhav>`, `--gen`
 - **data/vaani-vistar-sentences.jsonl** — 107 sentences (upbhav + intensity label) → VAANI training data
 - `tests/test_bhav_vistar.py` — 3/3 pass
+
+## Voice system stress test + fixes (27 Dec 2026)
+- `scripts/voice_stress_test.py --n 5000` → **5167 checks, 0 fail**
+  (5000 random sentences: ending, placeholder, double-space, lex-word, punct;
+   vistar sentences; prosody range; lexicon dupes; intensity range)
+- Audio check (ffmpeg decode): 8 bhav mp3 — pehle peak 0.33–0.45 (quiet) →
+  **peak-normalize 0.9** → rms 0.11–0.15
+- Templates: har bhav me 2 naye dhanche (`EXTRA`) → variety badhi (16 naye)
+- Chromium: 300 clicks (9 buttons loop) → 0 JS error, 0 bad text
+- Full suite: 205 OK · pytest (hindi+vistar+vaani) 12 passed
