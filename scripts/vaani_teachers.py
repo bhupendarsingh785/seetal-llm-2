@@ -125,12 +125,12 @@ def main(argv):
     man = os.path.join(OUTDIR, "manifest.jsonl")
     n = 0
     with open(man, "a", encoding="utf-8") as mf:
-        for r in rows:
+        for idx, r in enumerate(rows):
             for name in names:
                 fn = TEACHERS[name]
                 d = os.path.join(OUTDIR, name)
                 os.makedirs(d, exist_ok=True)
-                out = os.path.join(d, f"{r['emotion']}_{n}.wav")
+                out = os.path.join(d, f"{r['emotion']}_{idx}.wav")
                 if os.path.exists(out):
                     continue
                 if fn(r["text"], r["emotion"], out):
