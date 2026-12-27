@@ -136,12 +136,49 @@ def cmd_add(a):
     print(json.dumps(row, ensure_ascii=False))
 
 
+def _duration(path):
+    import re, subprocess
+    try:
+        import imageio_ffmpeg
+        exe = imageio_ffmpeg.get_ffmpeg_exe()
+        r = subprocess.run([exe, "-i", path], capture_output=True, text=True, timeout=60)
+        m = re.search(r"Duration: (\d+):(\d+):(\d+\.\d+)", r.stderr)
+        if m:
+            return round(int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3)), 1)
+    except Exception:
+        pass
+    return None
+
+
+def cmd_scan(a):
+    import glob
+    files = sorted(glob.glob(os.path.join(a.dir, "*.mp4")) + glob.glob(os.path.join(a.dir, "*.mp3")))
+    rows = []
+    for f in files:
+        kind = "video" if f.endswith(".mp4") else "audio"
+        h = hashlib.sha256(open(f, "rb").read()).hexdigest()[:16]
+        rows.append({"kind": kind, "path": f, "name": os.path.basename(f)[:60],
+                     "source": a.source, "licence": a.licence,
+                     "sha256_16": h, "duration_s": _duration(f), "date": str(date.today())})
+    os.makedirs(AV, exist_ok=True)
+    with open(MANIFEST, "a", encoding="utf-8") as fp:
+        for r in rows:
+            fp.write(json.dumps(r, ensure_ascii=False) + "\n")
+    print("added", len(rows), "| video", sum(1 for r in rows if r["kind"] == "video"),
+          "| audio", sum(1 for r in rows if r["kind"] == "audio"))
+    print("total dur (s):", round(sum(r["duration_s"] or 0 for r in rows), 1))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["init", "stats", "add"])
+    ap.add_argument("cmd", choices=["init", "stats", "add", "scan"])
+    ap.add_argument("--dir"); ap.add_argument("--licence2", default="")
     ap.add_argument("--kind"); ap.add_argument("--path"); ap.add_argument("--source")
     ap.add_argument("--licence"); ap.add_argument("--note", default="")
     a = ap.parse_args()
+    if a.cmd == "scan":
+        cmd_scan(a)
+        return 0
     if a.cmd == "init":
         cmd_init()
     elif a.cmd == "stats":
