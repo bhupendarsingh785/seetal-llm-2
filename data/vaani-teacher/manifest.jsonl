@@ -29,3 +29,10 @@
 {"text": "इस बात में सराहना है।", "emotion": "prem", "teacher": "kokoro", "path": "data/vaani-teacher/kokoro/prem_7.wav", "dur": 2.67}
 {"text": "मज़ा आ गया!", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_0.wav", "dur": 1.11}
 {"text": "मज़ा आ गया!", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_1.wav", "dur": 1.22}
+{"text": "मज़ा आ गया!", "emotion": "haasya", "teacher": "kokoro", "path": "data/vaani-teacher/kokoro/haasya_2.wav", "dur": 2.1}
+{"text": "ये किस्सा में मुस्कान है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_3.wav", "dur": 1.83}
+{"text": "ये किस्सा में मुस्कान है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_4.wav", "dur": 1.9}
+{"text": "ये किस्सा में मुस्कान है।", "emotion": "haasya", "teacher": "kokoro", "path": "data/vaani-teacher/kokoro/haasya_5.wav", "dur": 2.58}
+{"text": "ये मज़ाक पर रौनक की झलक है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_6.wav", "dur": 2.37}
+{"text": "ये मज़ाक पर रौनक की झलक है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_7.wav", "dur": 3.12}
+{"text": "ये मज़ाक पर रौनक की झलक है।", "emotion": "haasya", "teacher": "kokoro", "path": "data/vaani-teacher/kokoro/haasya_8.wav", "dur": 3.27}
