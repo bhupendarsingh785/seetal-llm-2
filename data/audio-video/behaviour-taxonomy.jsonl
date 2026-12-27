@@ -6,14 +6,14 @@
 {"dim": "gender", "value": "aurat", "have": 0, "need": 20, "keys": ["female", "woman", "aurat"]}
 {"dim": "gender", "value": "aadmi", "have": 0, "need": 20, "keys": ["male", "man", "aadmi"]}
 {"dim": "gender", "value": "mixed", "have": 0, "need": 20, "keys": ["mixed"]}
-{"dim": "bhav", "value": "prem", "have": 0, "need": 20, "keys": ["prem"]}
-{"dim": "bhav", "value": "haasya", "have": 0, "need": 20, "keys": ["haasya"]}
-{"dim": "bhav", "value": "shok", "have": 0, "need": 20, "keys": ["shok"]}
-{"dim": "bhav", "value": "krodh", "have": 0, "need": 20, "keys": ["krodh"]}
-{"dim": "bhav", "value": "utsaah", "have": 0, "need": 20, "keys": ["utsaah"]}
-{"dim": "bhav", "value": "bhay", "have": 0, "need": 20, "keys": ["bhay"]}
-{"dim": "bhav", "value": "jugupsa", "have": 0, "need": 20, "keys": ["jugupsa"]}
-{"dim": "bhav", "value": "vismay", "have": 0, "need": 20, "keys": ["vismay"]}
+{"dim": "bhav", "value": "prem", "have": 0, "need": 20, "keys": ["happy", "love", "prem", "affection"]}
+{"dim": "bhav", "value": "haasya", "have": 0, "need": 20, "keys": ["happy", "haasya", "funny", "laugh"]}
+{"dim": "bhav", "value": "shok", "have": 0, "need": 20, "keys": ["grief", "sad", "shok"]}
+{"dim": "bhav", "value": "krodh", "have": 0, "need": 20, "keys": ["anger", "angry", "krodh"]}
+{"dim": "bhav", "value": "utsaah", "have": 0, "need": 20, "keys": ["utsaah", "excited", "joy"]}
+{"dim": "bhav", "value": "bhay", "have": 0, "need": 20, "keys": ["fear", "scared", "bhay"]}
+{"dim": "bhav", "value": "jugupsa", "have": 0, "need": 20, "keys": ["jugupsa", "disgust"]}
+{"dim": "bhav", "value": "vismay", "have": 0, "need": 20, "keys": ["vismay", "surprised", "surprise"]}
 {"dim": "style", "value": "normal", "have": 0, "need": 20, "keys": ["normal"]}
 {"dim": "style", "value": "dheema", "have": 0, "need": 20, "keys": ["dheema"]}
 {"dim": "style", "value": "tez", "have": 0, "need": 20, "keys": ["tez"]}
