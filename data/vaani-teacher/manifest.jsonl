@@ -167,3 +167,474 @@
 {"text": "इस रात में सिसकी की झलक है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_83.wav", "dur": 2.59}
 {"text": "इस रात में सिसकी की झलक है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_83.wav", "dur": 2.29}
 {"text": "इस खबर में उदासी की झलक है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_84.wav", "dur": 2.23}
+{"text": "इस खबर में उदासी की झलक है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_84.wav", "dur": 2.34}
+{"text": "इस बात में टूट की झलक है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_85.wav", "dur": 2.14}
+{"text": "इस बात में टूट की झलक है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_85.wav", "dur": 2.24}
+{"text": "सुनकर दुख हुआ।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_86.wav", "dur": 1.52}
+{"text": "सुनकर दुख हुआ।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_86.wav", "dur": 1.42}
+{"text": "इस रात में चोट है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_87.wav", "dur": 1.64}
+{"text": "इस रात में चोट है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_87.wav", "dur": 1.7}
+{"text": "इस खबर में भारी मन की झलक है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_88.wav", "dur": 2.83}
+{"text": "इस खबर में भारी मन की झलक है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_88.wav", "dur": 2.46}
+{"text": "दुख — यही इस बात का भाव है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_89.wav", "dur": 2.71}
+{"text": "दुख — यही इस बात का भाव है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_89.wav", "dur": 2.59}
+{"text": "सिसकी — यही इस बात का भाव है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_90.wav", "dur": 2.77}
+{"text": "सिसकी — यही इस बात का भाव है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_90.wav", "dur": 2.76}
+{"text": "मन भारी है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_91.wav", "dur": 1.39}
+{"text": "मन भारी है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_91.wav", "dur": 1.18}
+{"text": "इस बात में आँसू की झलक है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_92.wav", "dur": 2.33}
+{"text": "इस बात में आँसू की झलक है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_92.wav", "dur": 2.24}
+{"text": "इस जुदाई में पीड़ा है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_93.wav", "dur": 1.81}
+{"text": "इस जुदाई में पीड़ा है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_93.wav", "dur": 1.71}
+{"text": "इस रात में आँसू है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_94.wav", "dur": 1.78}
+{"text": "इस रात में आँसू है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_94.wav", "dur": 1.66}
+{"text": "धीरे-धीरे सँभल जाएँगे।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_95.wav", "dur": 2.12}
+{"text": "धीरे-धीरे सँभल जाएँगे।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_95.wav", "dur": 2.08}
+{"text": "इस बात में विरह की झलक है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_96.wav", "dur": 2.11}
+{"text": "इस बात में विरह की झलक है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_96.wav", "dur": 2.2}
+{"text": "इस जुदाई में विरह की झलक है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_97.wav", "dur": 2.25}
+{"text": "इस जुदाई में विरह की झलक है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_97.wav", "dur": 2.26}
+{"text": "इस रात में भारी मन है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_98.wav", "dur": 1.85}
+{"text": "इस रात में भारी मन है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_98.wav", "dur": 1.89}
+{"text": "इस खबर में दुख है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_99.wav", "dur": 1.65}
+{"text": "इस खबर में दुख है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_99.wav", "dur": 1.54}
+{"text": "चोट — यही इस बात का भाव है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_100.wav", "dur": 2.61}
+{"text": "चोट — यही इस बात का भाव है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_100.wav", "dur": 2.55}
+{"text": "टूट — यही इस बात का भाव है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_101.wav", "dur": 2.64}
+{"text": "टूट — यही इस बात का भाव है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_101.wav", "dur": 2.53}
+{"text": "इस रात में मायूसी की झलक है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_102.wav", "dur": 2.59}
+{"text": "इस रात में मायूसी की झलक है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_102.wav", "dur": 2.49}
+{"text": "इस खबर में खालीपन है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_103.wav", "dur": 2.02}
+{"text": "इस खबर में खालीपन है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_103.wav", "dur": 1.83}
+{"text": "इस जुदाई में खालीपन है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_104.wav", "dur": 2.26}
+{"text": "इस जुदाई में खालीपन है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_104.wav", "dur": 1.94}
+{"text": "इस रात में उदासी है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_105.wav", "dur": 1.86}
+{"text": "इस रात में उदासी है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_105.wav", "dur": 1.74}
+{"text": "इस खबर में चोट की झलक है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_106.wav", "dur": 2.45}
+{"text": "इस खबर में चोट की झलक है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_106.wav", "dur": 2.36}
+{"text": "इस जुदाई में टूट है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_107.wav", "dur": 1.67}
+{"text": "इस जुदाई में टूट है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_107.wav", "dur": 1.74}
+{"text": "इस रात में दुख है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_108.wav", "dur": 1.59}
+{"text": "इस रात में दुख है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_108.wav", "dur": 1.54}
+{"text": "मायूसी — यही इस बात का भाव है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_109.wav", "dur": 2.95}
+{"text": "मायूसी — यही इस बात का भाव है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_109.wav", "dur": 2.91}
+{"text": "इस जुदाई में विरह है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_110.wav", "dur": 1.78}
+{"text": "इस जुदाई में विरह है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_110.wav", "dur": 1.72}
+{"text": "इस रात में व्यथा की झलक है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_111.wav", "dur": 2.1}
+{"text": "इस रात में व्यथा की झलक है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_111.wav", "dur": 2.28}
+{"text": "इस खबर में मायूसी की झलक है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_112.wav", "dur": 2.83}
+{"text": "इस खबर में मायूसी की झलक है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_112.wav", "dur": 2.49}
+{"text": "इस बात में खालीपन है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_113.wav", "dur": 1.94}
+{"text": "इस बात में खालीपन है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_113.wav", "dur": 1.86}
+{"text": "इस जुदाई में उदासी है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_114.wav", "dur": 1.93}
+{"text": "इस जुदाई में उदासी है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_114.wav", "dur": 1.83}
+{"text": "पीड़ा — यही इस बात का भाव है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_115.wav", "dur": 2.65}
+{"text": "पीड़ा — यही इस बात का भाव है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_115.wav", "dur": 2.59}
+{"text": "इस बात में व्यथा की झलक है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_116.wav", "dur": 2.05}
+{"text": "इस बात में व्यथा की झलक है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_116.wav", "dur": 2.28}
+{"text": "व्यथा — यही इस बात का भाव है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_117.wav", "dur": 2.77}
+{"text": "व्यथा — यही इस बात का भाव है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_117.wav", "dur": 2.7}
+{"text": "भारी मन — यही इस बात का भाव है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_118.wav", "dur": 2.94}
+{"text": "भारी मन — यही इस बात का भाव है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_118.wav", "dur": 2.97}
+{"text": "इस बात में मायूसी है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_119.wav", "dur": 1.83}
+{"text": "इस बात में मायूसी है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_119.wav", "dur": 1.85}
+{"text": "चुप नहीं रहूँगी।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_120.wav", "dur": 1.17}
+{"text": "चुप नहीं रहूँगी।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_120.wav", "dur": 1.19}
+{"text": "इस सलूक में जलन है।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_121.wav", "dur": 1.81}
+{"text": "इस सलूक में जलन है।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_121.wav", "dur": 1.55}
+{"text": "इस झूठ में आग की झलक है।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_122.wav", "dur": 2.12}
+{"text": "इस झूठ में आग की झलक है।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_122.wav", "dur": 1.97}
+{"text": "बात साफ़ कहनी होगी।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_123.wav", "dur": 1.78}
+{"text": "बात साफ़ कहनी होगी।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_123.wav", "dur": 1.64}
+{"text": "मुझे ये बात नागवार लगी।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_124.wav", "dur": 2.03}
+{"text": "मुझे ये बात नागवार लगी।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_124.wav", "dur": 1.94}
+{"text": "इस हरकत में आग है।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_125.wav", "dur": 1.76}
+{"text": "इस हरकत में आग है।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_125.wav", "dur": 1.45}
+{"text": "इस बात में तेज़ लहजा की झलक है।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_126.wav", "dur": 2.89}
+{"text": "इस बात में तेज़ लहजा की झलक है।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_126.wav", "dur": 2.41}
+{"text": "इस सलूक में गुस्सा है।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_127.wav", "dur": 1.83}
+{"text": "इस सलूक में गुस्सा है।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_127.wav", "dur": 1.57}
+{"text": "ये ठीक नहीं है।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_128.wav", "dur": 1.61}
+{"text": "ये ठीक नहीं है।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_128.wav", "dur": 1.33}
+{"text": "इस झूठ में गुस्सा की झलक है।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_129.wav", "dur": 2.79}
+{"text": "इस झूठ में गुस्सा की झलक है।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_129.wav", "dur": 2.13}
+{"text": "इस हरकत में क्रोध है।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_130.wav", "dur": 1.88}
+{"text": "इस हरकत में क्रोध है।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_130.wav", "dur": 1.59}
+{"text": "इस हरकत में असंतोष है।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_131.wav", "dur": 2.14}
+{"text": "इस हरकत में असंतोष है।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_131.wav", "dur": 1.91}
+{"text": "इस बात में गुस्सा है।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_132.wav", "dur": 1.71}
+{"text": "इस बात में गुस्सा है।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_132.wav", "dur": 1.53}
+{"text": "इस सलूक में चिढ़ की झलक है।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_133.wav", "dur": 2.33}
+{"text": "इस सलूक में चिढ़ की झलक है।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_133.wav", "dur": 2.02}
+{"text": "इस झूठ में खीज है।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_134.wav", "dur": 1.67}
+{"text": "इस झूठ में खीज है।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_134.wav", "dur": 1.55}
+{"text": "इस बात में तेज़ लहजा है।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_135.wav", "dur": 2.02}
+{"text": "इस बात में तेज़ लहजा है।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_135.wav", "dur": 1.87}
+{"text": "इस झूठ में तेज़ लहजा है।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_136.wav", "dur": 2.12}
+{"text": "इस झूठ में तेज़ लहजा है।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_136.wav", "dur": 1.94}
+{"text": "इस हरकत में रोष है।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_137.wav", "dur": 1.71}
+{"text": "इस हरकत में रोष है।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_137.wav", "dur": 1.54}
+{"text": "इस सलूक में क्रोध की झलक है।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_138.wav", "dur": 2.6}
+{"text": "इस सलूक में क्रोध की झलक है।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_138.wav", "dur": 2.18}
+{"text": "इस हरकत में आग की झलक है।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_139.wav", "dur": 2.25}
+{"text": "इस हरकत में आग की झलक है।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_139.wav", "dur": 2.04}
+{"text": "इस सलूक में जलन की झलक है।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_140.wav", "dur": 2.26}
+{"text": "इस सलूक में जलन की झलक है।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_140.wav", "dur": 2.04}
+{"text": "इस झूठ में रोष है।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_141.wav", "dur": 1.65}
+{"text": "इस झूठ में रोष है।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_141.wav", "dur": 1.51}
+{"text": "इस हरकत में तेज़ लहजा की झलक है।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_142.wav", "dur": 3.05}
+{"text": "इस हरकत में तेज़ लहजा की झलक है।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_142.wav", "dur": 2.53}
+{"text": "इस सलूक में तेज़ लहजा है।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_143.wav", "dur": 2.18}
+{"text": "इस सलूक में तेज़ लहजा है।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_143.wav", "dur": 1.92}
+{"text": "इस हरकत में ताप की झलक है।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_144.wav", "dur": 2.3}
+{"text": "इस हरकत में ताप की झलक है।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_144.wav", "dur": 2.13}
+{"text": "इस झूठ में ताप है।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_145.wav", "dur": 1.68}
+{"text": "इस झूठ में ताप है।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_145.wav", "dur": 1.55}
+{"text": "इस हरकत में असंतोष की झलक है।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_146.wav", "dur": 2.73}
+{"text": "इस हरकत में असंतोष की झलक है।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_146.wav", "dur": 2.42}
+{"text": "इस बात में असंतोष है।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_147.wav", "dur": 2.04}
+{"text": "इस बात में असंतोष है।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_147.wav", "dur": 1.77}
+{"text": "इस सलूक में गुस्सा की झलक है।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_148.wav", "dur": 2.18}
+{"text": "इस सलूक में गुस्सा की झलक है।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_148.wav", "dur": 2.12}
+{"text": "इस सलूक में आग की झलक है।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_149.wav", "dur": 2.15}
+{"text": "इस सलूक में आग की झलक है।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_149.wav", "dur": 1.94}
+{"text": "इस बात में रोष है।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_150.wav", "dur": 1.53}
+{"text": "इस बात में रोष है।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_150.wav", "dur": 1.44}
+{"text": "इस झूठ में चिढ़ है।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_151.wav", "dur": 1.65}
+{"text": "इस झूठ में चिढ़ है।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_151.wav", "dur": 1.54}
+{"text": "इस बात में ताप है।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_152.wav", "dur": 1.64}
+{"text": "इस बात में ताप है।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_152.wav", "dur": 1.48}
+{"text": "इस बात में जलन है।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_153.wav", "dur": 1.72}
+{"text": "इस बात में जलन है।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_153.wav", "dur": 1.49}
+{"text": "इस सलूक में असंतोष की झलक है।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_154.wav", "dur": 2.59}
+{"text": "इस सलूक में असंतोष की झलक है।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_154.wav", "dur": 2.34}
+{"text": "इस झूठ में जलन है।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_155.wav", "dur": 1.78}
+{"text": "इस झूठ में जलन है।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_155.wav", "dur": 1.57}
+{"text": "इस हरकत में ताप है।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_156.wav", "dur": 1.74}
+{"text": "इस हरकत में ताप है।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_156.wav", "dur": 1.61}
+{"text": "इस बात में आग है।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_157.wav", "dur": 1.67}
+{"text": "इस बात में आग है।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_157.wav", "dur": 1.37}
+{"text": "इस सलूक में रोष की झलक है।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_158.wav", "dur": 2.17}
+{"text": "इस सलूक में रोष की झलक है।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_158.wav", "dur": 2.03}
+{"text": "इस हरकत में तेज़ लहजा है।", "emotion": "krodh", "teacher": "piper", "path": "data/vaani-teacher/piper/krodh_159.wav", "dur": 2.11}
+{"text": "इस हरकत में तेज़ लहजा है।", "emotion": "krodh", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/krodh_159.wav", "dur": 1.98}
+{"text": "चलो शुरू करें!", "emotion": "utsaah", "teacher": "piper", "path": "data/vaani-teacher/piper/utsaah_160.wav", "dur": 1.31}
+{"text": "चलो शुरू करें!", "emotion": "utsaah", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/utsaah_160.wav", "dur": 1.27}
+{"text": "इस शुरुआत में चढ़ाव है।", "emotion": "utsaah", "teacher": "piper", "path": "data/vaani-teacher/piper/utsaah_161.wav", "dur": 1.94}
+{"text": "इस शुरुआत में चढ़ाव है।", "emotion": "utsaah", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/utsaah_161.wav", "dur": 1.82}
+{"text": "चमक — यही इस बात का भाव है।", "emotion": "utsaah", "teacher": "piper", "path": "data/vaani-teacher/piper/utsaah_162.wav", "dur": 2.64}
+{"text": "चमक — यही इस बात का भाव है।", "emotion": "utsaah", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/utsaah_162.wav", "dur": 2.37}
+{"text": "बढ़ते रहो!", "emotion": "utsaah", "teacher": "piper", "path": "data/vaani-teacher/piper/utsaah_163.wav", "dur": 1.16}
+{"text": "बढ़ते रहो!", "emotion": "utsaah", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/utsaah_163.wav", "dur": 1.1}
+{"text": "ये तो हो जाएगा!", "emotion": "utsaah", "teacher": "piper", "path": "data/vaani-teacher/piper/utsaah_164.wav", "dur": 1.44}
+{"text": "ये तो हो जाएगा!", "emotion": "utsaah", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/utsaah_164.wav", "dur": 1.31}
+{"text": "शाबाश, यही साहस चाहिए!", "emotion": "utsaah", "teacher": "piper", "path": "data/vaani-teacher/piper/utsaah_165.wav", "dur": 2.53}
+{"text": "शाबाश, यही साहस चाहिए!", "emotion": "utsaah", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/utsaah_165.wav", "dur": 2.31}
+{"text": "इस सफर में चमक है।", "emotion": "utsaah", "teacher": "piper", "path": "data/vaani-teacher/piper/utsaah_166.wav", "dur": 1.72}
+{"text": "इस सफर में चमक है।", "emotion": "utsaah", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/utsaah_166.wav", "dur": 1.6}
+{"text": "धुन — यही इस बात का भाव है।", "emotion": "utsaah", "teacher": "piper", "path": "data/vaani-teacher/piper/utsaah_167.wav", "dur": 2.69}
+{"text": "धुन — यही इस बात का भाव है।", "emotion": "utsaah", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/utsaah_167.wav", "dur": 2.46}
+{"text": "इस शुरुआत में जोश है।", "emotion": "utsaah", "teacher": "piper", "path": "data/vaani-teacher/piper/utsaah_168.wav", "dur": 1.8}
+{"text": "इस शुरुआत में जोश है।", "emotion": "utsaah", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/utsaah_168.wav", "dur": 1.7}
+{"text": "जोश — यही इस बात का भाव है।", "emotion": "utsaah", "teacher": "piper", "path": "data/vaani-teacher/piper/utsaah_169.wav", "dur": 2.62}
+{"text": "जोश — यही इस बात का भाव है।", "emotion": "utsaah", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/utsaah_169.wav", "dur": 2.49}
+{"text": "इस सफर में ताकत है।", "emotion": "utsaah", "teacher": "piper", "path": "data/vaani-teacher/piper/utsaah_170.wav", "dur": 1.76}
+{"text": "इस सफर में ताकत है।", "emotion": "utsaah", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/utsaah_170.wav", "dur": 1.73}
+{"text": "इस सफर में लगन है।", "emotion": "utsaah", "teacher": "piper", "path": "data/vaani-teacher/piper/utsaah_171.wav", "dur": 1.72}
+{"text": "इस सफर में लगन है।", "emotion": "utsaah", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/utsaah_171.wav", "dur": 1.59}
+{"text": "इस काम में जोश है।", "emotion": "utsaah", "teacher": "piper", "path": "data/vaani-teacher/piper/utsaah_172.wav", "dur": 1.7}
+{"text": "इस काम में जोश है।", "emotion": "utsaah", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/utsaah_172.wav", "dur": 1.49}
+{"text": "फुर्ती — यही इस बात का भाव है।", "emotion": "utsaah", "teacher": "piper", "path": "data/vaani-teacher/piper/utsaah_173.wav", "dur": 2.69}
+{"text": "फुर्ती — यही इस बात का भाव है।", "emotion": "utsaah", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/utsaah_173.wav", "dur": 2.46}
+{"text": "इस जीत में साहस है।", "emotion": "utsaah", "teacher": "piper", "path": "data/vaani-teacher/piper/utsaah_174.wav", "dur": 1.8}
+{"text": "इस जीत में साहस है।", "emotion": "utsaah", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/utsaah_174.wav", "dur": 1.62}
+{"text": "इस काम में धुन है।", "emotion": "utsaah", "teacher": "piper", "path": "data/vaani-teacher/piper/utsaah_175.wav", "dur": 1.57}
+{"text": "इस काम में धुन है।", "emotion": "utsaah", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/utsaah_175.wav", "dur": 1.47}
+{"text": "इस जीत में धुन है।", "emotion": "utsaah", "teacher": "piper", "path": "data/vaani-teacher/piper/utsaah_176.wav", "dur": 1.59}
+{"text": "इस जीत में धुन है।", "emotion": "utsaah", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/utsaah_176.wav", "dur": 1.48}
+{"text": "इस सफर में हिम्मत है।", "emotion": "utsaah", "teacher": "piper", "path": "data/vaani-teacher/piper/utsaah_177.wav", "dur": 1.72}
+{"text": "इस सफर में हिम्मत है।", "emotion": "utsaah", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/utsaah_177.wav", "dur": 1.65}
+{"text": "ताकत — यही इस बात का भाव है।", "emotion": "utsaah", "teacher": "piper", "path": "data/vaani-teacher/piper/utsaah_178.wav", "dur": 2.71}
+{"text": "ताकत — यही इस बात का भाव है।", "emotion": "utsaah", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/utsaah_178.wav", "dur": 2.46}
+{"text": "चढ़ाव — यही इस बात का भाव है।", "emotion": "utsaah", "teacher": "piper", "path": "data/vaani-teacher/piper/utsaah_179.wav", "dur": 2.68}
+{"text": "चढ़ाव — यही इस बात का भाव है।", "emotion": "utsaah", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/utsaah_179.wav", "dur": 2.53}
+{"text": "इस जीत में उड़ान है।", "emotion": "utsaah", "teacher": "piper", "path": "data/vaani-teacher/piper/utsaah_180.wav", "dur": 1.66}
+{"text": "इस जीत में उड़ान है।", "emotion": "utsaah", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/utsaah_180.wav", "dur": 1.54}
+{"text": "इस शुरुआत में धुन है।", "emotion": "utsaah", "teacher": "piper", "path": "data/vaani-teacher/piper/utsaah_181.wav", "dur": 1.79}
+{"text": "इस शुरुआत में धुन है।", "emotion": "utsaah", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/utsaah_181.wav", "dur": 1.7}
+{"text": "इस जीत में हिम्मत है।", "emotion": "utsaah", "teacher": "piper", "path": "data/vaani-teacher/piper/utsaah_182.wav", "dur": 1.79}
+{"text": "इस जीत में हिम्मत है।", "emotion": "utsaah", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/utsaah_182.wav", "dur": 1.61}
+{"text": "उड़ान — यही इस बात का भाव है।", "emotion": "utsaah", "teacher": "piper", "path": "data/vaani-teacher/piper/utsaah_183.wav", "dur": 2.73}
+{"text": "उड़ान — यही इस बात का भाव है।", "emotion": "utsaah", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/utsaah_183.wav", "dur": 2.49}
+{"text": "इस जीत में उमंग है।", "emotion": "utsaah", "teacher": "piper", "path": "data/vaani-teacher/piper/utsaah_184.wav", "dur": 1.74}
+{"text": "इस जीत में उमंग है।", "emotion": "utsaah", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/utsaah_184.wav", "dur": 1.53}
+{"text": "लगन — यही इस बात का भाव है।", "emotion": "utsaah", "teacher": "piper", "path": "data/vaani-teacher/piper/utsaah_185.wav", "dur": 2.81}
+{"text": "लगन — यही इस बात का भाव है।", "emotion": "utsaah", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/utsaah_185.wav", "dur": 2.49}
+{"text": "इस काम में लगन है।", "emotion": "utsaah", "teacher": "piper", "path": "data/vaani-teacher/piper/utsaah_186.wav", "dur": 1.61}
+{"text": "इस काम में लगन है।", "emotion": "utsaah", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/utsaah_186.wav", "dur": 1.47}
+{"text": "इस सफर में उड़ान है।", "emotion": "utsaah", "teacher": "piper", "path": "data/vaani-teacher/piper/utsaah_187.wav", "dur": 1.73}
+{"text": "इस सफर में उड़ान है।", "emotion": "utsaah", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/utsaah_187.wav", "dur": 1.64}
+{"text": "इस काम में उड़ान है।", "emotion": "utsaah", "teacher": "piper", "path": "data/vaani-teacher/piper/utsaah_188.wav", "dur": 1.73}
+{"text": "इस काम में उड़ान है।", "emotion": "utsaah", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/utsaah_188.wav", "dur": 1.54}
+{"text": "इस जीत में फुर्ती है।", "emotion": "utsaah", "teacher": "piper", "path": "data/vaani-teacher/piper/utsaah_189.wav", "dur": 1.67}
+{"text": "इस जीत में फुर्ती है।", "emotion": "utsaah", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/utsaah_189.wav", "dur": 1.62}
+{"text": "इस काम में उमंग है।", "emotion": "utsaah", "teacher": "piper", "path": "data/vaani-teacher/piper/utsaah_190.wav", "dur": 1.76}
+{"text": "इस काम में उमंग है।", "emotion": "utsaah", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/utsaah_190.wav", "dur": 1.5}
+{"text": "इस काम में चढ़ाव है।", "emotion": "utsaah", "teacher": "piper", "path": "data/vaani-teacher/piper/utsaah_191.wav", "dur": 1.79}
+{"text": "इस काम में चढ़ाव है।", "emotion": "utsaah", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/utsaah_191.wav", "dur": 1.63}
+{"text": "इस जीत में चढ़ाव है।", "emotion": "utsaah", "teacher": "piper", "path": "data/vaani-teacher/piper/utsaah_192.wav", "dur": 1.82}
+{"text": "इस जीत में चढ़ाव है।", "emotion": "utsaah", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/utsaah_192.wav", "dur": 1.65}
+{"text": "इस सफर में उमंग है।", "emotion": "utsaah", "teacher": "piper", "path": "data/vaani-teacher/piper/utsaah_193.wav", "dur": 1.81}
+{"text": "इस सफर में उमंग है।", "emotion": "utsaah", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/utsaah_193.wav", "dur": 1.6}
+{"text": "इस काम में चमक है।", "emotion": "utsaah", "teacher": "piper", "path": "data/vaani-teacher/piper/utsaah_194.wav", "dur": 1.63}
+{"text": "इस काम में चमक है।", "emotion": "utsaah", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/utsaah_194.wav", "dur": 1.5}
+{"text": "हिम्मत — यही इस बात का भाव है।", "emotion": "utsaah", "teacher": "piper", "path": "data/vaani-teacher/piper/utsaah_195.wav", "dur": 2.64}
+{"text": "हिम्मत — यही इस बात का भाव है।", "emotion": "utsaah", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/utsaah_195.wav", "dur": 2.44}
+{"text": "इस सफर में धुन है।", "emotion": "utsaah", "teacher": "piper", "path": "data/vaani-teacher/piper/utsaah_196.wav", "dur": 1.64}
+{"text": "इस सफर में धुन है।", "emotion": "utsaah", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/utsaah_196.wav", "dur": 1.58}
+{"text": "साहस — यही इस बात का भाव है।", "emotion": "utsaah", "teacher": "piper", "path": "data/vaani-teacher/piper/utsaah_197.wav", "dur": 2.84}
+{"text": "साहस — यही इस बात का भाव है।", "emotion": "utsaah", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/utsaah_197.wav", "dur": 2.66}
+{"text": "इस सफर में जोश है।", "emotion": "utsaah", "teacher": "piper", "path": "data/vaani-teacher/piper/utsaah_198.wav", "dur": 1.65}
+{"text": "इस सफर में जोश है।", "emotion": "utsaah", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/utsaah_198.wav", "dur": 1.59}
+{"text": "इस सफर में चढ़ाव है।", "emotion": "utsaah", "teacher": "piper", "path": "data/vaani-teacher/piper/utsaah_199.wav", "dur": 1.83}
+{"text": "इस सफर में चढ़ाव है।", "emotion": "utsaah", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/utsaah_199.wav", "dur": 1.69}
+{"text": "घबराने की बात नहीं है।", "emotion": "bhay", "teacher": "piper", "path": "data/vaani-teacher/piper/bhay_200.wav", "dur": 1.99}
+{"text": "घबराने की बात नहीं है।", "emotion": "bhay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/bhay_200.wav", "dur": 1.73}
+{"text": "इस आवाज़ में सहम है।", "emotion": "bhay", "teacher": "piper", "path": "data/vaani-teacher/piper/bhay_201.wav", "dur": 1.97}
+{"text": "इस आवाज़ में सहम है।", "emotion": "bhay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/bhay_201.wav", "dur": 1.63}
+{"text": "बेचैनी — यही इस बात का भाव है।", "emotion": "bhay", "teacher": "piper", "path": "data/vaani-teacher/piper/bhay_202.wav", "dur": 2.87}
+{"text": "बेचैनी — यही इस बात का भाव है।", "emotion": "bhay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/bhay_202.wav", "dur": 2.65}
+{"text": "पहले जाँच लो।", "emotion": "bhay", "teacher": "piper", "path": "data/vaani-teacher/piper/bhay_203.wav", "dur": 1.38}
+{"text": "पहले जाँच लो।", "emotion": "bhay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/bhay_203.wav", "dur": 1.18}
+{"text": "संभल कर चलो।", "emotion": "bhay", "teacher": "piper", "path": "data/vaani-teacher/piper/bhay_204.wav", "dur": 1.51}
+{"text": "संभल कर चलो।", "emotion": "bhay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/bhay_204.wav", "dur": 1.24}
+{"text": "इस रास्ते में बेचैनी है।", "emotion": "bhay", "teacher": "piper", "path": "data/vaani-teacher/piper/bhay_205.wav", "dur": 2.03}
+{"text": "इस रास्ते में बेचैनी है।", "emotion": "bhay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/bhay_205.wav", "dur": 1.8}
+{"text": "घबरा — यही इस बात का भाव है।", "emotion": "bhay", "teacher": "piper", "path": "data/vaani-teacher/piper/bhay_206.wav", "dur": 2.69}
+{"text": "घबरा — यही इस बात का भाव है।", "emotion": "bhay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/bhay_206.wav", "dur": 2.45}
+{"text": "इस आवाज़ में डर है।", "emotion": "bhay", "teacher": "piper", "path": "data/vaani-teacher/piper/bhay_207.wav", "dur": 1.81}
+{"text": "इस आवाज़ में डर है।", "emotion": "bhay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/bhay_207.wav", "dur": 1.55}
+{"text": "थोड़ा डर लग रहा है।", "emotion": "bhay", "teacher": "piper", "path": "data/vaani-teacher/piper/bhay_208.wav", "dur": 1.64}
+{"text": "थोड़ा डर लग रहा है।", "emotion": "bhay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/bhay_208.wav", "dur": 1.57}
+{"text": "डर — यही इस बात का भाव है।", "emotion": "bhay", "teacher": "piper", "path": "data/vaani-teacher/piper/bhay_209.wav", "dur": 2.68}
+{"text": "डर — यही इस बात का भाव है।", "emotion": "bhay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/bhay_209.wav", "dur": 2.33}
+{"text": "इस रास्ते में खतरा है।", "emotion": "bhay", "teacher": "piper", "path": "data/vaani-teacher/piper/bhay_210.wav", "dur": 1.85}
+{"text": "इस रास्ते में खतरा है।", "emotion": "bhay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/bhay_210.wav", "dur": 1.64}
+{"text": "इस रास्ते में आशंका है।", "emotion": "bhay", "teacher": "piper", "path": "data/vaani-teacher/piper/bhay_211.wav", "dur": 2.01}
+{"text": "इस रास्ते में आशंका है।", "emotion": "bhay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/bhay_211.wav", "dur": 1.73}
+{"text": "इस रात में डर है।", "emotion": "bhay", "teacher": "piper", "path": "data/vaani-teacher/piper/bhay_212.wav", "dur": 1.59}
+{"text": "इस रात में डर है।", "emotion": "bhay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/bhay_212.wav", "dur": 1.45}
+{"text": "थरथराहट — यही इस बात का भाव है।", "emotion": "bhay", "teacher": "piper", "path": "data/vaani-teacher/piper/bhay_213.wav", "dur": 2.84}
+{"text": "थरथराहट — यही इस बात का भाव है।", "emotion": "bhay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/bhay_213.wav", "dur": 2.74}
+{"text": "इस खबर में संशय है।", "emotion": "bhay", "teacher": "piper", "path": "data/vaani-teacher/piper/bhay_214.wav", "dur": 1.86}
+{"text": "इस खबर में संशय है।", "emotion": "bhay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/bhay_214.wav", "dur": 1.61}
+{"text": "इस रात में घबरा है।", "emotion": "bhay", "teacher": "piper", "path": "data/vaani-teacher/piper/bhay_215.wav", "dur": 1.71}
+{"text": "इस रात में घबरा है।", "emotion": "bhay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/bhay_215.wav", "dur": 1.58}
+{"text": "इस खबर में घबरा है।", "emotion": "bhay", "teacher": "piper", "path": "data/vaani-teacher/piper/bhay_216.wav", "dur": 1.79}
+{"text": "इस खबर में घबरा है।", "emotion": "bhay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/bhay_216.wav", "dur": 1.55}
+{"text": "इस रास्ते में धड़कन है।", "emotion": "bhay", "teacher": "piper", "path": "data/vaani-teacher/piper/bhay_217.wav", "dur": 1.86}
+{"text": "इस रास्ते में धड़कन है।", "emotion": "bhay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/bhay_217.wav", "dur": 1.78}
+{"text": "खतरा — यही इस बात का भाव है।", "emotion": "bhay", "teacher": "piper", "path": "data/vaani-teacher/piper/bhay_218.wav", "dur": 2.66}
+{"text": "खतरा — यही इस बात का भाव है।", "emotion": "bhay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/bhay_218.wav", "dur": 2.44}
+{"text": "सहम — यही इस बात का भाव है।", "emotion": "bhay", "teacher": "piper", "path": "data/vaani-teacher/piper/bhay_219.wav", "dur": 2.77}
+{"text": "सहम — यही इस बात का भाव है।", "emotion": "bhay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/bhay_219.wav", "dur": 2.45}
+{"text": "इस खबर में धड़कन है।", "emotion": "bhay", "teacher": "piper", "path": "data/vaani-teacher/piper/bhay_220.wav", "dur": 1.76}
+{"text": "इस खबर में धड़कन है।", "emotion": "bhay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/bhay_220.wav", "dur": 1.66}
+{"text": "इस आवाज़ में घबरा है।", "emotion": "bhay", "teacher": "piper", "path": "data/vaani-teacher/piper/bhay_221.wav", "dur": 1.93}
+{"text": "इस आवाज़ में घबरा है।", "emotion": "bhay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/bhay_221.wav", "dur": 1.65}
+{"text": "घबराहट — यही इस बात का भाव है।", "emotion": "bhay", "teacher": "piper", "path": "data/vaani-teacher/piper/bhay_222.wav", "dur": 2.91}
+{"text": "घबराहट — यही इस बात का भाव है।", "emotion": "bhay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/bhay_222.wav", "dur": 2.66}
+{"text": "इस खबर में घबराहट है।", "emotion": "bhay", "teacher": "piper", "path": "data/vaani-teacher/piper/bhay_223.wav", "dur": 1.89}
+{"text": "इस खबर में घबराहट है।", "emotion": "bhay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/bhay_223.wav", "dur": 1.75}
+{"text": "आशंका — यही इस बात का भाव है।", "emotion": "bhay", "teacher": "piper", "path": "data/vaani-teacher/piper/bhay_224.wav", "dur": 2.84}
+{"text": "आशंका — यही इस बात का भाव है।", "emotion": "bhay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/bhay_224.wav", "dur": 2.59}
+{"text": "इस रात में आशंका है।", "emotion": "bhay", "teacher": "piper", "path": "data/vaani-teacher/piper/bhay_225.wav", "dur": 1.9}
+{"text": "इस रात में आशंका है।", "emotion": "bhay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/bhay_225.wav", "dur": 1.69}
+{"text": "इस रात में धड़कन है।", "emotion": "bhay", "teacher": "piper", "path": "data/vaani-teacher/piper/bhay_226.wav", "dur": 1.72}
+{"text": "इस रात में धड़कन है।", "emotion": "bhay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/bhay_226.wav", "dur": 1.7}
+{"text": "इस खबर में थरथराहट है।", "emotion": "bhay", "teacher": "piper", "path": "data/vaani-teacher/piper/bhay_227.wav", "dur": 2.0}
+{"text": "इस खबर में थरथराहट है।", "emotion": "bhay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/bhay_227.wav", "dur": 1.85}
+{"text": "इस रात में घबराहट है।", "emotion": "bhay", "teacher": "piper", "path": "data/vaani-teacher/piper/bhay_228.wav", "dur": 1.85}
+{"text": "इस रात में घबराहट है।", "emotion": "bhay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/bhay_228.wav", "dur": 1.74}
+{"text": "इस रात में सहम है।", "emotion": "bhay", "teacher": "piper", "path": "data/vaani-teacher/piper/bhay_229.wav", "dur": 1.72}
+{"text": "इस रात में सहम है।", "emotion": "bhay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/bhay_229.wav", "dur": 1.55}
+{"text": "इस खबर में सहम है।", "emotion": "bhay", "teacher": "piper", "path": "data/vaani-teacher/piper/bhay_230.wav", "dur": 1.7}
+{"text": "इस खबर में सहम है।", "emotion": "bhay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/bhay_230.wav", "dur": 1.5}
+{"text": "इस रास्ते में घबराहट है।", "emotion": "bhay", "teacher": "piper", "path": "data/vaani-teacher/piper/bhay_231.wav", "dur": 2.09}
+{"text": "इस रास्ते में घबराहट है।", "emotion": "bhay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/bhay_231.wav", "dur": 1.83}
+{"text": "इस रात में बेचैनी है।", "emotion": "bhay", "teacher": "piper", "path": "data/vaani-teacher/piper/bhay_232.wav", "dur": 1.9}
+{"text": "इस रात में बेचैनी है।", "emotion": "bhay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/bhay_232.wav", "dur": 1.73}
+{"text": "धड़कन — यही इस बात का भाव है।", "emotion": "bhay", "teacher": "piper", "path": "data/vaani-teacher/piper/bhay_233.wav", "dur": 2.83}
+{"text": "धड़कन — यही इस बात का भाव है।", "emotion": "bhay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/bhay_233.wav", "dur": 2.61}
+{"text": "इस रास्ते में घबरा है।", "emotion": "bhay", "teacher": "piper", "path": "data/vaani-teacher/piper/bhay_234.wav", "dur": 2.15}
+{"text": "इस रास्ते में घबरा है।", "emotion": "bhay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/bhay_234.wav", "dur": 1.65}
+{"text": "संशय — यही इस बात का भाव है।", "emotion": "bhay", "teacher": "piper", "path": "data/vaani-teacher/piper/bhay_235.wav", "dur": 2.74}
+{"text": "संशय — यही इस बात का भाव है।", "emotion": "bhay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/bhay_235.wav", "dur": 2.62}
+{"text": "इस रास्ते में डर है।", "emotion": "bhay", "teacher": "piper", "path": "data/vaani-teacher/piper/bhay_236.wav", "dur": 1.59}
+{"text": "इस रास्ते में डर है।", "emotion": "bhay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/bhay_236.wav", "dur": 1.51}
+{"text": "इस रास्ते में सहम है।", "emotion": "bhay", "teacher": "piper", "path": "data/vaani-teacher/piper/bhay_237.wav", "dur": 1.85}
+{"text": "इस रास्ते में सहम है।", "emotion": "bhay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/bhay_237.wav", "dur": 1.61}
+{"text": "इस खबर में खतरा है।", "emotion": "bhay", "teacher": "piper", "path": "data/vaani-teacher/piper/bhay_238.wav", "dur": 1.74}
+{"text": "इस खबर में खतरा है।", "emotion": "bhay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/bhay_238.wav", "dur": 1.57}
+{"text": "इस आवाज़ में धड़कन है।", "emotion": "bhay", "teacher": "piper", "path": "data/vaani-teacher/piper/bhay_239.wav", "dur": 1.99}
+{"text": "इस आवाज़ में धड़कन है।", "emotion": "bhay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/bhay_239.wav", "dur": 1.78}
+{"text": "ऐसा नहीं करना चाहिए।", "emotion": "jugupsa", "teacher": "piper", "path": "data/vaani-teacher/piper/jugupsa_240.wav", "dur": 1.76}
+{"text": "ऐसा नहीं करना चाहिए।", "emotion": "jugupsa", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jugupsa_240.wav", "dur": 1.64}
+{"text": "इस हरकत में नफ़रत है।", "emotion": "jugupsa", "teacher": "piper", "path": "data/vaani-teacher/piper/jugupsa_241.wav", "dur": 1.87}
+{"text": "इस हरकत में नफ़रत है।", "emotion": "jugupsa", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jugupsa_241.wav", "dur": 1.76}
+{"text": "अस्वीकार — यही इस बात का भाव है।", "emotion": "jugupsa", "teacher": "piper", "path": "data/vaani-teacher/piper/jugupsa_242.wav", "dur": 2.82}
+{"text": "अस्वीकार — यही इस बात का भाव है।", "emotion": "jugupsa", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jugupsa_242.wav", "dur": 2.79}
+{"text": "मन घिना उठा।", "emotion": "jugupsa", "teacher": "piper", "path": "data/vaani-teacher/piper/jugupsa_243.wav", "dur": 1.43}
+{"text": "मन घिना उठा।", "emotion": "jugupsa", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jugupsa_243.wav", "dur": 1.28}
+{"text": "इस गंदगी में अरुचि है।", "emotion": "jugupsa", "teacher": "piper", "path": "data/vaani-teacher/piper/jugupsa_244.wav", "dur": 1.89}
+{"text": "इस गंदगी में अरुचि है।", "emotion": "jugupsa", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jugupsa_244.wav", "dur": 1.76}
+{"text": "धिक्कार — यही इस बात का भाव है।", "emotion": "jugupsa", "teacher": "piper", "path": "data/vaani-teacher/piper/jugupsa_245.wav", "dur": 2.86}
+{"text": "धिक्कार — यही इस बात का भाव है।", "emotion": "jugupsa", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jugupsa_245.wav", "dur": 2.68}
+{"text": "इस हरकत में घिन है।", "emotion": "jugupsa", "teacher": "piper", "path": "data/vaani-teacher/piper/jugupsa_246.wav", "dur": 1.73}
+{"text": "इस हरकत में घिन है।", "emotion": "jugupsa", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jugupsa_246.wav", "dur": 1.61}
+{"text": "नफ़रत — यही इस बात का भाव है।", "emotion": "jugupsa", "teacher": "piper", "path": "data/vaani-teacher/piper/jugupsa_247.wav", "dur": 2.82}
+{"text": "नफ़रत — यही इस बात का भाव है।", "emotion": "jugupsa", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jugupsa_247.wav", "dur": 2.58}
+{"text": "ये बर्दाश्त नहीं होगा।", "emotion": "jugupsa", "teacher": "piper", "path": "data/vaani-teacher/piper/jugupsa_248.wav", "dur": 1.79}
+{"text": "ये बर्दाश्त नहीं होगा।", "emotion": "jugupsa", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jugupsa_248.wav", "dur": 1.82}
+{"text": "घिन — यही इस बात का भाव है।", "emotion": "jugupsa", "teacher": "piper", "path": "data/vaani-teacher/piper/jugupsa_249.wav", "dur": 2.67}
+{"text": "घिन — यही इस बात का भाव है।", "emotion": "jugupsa", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jugupsa_249.wav", "dur": 2.58}
+{"text": "इस गंदगी में वैराग्य है।", "emotion": "jugupsa", "teacher": "piper", "path": "data/vaani-teacher/piper/jugupsa_250.wav", "dur": 1.99}
+{"text": "इस गंदगी में वैराग्य है।", "emotion": "jugupsa", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jugupsa_250.wav", "dur": 1.95}
+{"text": "ये गलत है।", "emotion": "jugupsa", "teacher": "piper", "path": "data/vaani-teacher/piper/jugupsa_251.wav", "dur": 1.38}
+{"text": "ये गलत है।", "emotion": "jugupsa", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jugupsa_251.wav", "dur": 1.15}
+{"text": "इस गंदगी में छिछोरापन है।", "emotion": "jugupsa", "teacher": "piper", "path": "data/vaani-teacher/piper/jugupsa_252.wav", "dur": 2.53}
+{"text": "इस गंदगी में छिछोरापन है।", "emotion": "jugupsa", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jugupsa_252.wav", "dur": 2.11}
+{"text": "इस बात में घिन है।", "emotion": "jugupsa", "teacher": "piper", "path": "data/vaani-teacher/piper/jugupsa_253.wav", "dur": 1.57}
+{"text": "इस बात में घिन है।", "emotion": "jugupsa", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jugupsa_253.wav", "dur": 1.51}
+{"text": "अरुचि — यही इस बात का भाव है।", "emotion": "jugupsa", "teacher": "piper", "path": "data/vaani-teacher/piper/jugupsa_254.wav", "dur": 2.72}
+{"text": "अरुचि — यही इस बात का भाव है।", "emotion": "jugupsa", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jugupsa_254.wav", "dur": 2.61}
+{"text": "इस झूठ में अस्वीकार है।", "emotion": "jugupsa", "teacher": "piper", "path": "data/vaani-teacher/piper/jugupsa_255.wav", "dur": 2.11}
+{"text": "इस झूठ में अस्वीकार है।", "emotion": "jugupsa", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jugupsa_255.wav", "dur": 1.93}
+{"text": "इस बात में धिक्कार है।", "emotion": "jugupsa", "teacher": "piper", "path": "data/vaani-teacher/piper/jugupsa_256.wav", "dur": 1.75}
+{"text": "इस बात में धिक्कार है।", "emotion": "jugupsa", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jugupsa_256.wav", "dur": 1.71}
+{"text": "इस झूठ में धिक्कार है।", "emotion": "jugupsa", "teacher": "piper", "path": "data/vaani-teacher/piper/jugupsa_257.wav", "dur": 1.88}
+{"text": "इस झूठ में धिक्कार है।", "emotion": "jugupsa", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jugupsa_257.wav", "dur": 1.78}
+{"text": "इस गंदगी में घृणा है।", "emotion": "jugupsa", "teacher": "piper", "path": "data/vaani-teacher/piper/jugupsa_258.wav", "dur": 1.73}
+{"text": "इस गंदगी में घृणा है।", "emotion": "jugupsa", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jugupsa_258.wav", "dur": 1.74}
+{"text": "वैराग्य — यही इस बात का भाव है।", "emotion": "jugupsa", "teacher": "piper", "path": "data/vaani-teacher/piper/jugupsa_259.wav", "dur": 2.86}
+{"text": "वैराग्य — यही इस बात का भाव है।", "emotion": "jugupsa", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jugupsa_259.wav", "dur": 2.78}
+{"text": "इस झूठ में घृणा है।", "emotion": "jugupsa", "teacher": "piper", "path": "data/vaani-teacher/piper/jugupsa_260.wav", "dur": 1.75}
+{"text": "इस झूठ में घृणा है।", "emotion": "jugupsa", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jugupsa_260.wav", "dur": 1.66}
+{"text": "इस हरकत में धिक्कार है।", "emotion": "jugupsa", "teacher": "piper", "path": "data/vaani-teacher/piper/jugupsa_261.wav", "dur": 1.85}
+{"text": "इस हरकत में धिक्कार है।", "emotion": "jugupsa", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jugupsa_261.wav", "dur": 1.81}
+{"text": "इस झूठ में अरुचि है।", "emotion": "jugupsa", "teacher": "piper", "path": "data/vaani-teacher/piper/jugupsa_262.wav", "dur": 1.82}
+{"text": "इस झूठ में अरुचि है।", "emotion": "jugupsa", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jugupsa_262.wav", "dur": 1.69}
+{"text": "छिछोरापन — यही इस बात का भाव है।", "emotion": "jugupsa", "teacher": "piper", "path": "data/vaani-teacher/piper/jugupsa_263.wav", "dur": 3.02}
+{"text": "छिछोरापन — यही इस बात का भाव है।", "emotion": "jugupsa", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jugupsa_263.wav", "dur": 2.9}
+{"text": "इस बात में छिछोरापन है।", "emotion": "jugupsa", "teacher": "piper", "path": "data/vaani-teacher/piper/jugupsa_264.wav", "dur": 2.33}
+{"text": "इस बात में छिछोरापन है।", "emotion": "jugupsa", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jugupsa_264.wav", "dur": 1.94}
+{"text": "इस बात में घृणा है।", "emotion": "jugupsa", "teacher": "piper", "path": "data/vaani-teacher/piper/jugupsa_265.wav", "dur": 1.53}
+{"text": "इस बात में घृणा है।", "emotion": "jugupsa", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jugupsa_265.wav", "dur": 1.59}
+{"text": "इस झूठ में घिन है।", "emotion": "jugupsa", "teacher": "piper", "path": "data/vaani-teacher/piper/jugupsa_266.wav", "dur": 1.67}
+{"text": "इस झूठ में घिन है।", "emotion": "jugupsa", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jugupsa_266.wav", "dur": 1.59}
+{"text": "इस बात में अरुचि है।", "emotion": "jugupsa", "teacher": "piper", "path": "data/vaani-teacher/piper/jugupsa_267.wav", "dur": 1.76}
+{"text": "इस बात में अरुचि है।", "emotion": "jugupsa", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jugupsa_267.wav", "dur": 1.6}
+{"text": "इस बात में नफ़रत है।", "emotion": "jugupsa", "teacher": "piper", "path": "data/vaani-teacher/piper/jugupsa_268.wav", "dur": 1.65}
+{"text": "इस बात में नफ़रत है।", "emotion": "jugupsa", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jugupsa_268.wav", "dur": 1.64}
+{"text": "इस झूठ में नफ़रत है।", "emotion": "jugupsa", "teacher": "piper", "path": "data/vaani-teacher/piper/jugupsa_269.wav", "dur": 1.8}
+{"text": "इस झूठ में नफ़रत है।", "emotion": "jugupsa", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jugupsa_269.wav", "dur": 1.73}
+{"text": "घृणा — यही इस बात का भाव है।", "emotion": "jugupsa", "teacher": "piper", "path": "data/vaani-teacher/piper/jugupsa_270.wav", "dur": 2.67}
+{"text": "घृणा — यही इस बात का भाव है।", "emotion": "jugupsa", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jugupsa_270.wav", "dur": 2.55}
+{"text": "इस गंदगी में धिक्कार है।", "emotion": "jugupsa", "teacher": "piper", "path": "data/vaani-teacher/piper/jugupsa_271.wav", "dur": 1.94}
+{"text": "इस गंदगी में धिक्कार है।", "emotion": "jugupsa", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jugupsa_271.wav", "dur": 1.83}
+{"text": "इस गंदगी में घिन है।", "emotion": "jugupsa", "teacher": "piper", "path": "data/vaani-teacher/piper/jugupsa_272.wav", "dur": 1.74}
+{"text": "इस गंदगी में घिन है।", "emotion": "jugupsa", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jugupsa_272.wav", "dur": 1.67}
+{"text": "इस गंदगी में नफ़रत है।", "emotion": "jugupsa", "teacher": "piper", "path": "data/vaani-teacher/piper/jugupsa_273.wav", "dur": 1.82}
+{"text": "इस गंदगी में नफ़रत है।", "emotion": "jugupsa", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jugupsa_273.wav", "dur": 1.82}
+{"text": "इस झूठ में वैराग्य है।", "emotion": "jugupsa", "teacher": "piper", "path": "data/vaani-teacher/piper/jugupsa_274.wav", "dur": 1.97}
+{"text": "इस झूठ में वैराग्य है।", "emotion": "jugupsa", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jugupsa_274.wav", "dur": 1.88}
+{"text": "इस हरकत में घृणा है।", "emotion": "jugupsa", "teacher": "piper", "path": "data/vaani-teacher/piper/jugupsa_275.wav", "dur": 1.71}
+{"text": "इस हरकत में घृणा है।", "emotion": "jugupsa", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jugupsa_275.wav", "dur": 1.69}
+{"text": "इस बात में वैराग्य है।", "emotion": "jugupsa", "teacher": "piper", "path": "data/vaani-teacher/piper/jugupsa_276.wav", "dur": 2.11}
+{"text": "इस बात में वैराग्य है।", "emotion": "jugupsa", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jugupsa_276.wav", "dur": 1.77}
+{"text": "इस हरकत में छिछोरापन है।", "emotion": "jugupsa", "teacher": "piper", "path": "data/vaani-teacher/piper/jugupsa_277.wav", "dur": 2.18}
+{"text": "इस हरकत में छिछोरापन है।", "emotion": "jugupsa", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jugupsa_277.wav", "dur": 2.06}
+{"text": "इस हरकत में वैराग्य है।", "emotion": "jugupsa", "teacher": "piper", "path": "data/vaani-teacher/piper/jugupsa_278.wav", "dur": 1.99}
+{"text": "इस हरकत में वैराग्य है।", "emotion": "jugupsa", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jugupsa_278.wav", "dur": 1.91}
+{"text": "इस हरकत में अस्वीकार है।", "emotion": "jugupsa", "teacher": "piper", "path": "data/vaani-teacher/piper/jugupsa_279.wav", "dur": 2.25}
+{"text": "इस हरकत में अस्वीकार है।", "emotion": "jugupsa", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jugupsa_279.wav", "dur": 1.96}
+{"text": "क्या बात है!", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_280.wav", "dur": 1.13}
+{"text": "क्या बात है!", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_280.wav", "dur": 0.98}
+{"text": "इस बात में विस्मय है।", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_281.wav", "dur": 1.74}
+{"text": "इस बात में विस्मय है।", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_281.wav", "dur": 1.67}
+{"text": "इस खबर में हैरत की झलक है।", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_282.wav", "dur": 2.16}
+{"text": "इस खबर में हैरत की झलक है।", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_282.wav", "dur": 2.11}
+{"text": "ये तो सोचा न था!", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_283.wav", "dur": 1.83}
+{"text": "ये तो सोचा न था!", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_283.wav", "dur": 1.51}
+{"text": "सच में?!", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_284.wav", "dur": 1.0}
+{"text": "सच में?!", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_284.wav", "dur": 0.86}
+{"text": "इस कमाल में चमत्कार है।", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_285.wav", "dur": 2.38}
+{"text": "इस कमाल में चमत्कार है।", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_285.wav", "dur": 1.87}
+{"text": "इस नज़ारे में निराला की झलक है।", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_286.wav", "dur": 2.8}
+{"text": "इस नज़ारे में निराला की झलक है।", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_286.wav", "dur": 2.31}
+{"text": "इस बात में आश्चर्य है।", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_287.wav", "dur": 1.95}
+{"text": "इस बात में आश्चर्य है।", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_287.wav", "dur": 1.7}
+{"text": "इस खबर में विस्मय की झलक है।", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_288.wav", "dur": 2.22}
+{"text": "इस खबर में विस्मय की झलक है।", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_288.wav", "dur": 2.18}
+{"text": "वाह, ये तो कमाल है!", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_289.wav", "dur": 2.15}
+{"text": "वाह, ये तो कमाल है!", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_289.wav", "dur": 2.11}
+{"text": "इस खबर में आश्चर्य की झलक है।", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_290.wav", "dur": 2.68}
+{"text": "इस खबर में आश्चर्य की झलक है।", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_290.wav", "dur": 2.23}
+{"text": "इस कमाल में अचरज है।", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_291.wav", "dur": 1.9}
+{"text": "इस कमाल में अचरज है।", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_291.wav", "dur": 1.7}
+{"text": "इस कमाल में दंग है।", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_292.wav", "dur": 1.8}
+{"text": "इस कमाल में दंग है।", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_292.wav", "dur": 1.57}
+{"text": "इस नज़ारे में आश्चर्य है।", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_293.wav", "dur": 2.31}
+{"text": "इस नज़ारे में आश्चर्य है।", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_293.wav", "dur": 1.86}
+{"text": "इस बात में अनोखा की झलक है।", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_294.wav", "dur": 2.22}
+{"text": "इस बात में अनोखा की झलक है।", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_294.wav", "dur": 2.15}
+{"text": "इस खबर में हैरत है।", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_295.wav", "dur": 1.71}
+{"text": "इस खबर में हैरत है।", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_295.wav", "dur": 1.57}
+{"text": "इस नज़ारे में निराला है।", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_296.wav", "dur": 1.88}
+{"text": "इस नज़ारे में निराला है।", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_296.wav", "dur": 1.79}
+{"text": "इस खबर में निराला है।", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_297.wav", "dur": 1.73}
+{"text": "इस खबर में निराला है।", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_297.wav", "dur": 1.64}
+{"text": "इस कमाल में हैरानी है।", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_298.wav", "dur": 1.94}
+{"text": "इस कमाल में हैरानी है।", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_298.wav", "dur": 1.75}
+{"text": "इस बात में अचरज की झलक है।", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_299.wav", "dur": 2.19}
+{"text": "इस बात में अचरज की झलक है।", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_299.wav", "dur": 2.31}
+{"text": "इस कमाल में अनोखा की झलक है।", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_300.wav", "dur": 2.54}
+{"text": "इस कमाल में अनोखा की झलक है।", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_300.wav", "dur": 2.2}
+{"text": "इस बात में विस्मय की झलक है।", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_301.wav", "dur": 2.52}
+{"text": "इस बात में विस्मय की झलक है।", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_301.wav", "dur": 2.2}
+{"text": "इस खबर में हैरानी है।", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_302.wav", "dur": 1.85}
+{"text": "इस खबर में हैरानी है।", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_302.wav", "dur": 1.71}
+{"text": "इस कमाल में निराला की झलक है।", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_303.wav", "dur": 2.67}
+{"text": "इस कमाल में निराला की झलक है।", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_303.wav", "dur": 2.22}
+{"text": "इस बात में निराला है।", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_304.wav", "dur": 1.65}
+{"text": "इस बात में निराला है।", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_304.wav", "dur": 1.65}
+{"text": "इस कमाल में चमत्कार की झलक है।", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_305.wav", "dur": 2.8}
+{"text": "इस कमाल में चमत्कार की झलक है।", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_305.wav", "dur": 2.53}
+{"text": "इस खबर में चमत्कार है।", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_306.wav", "dur": 2.3}
+{"text": "इस खबर में चमत्कार है।", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_306.wav", "dur": 1.82}
+{"text": "इस कमाल में दंग की झलक है।", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_307.wav", "dur": 2.28}
+{"text": "इस कमाल में दंग की झलक है।", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_307.wav", "dur": 2.11}
+{"text": "इस नज़ारे में दंग है।", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_308.wav", "dur": 1.85}
+{"text": "इस नज़ारे में दंग है।", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_308.wav", "dur": 1.65}
+{"text": "इस बात में आश्चर्य की झलक है।", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_309.wav", "dur": 2.52}
+{"text": "इस बात में आश्चर्य की झलक है।", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_309.wav", "dur": 2.24}
+{"text": "इस बात में निराला की झलक है।", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_310.wav", "dur": 2.44}
+{"text": "इस बात में निराला की झलक है।", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_310.wav", "dur": 2.2}
+{"text": "इस नज़ारे में हैरानी है।", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_311.wav", "dur": 1.88}
+{"text": "इस नज़ारे में हैरानी है।", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_311.wav", "dur": 1.87}
+{"text": "इस खबर में अनोखा है।", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_312.wav", "dur": 1.88}
+{"text": "इस खबर में अनोखा है।", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_312.wav", "dur": 1.6}
+{"text": "इस नज़ारे में चमत्कार है।", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_313.wav", "dur": 2.43}
+{"text": "इस नज़ारे में चमत्कार है।", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_313.wav", "dur": 1.97}
+{"text": "इस नज़ारे में विस्मय है।", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_314.wav", "dur": 2.28}
+{"text": "इस नज़ारे में विस्मय है।", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_314.wav", "dur": 1.83}
+{"text": "इस बात में दंग की झलक है।", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_315.wav", "dur": 2.15}
+{"text": "इस बात में दंग की झलक है।", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_315.wav", "dur": 2.06}
+{"text": "इस खबर में विस्मय है।", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_316.wav", "dur": 1.8}
+{"text": "इस खबर में विस्मय है।", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_316.wav", "dur": 1.66}
+{"text": "इस बात में हैरानी की झलक है।", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_317.wav", "dur": 2.19}
+{"text": "इस बात में हैरानी की झलक है।", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_317.wav", "dur": 2.24}
+{"text": "इस कमाल में निराला है।", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_318.wav", "dur": 1.85}
+{"text": "इस कमाल में निराला है।", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_318.wav", "dur": 1.69}
+{"text": "इस नज़ारे में आश्चर्य की झलक है।", "emotion": "vismay", "teacher": "piper", "path": "data/vaani-teacher/piper/vismay_319.wav", "dur": 2.76}
+{"text": "इस नज़ारे में आश्चर्य की झलक है।", "emotion": "vismay", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vismay_319.wav", "dur": 2.56}
