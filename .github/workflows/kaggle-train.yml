@@ -30,6 +30,6 @@ jobs:
           sleep 30
           kaggle kernels push -p kaggle/kernel2 2>&1 | tail -5
           sleep 20
-          kaggle kernels status singh7850/seetal-gpu-v2 2>&1 | tail -3
+          kaggle kernels status bhupendra785/seetal-gpu-v2 2>&1 | tail -3
 # v8 06:03
 # re-push after dataset ready 14:07
