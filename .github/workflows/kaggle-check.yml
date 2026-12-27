@@ -34,3 +34,4 @@ jobs:
           echo "--- log file tail ---"
           tail -60 seetal-gpu-v2.log 2>/dev/null || echo "no log file"
 # status check 05:14
+# v4 check 05:16
