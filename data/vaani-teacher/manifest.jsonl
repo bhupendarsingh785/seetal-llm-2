@@ -36,3 +36,20 @@
 {"text": "ये मज़ाक पर रौनक की झलक है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_6.wav", "dur": 2.37}
 {"text": "ये मज़ाक पर रौनक की झलक है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_7.wav", "dur": 3.12}
 {"text": "ये मज़ाक पर रौनक की झलक है।", "emotion": "haasya", "teacher": "kokoro", "path": "data/vaani-teacher/kokoro/haasya_8.wav", "dur": 3.27}
+{"text": "मज़ा आ गया!", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_0.wav", "dur": 1.24}
+{"text": "मज़ा आ गया!", "emotion": "haasya", "teacher": "kokoro", "path": "data/vaani-teacher/kokoro/haasya_1.wav", "dur": 2.1}
+{"text": "ये किस्सा में मुस्कान है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_2.wav", "dur": 1.83}
+{"text": "ये किस्सा में मुस्कान है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_3.wav", "dur": 1.94}
+{"text": "ये किस्सा में मुस्कान है।", "emotion": "haasya", "teacher": "kokoro", "path": "data/vaani-teacher/kokoro/haasya_4.wav", "dur": 2.58}
+{"text": "ये मज़ाक पर रौनक की झलक है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_5.wav", "dur": 2.37}
+{"text": "ये मज़ाक पर रौनक की झलक है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_6.wav", "dur": 3.09}
+{"text": "ये मज़ाक पर रौनक की झलक है।", "emotion": "haasya", "teacher": "kokoro", "path": "data/vaani-teacher/kokoro/haasya_7.wav", "dur": 3.27}
+{"text": "मज़ा आ गया!", "emotion": "haasya", "teacher": "kokoro", "path": "data/vaani-teacher/kokoro/haasya_0.wav", "dur": 2.1}
+{"text": "इस खबर में विरह की झलक है।", "emotion": "shok", "teacher": "kokoro", "path": "data/vaani-teacher/kokoro/shok_1.wav", "dur": 3.2}
+{"text": "इस बात में पीड़ा है।", "emotion": "shok", "teacher": "kokoro", "path": "data/vaani-teacher/kokoro/shok_2.wav", "dur": 2.48}
+{"text": "इस जुदाई में पीड़ा की झलक है।", "emotion": "shok", "teacher": "kokoro", "path": "data/vaani-teacher/kokoro/shok_3.wav", "dur": 3.23}
+{"text": "चुप नहीं रहूँगी।", "emotion": "krodh", "teacher": "kokoro", "path": "data/vaani-teacher/kokoro/krodh_4.wav", "dur": 2.27}
+{"text": "इस सलूक में जलन है।", "emotion": "krodh", "teacher": "kokoro", "path": "data/vaani-teacher/kokoro/krodh_5.wav", "dur": 2.52}
+{"text": "इस खबर में विरह की झलक है।", "emotion": "shok", "teacher": "kokoro", "path": "data/vaani-teacher/kokoro/shok_0.wav", "dur": 3.2}
+{"text": "चुप नहीं रहूँगी।", "emotion": "krodh", "teacher": "kokoro", "path": "data/vaani-teacher/kokoro/krodh_1.wav", "dur": 2.27}
+{"text": "इस सलूक में जलन है।", "emotion": "krodh", "teacher": "kokoro", "path": "data/vaani-teacher/kokoro/krodh_2.wav", "dur": 2.52}

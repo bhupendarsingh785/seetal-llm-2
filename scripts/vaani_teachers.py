@@ -110,9 +110,17 @@ def main(argv):
     ap.add_argument("--bhav", nargs="*", default=None)
     ap.add_argument("--limit", type=int, default=1)
     ap.add_argument("--teacher", nargs="*", default=None)
+    ap.add_argument("--max-clips", type=int, default=60,
+                    help="ek run me itne clips ke baad ruk jao (chhota batch -> memory free)")
+    ap.add_argument("--dry", action="store_true", help="bina synth kiye plan dikhao")
     a = ap.parse_args(argv)
     rows = load_sentences(a.bhav, a.limit)
     names = a.teacher or list(TEACHERS)
+    if a.dry:
+        todo = sum(1 for r in rows for _ in names)
+        print("dry: rows", len(rows), "teachers", names, "=> max", todo, "clips (limit", a.max_clips, ")")
+        return 0
+    import gc
     os.makedirs(OUTDIR, exist_ok=True)
     man = os.path.join(OUTDIR, "manifest.jsonl")
     n = 0
@@ -137,6 +145,11 @@ def main(argv):
                     mf.flush()
                     print(name, r["emotion"], dur, "s")
                     n += 1
+                    if n % 10 == 0:
+                        gc.collect()
+                    if n >= a.max_clips:
+                        print("batch khatam:", n, "clips (agle run me aage)")
+                        return 0
             n += 0
     print("total clips", n)
     return 0
