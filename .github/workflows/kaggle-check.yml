@@ -21,6 +21,8 @@ jobs:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: |
           echo "token set: $([ -n "$KAGGLE_API_TOKEN" ] && echo yes || echo no)"
+          echo "--- config view (username) ---"
+          kaggle config view 2>&1 | head -10
           kaggle kernels list --mine 2>&1 | head -20
           echo "--- quota ---"
           kaggle quota 2>&1 | head -10 || true
@@ -50,3 +52,4 @@ jobs:
 # probe check 05:47
 # v8 check 06:06
 # new token check 10:53
+# token check 11:30
