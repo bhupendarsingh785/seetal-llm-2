@@ -361,6 +361,14 @@
    "kind": "doc"
   },
   {
+   "id": "docs/MUSE-GLIMMER-SHOOTOUT.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/MUSE-GLIMMER.md",
+   "kind": "doc"
+  },
+  {
    "id": "docs/NIGHT-KEEPER.md",
    "kind": "doc"
   },
@@ -409,6 +417,10 @@
    "kind": "doc"
   },
   {
+   "id": "docs/SOLVE-LOOP.md",
+   "kind": "doc"
+  },
+  {
    "id": "docs/STATUS.md",
    "kind": "doc"
   },
@@ -450,6 +462,10 @@
   },
   {
    "id": "docs/VOICE-STATUS.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/_muse-readme.md",
    "kind": "doc"
   },
   {
@@ -1273,6 +1289,26 @@
    "rel": "mentions"
   },
   {
+   "from": "docs/MUSE-GLIMMER-SHOOTOUT.md",
+   "to": "prompts.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/MUSE-GLIMMER.md",
+   "to": "platform:modal",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/MUSE-GLIMMER.md",
+   "to": "platform:colab",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/MUSE-GLIMMER.md",
+   "to": "platform:kaggle",
+   "rel": "mentions"
+  },
+  {
    "from": "docs/NIGHT-KEEPER.md",
    "to": "platform:github",
    "rel": "mentions"
@@ -1503,6 +1539,26 @@
    "rel": "mentions"
   },
   {
+   "from": "docs/SOLVE-LOOP.md",
+   "to": "platform:github",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/SOLVE-LOOP.md",
+   "to": "platform:modal",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/SOLVE-LOOP.md",
+   "to": "platform:colab",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/SOLVE-LOOP.md",
+   "to": "platform:kaggle",
+   "rel": "mentions"
+  },
+  {
    "from": "docs/STATUS.md",
    "to": "status.py",
    "rel": "mentions"
@@ -1670,6 +1726,21 @@
   {
    "from": "docs/VOICE-STATUS.md",
    "to": "platform:colab",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/_muse-readme.md",
+   "to": "platform:github",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/_muse-readme.md",
+   "to": "platform:modal",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/_muse-readme.md",
+   "to": "platform:huggingface",
    "rel": "mentions"
   }
  ]

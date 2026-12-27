@@ -83,7 +83,7 @@ def main() -> int:
             for t in re.findall(r"[\w./-]+\.(?:py|jsonl|json|md|pdf|mp3|wav|png)", ev):
                 cands = [os.path.join(ROOT, t), os.path.join(ROOT, "scripts", t), os.path.join(ROOT, "data", t),
                          os.path.join(ROOT, "data", "audio-video", t), os.path.join(ROOT, "docs", t),
-                         os.path.join(ROOT, "reports", t), os.path.join("/scratch/output", t)]
+                         os.path.join(ROOT, "reports", t), os.path.join(ROOT, "prompts", t), os.path.join("/scratch/output", t)]
                 if not any(os.path.exists(c) for c in cands):
                     print("MISSING FILE:", r["task"], "->", t); bad += 1
         print("ledger verify:", len(rows), "rows,", bad, "issues")
