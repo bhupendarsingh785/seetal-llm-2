@@ -18,7 +18,7 @@ Kokoro-82M fine-tune (StyleTTS2 recipe, Jeevav62/tts-finetune-recipes):
 | **Google Colab free** | T4 15 GB | Google account | **pehla raasta** — 16 GB config chalega |
 | Colab Pro | L4/A100 | ₹ paise | 24 GB+ |
 | **SageMaker Studio Lab** | T4 15 GB | account, card nahi | free 4h sessions |
-| Lightning AI Studio | T4/L4 free credits | account | ~monthly free hours |
+| Lightning AI Studio | T4/L4 (free credits 11 Dec 2026 se nahi — 1 free CPU Studio) | account | GPU paid |
 | Kaggle | T4x2 16 GB | account | **hamare account par blocked** (phone verify) |
 | HF ZeroGPU | A100 slice | HF token + rights | token nahi hai |
 | RunPod / Vast.ai | A40/4090 | $ (~$0.3–0.5/h) | paid backup |

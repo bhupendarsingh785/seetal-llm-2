@@ -4,7 +4,7 @@
 | Route | GPU | Free allowance | Card? | Hamare liye |
 |---|---|---|---|---|
 | **Google Colab** | T4 16 GB | limits publish nahi, session max 12 h | nahi | **pehla** — notebook ready |
-| **Lightning AI** | T4/L4/A100-40 | 5 credits signup (+25 card) → ~80 GPU h T4 / 31 h L4 / 10 h A100 | phone | **doosra** — A100 10 h |
+| **Lightning AI** | T4/L4/A100-40 | ⚠️ 11 Dec 2026 se free credits pricing page par "not included" — sirf 1 free CPU Studio (4 h restart); GPU paid ~$0.55/h T4 | phone | backup |
 | Kaggle | 2× T4 16 GB | ~30 GPU h/week, 12 h session | phone verify | **hamara account blocked** |
 | HF ZeroGPU | RTX PRO 6000 48 GB (half) | 5 min/din (free), 2 min signed-out | nahi | bahut kam — sirf demo |
 | Modal | T4–H100 | $30/month compute | haan | paid-ish |
@@ -23,11 +23,11 @@
 
 ## Faisla (VAANI ke liye)
 1. **Colab free T4** — abhi ka raasta (notebook: notebooks/vaani-kokoro-colab.ipynb)
-2. **Lightning AI** — 5 free credits = ~9 h T4 / ~3 h L4; card se 25 aur → A100 40 GB 10 h (best)
+2. ~~Lightning AI free credits~~ — 11 Dec 2026 se nahi (galat info thi, sudhara)
 3. **Oracle Always Free** — 12 GB RAM ARM box: teacher data (10,240 clips) + night training CPU par
 4. HF ZeroGPU — 5 min/din: inference demo ke liye hi
 
 ## Kya chahiye (user side)
 - Colab: Google account (ho gaya) → T4 select
-- Lightning AI: signup + phone → free credits
+- Lightning AI: signup + phone → 1 free CPU Studio (GPU paid)
 - Oracle Cloud: signup + card verification (free tier) → ARM VM banao

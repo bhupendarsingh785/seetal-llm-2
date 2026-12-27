@@ -5,7 +5,7 @@ Rule source: user ka MASTER PROMPT (execution integrity). Har claim ka status:
 | Claim | Status | Evidence (aaj check kiya) |
 |---|---|---|
 | Tests pass | VERIFIED_COMPLETE | unittest OK, pytest 16 passed |
-| Voice health 17/17 | VERIFIED_COMPLETE | `scripts/voice_health.py` aaj chala: 17/17 |
+| Voice health 17/17 | VERIFIED_COMPLETE (27 Dec, ab 22/22) | `scripts/voice_health.py`: 22 checks — 22/22 pass |
 | Teacher clips 1148 | VERIFIED_COMPLETE | `wc -l data/vaani-teacher/manifest.jsonl` = 1148 |
 | Avatar page live (normTTS, chunked speak) | VERIFIED_COMPLETE | Cloudflare deployment 6fb4e218 stage=success, avatar hash d70e9fc0 |
 | Kaggle connected | **NOT_DONE** | `kaggle kernels list` → "Authentication required" (token sandbox me nahi) |

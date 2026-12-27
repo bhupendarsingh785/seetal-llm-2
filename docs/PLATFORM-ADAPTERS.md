@@ -24,7 +24,7 @@ python3 scripts/platforms.py --json     # machine-readable
 | cloudflare | configured | Worker /chat, Pages, D1, KV |
 | supabase | configured | edge probe |
 | colab | notebook ready | GPU T4 16 GB — VAANI fine-tune (user login) |
-| kaggle | account blocked | 2x T4, 30 h/week (phone verify) |
+| kaggle | connected via Actions (27 Dec) | 2x T4, GPU 30 h remaining (refresh 2 Jan) |
 | huggingface | no token | models + ZeroGPU 5 min/din |
 | indiaai | not registered | subsidised GPU hours (<5000 auto-approve) |
 | nsm-param | not registered | PARAM HPC (Rs 42/card-hour academic) |

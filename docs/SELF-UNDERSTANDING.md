@@ -22,6 +22,6 @@ User ka 16-module "self-understanding" spec. Har module ka sach: kya hai, kya na
 | 16 | System knowledge base | PARTIAL | `docs/` (~50 files), README | single auto-updated KB nahi |
 
 ## Sach (short)
-- **VERIFIED:** tests, voice health 17/17, platform registry (12), 1148 teacher clips, avatar page live.
+- **VERIFIED:** tests, voice health 22/22 (27 Dec), platform registry (12), 1148 teacher clips, avatar page live.
 - **NOT_IMPLEMENTED:** module 6 (reasoning), 12 (knowledge graph) — aur baaki sab PARTIAL.
 - **"GPT-class" ka koi daava nahi** — spec khud kehta hai: "never claim GPT-level capability merely because a feature has been given a similar name".
