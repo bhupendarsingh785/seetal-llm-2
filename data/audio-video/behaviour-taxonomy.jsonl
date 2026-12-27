@@ -1,8 +1,8 @@
 {"dim": "age", "value": "baccha (5-12)", "have": 0, "need": 20, "keys": ["child", "kid", "bacch"]}
-{"dim": "age", "value": "teen (13-19)", "have": 0, "need": 20, "keys": ["teen"]}
-{"dim": "age", "value": "adult (20-45)", "have": 0, "need": 20, "keys": ["adult"]}
-{"dim": "age", "value": "middle (45-60)", "have": 0, "need": 20, "keys": ["middle"]}
-{"dim": "age", "value": "buddha (60+)", "have": 0, "need": 20, "keys": ["old", "elder", "buddha"]}
+{"dim": "age", "value": "teen (13-19)", "have": 0, "need": 20, "keys": ["teens", "teen"]}
+{"dim": "age", "value": "adult (20-45)", "have": 0, "need": 20, "keys": ["thirties", "adult", "twenties", "fourties"]}
+{"dim": "age", "value": "middle (45-60)", "have": 0, "need": 20, "keys": ["middle", "fifties"]}
+{"dim": "age", "value": "buddha (60+)", "have": 0, "need": 20, "keys": ["old", "buddha", "sixties", "elder"]}
 {"dim": "gender", "value": "aurat", "have": 0, "need": 20, "keys": ["female", "woman", "aurat"]}
 {"dim": "gender", "value": "aadmi", "have": 0, "need": 20, "keys": ["male", "man", "aadmi"]}
 {"dim": "gender", "value": "mixed", "have": 0, "need": 20, "keys": ["mixed"]}
