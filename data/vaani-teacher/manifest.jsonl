@@ -1126,3 +1126,23 @@
 {"text": "कंप्यूटर, इंटरनेट, फ़ोन, चार्जर।", "emotion": "english-loan", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/english-loan_82.wav", "dur": 3.24}
 {"text": "बैंक, खाता, पैसा, कार्ड।", "emotion": "english-loan", "teacher": "piper", "path": "data/vaani-teacher/piper/english-loan_83.wav", "dur": 3.04}
 {"text": "बैंक, खाता, पैसा, कार्ड।", "emotion": "english-loan", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/english-loan_83.wav", "dur": 2.4}
+{"text": "अस्पताल, दवा, इंजेक्शन।", "emotion": "english-loan", "teacher": "piper", "path": "data/vaani-teacher/piper/english-loan_84.wav", "dur": 2.72}
+{"text": "अस्पताल, दवा, इंजेक्शन।", "emotion": "english-loan", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/english-loan_84.wav", "dur": 2.74}
+{"text": "टीवी, रेडियो, समाचार, अख़बार।", "emotion": "english-loan", "teacher": "piper", "path": "data/vaani-teacher/piper/english-loan_85.wav", "dur": 3.49}
+{"text": "टीवी, रेडियो, समाचार, अख़बार।", "emotion": "english-loan", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/english-loan_85.wav", "dur": 3.15}
+{"text": "मैंने किताब पढ़ी।", "emotion": "vyakaran", "teacher": "piper", "path": "data/vaani-teacher/piper/vyakaran_86.wav", "dur": 1.6}
+{"text": "मैंने किताब पढ़ी।", "emotion": "vyakaran", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vyakaran_86.wav", "dur": 1.44}
+{"text": "उसने गाना गाया।", "emotion": "vyakaran", "teacher": "piper", "path": "data/vaani-teacher/piper/vyakaran_87.wav", "dur": 1.76}
+{"text": "उसने गाना गाया।", "emotion": "vyakaran", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vyakaran_87.wav", "dur": 1.43}
+{"text": "हम सब मिलकर चलेंगे।", "emotion": "vyakaran", "teacher": "piper", "path": "data/vaani-teacher/piper/vyakaran_88.wav", "dur": 1.86}
+{"text": "हम सब मिलकर चलेंगे।", "emotion": "vyakaran", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vyakaran_88.wav", "dur": 1.77}
+{"text": "तुम कल आना।", "emotion": "vyakaran", "teacher": "piper", "path": "data/vaani-teacher/piper/vyakaran_89.wav", "dur": 1.35}
+{"text": "तुम कल आना।", "emotion": "vyakaran", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vyakaran_89.wav", "dur": 1.11}
+{"text": "वे दोनों खेल रहे हैं।", "emotion": "vyakaran", "teacher": "piper", "path": "data/vaani-teacher/piper/vyakaran_90.wav", "dur": 1.85}
+{"text": "वे दोनों खेल रहे हैं।", "emotion": "vyakaran", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vyakaran_90.wav", "dur": 1.74}
+{"text": "यह मेरा घर है।", "emotion": "vyakaran", "teacher": "piper", "path": "data/vaani-teacher/piper/vyakaran_91.wav", "dur": 1.54}
+{"text": "यह मेरा घर है।", "emotion": "vyakaran", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vyakaran_91.wav", "dur": 1.46}
+{"text": "वह हमारी गाय है।", "emotion": "vyakaran", "teacher": "piper", "path": "data/vaani-teacher/piper/vyakaran_92.wav", "dur": 1.68}
+{"text": "वह हमारी गाय है।", "emotion": "vyakaran", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vyakaran_92.wav", "dur": 1.64}
+{"text": "ये किताबें नई हैं।", "emotion": "vyakaran", "teacher": "piper", "path": "data/vaani-teacher/piper/vyakaran_93.wav", "dur": 1.75}
+{"text": "ये किताबें नई हैं।", "emotion": "vyakaran", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/vyakaran_93.wav", "dur": 1.57}
