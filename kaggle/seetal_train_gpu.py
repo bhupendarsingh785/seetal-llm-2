@@ -88,6 +88,11 @@ def main():
     data_dir = find_data_dir(a.data_dir)
     tok = BPE.load(find_tokenizer(data_dir))
     text = open(os.path.join(data_dir, "corpus-open.txt"), encoding="utf-8").read()
+    _gyan = os.path.join(data_dir, "hindi-gyan.txt")
+    if os.path.exists(_gyan):
+        g = open(_gyan, encoding="utf-8").read()
+        text = text + "\n\n" + g
+        print(f"gyan: {len(g):,} chars (docs + video notes) added")
     vtext = open(os.path.join(data_dir, "corpus-open-val.txt"), encoding="utf-8").read()
     tr = torch.tensor(encode_chunks(tok, text), dtype=torch.long)
     va = torch.tensor(encode_chunks(tok, vtext), dtype=torch.long)
