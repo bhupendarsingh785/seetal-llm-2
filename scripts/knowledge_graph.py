@@ -115,8 +115,32 @@ def build():
     return {"nodes": list(nodes.values()), "edges": out}
 
 
+def impact(g, target):
+    """Impact analysis: kaun is node par depend karta hai (reverse) + ye kis par."""
+    rev = [e for e in g["edges"] if e["to"] == target]
+    fwd = [e for e in g["edges"] if e["from"] == target]
+    return rev, fwd
+
+
+def _print_impact(g, target):
+    rev, fwd = impact(g, target)
+    print(f"target: {target}")
+    print(f"  dependents (isko use karte hain): {len(rev)}")
+    for e in rev[:20]:
+        print(f"    <- {e['from']}  [{e['rel']}]")
+    print(f"  depends on: {len(fwd)}")
+    for e in fwd[:20]:
+        print(f"    -> {e['to']}  [{e['rel']}]")
+    if not rev:
+        print("  koi dependent nahi (leaf node) — badlav ka risk kam")
+
+
 def main() -> int:
     g = build()
+    if "--impact" in sys.argv:
+        t = sys.argv[sys.argv.index("--impact") + 1]
+        _print_impact(g, t)
+        return 0
     os.makedirs(os.path.join(ROOT, "reports"), exist_ok=True)
     with open(os.path.join(ROOT, "reports", "knowledge-graph.json"), "w", encoding="utf-8") as f:
         json.dump(g, f, ensure_ascii=False, indent=1)
