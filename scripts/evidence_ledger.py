@@ -57,6 +57,7 @@ def main() -> int:
     ap.add_argument("--error", default=None)
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--summary", action="store_true")
+    ap.add_argument("--report", action="store_true")
     a = ap.parse_args()
 
     if a.add:
@@ -68,6 +69,19 @@ def main() -> int:
         return 0
 
     rows = load()
+    if a.report:
+        from collections import defaultdict
+        g = defaultdict(list)
+        for r in rows:
+            g[r["status"]].append(r)
+        print("# Task report (evidence ledger)")
+        for st in ("VERIFIED_COMPLETE", "PARTIALLY_COMPLETED", "BLOCKED", "NOT_EXECUTED", "FAILED", "UNVERIFIED"):
+            if st not in g:
+                continue
+            print(f"\n## {st} ({len(g[st])})")
+            for r in g[st]:
+                print(f"- {r['task']} — {r['evidence'][:80]}")
+        return 0
     if a.summary:
         from collections import Counter
         print("ledger rows:", len(rows))

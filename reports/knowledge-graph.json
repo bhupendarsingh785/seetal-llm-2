@@ -61,6 +61,10 @@
    "kind": "script"
   },
   {
+   "id": "scripts/evidence_ledger.py",
+   "kind": "script"
+  },
+  {
    "id": "scripts/fetch_wiki.py",
    "kind": "script"
   },
@@ -358,6 +362,10 @@
   },
   {
    "id": "docs/SAB.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/SELF-MODEL.md",
    "kind": "doc"
   },
   {
@@ -1320,6 +1328,26 @@
   {
    "from": "docs/SAB.md",
    "to": "scripts/verify_abhyas.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/SELF-MODEL.md",
+   "to": "scripts/capability_registry.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/SELF-MODEL.md",
+   "to": "scripts/evidence_ledger.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/SELF-MODEL.md",
+   "to": "scripts/knowledge_graph.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/SELF-MODEL.md",
+   "to": "platform:kaggle",
    "rel": "mentions"
   },
   {

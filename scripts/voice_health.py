@@ -94,6 +94,16 @@ def main() -> int:
     out2 = (r2.stdout or r2.stderr or "").strip().splitlines()
     chk("stress_2000", r2.returncode == 0, (out2[0] if out2 else "")[:80])
 
+    # 7b) self-model: knowledge graph + evidence ledger
+    r3 = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "knowledge_graph.py")],
+                        cwd=ROOT, capture_output=True, text=True, timeout=120)
+    chk("knowledge_graph", r3.returncode == 0, (r3.stdout or "").strip().splitlines()[0][:60] if r3.stdout else "")
+    try:
+        led = [json.loads(l) for l in open(os.path.join(ROOT, "reports", "evidence-ledger.jsonl"), encoding="utf-8") if l.strip()]
+        chk("evidence_ledger", len(led) > 0, f"{len(led)} rows")
+    except Exception as e:
+        chk("evidence_ledger", False, str(e)[:60])
+
     # 8) notebook + docs
     nb = os.path.join(ROOT, "notebooks", "vaani-kokoro-colab.ipynb")
     chk("notebook_exists", os.path.exists(nb), "vaani-kokoro-colab.ipynb")
