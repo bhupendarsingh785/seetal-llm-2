@@ -2,9 +2,14 @@ name: kaggle-check
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '*/30 * * * *'
   push:
     paths:
       - '.github/workflows/kaggle-check.yml'
+
+permissions:
+  contents: write
 
 jobs:
   check:
@@ -43,6 +48,27 @@ jobs:
           tail -c 1500 /tmp/pr/*.log 2>/dev/null | tr '}' '}\n' | grep -o '"data":"[^"]*"' | tail -12
           echo "--- log file tail ---"
           tail -60 seetal-gpu-v2.log 2>/dev/null || echo "no log file"
+      - name: save status json
+        if: always()
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import subprocess, json, re, datetime
+          def st(k):
+              o = subprocess.run(["kaggle", "kernels", "status", k], capture_output=True, text=True).stdout
+              m = re.search(r"KernelWorkerStatus\.(\w+)", o)
+              return m.group(1) if m else "UNKNOWN"
+          d = {"checked_at": datetime.datetime.utcnow().isoformat() + "Z",
+               "seetal-gpu-v2": st("bhupendra785/seetal-gpu-v2"),
+               "seetal-gpu-probe": st("bhupendra785/seetal-gpu-probe")}
+          open("reports/kaggle-status.json", "w").write(json.dumps(d))
+          print(d)
+          PY
+          git config user.email "bhupendarsingh785@gmail.com"
+          git config user.name "bhupendarsingh785"
+          git add reports/kaggle-status.json
+          git diff --cached --quiet || (git commit -m "kaggle status: $(date -u +%FT%TZ)" && git pull --rebase -q && git push)
 # status check 05:14
 # v4 check 05:16
 # v4b 05:19
