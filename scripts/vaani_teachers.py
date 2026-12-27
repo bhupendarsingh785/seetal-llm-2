@@ -44,13 +44,18 @@ def _tinyvoca(text, emo, out):
     return p.returncode == 0 and os.path.exists(out)
 
 
+_PIPE = None
+
+
 def _kokoro(text, emo, out):
+    global _PIPE
     try:
         import numpy as np
         import soundfile as sf
         from kokoro import KPipeline
-        pipe = KPipeline(lang_code="h")
-        chunks = [np.asarray(a) for _, _, a in pipe(text, voice="hf_alpha")]
+        if _PIPE is None:
+            _PIPE = KPipeline(lang_code="h")   # ek baar load, warna OOM (exit 137)
+        chunks = [np.asarray(a) for _, _, a in _PIPE(text, voice="hf_alpha")]
         if not chunks:
             return False
         sf.write(out, np.concatenate(chunks), 24000)
