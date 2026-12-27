@@ -43,3 +43,31 @@
 {"dim": "context", "value": "gaadi", "have": 0, "need": 20, "keys": ["gaadi"]}
 {"dim": "context", "value": "shaadi", "have": 0, "need": 20, "keys": ["shaadi"]}
 {"dim": "context", "value": "khel", "have": 0, "need": 20, "keys": ["khel"]}
+{"dim": "motion", "value": "chalna", "have": 0, "need": 20, "keys": ["chalna"]}
+{"dim": "motion", "value": "daudna", "have": 0, "need": 20, "keys": ["daudna"]}
+{"dim": "motion", "value": "baithna", "have": 0, "need": 20, "keys": ["baithna"]}
+{"dim": "motion", "value": "uthna", "have": 0, "need": 20, "keys": ["uthna"]}
+{"dim": "motion", "value": "khada hona", "have": 0, "need": 20, "keys": ["khada"]}
+{"dim": "motion", "value": "letna", "have": 0, "need": 20, "keys": ["letna"]}
+{"dim": "motion", "value": "jumna", "have": 0, "need": 20, "keys": ["jumna"]}
+{"dim": "motion", "value": "haath hilana", "have": 0, "need": 20, "keys": ["haath"]}
+{"dim": "motion", "value": "mudna", "have": 0, "need": 20, "keys": ["mudna"]}
+{"dim": "motion", "value": "sir hilana", "have": 0, "need": 20, "keys": ["sir"]}
+{"dim": "gaze", "value": "seedha dekhna", "have": 0, "need": 20, "keys": ["seedha"]}
+{"dim": "gaze", "value": "piche dekhna", "have": 0, "need": 20, "keys": ["piche"]}
+{"dim": "gaze", "value": "upar dekhna", "have": 0, "need": 20, "keys": ["upar"]}
+{"dim": "gaze", "value": "neeche dekhna", "have": 0, "need": 20, "keys": ["neeche"]}
+{"dim": "gaze", "value": "idhar-udhar dekhna", "have": 0, "need": 20, "keys": ["idhar-udhar"]}
+{"dim": "gesture", "value": "hansna", "have": 0, "need": 20, "keys": ["hansna"]}
+{"dim": "gesture", "value": "rona", "have": 0, "need": 20, "keys": ["rona"]}
+{"dim": "gesture", "value": "bhaunk", "have": 0, "need": 20, "keys": ["bhaunk"]}
+{"dim": "gesture", "value": "isara", "have": 0, "need": 20, "keys": ["isara"]}
+{"dim": "gesture", "value": "nakarna (sir hilana)", "have": 0, "need": 20, "keys": ["nakarna"]}
+{"dim": "gesture", "value": "haan (sir hilana)", "have": 0, "need": 20, "keys": ["haan"]}
+{"dim": "gesture", "value": "taali", "have": 0, "need": 20, "keys": ["taali"]}
+{"dim": "gesture", "value": "haath milana", "have": 0, "need": 20, "keys": ["haath"]}
+{"dim": "posture", "value": "seedha baithna", "have": 0, "need": 20, "keys": ["seedha"]}
+{"dim": "posture", "value": "jhuk kar baithna", "have": 0, "need": 20, "keys": ["jhuk"]}
+{"dim": "posture", "value": "paer par baithna", "have": 0, "need": 20, "keys": ["paer"]}
+{"dim": "posture", "value": "khade hokar baat", "have": 0, "need": 20, "keys": ["khade"]}
+{"dim": "posture", "value": "taang par taang", "have": 0, "need": 20, "keys": ["taang"]}
