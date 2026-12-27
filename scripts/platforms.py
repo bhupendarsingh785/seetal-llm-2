@@ -92,8 +92,8 @@ PLATFORMS = {
     "kaggle": {
         "capability": "2x T4 16 GB, ~30 GPU h/week",
         "connect": "KAGGLE_API_TOKEN (GitHub secret)",
-        "check": lambda: "account blocked (phone verify chahiye)",
-        "next": "phone verify karke kholo",
+        "check": lambda: "connected via Actions (KAGGLE_API_TOKEN); GPU 30h remaining (27 Dec)",
+        "next": "VAANI kernel push karo (kaggle kernels push)",
     },
     "huggingface": {
         "capability": "models (Kokoro, Prakriti), ZeroGPU 5 min/din",
