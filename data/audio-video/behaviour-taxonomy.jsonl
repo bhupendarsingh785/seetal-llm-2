@@ -1,45 +1,45 @@
-{"dim": "age", "value": "baccha (5-12)", "have": 0, "need": 20}
-{"dim": "age", "value": "teen (13-19)", "have": 0, "need": 20}
-{"dim": "age", "value": "adult (20-45)", "have": 0, "need": 20}
-{"dim": "age", "value": "middle (45-60)", "have": 0, "need": 20}
-{"dim": "age", "value": "buddha (60+)", "have": 0, "need": 20}
-{"dim": "gender", "value": "aurat", "have": 0, "need": 20}
-{"dim": "gender", "value": "aadmi", "have": 0, "need": 20}
-{"dim": "gender", "value": "mixed", "have": 0, "need": 20}
-{"dim": "bhav", "value": "prem", "have": 0, "need": 20}
-{"dim": "bhav", "value": "haasya", "have": 0, "need": 20}
-{"dim": "bhav", "value": "shok", "have": 0, "need": 20}
-{"dim": "bhav", "value": "krodh", "have": 0, "need": 20}
-{"dim": "bhav", "value": "utsaah", "have": 0, "need": 20}
-{"dim": "bhav", "value": "bhay", "have": 0, "need": 20}
-{"dim": "bhav", "value": "jugupsa", "have": 0, "need": 20}
-{"dim": "bhav", "value": "vismay", "have": 0, "need": 20}
-{"dim": "style", "value": "normal", "have": 0, "need": 20}
-{"dim": "style", "value": "dheema", "have": 0, "need": 20}
-{"dim": "style", "value": "tez", "have": 0, "need": 20}
-{"dim": "style", "value": "fusaar (whisper)", "have": 0, "need": 20}
-{"dim": "style", "value": "chilla (shout)", "have": 0, "need": 20}
-{"dim": "style", "value": "sawal", "have": 0, "need": 20}
-{"dim": "style", "value": "hansna", "have": 0, "need": 20}
-{"dim": "style", "value": "sans (breath)", "have": 0, "need": 20}
-{"dim": "region", "value": "hindi belt", "have": 0, "need": 20}
-{"dim": "region", "value": "punjabi", "have": 0, "need": 20}
-{"dim": "region", "value": "marathi", "have": 0, "need": 20}
-{"dim": "region", "value": "bengali", "have": 0, "need": 20}
-{"dim": "region", "value": "tamil", "have": 0, "need": 20}
-{"dim": "region", "value": "telugu", "have": 0, "need": 20}
-{"dim": "region", "value": "kannada", "have": 0, "need": 20}
-{"dim": "region", "value": "malayalam", "have": 0, "need": 20}
-{"dim": "region", "value": "gujarati", "have": 0, "need": 20}
-{"dim": "region", "value": "odia", "have": 0, "need": 20}
-{"dim": "region", "value": "urdu", "have": 0, "need": 20}
-{"dim": "context", "value": "ghar", "have": 0, "need": 20}
-{"dim": "context", "value": "bazaar", "have": 0, "need": 20}
-{"dim": "context", "value": "school", "have": 0, "need": 20}
-{"dim": "context", "value": "office", "have": 0, "need": 20}
-{"dim": "context", "value": "hospital", "have": 0, "need": 20}
-{"dim": "context", "value": "khet", "have": 0, "need": 20}
-{"dim": "context", "value": "sadak", "have": 0, "need": 20}
-{"dim": "context", "value": "gaadi", "have": 0, "need": 20}
-{"dim": "context", "value": "shaadi", "have": 0, "need": 20}
-{"dim": "context", "value": "khel", "have": 0, "need": 20}
+{"dim": "age", "value": "baccha (5-12)", "have": 0, "need": 20, "keys": ["child", "kid", "bacch"]}
+{"dim": "age", "value": "teen (13-19)", "have": 0, "need": 20, "keys": ["teen"]}
+{"dim": "age", "value": "adult (20-45)", "have": 0, "need": 20, "keys": ["adult"]}
+{"dim": "age", "value": "middle (45-60)", "have": 0, "need": 20, "keys": ["middle"]}
+{"dim": "age", "value": "buddha (60+)", "have": 0, "need": 20, "keys": ["old", "elder", "buddha"]}
+{"dim": "gender", "value": "aurat", "have": 0, "need": 20, "keys": ["female", "woman", "aurat"]}
+{"dim": "gender", "value": "aadmi", "have": 0, "need": 20, "keys": ["male", "man", "aadmi"]}
+{"dim": "gender", "value": "mixed", "have": 0, "need": 20, "keys": ["mixed"]}
+{"dim": "bhav", "value": "prem", "have": 0, "need": 20, "keys": ["prem"]}
+{"dim": "bhav", "value": "haasya", "have": 0, "need": 20, "keys": ["haasya"]}
+{"dim": "bhav", "value": "shok", "have": 0, "need": 20, "keys": ["shok"]}
+{"dim": "bhav", "value": "krodh", "have": 0, "need": 20, "keys": ["krodh"]}
+{"dim": "bhav", "value": "utsaah", "have": 0, "need": 20, "keys": ["utsaah"]}
+{"dim": "bhav", "value": "bhay", "have": 0, "need": 20, "keys": ["bhay"]}
+{"dim": "bhav", "value": "jugupsa", "have": 0, "need": 20, "keys": ["jugupsa"]}
+{"dim": "bhav", "value": "vismay", "have": 0, "need": 20, "keys": ["vismay"]}
+{"dim": "style", "value": "normal", "have": 0, "need": 20, "keys": ["normal"]}
+{"dim": "style", "value": "dheema", "have": 0, "need": 20, "keys": ["dheema"]}
+{"dim": "style", "value": "tez", "have": 0, "need": 20, "keys": ["tez"]}
+{"dim": "style", "value": "fusaar (whisper)", "have": 0, "need": 20, "keys": ["fusaar (whisper)"]}
+{"dim": "style", "value": "chilla (shout)", "have": 0, "need": 20, "keys": ["chilla (shout)"]}
+{"dim": "style", "value": "sawal", "have": 0, "need": 20, "keys": ["sawal"]}
+{"dim": "style", "value": "hansna", "have": 0, "need": 20, "keys": ["hansna"]}
+{"dim": "style", "value": "sans (breath)", "have": 0, "need": 20, "keys": ["sans (breath)"]}
+{"dim": "region", "value": "hindi belt", "have": 0, "need": 20, "keys": ["hindi belt"]}
+{"dim": "region", "value": "punjabi", "have": 0, "need": 20, "keys": ["punjabi"]}
+{"dim": "region", "value": "marathi", "have": 0, "need": 20, "keys": ["marathi"]}
+{"dim": "region", "value": "bengali", "have": 0, "need": 20, "keys": ["bengali"]}
+{"dim": "region", "value": "tamil", "have": 0, "need": 20, "keys": ["tamil"]}
+{"dim": "region", "value": "telugu", "have": 0, "need": 20, "keys": ["telugu"]}
+{"dim": "region", "value": "kannada", "have": 0, "need": 20, "keys": ["kannada"]}
+{"dim": "region", "value": "malayalam", "have": 0, "need": 20, "keys": ["malayalam"]}
+{"dim": "region", "value": "gujarati", "have": 0, "need": 20, "keys": ["gujarati"]}
+{"dim": "region", "value": "odia", "have": 0, "need": 20, "keys": ["odia"]}
+{"dim": "region", "value": "urdu", "have": 0, "need": 20, "keys": ["urdu"]}
+{"dim": "context", "value": "ghar", "have": 0, "need": 20, "keys": ["ghar"]}
+{"dim": "context", "value": "bazaar", "have": 0, "need": 20, "keys": ["bazaar"]}
+{"dim": "context", "value": "school", "have": 0, "need": 20, "keys": ["school"]}
+{"dim": "context", "value": "office", "have": 0, "need": 20, "keys": ["office"]}
+{"dim": "context", "value": "hospital", "have": 0, "need": 20, "keys": ["hospital"]}
+{"dim": "context", "value": "khet", "have": 0, "need": 20, "keys": ["khet"]}
+{"dim": "context", "value": "sadak", "have": 0, "need": 20, "keys": ["sadak"]}
+{"dim": "context", "value": "gaadi", "have": 0, "need": 20, "keys": ["gaadi"]}
+{"dim": "context", "value": "shaadi", "have": 0, "need": 20, "keys": ["shaadi"]}
+{"dim": "context", "value": "khel", "have": 0, "need": 20, "keys": ["khel"]}

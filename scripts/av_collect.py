@@ -197,10 +197,12 @@ def cmd_coverage():
     """taxonomy ke against manifest ki coverage (kitna data kahan hai)."""
     tx = [json.loads(l) for l in open(os.path.join(AV, "behaviour-taxonomy.jsonl"), encoding="utf-8") if l.strip()]
     man = [json.loads(l) for l in open(MANIFEST, encoding="utf-8") if l.strip()] if os.path.exists(MANIFEST) else []
-    text = " ".join((r.get("name", "") + " " + r.get("note", "")).lower() for r in man)
-    have = sum(1 for r in tx if r["value"].lower() in text)
+    text = " ".join((r.get("name", "") + " " + r.get("note", "") + " " + r.get("speaker_id", "") + " " + r.get("text", "")).lower() for r in man)
+    def hit(r):
+        return any(k in text for k in r.get("keys", [r["value"].lower()]))
+    have = sum(1 for r in tx if hit(r))
     print(f"taxonomy {len(tx)} items | manifest {len(man)} clips | matched {have}")
-    gaps = [r["value"] for r in tx if r["value"].lower() not in text]
+    gaps = [r["value"] for r in tx if not hit(r)]
     print("gaps:", len(gaps), "->", ", ".join(gaps[:15]))
 
 
