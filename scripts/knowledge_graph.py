@@ -137,6 +137,12 @@ def _print_impact(g, target):
 
 def main() -> int:
     g = build()
+    if "--top" in sys.argv:
+        import collections
+        rev = collections.Counter(e["to"] for e in g["edges"])
+        for n, c in rev.most_common(15):
+            print(f"{c:3}  {n}")
+        return 0
     if "--impact" in sys.argv:
         t = sys.argv[sys.argv.index("--impact") + 1]
         _print_impact(g, t)
