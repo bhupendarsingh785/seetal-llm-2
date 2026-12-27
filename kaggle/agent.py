@@ -88,6 +88,7 @@ def do_status():
     kernels_ok = kernels[KERNEL] == "COMPLETE"
     return {"action": "status", "api_ok": api_ok, "kernels": kernels,
             "active_kernel": KERNEL, "kernels_ok": kernels_ok,
+            "note": "COMPLETE = kernel khatam; training success ke liye push ka gpu field dekho",
             "ok": bool(api_ok and kernels_ok)}
 
 
@@ -131,9 +132,11 @@ def do_push():
     _, logs = sh(["kaggle", "kernels", "logs", KERNEL], timeout=180)
     gpu_ok = "CUDA_OK" in logs          # notebook ka torch.cuda probe
     blocked = "BLOCKED_NO_GPU" in logs
-    return {"action": "push", "ok": status == "COMPLETE", "version": version,
+    ok = (status == "COMPLETE") and bool(gpu_ok) and not blocked
+    return {"action": "push", "ok": ok, "version": version,
             "status": status, "states": states[-6:], "gpu": bool(gpu_ok),
-            "blocked_no_gpu": bool(blocked)}
+            "blocked_no_gpu": bool(blocked),
+            "note": "ok = COMPLETE + CUDA_OK + not BLOCKED_NO_GPU"}
 
 
 def main(task=None) -> int:

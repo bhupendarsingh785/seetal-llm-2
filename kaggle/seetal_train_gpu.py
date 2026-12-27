@@ -78,7 +78,7 @@ def main():
                     help="GITHUB_TOKEN (Kaggle Secret) ho to result repo me push karo")
     a = ap.parse_args()
 
-    if args.require_gpu and not torch.cuda.is_available():
+    if a.require_gpu and not torch.cuda.is_available():
         print("BLOCKED_NO_GPU")
         raise SystemExit(2)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")

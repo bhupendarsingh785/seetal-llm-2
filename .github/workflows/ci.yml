@@ -19,7 +19,7 @@ jobs:
       - name: install
         run: |
           pip install --index-url https://download.pytorch.org/whl/cpu torch
-          pip install 'tokenizers<1.0' numpy
+          pip install 'tokenizers<1.0' numpy imageio-ffmpeg
 
       - name: data (kaggle dataset)
         env:
