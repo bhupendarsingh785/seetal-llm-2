@@ -59,6 +59,30 @@ PLATFORMS = {
         "check": lambda: "configured" if _file("docs/DEVICE-CONNECT.md") else "unknown",
         "next": "—",
     },
+    "lightning-ai": {
+        "capability": "GPU T4/L4/A100 40GB tak (free credits), CPU studio",
+        "connect": "signup + phone; free credits (card optional)",
+        "check": lambda: "not signed up",
+        "next": "lightning.ai -> signup -> free credits",
+    },
+    "github-actions": {
+        "capability": "CPU CI — 2000 min/month free (night rotation + voice health)",
+        "connect": "GitHub account (already connected via gh)",
+        "check": _gh_auth,
+        "next": "—",
+    },
+    "oracle-cloud": {
+        "capability": "Always Free: 2 OCPU / 12 GB ARM, 200 GB disk (24x7 CPU)",
+        "connect": "Oracle Cloud signup + card verification",
+        "check": lambda: "not signed up",
+        "next": "cloud.oracle.com -> Always Free -> ARM VM",
+    },
+    "modal": {
+        "capability": "GPU T4-H100, $30/month compute credit",
+        "connect": "signup + card",
+        "check": lambda: "not signed up",
+        "next": "modal.com -> starter plan",
+    },
     "colab": {
         "capability": "GPU T4 16 GB (free) — VAANI fine-tune",
         "connect": "user ka Google login (browser) — notebook repo me hai",
