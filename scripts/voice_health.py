@@ -122,10 +122,18 @@ def main() -> int:
     chk("capability_claims", r4.returncode == 0 and "CLAIM CHECK: missing" not in (r4.stdout or ""),
         (r4.stdout or "").splitlines()[0][:60] if r4.stdout else "")
 
+    r5 = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "evidence_ledger.py"), "--verify"],
+                        cwd=ROOT, capture_output=True, text=True, timeout=120)
+    chk("ledger_verify", r5.returncode == 0, (r5.stdout or "").strip().splitlines()[-1][:60] if r5.stdout else "")
+
     # 8) notebook + docs
     nb = os.path.join(ROOT, "notebooks", "vaani-kokoro-colab.ipynb")
     chk("notebook_exists", os.path.exists(nb), "vaani-kokoro-colab.ipynb")
-    chk("docs_settings", os.path.exists(os.path.join(ROOT, "docs", "VOICE-SETTINGS.md")), "")
+    try:
+        ds = open(os.path.join(ROOT, "docs", "VOICE-SETTINGS.md"), encoding="utf-8").read()
+        chk("docs_settings", ("200" in ds and "700" in ds), "settings values doc me hain")
+    except Exception as e:
+        chk("docs_settings", False, str(e)[:60])
 
     os.makedirs(os.path.join(ROOT, "reports"), exist_ok=True)
     with open(os.path.join(ROOT, "reports", "voice-health.json"), "w", encoding="utf-8") as f:

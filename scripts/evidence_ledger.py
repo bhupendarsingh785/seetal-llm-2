@@ -58,9 +58,13 @@ def main() -> int:
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--summary", action="store_true")
     ap.add_argument("--report", action="store_true")
+    ap.add_argument("--verify", action="store_true")
     a = ap.parse_args()
 
     if a.add:
+        if a.status == "VERIFIED_COMPLETE" and (not a.evidence.strip() or not a.verified):
+            print("RUKO: VERIFIED_COMPLETE ke liye --evidence aur --verified zaroori hai (jhooth band)")
+            return 2
         if a.status not in STATES:
             print("status galat — ye chalte hain:", ", ".join(STATES))
             return 1
@@ -69,6 +73,21 @@ def main() -> int:
         return 0
 
     rows = load()
+    if a.verify:
+        import re
+        bad = 0
+        for r in rows:
+            ev = r.get("evidence") or ""
+            if r["status"] == "VERIFIED_COMPLETE" and not ev.strip():
+                print("NO-EVIDENCE:", r["task"]); bad += 1
+            for t in re.findall(r"[\w./-]+\.(?:py|jsonl|json|md|pdf|mp3|wav|png)", ev):
+                cands = [os.path.join(ROOT, t), os.path.join(ROOT, "scripts", t), os.path.join(ROOT, "data", t),
+                         os.path.join(ROOT, "data", "audio-video", t), os.path.join(ROOT, "docs", t),
+                         os.path.join(ROOT, "reports", t), os.path.join("/scratch/output", t)]
+                if not any(os.path.exists(c) for c in cands):
+                    print("MISSING FILE:", r["task"], "->", t); bad += 1
+        print("ledger verify:", len(rows), "rows,", bad, "issues")
+        return 1 if bad else 0
     if a.report:
         from collections import defaultdict
         g = defaultdict(list)

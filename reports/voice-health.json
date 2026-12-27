@@ -53,7 +53,7 @@
  },
  "pytest_voice": {
   "ok": true,
-  "detail": "16 passed in 0.11s"
+  "detail": "16 passed in 0.03s"
  },
  "stress_2000": {
   "ok": true,
@@ -65,7 +65,7 @@
  },
  "evidence_ledger": {
   "ok": true,
-  "detail": "31 rows"
+  "detail": "32 rows"
  },
  "platform_verified_fresh": {
   "ok": true,
@@ -75,12 +75,16 @@
   "ok": true,
   "detail": "capabilities: 26"
  },
+ "ledger_verify": {
+  "ok": true,
+  "detail": "ledger verify: 32 rows, 0 issues"
+ },
  "notebook_exists": {
   "ok": true,
   "detail": "vaani-kokoro-colab.ipynb"
  },
  "docs_settings": {
   "ok": true,
-  "detail": ""
+  "detail": "settings values doc me hain"
  }
 }
