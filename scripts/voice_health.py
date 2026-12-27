@@ -85,12 +85,14 @@ def main() -> int:
                         "tests/test_hindi_lang.py", "tests/test_bhav_vistar.py",
                         "tests/test_vaani.py", "tests/test_voice_text.py"],
                        cwd=ROOT, capture_output=True, text=True)
-    chk("pytest_voice", r.returncode == 0, (r.stdout or r.stderr).strip().splitlines()[-1][:80])
+    out1 = (r.stdout or r.stderr or "").strip().splitlines()
+    chk("pytest_voice", r.returncode == 0, (out1[-1] if out1 else "")[:80])
 
     # 7) stress test (2000 sentences)
     r2 = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "voice_stress_test.py"), "--n", "2000"],
                         cwd=ROOT, capture_output=True, text=True)
-    chk("stress_2000", r2.returncode == 0, (r2.stdout or "").strip().splitlines()[0][:80])
+    out2 = (r2.stdout or r2.stderr or "").strip().splitlines()
+    chk("stress_2000", r2.returncode == 0, (out2[0] if out2 else "")[:80])
 
     # 8) notebook + docs
     nb = os.path.join(ROOT, "notebooks", "vaani-kokoro-colab.ipynb")

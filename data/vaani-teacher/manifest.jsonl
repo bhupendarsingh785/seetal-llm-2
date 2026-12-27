@@ -1033,3 +1033,96 @@
 {"text": "नब्बे, सौ, हज़ार, लाख।", "emotion": "ginti", "teacher": "piper", "path": "data/vaani-teacher/piper/ginti_36.wav", "dur": 3.13}
 {"text": "नब्बे, सौ, हज़ार, लाख।", "emotion": "ginti", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/ginti_36.wav", "dur": 2.46}
 {"text": "दस करोड़ और एक अरब।", "emotion": "ginti", "teacher": "piper", "path": "data/vaani-teacher/piper/ginti_37.wav", "dur": 2.43}
+{"text": "दस करोड़ और एक अरब।", "emotion": "ginti", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/ginti_37.wav", "dur": 2.18}
+{"text": "सोमवार, मंगलवार, बुधवार।", "emotion": "din-mahina", "teacher": "piper", "path": "data/vaani-teacher/piper/din-mahina_38.wav", "dur": 2.96}
+{"text": "सोमवार, मंगलवार, बुधवार।", "emotion": "din-mahina", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/din-mahina_38.wav", "dur": 2.68}
+{"text": "गुरुवार, शुक्रवार, शनिवार।", "emotion": "din-mahina", "teacher": "piper", "path": "data/vaani-teacher/piper/din-mahina_39.wav", "dur": 2.45}
+{"text": "गुरुवार, शुक्रवार, शनिवार।", "emotion": "din-mahina", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/din-mahina_39.wav", "dur": 2.57}
+{"text": "रविवार छुट्टी का दिन है।", "emotion": "din-mahina", "teacher": "piper", "path": "data/vaani-teacher/piper/din-mahina_40.wav", "dur": 2.28}
+{"text": "रविवार छुट्टी का दिन है।", "emotion": "din-mahina", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/din-mahina_40.wav", "dur": 2.02}
+{"text": "जनवरी, फ़रवरी, मार्च, अप्रैल।", "emotion": "din-mahina", "teacher": "piper", "path": "data/vaani-teacher/piper/din-mahina_41.wav", "dur": 3.59}
+{"text": "जनवरी, फ़रवरी, मार्च, अप्रैल।", "emotion": "din-mahina", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/din-mahina_41.wav", "dur": 2.97}
+{"text": "मई, जून, जुलाई, अगस्त।", "emotion": "din-mahina", "teacher": "piper", "path": "data/vaani-teacher/piper/din-mahina_42.wav", "dur": 3.01}
+{"text": "मई, जून, जुलाई, अगस्त।", "emotion": "din-mahina", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/din-mahina_42.wav", "dur": 2.73}
+{"text": "सितंबर, अक्टूबर, नवंबर, दिसंबर।", "emotion": "din-mahina", "teacher": "piper", "path": "data/vaani-teacher/piper/din-mahina_43.wav", "dur": 3.83}
+{"text": "सितंबर, अक्टूबर, नवंबर, दिसंबर।", "emotion": "din-mahina", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/din-mahina_43.wav", "dur": 3.49}
+{"text": "आज सुबह सात बजे उठी।", "emotion": "din-mahina", "teacher": "piper", "path": "data/vaani-teacher/piper/din-mahina_44.wav", "dur": 2.14}
+{"text": "आज सुबह सात बजे उठी।", "emotion": "din-mahina", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/din-mahina_44.wav", "dur": 2.13}
+{"text": "शाम को छह बजे मिलेंगे।", "emotion": "din-mahina", "teacher": "piper", "path": "data/vaani-teacher/piper/din-mahina_45.wav", "dur": 2.26}
+{"text": "शाम को छह बजे मिलेंगे।", "emotion": "din-mahina", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/din-mahina_45.wav", "dur": 2.01}
+{"text": "क्या तुम ठीक हो?", "emotion": "sawal", "teacher": "piper", "path": "data/vaani-teacher/piper/sawal_46.wav", "dur": 1.29}
+{"text": "क्या तुम ठीक हो?", "emotion": "sawal", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/sawal_46.wav", "dur": 1.32}
+{"text": "तुम क्यों उदास हो?", "emotion": "sawal", "teacher": "piper", "path": "data/vaani-teacher/piper/sawal_47.wav", "dur": 1.47}
+{"text": "तुम क्यों उदास हो?", "emotion": "sawal", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/sawal_47.wav", "dur": 1.37}
+{"text": "वह कहाँ गई?", "emotion": "sawal", "teacher": "piper", "path": "data/vaani-teacher/piper/sawal_48.wav", "dur": 1.31}
+{"text": "वह कहाँ गई?", "emotion": "sawal", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/sawal_48.wav", "dur": 1.25}
+{"text": "तुम कब आओगी?", "emotion": "sawal", "teacher": "piper", "path": "data/vaani-teacher/piper/sawal_49.wav", "dur": 1.45}
+{"text": "तुम कब आओगी?", "emotion": "sawal", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/sawal_49.wav", "dur": 1.19}
+{"text": "यह कैसे हुआ?", "emotion": "sawal", "teacher": "piper", "path": "data/vaani-teacher/piper/sawal_50.wav", "dur": 1.38}
+{"text": "यह कैसे हुआ?", "emotion": "sawal", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/sawal_50.wav", "dur": 1.32}
+{"text": "वह कौन है?", "emotion": "sawal", "teacher": "piper", "path": "data/vaani-teacher/piper/sawal_51.wav", "dur": 1.22}
+{"text": "वह कौन है?", "emotion": "sawal", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/sawal_51.wav", "dur": 1.31}
+{"text": "कितना समय लगेगा?", "emotion": "sawal", "teacher": "piper", "path": "data/vaani-teacher/piper/sawal_52.wav", "dur": 1.63}
+{"text": "कितना समय लगेगा?", "emotion": "sawal", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/sawal_52.wav", "dur": 1.54}
+{"text": "कौन सा रास्ता छोटा है?", "emotion": "sawal", "teacher": "piper", "path": "data/vaani-teacher/piper/sawal_53.wav", "dur": 1.9}
+{"text": "कौन सा रास्ता छोटा है?", "emotion": "sawal", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/sawal_53.wav", "dur": 1.86}
+{"text": "लाल, पीला, नीला, हरा।", "emotion": "rang-roop", "teacher": "piper", "path": "data/vaani-teacher/piper/rang-roop_54.wav", "dur": 2.52}
+{"text": "लाल, पीला, नीला, हरा।", "emotion": "rang-roop", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/rang-roop_54.wav", "dur": 2.66}
+{"text": "काला, सफ़ेद, भूरा, गुलाबी।", "emotion": "rang-roop", "teacher": "piper", "path": "data/vaani-teacher/piper/rang-roop_55.wav", "dur": 3.19}
+{"text": "काला, सफ़ेद, भूरा, गुलाबी।", "emotion": "rang-roop", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/rang-roop_55.wav", "dur": 3.1}
+{"text": "नारंगी, बैंगनी, आसमानी।", "emotion": "rang-roop", "teacher": "piper", "path": "data/vaani-teacher/piper/rang-roop_56.wav", "dur": 2.77}
+{"text": "नारंगी, बैंगनी, आसमानी।", "emotion": "rang-roop", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/rang-roop_56.wav", "dur": 2.65}
+{"text": "बड़ा, छोटा, ऊँचा, नीचा।", "emotion": "rang-roop", "teacher": "piper", "path": "data/vaani-teacher/piper/rang-roop_57.wav", "dur": 3.16}
+{"text": "बड़ा, छोटा, ऊँचा, नीचा।", "emotion": "rang-roop", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/rang-roop_57.wav", "dur": 3.08}
+{"text": "गरम, ठंडा, मीठा, खट्टा।", "emotion": "rang-roop", "teacher": "piper", "path": "data/vaani-teacher/piper/rang-roop_58.wav", "dur": 3.32}
+{"text": "गरम, ठंडा, मीठा, खट्टा।", "emotion": "rang-roop", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/rang-roop_58.wav", "dur": 2.89}
+{"text": "नरम, सख़्त, भारी, हल्का।", "emotion": "rang-roop", "teacher": "piper", "path": "data/vaani-teacher/piper/rang-roop_59.wav", "dur": 3.19}
+{"text": "नरम, सख़्त, भारी, हल्का।", "emotion": "rang-roop", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/rang-roop_59.wav", "dur": 2.76}
+{"text": "हाथी, घोड़ा, ऊँट, भैंस।", "emotion": "jaanwar-ped", "teacher": "piper", "path": "data/vaani-teacher/piper/jaanwar-ped_60.wav", "dur": 2.93}
+{"text": "हाथी, घोड़ा, ऊँट, भैंस।", "emotion": "jaanwar-ped", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jaanwar-ped_60.wav", "dur": 2.97}
+{"text": "कुत्ता, बिल्ली, बकरी, भेड़।", "emotion": "jaanwar-ped", "teacher": "piper", "path": "data/vaani-teacher/piper/jaanwar-ped_61.wav", "dur": 3.2}
+{"text": "कुत्ता, बिल्ली, बकरी, भेड़।", "emotion": "jaanwar-ped", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jaanwar-ped_61.wav", "dur": 2.86}
+{"text": "कौआ, तोता, मोर, बगुला।", "emotion": "jaanwar-ped", "teacher": "piper", "path": "data/vaani-teacher/piper/jaanwar-ped_62.wav", "dur": 3.12}
+{"text": "कौआ, तोता, मोर, बगुला।", "emotion": "jaanwar-ped", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jaanwar-ped_62.wav", "dur": 2.78}
+{"text": "आम, अमरूद, केला, सेब।", "emotion": "jaanwar-ped", "teacher": "piper", "path": "data/vaani-teacher/piper/jaanwar-ped_63.wav", "dur": 3.0}
+{"text": "आम, अमरूद, केला, सेब।", "emotion": "jaanwar-ped", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jaanwar-ped_63.wav", "dur": 2.87}
+{"text": "पीपल, बरगद, नीम, आम।", "emotion": "jaanwar-ped", "teacher": "piper", "path": "data/vaani-teacher/piper/jaanwar-ped_64.wav", "dur": 2.76}
+{"text": "पीपल, बरगद, नीम, आम।", "emotion": "jaanwar-ped", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jaanwar-ped_64.wav", "dur": 2.55}
+{"text": "गाय घास खाती है।", "emotion": "jaanwar-ped", "teacher": "piper", "path": "data/vaani-teacher/piper/jaanwar-ped_65.wav", "dur": 1.8}
+{"text": "गाय घास खाती है।", "emotion": "jaanwar-ped", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jaanwar-ped_65.wav", "dur": 1.73}
+{"text": "चिड़िया पेड़ पर बैठी है।", "emotion": "jaanwar-ped", "teacher": "piper", "path": "data/vaani-teacher/piper/jaanwar-ped_66.wav", "dur": 1.89}
+{"text": "चिड़िया पेड़ पर बैठी है।", "emotion": "jaanwar-ped", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/jaanwar-ped_66.wav", "dur": 2.02}
+{"text": "माँ, पिता, भाई, बहन।", "emotion": "parivar-body", "teacher": "piper", "path": "data/vaani-teacher/piper/parivar-body_67.wav", "dur": 2.84}
+{"text": "माँ, पिता, भाई, बहन।", "emotion": "parivar-body", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/parivar-body_67.wav", "dur": 2.47}
+{"text": "दादा, दादी, नाना, नानी।", "emotion": "parivar-body", "teacher": "piper", "path": "data/vaani-teacher/piper/parivar-body_68.wav", "dur": 3.45}
+{"text": "दादा, दादी, नाना, नानी।", "emotion": "parivar-body", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/parivar-body_68.wav", "dur": 2.91}
+{"text": "आँख, कान, नाक, मुँह।", "emotion": "parivar-body", "teacher": "piper", "path": "data/vaani-teacher/piper/parivar-body_69.wav", "dur": 2.86}
+{"text": "आँख, कान, नाक, मुँह।", "emotion": "parivar-body", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/parivar-body_69.wav", "dur": 2.5}
+{"text": "हाथ, पैर, उँगली, सिर।", "emotion": "parivar-body", "teacher": "piper", "path": "data/vaani-teacher/piper/parivar-body_70.wav", "dur": 2.6}
+{"text": "हाथ, पैर, उँगली, सिर।", "emotion": "parivar-body", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/parivar-body_70.wav", "dur": 2.57}
+{"text": "पेट, पीठ, कंधा, घुटना।", "emotion": "parivar-body", "teacher": "piper", "path": "data/vaani-teacher/piper/parivar-body_71.wav", "dur": 2.93}
+{"text": "पेट, पीठ, कंधा, घुटना।", "emotion": "parivar-body", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/parivar-body_71.wav", "dur": 2.72}
+{"text": "दाँत, जीभ, गला, छाती।", "emotion": "parivar-body", "teacher": "piper", "path": "data/vaani-teacher/piper/parivar-body_72.wav", "dur": 3.0}
+{"text": "दाँत, जीभ, गला, छाती।", "emotion": "parivar-body", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/parivar-body_72.wav", "dur": 2.84}
+{"text": "रोटी, दाल, चावल, सब्ज़ी।", "emotion": "khana-kaam", "teacher": "piper", "path": "data/vaani-teacher/piper/khana-kaam_73.wav", "dur": 3.36}
+{"text": "रोटी, दाल, चावल, सब्ज़ी।", "emotion": "khana-kaam", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/khana-kaam_73.wav", "dur": 2.95}
+{"text": "दूध, दही, मक्खन, घी।", "emotion": "khana-kaam", "teacher": "piper", "path": "data/vaani-teacher/piper/khana-kaam_74.wav", "dur": 3.18}
+{"text": "दूध, दही, मक्खन, घी।", "emotion": "khana-kaam", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/khana-kaam_74.wav", "dur": 2.76}
+{"text": "नमक, मिर्च, हल्दी, धनिया।", "emotion": "khana-kaam", "teacher": "piper", "path": "data/vaani-teacher/piper/khana-kaam_75.wav", "dur": 3.18}
+{"text": "नमक, मिर्च, हल्दी, धनिया।", "emotion": "khana-kaam", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/khana-kaam_75.wav", "dur": 2.77}
+{"text": "उठो, बैठो, चलो, दौड़ो।", "emotion": "khana-kaam", "teacher": "piper", "path": "data/vaani-teacher/piper/khana-kaam_76.wav", "dur": 3.09}
+{"text": "उठो, बैठो, चलो, दौड़ो।", "emotion": "khana-kaam", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/khana-kaam_76.wav", "dur": 2.82}
+{"text": "पढ़ो, लिखो, सुनो, बोलो।", "emotion": "khana-kaam", "teacher": "piper", "path": "data/vaani-teacher/piper/khana-kaam_77.wav", "dur": 3.0}
+{"text": "पढ़ो, लिखो, सुनो, बोलो।", "emotion": "khana-kaam", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/khana-kaam_77.wav", "dur": 2.76}
+{"text": "खाओ, पियो, सोओ, जागो।", "emotion": "khana-kaam", "teacher": "piper", "path": "data/vaani-teacher/piper/khana-kaam_78.wav", "dur": 2.96}
+{"text": "खाओ, पियो, सोओ, जागो।", "emotion": "khana-kaam", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/khana-kaam_78.wav", "dur": 2.59}
+{"text": "देखो, समझो, सीखो, करो।", "emotion": "khana-kaam", "teacher": "piper", "path": "data/vaani-teacher/piper/khana-kaam_79.wav", "dur": 2.93}
+{"text": "देखो, समझो, सीखो, करो।", "emotion": "khana-kaam", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/khana-kaam_79.wav", "dur": 2.72}
+{"text": "मोबाइल, ट्रेन, स्कूल, डॉक्टर।", "emotion": "english-loan", "teacher": "piper", "path": "data/vaani-teacher/piper/english-loan_80.wav", "dur": 3.29}
+{"text": "मोबाइल, ट्रेन, स्कूल, डॉक्टर।", "emotion": "english-loan", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/english-loan_80.wav", "dur": 2.92}
+{"text": "बस, कार, टिकट, स्टेशन।", "emotion": "english-loan", "teacher": "piper", "path": "data/vaani-teacher/piper/english-loan_81.wav", "dur": 2.91}
+{"text": "बस, कार, टिकट, स्टेशन।", "emotion": "english-loan", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/english-loan_81.wav", "dur": 2.65}
+{"text": "कंप्यूटर, इंटरनेट, फ़ोन, चार्जर।", "emotion": "english-loan", "teacher": "piper", "path": "data/vaani-teacher/piper/english-loan_82.wav", "dur": 3.58}
+{"text": "कंप्यूटर, इंटरनेट, फ़ोन, चार्जर।", "emotion": "english-loan", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/english-loan_82.wav", "dur": 3.24}
+{"text": "बैंक, खाता, पैसा, कार्ड।", "emotion": "english-loan", "teacher": "piper", "path": "data/vaani-teacher/piper/english-loan_83.wav", "dur": 3.04}
+{"text": "बैंक, खाता, पैसा, कार्ड।", "emotion": "english-loan", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/english-loan_83.wav", "dur": 2.4}

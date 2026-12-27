@@ -231,6 +231,12 @@ data/*.jsonl
 data/*.json
 data/open-raw/
 !data/.gitkeep
+# voice system ke chhote data files (repo me chahiye — tests/CI/Colab inhe padhte hain)
+!data/hindi-emotion-lexicon.jsonl
+!data/hindi-bhav-vistar.jsonl
+!data/vaani-sentences.jsonl
+!data/vaani-vistar-sentences.jsonl
+!data/vaani-crosscheck-sentences.jsonl
 
 # bade model ka checkpoint (24 Dec 2026)
 checkpoints-big/
