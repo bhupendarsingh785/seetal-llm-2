@@ -80,5 +80,18 @@
   "ok": true,
   "at": 1798349588,
   "when": "2026-12-27T05:33:08Z"
+ },
+ {
+  "action": "status",
+  "api_ok": true,
+  "kernels": {
+   "singh7850/seetal-gpu-train": "ERROR",
+   "singh7850/seetal-gpu-v2": "ERROR"
+  },
+  "active_kernel": "singh7850/seetal-gpu-v2",
+  "kernels_ok": false,
+  "ok": false,
+  "at": 1798349838,
+  "when": "2026-12-27T05:37:18Z"
  }
 ]
