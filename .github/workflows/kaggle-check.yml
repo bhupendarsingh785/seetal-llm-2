@@ -28,3 +28,5 @@ jobs:
           kaggle kernels status singh7850/seetal-gpu-v2 2>&1 | tail -3
           echo "--- kernel output (tail) ---"
           kaggle kernels output singh7850/seetal-gpu-v2 2>&1 | tail -25 || true
+          echo "--- log file tail ---"
+          tail -60 seetal-gpu-v2.log 2>/dev/null || echo "no log file"
