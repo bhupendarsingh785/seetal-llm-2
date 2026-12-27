@@ -6,7 +6,7 @@
 {"dim": "gender", "value": "aurat", "have": 0, "need": 20, "keys": ["female", "woman", "aurat"]}
 {"dim": "gender", "value": "aadmi", "have": 0, "need": 20, "keys": ["male", "man", "aadmi"]}
 {"dim": "gender", "value": "mixed", "have": 0, "need": 20, "keys": ["mixed"]}
-{"dim": "bhav", "value": "prem", "have": 0, "need": 20, "keys": ["happy", "love", "prem", "affection"]}
+{"dim": "bhav", "value": "prem", "have": 0, "need": 20, "keys": ["love", "prem", "affection"]}
 {"dim": "bhav", "value": "haasya", "have": 0, "need": 20, "keys": ["happy", "haasya", "funny", "laugh"]}
 {"dim": "bhav", "value": "shok", "have": 0, "need": 20, "keys": ["grief", "sad", "shok"]}
 {"dim": "bhav", "value": "krodh", "have": 0, "need": 20, "keys": ["anger", "angry", "krodh"]}
