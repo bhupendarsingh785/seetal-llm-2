@@ -76,10 +76,29 @@ CAPS = [
 ]
 
 
+def verify_claims(rows):
+    """Har claim ka component path disk par hai ya nahi — jhoothi claim pakdo."""
+    import re
+    bad = []
+    for r in rows:
+        toks = re.findall(r"[A-Za-z0-9_\-]+\.(?:py|jsonl|md|json)", r["component"])
+        for t in toks:
+            cand = [os.path.join(ROOT, t), os.path.join(ROOT, "scripts", t), os.path.join(ROOT, "docs", t), os.path.join(ROOT, "bank", t)]
+            if not any(os.path.exists(c) for c in cand):
+                bad.append((r["capability"], t))
+                r["claim_check"] = "MISSING: " + t
+                if r["state"] == "AVAILABLE_AND_VERIFIED":
+                    r["state"] = "IMPLEMENTED_BUT_BROKEN"
+    return bad
+
+
 def main() -> int:
     rows = []
     for name, state, comp, ev, lim in CAPS:
         rows.append({"capability": name, "state": state, "component": comp, "evidence": ev, "limitation": lim})
+    bad = verify_claims(rows)
+    if bad:
+        print("CLAIM CHECK: missing files ->", bad[:5])
     os.makedirs(os.path.join(ROOT, "reports"), exist_ok=True)
     with open(os.path.join(ROOT, "reports", "capability-registry.json"), "w", encoding="utf-8") as f:
         json.dump(rows, f, ensure_ascii=False, indent=1)

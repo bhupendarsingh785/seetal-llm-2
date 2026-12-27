@@ -1,0 +1,6 @@
+{
+  "kaggle": {"verified_at": "2026-12-27", "evidence": "kaggle-check run 52057217496: token yes; kernels list ok; quota GPU 30.00h remaining", "note": "quota 30h as of 27 Dec; refresh 2027-01-02"},
+  "github": {"verified_at": "2026-12-27", "evidence": "gh auth status connected; push ok", "note": "sandbox se verified"},
+  "cloudflare": {"verified_at": "2026-12-27", "evidence": "MCP execute: deployments list ok", "note": "sirf MCP se — sandbox CLI se nahi"},
+  "supabase": {"verified_at": "2026-12-27", "evidence": "MCP: probe8 deploy + call ok", "note": "sirf MCP se"}
+}

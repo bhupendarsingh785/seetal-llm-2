@@ -104,6 +104,24 @@ def main() -> int:
     except Exception as e:
         chk("evidence_ledger", False, str(e)[:60])
 
+    # 7c) anti-jhooth: verified dates fresh + capability claim files exist
+    try:
+        import datetime as _dt
+        pv = json.load(open(os.path.join(ROOT, "reports", "platform-verified.json"), encoding="utf-8"))
+        stale = []
+        for k, v in pv.items():
+            age = (_dt.date.today() - _dt.date.fromisoformat(v["verified_at"])).days
+            if age > 7:
+                stale.append(f"{k}:{age}d")
+        chk("platform_verified_fresh", not stale, ("stale: " + ", ".join(stale)) if stale else "sab 7 din ke andar")
+    except Exception as e:
+        chk("platform_verified_fresh", False, str(e)[:60])
+
+    r4 = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "capability_registry.py")],
+                        cwd=ROOT, capture_output=True, text=True, timeout=120)
+    chk("capability_claims", r4.returncode == 0 and "CLAIM CHECK: missing" not in (r4.stdout or ""),
+        (r4.stdout or "").splitlines()[0][:60] if r4.stdout else "")
+
     # 8) notebook + docs
     nb = os.path.join(ROOT, "notebooks", "vaani-kokoro-colab.ipynb")
     chk("notebook_exists", os.path.exists(nb), "vaani-kokoro-colab.ipynb")

@@ -9,6 +9,14 @@
    "kind": "script"
   },
   {
+   "id": "scripts/av_collect.py",
+   "kind": "script"
+  },
+  {
+   "id": "scripts/av_fetch_repo.py",
+   "kind": "script"
+  },
+  {
    "id": "scripts/bhav_vistar.py",
    "kind": "script"
   },
@@ -225,6 +233,14 @@
    "kind": "doc"
   },
   {
+   "id": "docs/AUDIO-VIDEO-RESEARCH.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/AUDIO-VIDEO-TRAINING-PLAN.md",
+   "kind": "doc"
+  },
+  {
    "id": "docs/AVATAR-AUDIT-2.md",
    "kind": "doc"
   },
@@ -326,6 +342,10 @@
   },
   {
    "id": "docs/HINDI-LANGUAGE-SYSTEM.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/HUMAN-BEHAVIOUR-DATA.md",
    "kind": "doc"
   },
   {
@@ -853,6 +873,26 @@
    "rel": "mentions"
   },
   {
+   "from": "docs/AUDIO-VIDEO-RESEARCH.md",
+   "to": "platform:github",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/AUDIO-VIDEO-TRAINING-PLAN.md",
+   "to": "vision.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/AUDIO-VIDEO-TRAINING-PLAN.md",
+   "to": "platform:colab",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/AUDIO-VIDEO-TRAINING-PLAN.md",
+   "to": "platform:kaggle",
+   "rel": "mentions"
+  },
+  {
    "from": "docs/AVATAR-COMPLETE.md",
    "to": "platform:github",
    "rel": "mentions"
@@ -1195,6 +1235,11 @@
   {
    "from": "docs/HINDI-LANGUAGE-SYSTEM.md",
    "to": "platform:github",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/HUMAN-BEHAVIOUR-DATA.md",
+   "to": "scripts/av_collect.py",
    "rel": "mentions"
   },
   {

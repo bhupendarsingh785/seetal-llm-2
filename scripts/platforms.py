@@ -36,6 +36,25 @@ def _gh_auth():
     return "connected" if rc == 0 else "not connected"
 
 
+def _verified(name, max_days=7):
+    """reports/platform-verified.json se last verified date; purani ho to 'stale'."""
+    import json as _j
+    from datetime import date as _d
+    p = os.path.join(ROOT, "reports", "platform-verified.json")
+    if not os.path.exists(p):
+        return None, "never verified"
+    try:
+        v = _j.load(open(p, encoding="utf-8")).get(name)
+        if not v:
+            return None, "never verified"
+        age = (_d.today() - _d.fromisoformat(v["verified_at"])).days
+        if age > max_days:
+            return False, f"stale ({age} din purani verification, {v['verified_at']})"
+        return True, f"verified {v['verified_at']}"
+    except Exception as e:
+        return None, str(e)[:40]
+
+
 def _file(rel):
     return os.path.exists(os.path.join(ROOT, rel))
 
@@ -50,13 +69,13 @@ PLATFORMS = {
     "cloudflare": {
         "capability": "Worker /chat (Workers AI), Pages seetal-device, D1, KV",
         "connect": "Cloudflare MCP execute (account ke andar)",
-        "check": lambda: "configured" if _file("docs/AVATAR-PAGE.md") else "unknown",
+        "check": lambda: (lambda ok, msg: ("configured (MCP) — " + msg) if ok else msg)(*_verified("cloudflare")),
         "next": "—",
     },
     "supabase": {
         "capability": "edge function probe (Worker ko call karne ke liye)",
         "connect": "Supabase MCP (project seetal-trader)",
-        "check": lambda: "configured" if _file("docs/DEVICE-CONNECT.md") else "unknown",
+        "check": lambda: (lambda ok, msg: ("configured (MCP) — " + msg) if ok else msg)(*_verified("supabase")),
         "next": "—",
     },
     "lightning-ai": {
@@ -92,7 +111,7 @@ PLATFORMS = {
     "kaggle": {
         "capability": "2x T4 16 GB, ~30 GPU h/week",
         "connect": "KAGGLE_API_TOKEN (GitHub secret)",
-        "check": lambda: "connected via Actions (KAGGLE_API_TOKEN); GPU 30h remaining (27 Dec)",
+        "check": lambda: (lambda ok, msg: ("connected via Actions — " + msg) if ok else msg)(*_verified("kaggle")),
         "next": "VAANI kernel push karo (kaggle kernels push)",
     },
     "huggingface": {
