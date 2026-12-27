@@ -33,3 +33,137 @@
 {"text": "तुम्हारी फ़िक्र रहती है — साथ के साथ।", "emotion": "prem", "teacher": "piper", "path": "data/vaani-teacher/piper/prem_16.wav", "dur": 2.81}
 {"text": "तुम्हारी फ़िक्र रहती है — साथ के साथ।", "emotion": "prem", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/prem_16.wav", "dur": 2.84}
 {"text": "इस याद में भरोसा है।", "emotion": "prem", "teacher": "piper", "path": "data/vaani-teacher/piper/prem_17.wav", "dur": 1.79}
+{"text": "इस याद में भरोसा है।", "emotion": "prem", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/prem_17.wav", "dur": 1.88}
+{"text": "इस मुलाकात में भरोसा है।", "emotion": "prem", "teacher": "piper", "path": "data/vaani-teacher/piper/prem_18.wav", "dur": 2.08}
+{"text": "इस मुलाकात में भरोसा है।", "emotion": "prem", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/prem_18.wav", "dur": 2.11}
+{"text": "इस बात में वात्सल्य की झलक है।", "emotion": "prem", "teacher": "piper", "path": "data/vaani-teacher/piper/prem_19.wav", "dur": 2.33}
+{"text": "इस बात में वात्सल्य की झलक है।", "emotion": "prem", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/prem_19.wav", "dur": 2.42}
+{"text": "तुम्हारी बात में स्नेह की झलक है।", "emotion": "prem", "teacher": "piper", "path": "data/vaani-teacher/piper/prem_20.wav", "dur": 2.33}
+{"text": "तुम्हारी बात में स्नेह की झलक है।", "emotion": "prem", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/prem_20.wav", "dur": 2.41}
+{"text": "नज़दीकी — यही इस बात का भाव है।", "emotion": "prem", "teacher": "piper", "path": "data/vaani-teacher/piper/prem_21.wav", "dur": 2.96}
+{"text": "नज़दीकी — यही इस बात का भाव है।", "emotion": "prem", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/prem_21.wav", "dur": 2.91}
+{"text": "ममता — यही इस बात का भाव है।", "emotion": "prem", "teacher": "piper", "path": "data/vaani-teacher/piper/prem_22.wav", "dur": 2.83}
+{"text": "ममता — यही इस बात का भाव है।", "emotion": "prem", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/prem_22.wav", "dur": 2.73}
+{"text": "इस बात में साथ है।", "emotion": "prem", "teacher": "piper", "path": "data/vaani-teacher/piper/prem_23.wav", "dur": 1.59}
+{"text": "इस बात में साथ है।", "emotion": "prem", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/prem_23.wav", "dur": 1.7}
+{"text": "तुम्हारी बात में आत्मीयता की झलक है।", "emotion": "prem", "teacher": "piper", "path": "data/vaani-teacher/piper/prem_24.wav", "dur": 2.79}
+{"text": "तुम्हारी बात में आत्मीयता की झलक है।", "emotion": "prem", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/prem_24.wav", "dur": 2.7}
+{"text": "इस मुलाकात में आत्मीयता की झलक है।", "emotion": "prem", "teacher": "piper", "path": "data/vaani-teacher/piper/prem_25.wav", "dur": 3.05}
+{"text": "इस मुलाकात में आत्मीयता की झलक है।", "emotion": "prem", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/prem_25.wav", "dur": 2.78}
+{"text": "इस बात में लगाव की झलक है।", "emotion": "prem", "teacher": "piper", "path": "data/vaani-teacher/piper/prem_26.wav", "dur": 2.16}
+{"text": "इस बात में लगाव की झलक है।", "emotion": "prem", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/prem_26.wav", "dur": 2.28}
+{"text": "तुम्हारी बात में नज़दीकी है।", "emotion": "prem", "teacher": "piper", "path": "data/vaani-teacher/piper/prem_27.wav", "dur": 2.03}
+{"text": "तुम्हारी बात में नज़दीकी है।", "emotion": "prem", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/prem_27.wav", "dur": 2.12}
+{"text": "तुम्हारी बात अच्छी लगी — साथ के साथ।", "emotion": "prem", "teacher": "piper", "path": "data/vaani-teacher/piper/prem_28.wav", "dur": 2.96}
+{"text": "तुम्हारी बात अच्छी लगी — साथ के साथ।", "emotion": "prem", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/prem_28.wav", "dur": 2.89}
+{"text": "इस मुलाकात में ममता की झलक है।", "emotion": "prem", "teacher": "piper", "path": "data/vaani-teacher/piper/prem_29.wav", "dur": 2.84}
+{"text": "इस मुलाकात में ममता की झलक है।", "emotion": "prem", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/prem_29.wav", "dur": 2.55}
+{"text": "इस बात में स्नेह की झलक है।", "emotion": "prem", "teacher": "piper", "path": "data/vaani-teacher/piper/prem_30.wav", "dur": 2.1}
+{"text": "इस बात में स्नेह की झलक है।", "emotion": "prem", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/prem_30.wav", "dur": 2.26}
+{"text": "साथ — यही इस बात का भाव है।", "emotion": "prem", "teacher": "piper", "path": "data/vaani-teacher/piper/prem_31.wav", "dur": 2.69}
+{"text": "साथ — यही इस बात का भाव है।", "emotion": "prem", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/prem_31.wav", "dur": 2.68}
+{"text": "इस मुलाकात में भरोसा की झलक है।", "emotion": "prem", "teacher": "piper", "path": "data/vaani-teacher/piper/prem_32.wav", "dur": 2.82}
+{"text": "इस मुलाकात में भरोसा की झलक है।", "emotion": "prem", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/prem_32.wav", "dur": 2.68}
+{"text": "इस बात में अपनापन है।", "emotion": "prem", "teacher": "piper", "path": "data/vaani-teacher/piper/prem_33.wav", "dur": 1.97}
+{"text": "इस बात में अपनापन है।", "emotion": "prem", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/prem_33.wav", "dur": 1.91}
+{"text": "तुम्हारी बात में साथ है।", "emotion": "prem", "teacher": "piper", "path": "data/vaani-teacher/piper/prem_34.wav", "dur": 1.74}
+{"text": "तुम्हारी बात में साथ है।", "emotion": "prem", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/prem_34.wav", "dur": 1.86}
+{"text": "इस याद में आत्मीयता की झलक है।", "emotion": "prem", "teacher": "piper", "path": "data/vaani-teacher/piper/prem_35.wav", "dur": 2.91}
+{"text": "इस याद में आत्मीयता की झलक है।", "emotion": "prem", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/prem_35.wav", "dur": 2.56}
+{"text": "इस मुलाकात में लगाव की झलक है।", "emotion": "prem", "teacher": "piper", "path": "data/vaani-teacher/piper/prem_36.wav", "dur": 2.41}
+{"text": "इस मुलाकात में लगाव की झलक है।", "emotion": "prem", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/prem_36.wav", "dur": 2.55}
+{"text": "दुलार — यही इस बात का भाव है।", "emotion": "prem", "teacher": "piper", "path": "data/vaani-teacher/piper/prem_37.wav", "dur": 2.86}
+{"text": "दुलार — यही इस बात का भाव है।", "emotion": "prem", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/prem_37.wav", "dur": 2.69}
+{"text": "इस याद में अपनापन है।", "emotion": "prem", "teacher": "piper", "path": "data/vaani-teacher/piper/prem_38.wav", "dur": 2.01}
+{"text": "इस याद में अपनापन है।", "emotion": "prem", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/prem_38.wav", "dur": 1.95}
+{"text": "अपनापन — यही इस बात का भाव है।", "emotion": "prem", "teacher": "piper", "path": "data/vaani-teacher/piper/prem_39.wav", "dur": 3.04}
+{"text": "अपनापन — यही इस बात का भाव है।", "emotion": "prem", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/prem_39.wav", "dur": 2.83}
+{"text": "मज़ा आ गया!", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_40.wav", "dur": 1.23}
+{"text": "मज़ा आ गया!", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_40.wav", "dur": 1.11}
+{"text": "ये किस्सा में मुस्कान है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_41.wav", "dur": 1.97}
+{"text": "ये किस्सा में मुस्कान है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_41.wav", "dur": 1.83}
+{"text": "ये मज़ाक पर रौनक की झलक है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_42.wav", "dur": 3.13}
+{"text": "ये मज़ाक पर रौनक की झलक है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_42.wav", "dur": 2.37}
+{"text": "हँसी आ गई सुनकर!", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_43.wav", "dur": 1.57}
+{"text": "हँसी आ गई सुनकर!", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_43.wav", "dur": 1.56}
+{"text": "बात में हल्कापन है!", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_44.wav", "dur": 2.29}
+{"text": "बात में हल्कापन है!", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_44.wav", "dur": 1.63}
+{"text": "इस बात में रौनक है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_45.wav", "dur": 2.14}
+{"text": "इस बात में रौनक है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_45.wav", "dur": 1.61}
+{"text": "ये बात पर हँसाता की झलक है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_46.wav", "dur": 2.72}
+{"text": "ये बात पर हँसाता की झलक है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_46.wav", "dur": 2.43}
+{"text": "ये किस्सा में हँसी है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_47.wav", "dur": 1.85}
+{"text": "ये किस्सा में हँसी है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_47.wav", "dur": 1.74}
+{"text": "हा हा, ये तो मज़ेदार है!", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_48.wav", "dur": 2.44}
+{"text": "हा हा, ये तो मज़ेदार है!", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_48.wav", "dur": 2.13}
+{"text": "ये मज़ाक पर हँसी की झलक है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_49.wav", "dur": 2.74}
+{"text": "ये मज़ाक पर हँसी की झलक है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_49.wav", "dur": 2.35}
+{"text": "इस बात में खिलखिलाहट है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_50.wav", "dur": 2.3}
+{"text": "इस बात में खिलखिलाहट है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_50.wav", "dur": 2.05}
+{"text": "इस बात में हल्की बात है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_51.wav", "dur": 2.21}
+{"text": "इस बात में हल्की बात है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_51.wav", "dur": 1.94}
+{"text": "ये बात में हँसी है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_52.wav", "dur": 1.72}
+{"text": "ये बात में हँसी है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_52.wav", "dur": 1.6}
+{"text": "ये किस्सा पर चुटकुला की झलक है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_53.wav", "dur": 2.89}
+{"text": "ये किस्सा पर चुटकुला की झलक है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_53.wav", "dur": 2.55}
+{"text": "ये मज़ाक में मजेदार है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_54.wav", "dur": 1.96}
+{"text": "ये मज़ाक में मजेदार है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_54.wav", "dur": 1.88}
+{"text": "ये बात में हँसाता है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_55.wav", "dur": 1.86}
+{"text": "ये बात में हँसाता है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_55.wav", "dur": 1.77}
+{"text": "ये मज़ाक में हँसाता है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_56.wav", "dur": 2.26}
+{"text": "ये मज़ाक में हँसाता है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_56.wav", "dur": 1.83}
+{"text": "इस बात में ठिठोली है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_57.wav", "dur": 1.82}
+{"text": "इस बात में ठिठोली है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_57.wav", "dur": 1.76}
+{"text": "ये किस्सा पर खिलखिलाहट की झलक है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_58.wav", "dur": 3.03}
+{"text": "ये किस्सा पर खिलखिलाहट की झलक है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_58.wav", "dur": 2.63}
+{"text": "इस बात पर रौनक की झलक है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_59.wav", "dur": 2.52}
+{"text": "इस बात पर रौनक की झलक है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_59.wav", "dur": 2.29}
+{"text": "ये किस्सा पर मुस्कान की झलक है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_60.wav", "dur": 2.9}
+{"text": "ये किस्सा पर मुस्कान की झलक है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_60.wav", "dur": 2.43}
+{"text": "ये मज़ाक में ठिठोली है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_61.wav", "dur": 2.25}
+{"text": "ये मज़ाक में ठिठोली है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_61.wav", "dur": 1.8}
+{"text": "इस बात पर हँसाता की झलक है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_62.wav", "dur": 2.64}
+{"text": "इस बात पर हँसाता की झलक है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_62.wav", "dur": 2.44}
+{"text": "ये किस्सा में हँसाता है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_63.wav", "dur": 1.99}
+{"text": "ये किस्सा में हँसाता है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_63.wav", "dur": 1.87}
+{"text": "इस बात पर मज़ाक की झलक है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_64.wav", "dur": 2.25}
+{"text": "इस बात पर मज़ाक की झलक है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_64.wav", "dur": 2.15}
+{"text": "ये मज़ाक में मज़ाक है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_65.wav", "dur": 2.31}
+{"text": "ये मज़ाक में मज़ाक है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_65.wav", "dur": 1.65}
+{"text": "इस बात पर हल्की बात की झलक है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_66.wav", "dur": 2.86}
+{"text": "इस बात पर हल्की बात की झलक है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_66.wav", "dur": 2.49}
+{"text": "ये बात में हल्की बात है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_67.wav", "dur": 2.32}
+{"text": "ये बात में हल्की बात है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_67.wav", "dur": 1.92}
+{"text": "ये किस्सा पर हँसी की झलक है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_68.wav", "dur": 2.33}
+{"text": "ये किस्सा पर हँसी की झलक है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_68.wav", "dur": 2.24}
+{"text": "ये किस्सा पर रौनक की झलक है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_69.wav", "dur": 2.72}
+{"text": "ये किस्सा पर रौनक की झलक है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_69.wav", "dur": 2.34}
+{"text": "ये बात में ठिठोली है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_70.wav", "dur": 1.86}
+{"text": "ये बात में ठिठोली है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_70.wav", "dur": 1.74}
+{"text": "ये मज़ाक में चुटकुला है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_71.wav", "dur": 1.94}
+{"text": "ये मज़ाक में चुटकुला है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_71.wav", "dur": 1.87}
+{"text": "ये बात में मज़ाक है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_72.wav", "dur": 1.86}
+{"text": "ये बात में मज़ाक है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_72.wav", "dur": 1.6}
+{"text": "ये बात में मुस्कान है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_73.wav", "dur": 1.85}
+{"text": "ये बात में मुस्कान है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_73.wav", "dur": 1.72}
+{"text": "ये किस्सा पर हल्की बात की झलक है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_74.wav", "dur": 2.8}
+{"text": "ये किस्सा पर हल्की बात की झलक है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_74.wav", "dur": 2.67}
+{"text": "ये मज़ाक में मुस्कान है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_75.wav", "dur": 1.94}
+{"text": "ये मज़ाक में मुस्कान है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_75.wav", "dur": 1.77}
+{"text": "इस बात में मज़ाक है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_76.wav", "dur": 2.19}
+{"text": "इस बात में मज़ाक है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_76.wav", "dur": 1.59}
+{"text": "ये बात में रौनक है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_77.wav", "dur": 2.16}
+{"text": "ये बात में रौनक है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_77.wav", "dur": 1.61}
+{"text": "ये किस्सा पर ठिठोली की झलक है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_78.wav", "dur": 3.04}
+{"text": "ये किस्सा पर ठिठोली की झलक है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_78.wav", "dur": 2.44}
+{"text": "इस बात में हँसाता है।", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_79.wav", "dur": 2.0}
+{"text": "इस बात में हँसाता है।", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_79.wav", "dur": 1.78}
+{"text": "इस खबर में विरह की झलक है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_80.wav", "dur": 2.18}
+{"text": "इस खबर में विरह की झलक है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_80.wav", "dur": 2.18}
+{"text": "इस बात में पीड़ा है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_81.wav", "dur": 1.71}
+{"text": "इस बात में पीड़ा है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_81.wav", "dur": 1.71}
+{"text": "इस जुदाई में पीड़ा की झलक है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_82.wav", "dur": 2.29}
+{"text": "इस जुदाई में पीड़ा की झलक है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_82.wav", "dur": 2.44}
+{"text": "इस रात में सिसकी की झलक है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_83.wav", "dur": 2.59}
+{"text": "इस रात में सिसकी की झलक है।", "emotion": "shok", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/shok_83.wav", "dur": 2.29}
+{"text": "इस खबर में उदासी की झलक है।", "emotion": "shok", "teacher": "piper", "path": "data/vaani-teacher/piper/shok_84.wav", "dur": 2.23}
