@@ -1,0 +1,8 @@
+{"id": "ev-001", "name": "frozen-frame", "kya": "ek shot me frame badalta hai ya nahi", "source": "self", "date": "2026-12-27"}
+{"id": "ev-002", "name": "duplicate-shot", "kya": "do shot same nahi hone chahiye", "source": "self", "date": "2026-12-27"}
+{"id": "ev-003", "name": "av-sync", "kya": "video duration vs audio duration", "source": "self", "date": "2026-12-27"}
+{"id": "ev-004", "name": "background-continuity", "kya": "ek hi jagah frame-to-frame same", "source": "self", "date": "2026-12-27"}
+{"id": "ev-005", "name": "lip-sync", "kya": "bolne par munh ka khulna", "source": "self", "date": "2026-12-27"}
+{"id": "ev-006", "name": "camera-angle-change", "kya": "scene me angle badalta hai", "source": "self", "date": "2026-12-27"}
+{"id": "ev-007", "name": "lighting-consistency", "kya": "roshni same rehti hai", "source": "self", "date": "2026-12-27"}
+{"id": "ev-008", "name": "motion-smoothness", "kya": "motion smooth hai ya jump", "source": "self", "date": "2026-12-27"}
