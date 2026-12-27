@@ -25,3 +25,16 @@ vocab badhane ka faayda naapa hua (faisla baad me, model retrain ke saath).
 ## 4. Rule (user): permanently nahi rakhenge — jo bhi lena hai ab lena hai
 Aaj jo liya: tokenizer + config + chat template + README (muse/ folder, repo me) —
 inme se jo kaam ka hai wo docs me likh diya.
+
+## 5. Kami bhari — kya kiya (27 Dec)
+- **Reasoning effort levels** → `prompts.py` me `effort_block(level)` (low/medium/high/xhigh) +
+  `prompts/system.md` v2 me line; test `test_effort_block_levels` (galat level → error)
+- **Tokenizer gap naapa**: apne corpus par BPE vocab badhane ka experiment
+  | vocab | tokens/word (414 sentences) |
+  |---|---|
+  | 2000 (abhi) | 2.83 |
+  | 8000 | 2.71 |
+  | 16000 | 2.66 |
+  Muse (200k) = 2.10. Yani vocab 16k karne se ~6% kam tokens; Muse ka 2.10
+  200k vocab + bade corpus se aata hai. Faisla: abhi tokenizer nahi badalna (model retrain
+  chahiye) — naap liya, aage kaam ke liye note.

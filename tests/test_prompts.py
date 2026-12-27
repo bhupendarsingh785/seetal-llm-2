@@ -65,3 +65,15 @@ class TestPrompts(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_effort_block_levels():
+    import prompts as P
+    for lv in ("low", "medium", "high", "xhigh"):
+        b = P.effort_block(lv)
+        assert lv in b and b.startswith("[reasoning_effort=")
+    try:
+        P.effort_block("ultra")
+        assert False, "galat level accept ho gaya"
+    except P.PromptError:
+        pass

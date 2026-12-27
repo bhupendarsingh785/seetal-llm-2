@@ -57,6 +57,22 @@ def render(name: str, **kw) -> str:
     return _PH.sub(lambda m: str(kw[m.group(1)]), d["text"])
 
 
+EFFORTS = ("low", "medium", "high", "xhigh")
+_EFFORT_TEXT = {
+    "low": "Jaldi jawab do — chhoti soch, seedha result.",
+    "medium": "Thoda socho — 1-2 step verify karke jawab do.",
+    "high": "Dhyan se socho — plan, phir step-by-step, phir verify.",
+    "xhigh": "Sabse gehri soch — assumptions likho, alternative dekho, evidence ke saath jawab do.",
+}
+
+
+def effort_block(level: str = "high") -> str:
+    """Muse Glimmer 1.5 se liya pattern: reasoning effort levels (low/medium/high/xhigh)."""
+    if level not in EFFORTS:
+        raise PromptError(f"effort galat: {level} — {EFFORTS} me se ek")
+    return f"[reasoning_effort={level}] {_EFFORT_TEXT[level]}"
+
+
 def main(argv=None) -> int:
     import sys
     a = list(sys.argv[1:] if argv is None else argv)
