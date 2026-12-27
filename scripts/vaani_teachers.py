@@ -126,8 +126,16 @@ def main(argv):
     ap.add_argument("--max-clips", type=int, default=60,
                     help="ek run me itne clips ke baad ruk jao (chhota batch -> memory free)")
     ap.add_argument("--dry", action="store_true", help="bina synth kiye plan dikhao")
+    ap.add_argument("--sent-file", default=None, help="doosri sentences file (jsonl text)")
     a = ap.parse_args(argv)
-    rows = load_sentences(a.bhav, a.limit)
+    if a.sent_file:
+        rows = []
+        for l in open(a.sent_file, encoding="utf-8"):
+            if l.strip():
+                r = json.loads(l)
+                rows.append({"text": r["text"], "emotion": r.get("category", "cross")})
+    else:
+        rows = load_sentences(a.bhav, a.limit)
     names = a.teacher or list(TEACHERS)
     if a.dry:
         todo = sum(1 for r in rows for _ in names)
