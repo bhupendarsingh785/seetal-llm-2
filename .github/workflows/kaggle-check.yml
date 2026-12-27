@@ -24,3 +24,7 @@ jobs:
           kaggle kernels list --mine 2>&1 | head -20
           echo "--- quota ---"
           kaggle quota 2>&1 | head -10 || true
+          echo "--- kernel status ---"
+          kaggle kernels status singh7850/seetal-gpu-v2 2>&1 | tail -3
+          echo "--- kernel output (tail) ---"
+          kaggle kernels output singh7850/seetal-gpu-v2 2>&1 | tail -25 || true
