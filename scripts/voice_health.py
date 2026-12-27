@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""voice_health.py — SEETAL voice system ka roz ka health check (ek command).
+
+    python3 scripts/voice_health.py
+Exit 0 = sab pass, 1 = koi check fail.
+Report: reports/voice-health.json
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ALL = "अआइईउऊऋएऐओऔकखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसह"
+CONJ = ["क्ष", "त्र", "ज्ञ", "श्र", "द्व", "प्र", "न्त", "न्द", "म्ब", "ङ्ग", "ञ्च", "ट्ट", "ड्ड", "ल्ल", "ह्म"]
+FEATS = ["__normTTS", "vadon", "wakeon", "mouth", "/chat", "bhavrow", "SpeechRecognition", "seetal_hist"]
+
+
+def n_lines(p):
+    try:
+        return sum(1 for l in open(p, encoding="utf-8") if l.strip())
+    except OSError:
+        return 0
+
+
+def main() -> int:
+    res, fails = {}, []
+
+    def chk(name, ok, detail=""):
+        res[name] = {"ok": bool(ok), "detail": detail}
+        if not ok:
+            fails.append(name)
+
+    # 1) data
+    lex = n_lines(os.path.join(ROOT, "data", "hindi-emotion-lexicon.jsonl"))
+    vist = n_lines(os.path.join(ROOT, "data", "hindi-bhav-vistar.jsonl"))
+    sent = n_lines(os.path.join(ROOT, "data", "vaani-sentences.jsonl"))
+    vist_s = n_lines(os.path.join(ROOT, "data", "vaani-vistar-sentences.jsonl"))
+    cc = n_lines(os.path.join(ROOT, "data", "vaani-crosscheck-sentences.jsonl"))
+    chk("data_lexicon_8", lex >= 8, f"{lex} bhav")
+    chk("data_vistar_30", vist >= 30, f"{vist} up-bhav")
+    chk("data_sentences", sent >= 320, f"{sent}")
+    chk("data_vistar_sentences", vist_s >= 100, f"{vist_s}")
+    chk("data_crosscheck", cc >= 90, f"{cc}")
+
+    # 2) akshar coverage (main + crosscheck)
+    txt = ""
+    for f in ("vaani-sentences.jsonl", "vaani-vistar-sentences.jsonl", "vaani-crosscheck-sentences.jsonl"):
+        p = os.path.join(ROOT, "data", f)
+        if os.path.exists(p):
+            txt += " ".join(json.loads(l)["text"] for l in open(p, encoding="utf-8") if l.strip())
+    miss = [c for c in ALL if c not in txt]
+    chk("akshar_coverage", not miss, "missing: " + ("".join(miss) or "koi nahi"))
+    misscj = [c for c in CONJ if c not in txt]
+    chk("conjunct_coverage", not misscj, "missing: " + (", ".join(misscj) or "koi nahi"))
+
+    # 3) teacher clips
+    man = n_lines(os.path.join(ROOT, "data", "vaani-teacher", "manifest.jsonl"))
+    chk("teacher_clips_900", man >= 900, f"{man} clips")
+
+    # 4) bhav clips + metrics
+    bhav_dir = os.path.join(ROOT, "web", "bhav")
+    mp3 = [f for f in os.listdir(bhav_dir) if f.endswith(".mp3")] if os.path.isdir(bhav_dir) else []
+    chk("bhav_clips_8", len(mp3) == 8, f"{len(mp3)} mp3")
+    try:
+        m = json.load(open(os.path.join(ROOT, "reports", "voice-metrics.json"), encoding="utf-8"))
+        wer = sum(v["wer"] for v in m.values()) / len(m)
+        mos = sum(v["dnsmos_ovrl"] for v in m.values()) / len(m)
+        chk("wer_le_0.25", wer <= 0.25, f"{wer:.3f}")
+        chk("dnsmos_ge_2.8", mos >= 2.8, f"{mos:.2f}")
+    except Exception as e:
+        chk("metrics_file", False, str(e)[:60])
+
+    # 5) avatar page features
+    page = open(os.path.join(ROOT, "web", "avatar.html"), encoding="utf-8").read()
+    missf = [f for f in FEATS if f not in page]
+    chk("avatar_features", not missf, "missing: " + (", ".join(missf) or "koi nahi"))
+    chk("avatar_vad_tuned", "SPEECH_MS = 200" in page and "SILENCE_MS = 700" in page, "200/700")
+
+    # 6) tests (pytest voice files)
+    r = subprocess.run([sys.executable, "-m", "pytest", "-q",
+                        "tests/test_hindi_lang.py", "tests/test_bhav_vistar.py",
+                        "tests/test_vaani.py", "tests/test_voice_text.py"],
+                       cwd=ROOT, capture_output=True, text=True)
+    chk("pytest_voice", r.returncode == 0, (r.stdout or r.stderr).strip().splitlines()[-1][:80])
+
+    # 7) stress test (2000 sentences)
+    r2 = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "voice_stress_test.py"), "--n", "2000"],
+                        cwd=ROOT, capture_output=True, text=True)
+    chk("stress_2000", r2.returncode == 0, (r2.stdout or "").strip().splitlines()[0][:80])
+
+    # 8) notebook + docs
+    nb = os.path.join(ROOT, "notebooks", "vaani-kokoro-colab.ipynb")
+    chk("notebook_exists", os.path.exists(nb), "vaani-kokoro-colab.ipynb")
+    chk("docs_settings", os.path.exists(os.path.join(ROOT, "docs", "VOICE-SETTINGS.md")), "")
+
+    os.makedirs(os.path.join(ROOT, "reports"), exist_ok=True)
+    with open(os.path.join(ROOT, "reports", "voice-health.json"), "w", encoding="utf-8") as f:
+        json.dump(res, f, ensure_ascii=False, indent=1)
+    ok = sum(1 for v in res.values() if v["ok"])
+    print(f"voice health: {ok}/{len(res)} pass")
+    for k, v in res.items():
+        print(("PASS " if v["ok"] else "FAIL ") + k + (" — " + v["detail"] if v["detail"] else ""))
+    return 0 if not fails else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

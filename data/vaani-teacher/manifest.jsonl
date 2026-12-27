@@ -958,3 +958,78 @@
 {"text": "इस बात में हैरानी की झलक है।", "emotion": "vismay", "teacher": "kokoro", "path": "data/vaani-teacher/kokoro/vismay_317.wav", "dur": 3.23}
 {"text": "इस कमाल में निराला है।", "emotion": "vismay", "teacher": "kokoro", "path": "data/vaani-teacher/kokoro/vismay_318.wav", "dur": 2.7}
 {"text": "इस नज़ारे में आश्चर्य की झलक है।", "emotion": "vismay", "teacher": "kokoro", "path": "data/vaani-teacher/kokoro/vismay_319.wav", "dur": 3.5}
+{"text": "ऊपर देखो, ऊन का स्वेटर पहनो।", "emotion": "akshar", "teacher": "piper", "path": "data/vaani-teacher/piper/akshar_0.wav", "dur": 2.75}
+{"text": "ऊपर देखो, ऊन का स्वेटर पहनो।", "emotion": "akshar", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/akshar_0.wav", "dur": 2.87}
+{"text": "ऊँचा पहाड़ और नीची घाटी।", "emotion": "akshar", "teacher": "piper", "path": "data/vaani-teacher/piper/akshar_1.wav", "dur": 2.71}
+{"text": "ऊँचा पहाड़ और नीची घाटी।", "emotion": "akshar", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/akshar_1.wav", "dur": 2.49}
+{"text": "ऋषि ने वेद पढ़ाया।", "emotion": "akshar", "teacher": "piper", "path": "data/vaani-teacher/piper/akshar_2.wav", "dur": 1.76}
+{"text": "ऋषि ने वेद पढ़ाया।", "emotion": "akshar", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/akshar_2.wav", "dur": 1.65}
+{"text": "ऋतु बदल गई है।", "emotion": "akshar", "teacher": "piper", "path": "data/vaani-teacher/piper/akshar_3.wav", "dur": 1.56}
+{"text": "ऋतु बदल गई है।", "emotion": "akshar", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/akshar_3.wav", "dur": 1.48}
+{"text": "ओखली में दाल कूटो।", "emotion": "akshar", "teacher": "piper", "path": "data/vaani-teacher/piper/akshar_4.wav", "dur": 1.81}
+{"text": "ओखली में दाल कूटो।", "emotion": "akshar", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/akshar_4.wav", "dur": 1.64}
+{"text": "ओस की बूँदें घास पर हैं।", "emotion": "akshar", "teacher": "piper", "path": "data/vaani-teacher/piper/akshar_5.wav", "dur": 2.52}
+{"text": "ओस की बूँदें घास पर हैं।", "emotion": "akshar", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/akshar_5.wav", "dur": 1.94}
+{"text": "ओरा, ओस और ओखली — तीन ओ से शब्द।", "emotion": "akshar", "teacher": "piper", "path": "data/vaani-teacher/piper/akshar_6.wav", "dur": 3.49}
+{"text": "ओरा, ओस और ओखली — तीन ओ से शब्द।", "emotion": "akshar", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/akshar_6.wav", "dur": 3.69}
+{"text": "ऊन, ऊपर, ऊँचाई — ऊ से शब्द।", "emotion": "akshar", "teacher": "piper", "path": "data/vaani-teacher/piper/akshar_7.wav", "dur": 3.31}
+{"text": "ऊन, ऊपर, ऊँचाई — ऊ से शब्द।", "emotion": "akshar", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/akshar_7.wav", "dur": 3.23}
+{"text": "ऐसा क्यों हुआ?", "emotion": "akshar", "teacher": "piper", "path": "data/vaani-teacher/piper/akshar_8.wav", "dur": 1.32}
+{"text": "ऐसा क्यों हुआ?", "emotion": "akshar", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/akshar_8.wav", "dur": 1.22}
+{"text": "ऐनक पहनो, आँखें ठीक दिखेंगी।", "emotion": "akshar", "teacher": "piper", "path": "data/vaani-teacher/piper/akshar_9.wav", "dur": 2.6}
+{"text": "ऐनक पहनो, आँखें ठीक दिखेंगी।", "emotion": "akshar", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/akshar_9.wav", "dur": 2.75}
+{"text": "ऐतिहासिक दिन है।", "emotion": "akshar", "teacher": "piper", "path": "data/vaani-teacher/piper/akshar_10.wav", "dur": 1.57}
+{"text": "ऐतिहासिक दिन है।", "emotion": "akshar", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/akshar_10.wav", "dur": 1.56}
+{"text": "ऐरावत सफ़ेद हाथी था।", "emotion": "akshar", "teacher": "piper", "path": "data/vaani-teacher/piper/akshar_11.wav", "dur": 2.05}
+{"text": "ऐरावत सफ़ेद हाथी था।", "emotion": "akshar", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/akshar_11.wav", "dur": 2.1}
+{"text": "क्षमा करो, मुझसे भूल हुई।", "emotion": "conjunct", "teacher": "piper", "path": "data/vaani-teacher/piper/conjunct_12.wav", "dur": 2.37}
+{"text": "क्षमा करो, मुझसे भूल हुई।", "emotion": "conjunct", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/conjunct_12.wav", "dur": 2.31}
+{"text": "रक्षा और शिक्षा दोनों ज़रूरी हैं।", "emotion": "conjunct", "teacher": "piper", "path": "data/vaani-teacher/piper/conjunct_13.wav", "dur": 2.82}
+{"text": "रक्षा और शिक्षा दोनों ज़रूरी हैं।", "emotion": "conjunct", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/conjunct_13.wav", "dur": 2.82}
+{"text": "क्षत्रिय और क्षणिक दो शब्द।", "emotion": "conjunct", "teacher": "piper", "path": "data/vaani-teacher/piper/conjunct_14.wav", "dur": 2.28}
+{"text": "क्षत्रिय और क्षणिक दो शब्द।", "emotion": "conjunct", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/conjunct_14.wav", "dur": 2.15}
+{"text": "पत्र, पित्र और मित्र लिखो।", "emotion": "conjunct", "teacher": "piper", "path": "data/vaani-teacher/piper/conjunct_15.wav", "dur": 2.72}
+{"text": "पत्र, पित्र और मित्र लिखो।", "emotion": "conjunct", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/conjunct_15.wav", "dur": 2.52}
+{"text": "त्रिशूल, त्रासदी और त्रुटि।", "emotion": "conjunct", "teacher": "piper", "path": "data/vaani-teacher/piper/conjunct_16.wav", "dur": 2.65}
+{"text": "त्रिशूल, त्रासदी और त्रुटि।", "emotion": "conjunct", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/conjunct_16.wav", "dur": 2.55}
+{"text": "ज्ञान, ज्ञाता और अज्ञात।", "emotion": "conjunct", "teacher": "piper", "path": "data/vaani-teacher/piper/conjunct_17.wav", "dur": 2.84}
+{"text": "ज्ञान, ज्ञाता और अज्ञात।", "emotion": "conjunct", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/conjunct_17.wav", "dur": 2.43}
+{"text": "श्रम, श्रद्धा और श्री।", "emotion": "conjunct", "teacher": "piper", "path": "data/vaani-teacher/piper/conjunct_18.wav", "dur": 2.45}
+{"text": "श्रम, श्रद्धा और श्री।", "emotion": "conjunct", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/conjunct_18.wav", "dur": 2.27}
+{"text": "द्वार, द्वीप और द्वंद्व।", "emotion": "conjunct", "teacher": "piper", "path": "data/vaani-teacher/piper/conjunct_19.wav", "dur": 2.22}
+{"text": "द्वार, द्वीप और द्वंद्व।", "emotion": "conjunct", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/conjunct_19.wav", "dur": 2.43}
+{"text": "प्रेम, प्रकाश और प्रयास।", "emotion": "conjunct", "teacher": "piper", "path": "data/vaani-teacher/piper/conjunct_20.wav", "dur": 2.61}
+{"text": "प्रेम, प्रकाश और प्रयास।", "emotion": "conjunct", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/conjunct_20.wav", "dur": 2.46}
+{"text": "अन्त, सन्त और निन्दा।", "emotion": "conjunct", "teacher": "piper", "path": "data/vaani-teacher/piper/conjunct_21.wav", "dur": 2.59}
+{"text": "अन्त, सन्त और निन्दा।", "emotion": "conjunct", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/conjunct_21.wav", "dur": 2.03}
+{"text": "आनन्द, चन्दा और बन्दर।", "emotion": "conjunct", "teacher": "piper", "path": "data/vaani-teacher/piper/conjunct_22.wav", "dur": 2.8}
+{"text": "आनन्द, चन्दा और बन्दर।", "emotion": "conjunct", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/conjunct_22.wav", "dur": 2.31}
+{"text": "अम्बा, गम्बा और कम्बल।", "emotion": "conjunct", "teacher": "piper", "path": "data/vaani-teacher/piper/conjunct_23.wav", "dur": 2.52}
+{"text": "अम्बा, गम्बा और कम्बल।", "emotion": "conjunct", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/conjunct_23.wav", "dur": 2.44}
+{"text": "अङ्ग, रङ्ग और सङ्ग।", "emotion": "conjunct", "teacher": "piper", "path": "data/vaani-teacher/piper/conjunct_24.wav", "dur": 1.97}
+{"text": "अङ्ग, रङ्ग और सङ्ग।", "emotion": "conjunct", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/conjunct_24.wav", "dur": 1.93}
+{"text": "पञ्च, कुञ्ची और कञ्चन।", "emotion": "conjunct", "teacher": "piper", "path": "data/vaani-teacher/piper/conjunct_25.wav", "dur": 2.4}
+{"text": "पञ्च, कुञ्ची और कञ्चन।", "emotion": "conjunct", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/conjunct_25.wav", "dur": 2.25}
+{"text": "मिट्टी, पट्टी और छुट्टी।", "emotion": "conjunct", "teacher": "piper", "path": "data/vaani-teacher/piper/conjunct_26.wav", "dur": 2.83}
+{"text": "मिट्टी, पट्टी और छुट्टी।", "emotion": "conjunct", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/conjunct_26.wav", "dur": 2.29}
+{"text": "लड्डू, गड्ढा और हड्डी।", "emotion": "conjunct", "teacher": "piper", "path": "data/vaani-teacher/piper/conjunct_27.wav", "dur": 2.54}
+{"text": "लड्डू, गड्ढा और हड्डी।", "emotion": "conjunct", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/conjunct_27.wav", "dur": 2.49}
+{"text": "पल्ली, गल्ली और हल्ला।", "emotion": "conjunct", "teacher": "piper", "path": "data/vaani-teacher/piper/conjunct_28.wav", "dur": 2.44}
+{"text": "पल्ली, गल्ली और हल्ला।", "emotion": "conjunct", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/conjunct_28.wav", "dur": 2.21}
+{"text": "ब्रह्मा, ब्रह्माण्ड और ब्रह्मचर्य।", "emotion": "conjunct", "teacher": "piper", "path": "data/vaani-teacher/piper/conjunct_29.wav", "dur": 3.36}
+{"text": "ब्रह्मा, ब्रह्माण्ड और ब्रह्मचर्य।", "emotion": "conjunct", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/conjunct_29.wav", "dur": 2.86}
+{"text": "शून्य, एक, दो, तीन, चार, पाँच।", "emotion": "ginti", "teacher": "piper", "path": "data/vaani-teacher/piper/ginti_30.wav", "dur": 3.41}
+{"text": "शून्य, एक, दो, तीन, चार, पाँच।", "emotion": "ginti", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/ginti_30.wav", "dur": 3.73}
+{"text": "छह, सात, आठ, नौ, दस।", "emotion": "ginti", "teacher": "piper", "path": "data/vaani-teacher/piper/ginti_31.wav", "dur": 3.42}
+{"text": "छह, सात, आठ, नौ, दस।", "emotion": "ginti", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/ginti_31.wav", "dur": 3.25}
+{"text": "ग्यारह, बारह, तेरह, चौदह।", "emotion": "ginti", "teacher": "piper", "path": "data/vaani-teacher/piper/ginti_32.wav", "dur": 3.25}
+{"text": "ग्यारह, बारह, तेरह, चौदह।", "emotion": "ginti", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/ginti_32.wav", "dur": 3.14}
+{"text": "पंद्रह, सोलह, सत्रह, अठारह।", "emotion": "ginti", "teacher": "piper", "path": "data/vaani-teacher/piper/ginti_33.wav", "dur": 3.59}
+{"text": "पंद्रह, सोलह, सत्रह, अठारह।", "emotion": "ginti", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/ginti_33.wav", "dur": 3.23}
+{"text": "उन्नीस, बीस, तीस, चालीस।", "emotion": "ginti", "teacher": "piper", "path": "data/vaani-teacher/piper/ginti_34.wav", "dur": 2.91}
+{"text": "उन्नीस, बीस, तीस, चालीस।", "emotion": "ginti", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/ginti_34.wav", "dur": 2.99}
+{"text": "पचास, साठ, सत्तर, अस्सी।", "emotion": "ginti", "teacher": "piper", "path": "data/vaani-teacher/piper/ginti_35.wav", "dur": 3.0}
+{"text": "पचास, साठ, सत्तर, अस्सी।", "emotion": "ginti", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/ginti_35.wav", "dur": 3.06}
+{"text": "नब्बे, सौ, हज़ार, लाख।", "emotion": "ginti", "teacher": "piper", "path": "data/vaani-teacher/piper/ginti_36.wav", "dur": 3.13}
+{"text": "नब्बे, सौ, हज़ार, लाख।", "emotion": "ginti", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/ginti_36.wav", "dur": 2.46}
+{"text": "दस करोड़ और एक अरब।", "emotion": "ginti", "teacher": "piper", "path": "data/vaani-teacher/piper/ginti_37.wav", "dur": 2.43}

@@ -1,0 +1,70 @@
+{
+ "data_lexicon_8": {
+  "ok": true,
+  "detail": "8 bhav"
+ },
+ "data_vistar_30": {
+  "ok": true,
+  "detail": "36 up-bhav"
+ },
+ "data_sentences": {
+  "ok": true,
+  "detail": "320"
+ },
+ "data_vistar_sentences": {
+  "ok": true,
+  "detail": "107"
+ },
+ "data_crosscheck": {
+  "ok": true,
+  "detail": "94"
+ },
+ "akshar_coverage": {
+  "ok": true,
+  "detail": "missing: koi nahi"
+ },
+ "conjunct_coverage": {
+  "ok": true,
+  "detail": "missing: koi nahi"
+ },
+ "teacher_clips_900": {
+  "ok": true,
+  "detail": "1029 clips"
+ },
+ "bhav_clips_8": {
+  "ok": true,
+  "detail": "8 mp3"
+ },
+ "wer_le_0.25": {
+  "ok": true,
+  "detail": "0.171"
+ },
+ "dnsmos_ge_2.8": {
+  "ok": true,
+  "detail": "2.94"
+ },
+ "avatar_features": {
+  "ok": true,
+  "detail": "missing: koi nahi"
+ },
+ "avatar_vad_tuned": {
+  "ok": true,
+  "detail": "200/700"
+ },
+ "pytest_voice": {
+  "ok": true,
+  "detail": "16 passed in 0.08s"
+ },
+ "stress_2000": {
+  "ok": true,
+  "detail": "checked 2167 | fail types 0"
+ },
+ "notebook_exists": {
+  "ok": true,
+  "detail": "vaani-kokoro-colab.ipynb"
+ },
+ "docs_settings": {
+  "ok": true,
+  "detail": ""
+ }
+}

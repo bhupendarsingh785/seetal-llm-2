@@ -22,3 +22,10 @@
 5. **Phone par test** — VAD/wake word sirf Chromium fake device
 6. **Live reply voice** — browser speechSynthesis (neural nahi)
 7. **Chat reply neutral** — bhav sirf buttons se
+
+## Roz ka health check (automatic)
+- `scripts/voice_health.py` — 17 checks: data (lexicon/vistar/sentences/crosscheck), akshar+conjunct
+  coverage, teacher clips, bhav mp3, WER/DNSMOS thresholds, avatar features, VAD tuning (200/700),
+  pytest voice (16), stress 2000, notebook, docs.
+- Report: `reports/voice-health.json` · abhi **17/17 pass**
+- GitHub Actions: `.github/workflows/voice-health.yml` — roz 02:30 UTC + push par; report commit karta hai.
