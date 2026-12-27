@@ -171,11 +171,14 @@ def cmd_scan(a):
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["init", "stats", "add", "scan"])
+    ap.add_argument("cmd", choices=["init", "stats", "add", "scan", "coverage"])
     ap.add_argument("--dir"); ap.add_argument("--licence2", default="")
     ap.add_argument("--kind"); ap.add_argument("--path"); ap.add_argument("--source")
     ap.add_argument("--licence"); ap.add_argument("--note", default="")
     a = ap.parse_args()
+    if a.cmd == "coverage":
+        cmd_coverage()
+        return 0
     if a.cmd == "scan":
         cmd_scan(a)
         return 0
@@ -186,6 +189,19 @@ def main() -> int:
     else:
         cmd_add(a)
     return 0
+
+
+
+
+def cmd_coverage():
+    """taxonomy ke against manifest ki coverage (kitna data kahan hai)."""
+    tx = [json.loads(l) for l in open(os.path.join(AV, "behaviour-taxonomy.jsonl"), encoding="utf-8") if l.strip()]
+    man = [json.loads(l) for l in open(MANIFEST, encoding="utf-8") if l.strip()] if os.path.exists(MANIFEST) else []
+    text = " ".join((r.get("name", "") + " " + r.get("note", "")).lower() for r in man)
+    have = sum(1 for r in tx if r["value"].lower() in text)
+    print(f"taxonomy {len(tx)} items | manifest {len(man)} clips | matched {have}")
+    gaps = [r["value"] for r in tx if r["value"].lower() not in text]
+    print("gaps:", len(gaps), "->", ", ".join(gaps[:15]))
 
 
 if __name__ == "__main__":

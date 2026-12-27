@@ -1,0 +1,45 @@
+{"dim": "age", "value": "baccha (5-12)", "have": 0, "need": 20}
+{"dim": "age", "value": "teen (13-19)", "have": 0, "need": 20}
+{"dim": "age", "value": "adult (20-45)", "have": 0, "need": 20}
+{"dim": "age", "value": "middle (45-60)", "have": 0, "need": 20}
+{"dim": "age", "value": "buddha (60+)", "have": 0, "need": 20}
+{"dim": "gender", "value": "aurat", "have": 0, "need": 20}
+{"dim": "gender", "value": "aadmi", "have": 0, "need": 20}
+{"dim": "gender", "value": "mixed", "have": 0, "need": 20}
+{"dim": "bhav", "value": "prem", "have": 0, "need": 20}
+{"dim": "bhav", "value": "haasya", "have": 0, "need": 20}
+{"dim": "bhav", "value": "shok", "have": 0, "need": 20}
+{"dim": "bhav", "value": "krodh", "have": 0, "need": 20}
+{"dim": "bhav", "value": "utsaah", "have": 0, "need": 20}
+{"dim": "bhav", "value": "bhay", "have": 0, "need": 20}
+{"dim": "bhav", "value": "jugupsa", "have": 0, "need": 20}
+{"dim": "bhav", "value": "vismay", "have": 0, "need": 20}
+{"dim": "style", "value": "normal", "have": 0, "need": 20}
+{"dim": "style", "value": "dheema", "have": 0, "need": 20}
+{"dim": "style", "value": "tez", "have": 0, "need": 20}
+{"dim": "style", "value": "fusaar (whisper)", "have": 0, "need": 20}
+{"dim": "style", "value": "chilla (shout)", "have": 0, "need": 20}
+{"dim": "style", "value": "sawal", "have": 0, "need": 20}
+{"dim": "style", "value": "hansna", "have": 0, "need": 20}
+{"dim": "style", "value": "sans (breath)", "have": 0, "need": 20}
+{"dim": "region", "value": "hindi belt", "have": 0, "need": 20}
+{"dim": "region", "value": "punjabi", "have": 0, "need": 20}
+{"dim": "region", "value": "marathi", "have": 0, "need": 20}
+{"dim": "region", "value": "bengali", "have": 0, "need": 20}
+{"dim": "region", "value": "tamil", "have": 0, "need": 20}
+{"dim": "region", "value": "telugu", "have": 0, "need": 20}
+{"dim": "region", "value": "kannada", "have": 0, "need": 20}
+{"dim": "region", "value": "malayalam", "have": 0, "need": 20}
+{"dim": "region", "value": "gujarati", "have": 0, "need": 20}
+{"dim": "region", "value": "odia", "have": 0, "need": 20}
+{"dim": "region", "value": "urdu", "have": 0, "need": 20}
+{"dim": "context", "value": "ghar", "have": 0, "need": 20}
+{"dim": "context", "value": "bazaar", "have": 0, "need": 20}
+{"dim": "context", "value": "school", "have": 0, "need": 20}
+{"dim": "context", "value": "office", "have": 0, "need": 20}
+{"dim": "context", "value": "hospital", "have": 0, "need": 20}
+{"dim": "context", "value": "khet", "have": 0, "need": 20}
+{"dim": "context", "value": "sadak", "have": 0, "need": 20}
+{"dim": "context", "value": "gaadi", "have": 0, "need": 20}
+{"dim": "context", "value": "shaadi", "have": 0, "need": 20}
+{"dim": "context", "value": "khel", "have": 0, "need": 20}
