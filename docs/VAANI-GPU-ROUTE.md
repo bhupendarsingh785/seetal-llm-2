@@ -35,3 +35,18 @@ Kokoro-82M fine-tune (StyleTTS2 recipe, Jeevav62/tts-finetune-recipes):
 ## Rukawat
 - Colab/SageMaker ke liye **user ka account login** chahiye (sandbox se nahi hota)
 - Data abhi 21/10,240 clips — yeh CPU par ho sakta hai, GPU se pehle
+
+## Hindi G2P — verify (27 Dec 2026)
+- Recipe ka G2P: `misaki.espeak.EspeakG2P(language=...)` — language config me `g2p.language: hi` set karo.
+- Test: "इस बात में दुलार है।" → `ˈɪs bˈaːt mẽː dʊlˈaːɾ hɛː` ✓
+- Kokoro vocab (config.json, 114 tokens) me **missing: 0** — sab phonemes supported.
+- `_clean_ipa` ː/̃ hata deta hai; phir bhi sab phoneme vocab me.
+- `lexicon.json` = English/proper-noun IPA (Tamil naam, sheher, AI/ML jaise acronym). Hindi me zaroorat ho to
+  espeak `hi` se IPA lo aur wahi format me daalo (ː mat use karo).
+
+## Data format (recipe)
+- `data/wavs/0001.wav` (24 kHz mono PCM, 3–25 s) + `data/train.csv` header `id,target_audio,text`
+- 200–500 clips: moderate · 500–1000: good · 1000+: best
+
+## Data abhi
+- 21 clips (4 bhav × 4 teachers) → background job: 320 sentences × 3 teachers (tinyvoca, piper, kokoro) = 960 clips
