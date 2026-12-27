@@ -47,11 +47,22 @@ def _tinyvoca(text, emo, out):
 _PIPE = None
 
 
+def _trim():
+    """glibc ko freed memory OS ko wapas dene ko bolo (1.5 GB cgroup limit)."""
+    try:
+        import ctypes
+        ctypes.CDLL("libc.so.6").malloc_trim(0)
+    except Exception:
+        pass
+
+
 def _kokoro(text, emo, out):
     global _PIPE
     try:
         import numpy as np
         import soundfile as sf
+        import torch
+        torch.set_num_threads(1)
         from kokoro import KPipeline
         if _PIPE is None:
             _PIPE = KPipeline(lang_code="h")   # ek baar load, warna OOM (exit 137)
@@ -59,6 +70,7 @@ def _kokoro(text, emo, out):
         if not chunks:
             return False
         sf.write(out, np.concatenate(chunks), 24000)
+        _trim()
         return True
     except Exception:
         return False
@@ -79,6 +91,7 @@ def _prakriti(text, emo, out):
         em, inten = PRAKRITI.get(emo, ("neutral", 1.0))
         a = _P.synthesize(text, voice="Rasa_F", emotion=em, intensity=inten)
         sf.write(out, a, 24000)
+        _trim()
         return True
     except Exception:
         return False
