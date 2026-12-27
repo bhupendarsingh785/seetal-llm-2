@@ -1,0 +1,184 @@
+[
+ {
+  "capability": "language_understanding",
+  "state": "AVAILABLE_AND_VERIFIED",
+  "component": "hindi_lang.py + lexicon/vistar",
+  "evidence": "tests 16 pass",
+  "limitation": "hindi focus, English chhota"
+ },
+ {
+  "capability": "reasoning",
+  "state": "NOT_IMPLEMENTED",
+  "component": "—",
+  "evidence": "—",
+  "limitation": "koi reasoning module nahi"
+ },
+ {
+  "capability": "planning",
+  "state": "PARTIALLY_AVAILABLE",
+  "component": "docs + night rotation",
+  "evidence": "night_step.py",
+  "limitation": "formal planner nahi"
+ },
+ {
+  "capability": "problem_solving",
+  "state": "PARTIALLY_AVAILABLE",
+  "component": "scripts + tests",
+  "evidence": "205 unittest",
+  "limitation": "general solver nahi"
+ },
+ {
+  "capability": "mathematical_reasoning",
+  "state": "PARTIALLY_AVAILABLE",
+  "component": "bank/physics.py, bank/mathx.py",
+  "evidence": "258 sutra build",
+  "limitation": "scope limited"
+ },
+ {
+  "capability": "coding",
+  "state": "AVAILABLE_AND_VERIFIED",
+  "component": "repo + gh CLI",
+  "evidence": "tests pass, push ok",
+  "limitation": "—"
+ },
+ {
+  "capability": "research",
+  "state": "PARTIALLY_AVAILABLE",
+  "component": "web_search + docs",
+  "evidence": "docs/ research files",
+  "limitation": "pipeline store nahi"
+ },
+ {
+  "capability": "data_analysis",
+  "state": "PARTIALLY_AVAILABLE",
+  "component": "voice_health, voice_metrics",
+  "evidence": "17/17 checks",
+  "limitation": "schema/lineage nahi"
+ },
+ {
+  "capability": "knowledge_retrieval",
+  "state": "PARTIALLY_AVAILABLE",
+  "component": "knowledge/ (memory repo)",
+  "evidence": "—",
+  "limitation": "vector index nahi"
+ },
+ {
+  "capability": "long_term_memory",
+  "state": "PARTIALLY_AVAILABLE",
+  "component": "knowledge/, docs/",
+  "evidence": "many docs",
+  "limitation": "tiers nahi"
+ },
+ {
+  "capability": "short_term_context",
+  "state": "AVAILABLE_AND_VERIFIED",
+  "component": "conversation history (avatar localStorage)",
+  "evidence": "HIST 12",
+  "limitation": "—"
+ },
+ {
+  "capability": "tool_usage",
+  "state": "AVAILABLE_AND_VERIFIED",
+  "component": "platforms.py + gh + cloudflare",
+  "evidence": "12 platforms registry",
+  "limitation": "—"
+ },
+ {
+  "capability": "multi_agent_orchestration",
+  "state": "PARTIALLY_AVAILABLE",
+  "component": "alag system me 12 agents",
+  "evidence": "—",
+  "limitation": "is repo me nahi"
+ },
+ {
+  "capability": "self_diagnostics",
+  "state": "AVAILABLE_AND_VERIFIED",
+  "component": "voice_health.py + platforms.py",
+  "evidence": "17/17",
+  "limitation": "—"
+ },
+ {
+  "capability": "self_improvement",
+  "state": "PARTIALLY_AVAILABLE",
+  "component": "night rotation + daily health",
+  "evidence": "workflow",
+  "limitation": "governance loop nahi"
+ },
+ {
+  "capability": "multimodal_perception",
+  "state": "PARTIALLY_AVAILABLE",
+  "component": "vision.py, multimodal.py",
+  "evidence": "files exist",
+  "limitation": "live tracking nahi"
+ },
+ {
+  "capability": "audio_understanding",
+  "state": "PARTIALLY_AVAILABLE",
+  "component": "voice_metrics.py (whisper small)",
+  "evidence": "WER 0.171",
+  "limitation": "—"
+ },
+ {
+  "capability": "speech_generation",
+  "state": "PARTIALLY_AVAILABLE",
+  "component": "avatar page + bhav clips + VAANI (pending)",
+  "evidence": "8 mp3 + 1148 clips",
+  "limitation": "VAANI trained nahi"
+ },
+ {
+  "capability": "image_understanding",
+  "state": "PARTIALLY_AVAILABLE",
+  "component": "vision.py",
+  "evidence": "file exists",
+  "limitation": "limited"
+ },
+ {
+  "capability": "video_understanding",
+  "state": "PARTIALLY_AVAILABLE",
+  "component": "vision.py",
+  "evidence": "file exists",
+  "limitation": "limited"
+ },
+ {
+  "capability": "temporal_reasoning",
+  "state": "NOT_IMPLEMENTED",
+  "component": "—",
+  "evidence": "—",
+  "limitation": "koi module nahi"
+ },
+ {
+  "capability": "spatial_reasoning",
+  "state": "NOT_IMPLEMENTED",
+  "component": "—",
+  "evidence": "—",
+  "limitation": "koi module nahi"
+ },
+ {
+  "capability": "security_analysis",
+  "state": "PARTIALLY_AVAILABLE",
+  "component": "check scripts",
+  "evidence": "—",
+  "limitation": "scanner nahi"
+ },
+ {
+  "capability": "workflow_automation",
+  "state": "AVAILABLE_AND_VERIFIED",
+  "component": "GitHub Actions (night, voice-health)",
+  "evidence": "runs success",
+  "limitation": "—"
+ },
+ {
+  "capability": "scientific_knowledge_processing",
+  "state": "PARTIALLY_AVAILABLE",
+  "component": "bank/ physics/mathx",
+  "evidence": "258 sutra",
+  "limitation": "—"
+ },
+ {
+  "capability": "learning_and_evaluation",
+  "state": "PARTIALLY_AVAILABLE",
+  "component": "tests + voice_health + eval_golden",
+  "evidence": "golden 10/10",
+  "limitation": "benchmarks nahi"
+ }
+]

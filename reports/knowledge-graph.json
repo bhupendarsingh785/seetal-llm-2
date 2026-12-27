@@ -1,0 +1,1551 @@
+{
+ "nodes": [
+  {
+   "id": "scripts/ablate.py",
+   "kind": "script"
+  },
+  {
+   "id": "scripts/ablate_v3.py",
+   "kind": "script"
+  },
+  {
+   "id": "scripts/bhav_vistar.py",
+   "kind": "script"
+  },
+  {
+   "id": "scripts/build_behaviour.py",
+   "kind": "script"
+  },
+  {
+   "id": "scripts/build_bhavna.py",
+   "kind": "script"
+  },
+  {
+   "id": "scripts/build_corpus.py",
+   "kind": "script"
+  },
+  {
+   "id": "scripts/build_dashboard.py",
+   "kind": "script"
+  },
+  {
+   "id": "scripts/build_physics_math.py",
+   "kind": "script"
+  },
+  {
+   "id": "scripts/build_sab.py",
+   "kind": "script"
+  },
+  {
+   "id": "scripts/build_varnmala.py",
+   "kind": "script"
+  },
+  {
+   "id": "scripts/capability_registry.py",
+   "kind": "script"
+  },
+  {
+   "id": "scripts/check_duplicates.py",
+   "kind": "script"
+  },
+  {
+   "id": "scripts/collect_more.py",
+   "kind": "script"
+  },
+  {
+   "id": "scripts/eval_golden.py",
+   "kind": "script"
+  },
+  {
+   "id": "scripts/eval_varnmala.py",
+   "kind": "script"
+  },
+  {
+   "id": "scripts/fetch_wiki.py",
+   "kind": "script"
+  },
+  {
+   "id": "scripts/generate.py",
+   "kind": "script"
+  },
+  {
+   "id": "scripts/generate_v3.py",
+   "kind": "script"
+  },
+  {
+   "id": "scripts/hindi_lang.py",
+   "kind": "script"
+  },
+  {
+   "id": "scripts/integration_check.py",
+   "kind": "script"
+  },
+  {
+   "id": "scripts/knowledge_graph.py",
+   "kind": "script"
+  },
+  {
+   "id": "scripts/load_test.py",
+   "kind": "script"
+  },
+  {
+   "id": "scripts/night_collect.py",
+   "kind": "script"
+  },
+  {
+   "id": "scripts/night_push.py",
+   "kind": "script"
+  },
+  {
+   "id": "scripts/night_skills.py",
+   "kind": "script"
+  },
+  {
+   "id": "scripts/night_step.py",
+   "kind": "script"
+  },
+  {
+   "id": "scripts/platforms.py",
+   "kind": "script"
+  },
+  {
+   "id": "scripts/train.py",
+   "kind": "script"
+  },
+  {
+   "id": "scripts/train_grown.py",
+   "kind": "script"
+  },
+  {
+   "id": "scripts/train_v3.py",
+   "kind": "script"
+  },
+  {
+   "id": "scripts/train_varnmala.py",
+   "kind": "script"
+  },
+  {
+   "id": "scripts/vaani_crosscheck.py",
+   "kind": "script"
+  },
+  {
+   "id": "scripts/vaani_teachers.py",
+   "kind": "script"
+  },
+  {
+   "id": "scripts/vaani_textgen.py",
+   "kind": "script"
+  },
+  {
+   "id": "scripts/verify_abhyas.py",
+   "kind": "script"
+  },
+  {
+   "id": "scripts/voice_health.py",
+   "kind": "script"
+  },
+  {
+   "id": "scripts/voice_metrics.py",
+   "kind": "script"
+  },
+  {
+   "id": "scripts/voice_stress_test.py",
+   "kind": "script"
+  },
+  {
+   "id": "scripts/voice_text.py",
+   "kind": "script"
+  },
+  {
+   "id": "agent.py",
+   "kind": "script"
+  },
+  {
+   "id": "agent_runtime.py",
+   "kind": "script"
+  },
+  {
+   "id": "contracts.py",
+   "kind": "script"
+  },
+  {
+   "id": "knowledge.py",
+   "kind": "script"
+  },
+  {
+   "id": "model_gateway.py",
+   "kind": "script"
+  },
+  {
+   "id": "multimodal.py",
+   "kind": "script"
+  },
+  {
+   "id": "plugin_registry.py",
+   "kind": "script"
+  },
+  {
+   "id": "prompts.py",
+   "kind": "script"
+  },
+  {
+   "id": "seetal_llm_shared.py",
+   "kind": "script"
+  },
+  {
+   "id": "smartness.py",
+   "kind": "script"
+  },
+  {
+   "id": "status.py",
+   "kind": "script"
+  },
+  {
+   "id": "vision.py",
+   "kind": "script"
+  },
+  {
+   "id": "docs/AGENT.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/AI-ENGINEER-8.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/AVATAR-AUDIT-2.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/AVATAR-COMPLETE.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/AVATAR-PAGE.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/BACKEND.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/BEHAVIOUR.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/CL1-BIOLOGICAL-COMPUTER.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/CLAIM-AUDIT.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/CONNECT-LIST.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/CPU-ANALYSIS.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/DATA.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/DEEPSEEK-HARNESS.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/DEVICE-CONNECT.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/ECC-AI-SKILLS.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/ECC-BUSINESS-SKILLS.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/ECC-MONEY-PLAYBOOK.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/ECC-RESEARCH.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/ECC-SKILL-BRAND-VOICE.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/ECC-SKILL-INVESTOR-MATERIALS.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/ECC-SKILL-LEAD-INTELLIGENCE.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/ECC-SKILL-MARKETING-CAMPAIGN.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/ECC-SKILL-SEO.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/ECC-SKILLS.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/FREE-COMPUTE-2026.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/FREE-RESOURCES.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/HARNESS-ENGINEERING.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/HINDI-LANGUAGE-SYSTEM.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/INDIAI-REGISTRATION.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/KAGGLE-AGENT.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/LINEAGE.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/NIGHT-KEEPER.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/PARALLEL-UNIVERSES.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/PHYSICS-MATH.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/PLATFORM-ADAPTERS.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/PLATFORM.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/RATTLE-BLOOD.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/RESEARCH-METHOD.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/SAB.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/SELF-UNDERSTANDING.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/SMARTNESS.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/STATUS.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/STRUCTURE-RESEARCH.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/SYSTEM-CHECK.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/V3.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/VAANI-GPU-ROUTE.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/VAANI-PLAN.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/VAANI-TEACHERS.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/VIMAG-VOLEKTRA.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/VISION-AUDIT.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/VOICE-SETTINGS.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/VOICE-STATUS.md",
+   "kind": "doc"
+  },
+  {
+   "id": "data/corpus-open-val.txt",
+   "kind": "data"
+  },
+  {
+   "id": "data/corpus-open.txt",
+   "kind": "data"
+  },
+  {
+   "id": "data/hindi-behaviour.txt",
+   "kind": "data"
+  },
+  {
+   "id": "data/hindi-bhav-vistar.jsonl",
+   "kind": "data"
+  },
+  {
+   "id": "data/hindi-bhavna.txt",
+   "kind": "data"
+  },
+  {
+   "id": "data/hindi-emotion-lexicon.jsonl",
+   "kind": "data"
+  },
+  {
+   "id": "data/hindi-physics-math.txt",
+   "kind": "data"
+  },
+  {
+   "id": "data/hindi-sab.txt",
+   "kind": "data"
+  },
+  {
+   "id": "data/hindi-varnmala.txt",
+   "kind": "data"
+  },
+  {
+   "id": "data/night-train-dummy.txt",
+   "kind": "data"
+  },
+  {
+   "id": "data/night-val-dummy.txt",
+   "kind": "data"
+  },
+  {
+   "id": "data/night-val-science-notes.txt",
+   "kind": "data"
+  },
+  {
+   "id": "data/vaani-crosscheck-sentences.jsonl",
+   "kind": "data"
+  },
+  {
+   "id": "data/vaani-sentences.jsonl",
+   "kind": "data"
+  },
+  {
+   "id": "data/vaani-vistar-sentences.jsonl",
+   "kind": "data"
+  },
+  {
+   "id": "platform:github",
+   "kind": "platform"
+  },
+  {
+   "id": "platform:cloudflare",
+   "kind": "platform"
+  },
+  {
+   "id": "platform:supabase",
+   "kind": "platform"
+  },
+  {
+   "id": "platform:lightning-ai",
+   "kind": "platform"
+  },
+  {
+   "id": "platform:github-actions",
+   "kind": "platform"
+  },
+  {
+   "id": "platform:oracle-cloud",
+   "kind": "platform"
+  },
+  {
+   "id": "platform:modal",
+   "kind": "platform"
+  },
+  {
+   "id": "platform:colab",
+   "kind": "platform"
+  },
+  {
+   "id": "platform:kaggle",
+   "kind": "platform"
+  },
+  {
+   "id": "platform:huggingface",
+   "kind": "platform"
+  },
+  {
+   "id": "platform:indiaai",
+   "kind": "platform"
+  },
+  {
+   "id": "platform:nsm-param",
+   "kind": "platform"
+  }
+ ],
+ "edges": [
+  {
+   "from": "scripts/ablate.py",
+   "to": "data/corpus-open-val.txt",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/ablate.py",
+   "to": "data/corpus-open.txt",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/ablate.py",
+   "to": "scripts/train.py",
+   "rel": "imports"
+  },
+  {
+   "from": "scripts/ablate_v3.py",
+   "to": "data/corpus-open-val.txt",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/ablate_v3.py",
+   "to": "data/corpus-open.txt",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/bhav_vistar.py",
+   "to": "data/hindi-bhav-vistar.jsonl",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/bhav_vistar.py",
+   "to": "data/vaani-vistar-sentences.jsonl",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/build_behaviour.py",
+   "to": "data/hindi-behaviour.txt",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/build_bhavna.py",
+   "to": "data/hindi-bhavna.txt",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/build_corpus.py",
+   "to": "data/corpus-open-val.txt",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/build_corpus.py",
+   "to": "data/corpus-open.txt",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/build_physics_math.py",
+   "to": "data/hindi-physics-math.txt",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/build_sab.py",
+   "to": "data/hindi-behaviour.txt",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/build_sab.py",
+   "to": "data/hindi-bhavna.txt",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/build_sab.py",
+   "to": "data/hindi-physics-math.txt",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/build_sab.py",
+   "to": "data/hindi-sab.txt",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/build_sab.py",
+   "to": "data/hindi-varnmala.txt",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/build_varnmala.py",
+   "to": "data/hindi-varnmala.txt",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/eval_golden.py",
+   "to": "knowledge.py",
+   "rel": "imports"
+  },
+  {
+   "from": "scripts/eval_golden.py",
+   "to": "plugin_registry.py",
+   "rel": "imports"
+  },
+  {
+   "from": "scripts/eval_golden.py",
+   "to": "prompts.py",
+   "rel": "imports"
+  },
+  {
+   "from": "scripts/eval_varnmala.py",
+   "to": "data/hindi-varnmala.txt",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/hindi_lang.py",
+   "to": "data/hindi-emotion-lexicon.jsonl",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/integration_check.py",
+   "to": "scripts/night_step.py",
+   "rel": "imports"
+  },
+  {
+   "from": "scripts/integration_check.py",
+   "to": "status.py",
+   "rel": "imports"
+  },
+  {
+   "from": "scripts/knowledge_graph.py",
+   "to": "scripts/platforms.py",
+   "rel": "imports"
+  },
+  {
+   "from": "scripts/night_step.py",
+   "to": "data/corpus-open-val.txt",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/night_step.py",
+   "to": "data/corpus-open.txt",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/night_step.py",
+   "to": "data/hindi-behaviour.txt",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/night_step.py",
+   "to": "data/hindi-bhavna.txt",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/night_step.py",
+   "to": "data/hindi-physics-math.txt",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/night_step.py",
+   "to": "data/hindi-sab.txt",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/night_step.py",
+   "to": "data/hindi-varnmala.txt",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/train.py",
+   "to": "data/corpus-open-val.txt",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/train.py",
+   "to": "data/corpus-open.txt",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/train_grown.py",
+   "to": "data/corpus-open-val.txt",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/train_grown.py",
+   "to": "data/corpus-open.txt",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/train_grown.py",
+   "to": "scripts/train.py",
+   "rel": "imports"
+  },
+  {
+   "from": "scripts/train_v3.py",
+   "to": "data/corpus-open-val.txt",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/train_v3.py",
+   "to": "data/corpus-open.txt",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/train_varnmala.py",
+   "to": "data/hindi-varnmala.txt",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/train_varnmala.py",
+   "to": "scripts/train.py",
+   "rel": "imports"
+  },
+  {
+   "from": "scripts/vaani_crosscheck.py",
+   "to": "data/vaani-crosscheck-sentences.jsonl",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/vaani_teachers.py",
+   "to": "data/vaani-sentences.jsonl",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/vaani_textgen.py",
+   "to": "data/vaani-sentences.jsonl",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/vaani_textgen.py",
+   "to": "scripts/hindi_lang.py",
+   "rel": "imports"
+  },
+  {
+   "from": "scripts/verify_abhyas.py",
+   "to": "scripts/build_bhavna.py",
+   "rel": "imports"
+  },
+  {
+   "from": "scripts/voice_health.py",
+   "to": "data/hindi-bhav-vistar.jsonl",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/voice_health.py",
+   "to": "data/hindi-emotion-lexicon.jsonl",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/voice_health.py",
+   "to": "data/vaani-crosscheck-sentences.jsonl",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/voice_health.py",
+   "to": "data/vaani-sentences.jsonl",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/voice_health.py",
+   "to": "data/vaani-vistar-sentences.jsonl",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/voice_stress_test.py",
+   "to": "scripts/bhav_vistar.py",
+   "rel": "imports"
+  },
+  {
+   "from": "scripts/voice_stress_test.py",
+   "to": "scripts/hindi_lang.py",
+   "rel": "imports"
+  },
+  {
+   "from": "smartness.py",
+   "to": "prompts.py",
+   "rel": "imports"
+  },
+  {
+   "from": "docs/AGENT.md",
+   "to": "scripts/night_collect.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/AGENT.md",
+   "to": "scripts/night_step.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/AGENT.md",
+   "to": "agent.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/AGENT.md",
+   "to": "platform:kaggle",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/AI-ENGINEER-8.md",
+   "to": "platform:github",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/AI-ENGINEER-8.md",
+   "to": "platform:modal",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/AI-ENGINEER-8.md",
+   "to": "platform:kaggle",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/AVATAR-COMPLETE.md",
+   "to": "platform:github",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/AVATAR-COMPLETE.md",
+   "to": "platform:cloudflare",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/AVATAR-COMPLETE.md",
+   "to": "platform:supabase",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/AVATAR-PAGE.md",
+   "to": "platform:github",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/AVATAR-PAGE.md",
+   "to": "platform:cloudflare",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/BACKEND.md",
+   "to": "platform:modal",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/BACKEND.md",
+   "to": "platform:kaggle",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/BEHAVIOUR.md",
+   "to": "scripts/build_behaviour.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/BEHAVIOUR.md",
+   "to": "scripts/train_varnmala.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/CLAIM-AUDIT.md",
+   "to": "scripts/voice_health.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/CLAIM-AUDIT.md",
+   "to": "platform:github",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/CLAIM-AUDIT.md",
+   "to": "platform:cloudflare",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/CLAIM-AUDIT.md",
+   "to": "platform:colab",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/CLAIM-AUDIT.md",
+   "to": "platform:kaggle",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/CONNECT-LIST.md",
+   "to": "scripts/platforms.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/CONNECT-LIST.md",
+   "to": "platform:github",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/CONNECT-LIST.md",
+   "to": "platform:cloudflare",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/CONNECT-LIST.md",
+   "to": "platform:supabase",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/CONNECT-LIST.md",
+   "to": "platform:modal",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/CONNECT-LIST.md",
+   "to": "platform:colab",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/CONNECT-LIST.md",
+   "to": "platform:kaggle",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/CONNECT-LIST.md",
+   "to": "platform:indiaai",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/DATA.md",
+   "to": "scripts/fetch_wiki.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/DEEPSEEK-HARNESS.md",
+   "to": "agent_runtime.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/DEEPSEEK-HARNESS.md",
+   "to": "knowledge.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/DEEPSEEK-HARNESS.md",
+   "to": "model_gateway.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/DEEPSEEK-HARNESS.md",
+   "to": "smartness.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/DEEPSEEK-HARNESS.md",
+   "to": "platform:github",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/DEVICE-CONNECT.md",
+   "to": "platform:github",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/DEVICE-CONNECT.md",
+   "to": "platform:cloudflare",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/DEVICE-CONNECT.md",
+   "to": "platform:supabase",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/ECC-AI-SKILLS.md",
+   "to": "platform:github",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/ECC-AI-SKILLS.md",
+   "to": "platform:modal",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/ECC-BUSINESS-SKILLS.md",
+   "to": "platform:github",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/ECC-BUSINESS-SKILLS.md",
+   "to": "platform:supabase",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/ECC-MONEY-PLAYBOOK.md",
+   "to": "platform:github",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/ECC-MONEY-PLAYBOOK.md",
+   "to": "platform:supabase",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/ECC-RESEARCH.md",
+   "to": "smartness.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/ECC-RESEARCH.md",
+   "to": "platform:github",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/ECC-SKILL-LEAD-INTELLIGENCE.md",
+   "to": "platform:github",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/ECC-SKILLS.md",
+   "to": "platform:github",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/ECC-SKILLS.md",
+   "to": "platform:supabase",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/ECC-SKILLS.md",
+   "to": "platform:modal",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/FREE-COMPUTE-2026.md",
+   "to": "platform:github",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/FREE-COMPUTE-2026.md",
+   "to": "platform:cloudflare",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/FREE-COMPUTE-2026.md",
+   "to": "platform:modal",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/FREE-COMPUTE-2026.md",
+   "to": "platform:colab",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/FREE-COMPUTE-2026.md",
+   "to": "platform:kaggle",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/FREE-RESOURCES.md",
+   "to": "platform:github",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/FREE-RESOURCES.md",
+   "to": "platform:cloudflare",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/FREE-RESOURCES.md",
+   "to": "platform:supabase",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/FREE-RESOURCES.md",
+   "to": "platform:colab",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/FREE-RESOURCES.md",
+   "to": "platform:kaggle",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/FREE-RESOURCES.md",
+   "to": "platform:indiaai",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/HARNESS-ENGINEERING.md",
+   "to": "agent_runtime.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/HARNESS-ENGINEERING.md",
+   "to": "model_gateway.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/HARNESS-ENGINEERING.md",
+   "to": "plugin_registry.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/HARNESS-ENGINEERING.md",
+   "to": "smartness.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/HARNESS-ENGINEERING.md",
+   "to": "platform:github",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/HINDI-LANGUAGE-SYSTEM.md",
+   "to": "scripts/bhav_vistar.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/HINDI-LANGUAGE-SYSTEM.md",
+   "to": "scripts/build_bhavna.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/HINDI-LANGUAGE-SYSTEM.md",
+   "to": "scripts/build_varnmala.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/HINDI-LANGUAGE-SYSTEM.md",
+   "to": "scripts/eval_varnmala.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/HINDI-LANGUAGE-SYSTEM.md",
+   "to": "scripts/hindi_lang.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/HINDI-LANGUAGE-SYSTEM.md",
+   "to": "scripts/train_varnmala.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/HINDI-LANGUAGE-SYSTEM.md",
+   "to": "scripts/voice_metrics.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/HINDI-LANGUAGE-SYSTEM.md",
+   "to": "scripts/voice_stress_test.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/HINDI-LANGUAGE-SYSTEM.md",
+   "to": "scripts/voice_text.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/HINDI-LANGUAGE-SYSTEM.md",
+   "to": "platform:github",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/INDIAI-REGISTRATION.md",
+   "to": "platform:indiaai",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/KAGGLE-AGENT.md",
+   "to": "agent.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/KAGGLE-AGENT.md",
+   "to": "platform:github",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/KAGGLE-AGENT.md",
+   "to": "platform:kaggle",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/LINEAGE.md",
+   "to": "scripts/build_corpus.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/LINEAGE.md",
+   "to": "platform:huggingface",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/NIGHT-KEEPER.md",
+   "to": "platform:github",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/PHYSICS-MATH.md",
+   "to": "scripts/build_physics_math.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/PHYSICS-MATH.md",
+   "to": "scripts/train_varnmala.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/PLATFORM-ADAPTERS.md",
+   "to": "scripts/platforms.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/PLATFORM-ADAPTERS.md",
+   "to": "platform:github",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/PLATFORM-ADAPTERS.md",
+   "to": "platform:cloudflare",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/PLATFORM-ADAPTERS.md",
+   "to": "platform:supabase",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/PLATFORM-ADAPTERS.md",
+   "to": "platform:colab",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/PLATFORM-ADAPTERS.md",
+   "to": "platform:kaggle",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/PLATFORM-ADAPTERS.md",
+   "to": "platform:huggingface",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/PLATFORM-ADAPTERS.md",
+   "to": "platform:indiaai",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/PLATFORM-ADAPTERS.md",
+   "to": "platform:nsm-param",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/PLATFORM.md",
+   "to": "scripts/load_test.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/PLATFORM.md",
+   "to": "agent_runtime.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/PLATFORM.md",
+   "to": "knowledge.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/PLATFORM.md",
+   "to": "model_gateway.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/PLATFORM.md",
+   "to": "multimodal.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/PLATFORM.md",
+   "to": "plugin_registry.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/PLATFORM.md",
+   "to": "platform:modal",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/RATTLE-BLOOD.md",
+   "to": "platform:github",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/SAB.md",
+   "to": "scripts/build_sab.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/SAB.md",
+   "to": "scripts/train_varnmala.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/SAB.md",
+   "to": "scripts/verify_abhyas.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/SELF-UNDERSTANDING.md",
+   "to": "scripts/check_duplicates.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/SELF-UNDERSTANDING.md",
+   "to": "scripts/platforms.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/SELF-UNDERSTANDING.md",
+   "to": "scripts/voice_health.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/SELF-UNDERSTANDING.md",
+   "to": "multimodal.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/SELF-UNDERSTANDING.md",
+   "to": "status.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/SELF-UNDERSTANDING.md",
+   "to": "vision.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/SELF-UNDERSTANDING.md",
+   "to": "platform:modal",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/SMARTNESS.md",
+   "to": "agent.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/SMARTNESS.md",
+   "to": "prompts.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/SMARTNESS.md",
+   "to": "smartness.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/SMARTNESS.md",
+   "to": "platform:kaggle",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/STATUS.md",
+   "to": "status.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/STATUS.md",
+   "to": "platform:modal",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/STATUS.md",
+   "to": "platform:kaggle",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/STRUCTURE-RESEARCH.md",
+   "to": "scripts/eval_golden.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/STRUCTURE-RESEARCH.md",
+   "to": "prompts.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/STRUCTURE-RESEARCH.md",
+   "to": "platform:github",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/SYSTEM-CHECK.md",
+   "to": "scripts/integration_check.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/SYSTEM-CHECK.md",
+   "to": "status.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/SYSTEM-CHECK.md",
+   "to": "platform:modal",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/V3.md",
+   "to": "scripts/ablate_v3.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/V3.md",
+   "to": "scripts/build_dashboard.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/V3.md",
+   "to": "scripts/check_duplicates.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/V3.md",
+   "to": "scripts/generate_v3.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/V3.md",
+   "to": "scripts/train_v3.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/V3.md",
+   "to": "seetal_llm_shared.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/V3.md",
+   "to": "platform:github",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/V3.md",
+   "to": "platform:kaggle",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/VAANI-GPU-ROUTE.md",
+   "to": "scripts/vaani_teachers.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/VAANI-GPU-ROUTE.md",
+   "to": "platform:github",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/VAANI-GPU-ROUTE.md",
+   "to": "platform:colab",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/VAANI-GPU-ROUTE.md",
+   "to": "platform:kaggle",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/VAANI-PLAN.md",
+   "to": "scripts/hindi_lang.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/VAANI-PLAN.md",
+   "to": "scripts/vaani_textgen.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/VAANI-PLAN.md",
+   "to": "platform:colab",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/VAANI-PLAN.md",
+   "to": "platform:kaggle",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/VAANI-TEACHERS.md",
+   "to": "scripts/vaani_teachers.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/VISION-AUDIT.md",
+   "to": "vision.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/VISION-AUDIT.md",
+   "to": "platform:github",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/VISION-AUDIT.md",
+   "to": "platform:supabase",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/VISION-AUDIT.md",
+   "to": "platform:kaggle",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/VOICE-STATUS.md",
+   "to": "scripts/voice_health.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/VOICE-STATUS.md",
+   "to": "scripts/voice_text.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/VOICE-STATUS.md",
+   "to": "platform:github",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/VOICE-STATUS.md",
+   "to": "platform:colab",
+   "rel": "mentions"
+  }
+ ]
+}
