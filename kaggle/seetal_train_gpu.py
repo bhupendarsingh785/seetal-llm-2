@@ -87,16 +87,32 @@ def main():
 
     data_dir = find_data_dir(a.data_dir)
     tok = BPE.load(find_tokenizer(data_dir))
-    text = open(os.path.join(data_dir, "corpus-open.txt"), encoding="utf-8").read()
-    _gyan = os.path.join(data_dir, "hindi-gyan.txt")
-    if os.path.exists(_gyan):
-        g = open(_gyan, encoding="utf-8").read()
-        text = text + "\n\n" + g
-        print(f"gyan: {len(g):,} chars (docs + video notes) added")
-    vtext = open(os.path.join(data_dir, "corpus-open-val.txt"), encoding="utf-8").read()
-    tr = torch.tensor(encode_chunks(tok, text), dtype=torch.long)
-    va = torch.tensor(encode_chunks(tok, vtext), dtype=torch.long)
-    print(f"data: {data_dir} | train {len(tr):,} tok | val {len(va):,} tok")
+    # EK BUNDLE: train-bundle.txt (deduped, saari .txt ek jagah) — warna sab .txt
+    _bundle = os.path.join(data_dir, "train-bundle.txt")
+    if os.path.exists(_bundle):
+        text = open(_bundle, encoding="utf-8").read()
+        print(f"train-bundle.txt: {len(text):,} chars")
+        vtext = open(os.path.join(data_dir, "corpus-open-val.txt"), encoding="utf-8").read()
+        tr = torch.tensor(encode_chunks(tok, text), dtype=torch.long)
+        va = torch.tensor(encode_chunks(tok, vtext), dtype=torch.long)
+        print(f"data: {data_dir} | train {len(tr):,} tok | val {len(va):,} tok")
+        _skip_read = True
+    else:
+        _skip_read = False
+    parts = []
+    if not _skip_read:
+        for fn in sorted(os.listdir(data_dir)):
+            if not fn.endswith(".txt") or "val" in fn:
+                continue
+            t = open(os.path.join(data_dir, fn), encoding="utf-8").read()
+            parts.append(t)
+            print(f"  + {fn}: {len(t):,} chars")
+        text = "\n\n".join(parts)
+        print(f"bundle: {len(parts)} files, {len(text):,} chars")
+        vtext = open(os.path.join(data_dir, "corpus-open-val.txt"), encoding="utf-8").read()
+        tr = torch.tensor(encode_chunks(tok, text), dtype=torch.long)
+        va = torch.tensor(encode_chunks(tok, vtext), dtype=torch.long)
+        print(f"data: {data_dir} | train {len(tr):,} tok | val {len(va):,} tok")
 
     torch.manual_seed(a.seed)
     cfg = SeetalConfig(vocab_size=tok.vocab_size, max_seq_len=a.block,
