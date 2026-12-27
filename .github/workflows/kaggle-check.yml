@@ -35,6 +35,10 @@ jobs:
           echo "--- kernel metadata (kaggle) ---"
           mkdir -p /tmp/kp && kaggle kernels pull singh7850/seetal-gpu-v2 -m -p /tmp/kp 2>&1 | tail -2
           cat /tmp/kp/kernel-metadata.json 2>/dev/null | head -30
+          echo "--- probe kernel ---"
+          kaggle kernels status singh7850/seetal-gpu-probe 2>&1 | tail -2
+          mkdir -p /tmp/pr && kaggle kernels output singh7850/seetal-gpu-probe -p /tmp/pr 2>&1 | tail -2
+          tail -c 1500 /tmp/pr/*.log 2>/dev/null | tr '}' '}\n' | grep -o '"data":"[^"]*"' | tail -12
           echo "--- log file tail ---"
           tail -60 seetal-gpu-v2.log 2>/dev/null || echo "no log file"
 # status check 05:14
@@ -43,3 +47,4 @@ jobs:
 # v5 check 05:30
 # v6 05:35
 # v7 05:40
+# probe check 05:47
