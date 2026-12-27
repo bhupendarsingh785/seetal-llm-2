@@ -19,3 +19,13 @@
 {"text": "तुम्हारी बात में भरोसा है।", "emotion": "prem", "teacher": "prakriti", "path": "data/vaani-teacher/prakriti/prem_3.wav", "dur": 2.27}
 {"text": "इस खबर में विरह की झलक है।", "emotion": "shok", "teacher": "prakriti", "path": "data/vaani-teacher/prakriti/shok_1.wav", "dur": 2.48}
 {"text": "क्या बात है!", "emotion": "vismay", "teacher": "prakriti", "path": "data/vaani-teacher/prakriti/vismay_3.wav", "dur": 1.35}
+{"text": "तुम्हारी बात में भरोसा है।", "emotion": "prem", "teacher": "kokoro", "path": "data/vaani-teacher/kokoro/prem_0.wav", "dur": 2.95}
+{"text": "इस याद में दुलार की झलक है।", "emotion": "prem", "teacher": "piper", "path": "data/vaani-teacher/piper/prem_1.wav", "dur": 2.6}
+{"text": "इस मुलाकात में दुलार है।", "emotion": "prem", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/prem_2.wav", "dur": 2.01}
+{"text": "इस मुलाकात में दुलार है।", "emotion": "prem", "teacher": "piper", "path": "data/vaani-teacher/piper/prem_3.wav", "dur": 1.94}
+{"text": "इस मुलाकात में दुलार है।", "emotion": "prem", "teacher": "kokoro", "path": "data/vaani-teacher/kokoro/prem_4.wav", "dur": 2.83}
+{"text": "इस बात में सराहना है।", "emotion": "prem", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/prem_5.wav", "dur": 1.87}
+{"text": "इस बात में सराहना है।", "emotion": "prem", "teacher": "piper", "path": "data/vaani-teacher/piper/prem_6.wav", "dur": 1.83}
+{"text": "इस बात में सराहना है।", "emotion": "prem", "teacher": "kokoro", "path": "data/vaani-teacher/kokoro/prem_7.wav", "dur": 2.67}
+{"text": "मज़ा आ गया!", "emotion": "haasya", "teacher": "tinyvoca", "path": "data/vaani-teacher/tinyvoca/haasya_0.wav", "dur": 1.11}
+{"text": "मज़ा आ गया!", "emotion": "haasya", "teacher": "piper", "path": "data/vaani-teacher/piper/haasya_1.wav", "dur": 1.22}
