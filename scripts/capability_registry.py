@@ -48,7 +48,7 @@ def _gh_ok():
 # 26 capabilities (spec Module 5 list). Har entry: state, component, evidence, limit
 CAPS = [
     ("language_understanding", S_VER, "hindi_lang.py + lexicon/vistar", "tests 16 pass", "hindi focus, English chhota"),
-    ("reasoning", S_NONE, "—", "—", "koi reasoning module nahi"),
+    ("reasoning", S_PARTIAL, "scripts/reasoning_basics.py (check_claim)", "tests 4 pass", "general reasoning nahi"),
     ("planning", S_PARTIAL, "docs + night rotation", "night_step.py", "formal planner nahi"),
     ("problem_solving", S_PARTIAL, "scripts + tests", "205 unittest", "general solver nahi"),
     ("mathematical_reasoning", S_PARTIAL, "bank/physics.py, bank/mathx.py", "258 sutra build", "scope limited"),
@@ -67,8 +67,8 @@ CAPS = [
     ("speech_generation", S_PARTIAL, "avatar page + bhav clips + VAANI (pending)", "8 mp3 + 1148 clips", "VAANI trained nahi"),
     ("image_understanding", S_PARTIAL, "vision.py", "file exists", "limited"),
     ("video_understanding", S_PARTIAL, "vision.py", "file exists", "limited"),
-    ("temporal_reasoning", S_NONE, "—", "—", "koi module nahi"),
-    ("spatial_reasoning", S_NONE, "—", "—", "koi module nahi"),
+    ("temporal_reasoning", S_PARTIAL, "reasoning_basics: order_events, duration_s", "tests 4 pass", "basic"),
+    ("spatial_reasoning", S_PARTIAL, "reasoning_basics: relative_position", "tests 4 pass", "2D boxes only"),
     ("security_analysis", S_PARTIAL, "check scripts", "—", "scanner nahi"),
     ("workflow_automation", S_VER, "GitHub Actions (night, voice-health)", "runs success", "—"),
     ("scientific_knowledge_processing", S_PARTIAL, "bank/ physics/mathx", "258 sutra", "—"),

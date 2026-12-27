@@ -53,7 +53,7 @@
  },
  "pytest_voice": {
   "ok": true,
-  "detail": "16 passed in 0.04s"
+  "detail": "16 passed in 0.03s"
  },
  "stress_2000": {
   "ok": true,
@@ -61,11 +61,11 @@
  },
  "knowledge_graph": {
   "ok": true,
-  "detail": "nodes 132 | edges 209"
+  "detail": "nodes 135 | edges 217"
  },
  "evidence_ledger": {
   "ok": true,
-  "detail": "8 rows"
+  "detail": "13 rows"
  },
  "notebook_exists": {
   "ok": true,

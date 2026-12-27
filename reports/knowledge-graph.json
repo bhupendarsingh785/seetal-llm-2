@@ -89,6 +89,10 @@
    "kind": "script"
   },
   {
+   "id": "scripts/ledger_pdf.py",
+   "kind": "script"
+  },
+  {
    "id": "scripts/load_test.py",
    "kind": "script"
   },
@@ -110,6 +114,10 @@
   },
   {
    "id": "scripts/platforms.py",
+   "kind": "script"
+  },
+  {
+   "id": "scripts/reasoning_basics.py",
    "kind": "script"
   },
   {
@@ -354,6 +362,10 @@
   },
   {
    "id": "docs/RATTLE-BLOOD.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/RECOVERY-PLAN.md",
    "kind": "doc"
   },
   {
@@ -1313,6 +1325,46 @@
   {
    "from": "docs/RATTLE-BLOOD.md",
    "to": "platform:github",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/RECOVERY-PLAN.md",
+   "to": "scripts/evidence_ledger.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/RECOVERY-PLAN.md",
+   "to": "scripts/platforms.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/RECOVERY-PLAN.md",
+   "to": "platform:github",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/RECOVERY-PLAN.md",
+   "to": "platform:modal",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/RECOVERY-PLAN.md",
+   "to": "platform:colab",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/RECOVERY-PLAN.md",
+   "to": "platform:kaggle",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/RECOVERY-PLAN.md",
+   "to": "platform:huggingface",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/RECOVERY-PLAN.md",
+   "to": "platform:indiaai",
    "rel": "mentions"
   },
   {

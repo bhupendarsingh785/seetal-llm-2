@@ -8,10 +8,10 @@
  },
  {
   "capability": "reasoning",
-  "state": "NOT_IMPLEMENTED",
-  "component": "—",
-  "evidence": "—",
-  "limitation": "koi reasoning module nahi"
+  "state": "PARTIALLY_AVAILABLE",
+  "component": "scripts/reasoning_basics.py (check_claim)",
+  "evidence": "tests 4 pass",
+  "limitation": "general reasoning nahi"
  },
  {
   "capability": "planning",
@@ -141,17 +141,17 @@
  },
  {
   "capability": "temporal_reasoning",
-  "state": "NOT_IMPLEMENTED",
-  "component": "—",
-  "evidence": "—",
-  "limitation": "koi module nahi"
+  "state": "PARTIALLY_AVAILABLE",
+  "component": "reasoning_basics: order_events, duration_s",
+  "evidence": "tests 4 pass",
+  "limitation": "basic"
  },
  {
   "capability": "spatial_reasoning",
-  "state": "NOT_IMPLEMENTED",
-  "component": "—",
-  "evidence": "—",
-  "limitation": "koi module nahi"
+  "state": "PARTIALLY_AVAILABLE",
+  "component": "reasoning_basics: relative_position",
+  "evidence": "tests 4 pass",
+  "limitation": "2D boxes only"
  },
  {
   "capability": "security_analysis",
