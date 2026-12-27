@@ -14,3 +14,13 @@
 | Backchannel vs interruption | adaptive chahiye (abhi RMS-only) | "mm-hmm" par mat ruko [cite:9f675ba7] |
 
 Pehle: SPEECH_MS 250, SILENCE_MS 900, BARGE_MS 350 → ab 200 / 700 / 200.
+
+## VAD browser test (27 Dec 2026)
+Chromium fake mic: `--use-fake-device-for-media-stream --use-fake-ui-for-media-stream
+--use-file-for-fake-audio-capture=fake_vad.wav` (3× 1.5 s tone + 2 s silence).
+- VAD on → state "VAD sun raha hai"
+- 3 speech bursts → **3 SpeechRecognition start, 3 stop** (silence 700 ms par stop) ✓
+- Barge-in: speaking=true stub → **10 cancels**, log "barge-in — bolna band" ✓
+- Phone par: https://seetal-device.pages.dev/avatar.html (HTTPS = secure context, getUserMedia ok)
+  → "VAD" toggle → mic permission → log me "VAD on — bolo, apne aap sunegi"
+Script: `scripts/vad_browser_test.js`
