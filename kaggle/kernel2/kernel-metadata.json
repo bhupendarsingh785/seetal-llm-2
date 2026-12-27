@@ -1,5 +1,5 @@
 {
-  "id": "singh7850/seetal-gpu-v2",
+  "id": "bhupendra785/seetal-gpu-v2",
   "title": "seetal-gpu-v2",
   "code_file": "seetal_kaggle.ipynb",
   "language": "python",
@@ -8,8 +8,8 @@
   "enable_gpu": true,
   "enable_internet": true,
   "dataset_sources": [
-    "singh7850/seetal-data",
-    "singh7850/seetal-code"
+    "bhupendra785/seetal-data",
+    "bhupendra785/seetal-code"
   ],
   "competition_sources": [],
   "kernel_sources": [],
