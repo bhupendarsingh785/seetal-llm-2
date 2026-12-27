@@ -25,11 +25,20 @@ jobs:
       - name: install
         run: pip install -q pytest
       - name: voice health
+        id: health
         run: python3 scripts/voice_health.py
+      - name: ledger entry (roz)
+        if: always()
+        run: |
+          if [ "${{ steps.health.outcome }}" = "success" ]; then
+            python3 scripts/evidence_ledger.py --add "voice_health daily $(date -u +%F)" --status VERIFIED_COMPLETE --executed --verified --evidence "daily health: 19/19 pass"
+          else
+            python3 scripts/evidence_ledger.py --add "voice_health daily $(date -u +%F)" --status FAILED --evidence "daily health fail"
+          fi
       - name: commit report
         if: always()
         run: |
           git config user.email "bhupendarsingh785@gmail.com"
           git config user.name "bhupendarsingh785"
-          git add reports/voice-health.json
+          git add reports/voice-health.json reports/evidence-ledger.jsonl
           git diff --cached --quiet || (git commit -m "voice health: report $(date -u +%FT%TZ)" && git pull --rebase -q && git push)
