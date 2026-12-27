@@ -1,0 +1,25 @@
+name: kaggle-train
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'kaggle/kernel2/**'
+      - '.github/workflows/kaggle-train.yml'
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -U -q kaggle
+      - name: push kernel + status
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          kaggle kernels push -p kaggle/kernel2 --accelerator NvidiaTeslaT4 2>&1 | tail -5
+          sleep 20
+          kaggle kernels status singh7850/seetal-gpu-v2 2>&1 | tail -3
