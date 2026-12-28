@@ -28,3 +28,4 @@ jobs:
           kaggle kernels push -p kaggle/kernel2 2>&1 | tail -4
           sleep 20
           kaggle kernels status bhupendra785/seetal-gpu-v2 2>&1 | tail -3
+# reset push 08:56
