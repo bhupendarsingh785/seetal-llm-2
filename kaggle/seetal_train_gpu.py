@@ -79,6 +79,8 @@ def main():
     ap.add_argument("--out", default="/kaggle/working/out")
     ap.add_argument("--require-gpu", action="store_true",
                     help="GPU na mile to BLOCKED_NO_GPU likh kar ruk jao (CPU par mat giro)")
+    ap.add_argument("--resume", action="store_true",
+                    help="out/model.pt se resume karo (agar hai)")
     ap.add_argument("--push", action="store_true",
                     help="GITHUB_TOKEN (Kaggle Secret) ho to result repo me push karo")
     a = ap.parse_args()
@@ -139,7 +141,10 @@ def main():
                        eval_every=max(1, a.steps // 10),
                        save_every=max(1, a.steps // 2), device=str(device))
     t0 = time.time()
-    summary = train_loop(model, tcfg, get_batch)
+    _resume = os.path.join(a.out, "model.pt") if a.resume else None
+    if _resume and os.path.exists(_resume):
+        print("resume from", _resume)
+    summary = train_loop(model, tcfg, get_batch, resume_from=_resume)
     fin = summary["final"]
     print(f"final: {json.dumps(fin, indent=1)}")
 
