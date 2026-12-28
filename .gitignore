@@ -253,3 +253,5 @@ node_modules/
 # VAANI dataset (script se banta hai: scripts/vaani_dataset.py)
 data/vaani-dataset/
 !data/vaani-voices.json
+!data/hindi-bhav-ichchha.jsonl
+!data/hindi-sambandh.jsonl

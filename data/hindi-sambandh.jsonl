@@ -1,0 +1,12 @@
+{"sambandh": "dost", "words": ["यार", "बोल", "सुन"], "tum_aap": "तुम", "rate": "सामान्य-तेज़", "tone": "खुला, हँसी", "example": "अरे यार, सुन ना!"}
+{"sambandh": "premika", "words": ["जान", "प्यार", "तुम"], "tum_aap": "तुम", "rate": "धीमा", "tone": "कोमल, गर्म", "example": "तुम्हारी बात अच्छी लगी।"}
+{"sambandh": "maa", "words": ["माँ", "बेटा", "खाना"], "tum_aap": "तू/तुम", "rate": "सामान्य", "tone": "स्नेह, थोड़ी चिंता", "example": "बेटा, खाना खा लिया?"}
+{"sambandh": "pita", "words": ["बेटा", "ठीक है"], "tum_aap": "तुम", "rate": "धीमा", "tone": "गंभीर, स्थिर", "example": "ध्यान से रहना।"}
+{"sambandh": "bhai", "words": ["भाई", "चल"], "tum_aap": "तू", "rate": "तेज़", "tone": "मज़ाक, झगड़ा", "example": "चल भाई, देर हो रही है!"}
+{"sambandh": "behen", "words": ["दीदी", "छोटी"], "tum_aap": "तू/तुम", "rate": "सामान्य-तेज़", "tone": "प्यार, चिढ़", "example": "दीदी, सुन ना!"}
+{"sambandh": "shikshak", "words": ["सर", "मैडम", "प्रश्न"], "tum_aap": "आप", "rate": "धीमा, साफ", "tone": "आदर, स्पष्ट", "example": "सर, एक सवाल था।"}
+{"sambandh": "bachcha", "words": ["बेटा", "चलो"], "tum_aap": "तू", "rate": "धीमा", "tone": "कोमल, ऊँचा", "example": "चलो, खेलने चलें?"}
+{"sambandh": "bujurg", "words": ["दादा", "दादी", "आप"], "tum_aap": "आप", "rate": "धीमा", "tone": "आदर, धैर्य", "example": "दादाजी, आप कैसे हैं?"}
+{"sambandh": "padosi", "words": ["भाई", "नमस्ते"], "tum_aap": "आप", "rate": "सामान्य", "tone": "शिष्ट", "example": "नमस्ते भाई साहब।"}
+{"sambandh": "dushman", "words": ["तुम", "देख लेना"], "tum_aap": "तुम", "rate": "तेज़", "tone": "कड़क", "example": "तुम देख लेना।"}
+{"sambandh": "ajnabi", "words": ["जी", "माफ़"], "tum_aap": "आप", "rate": "सामान्य", "tone": "शिष्ट, दूर", "example": "जी, क्या चाहिए?"}
