@@ -44,6 +44,10 @@ jobs:
           cat /tmp/kp/kernel-metadata.json 2>/dev/null | head -30
           echo "--- v2 full log head ---"
           kaggle kernels logs bhupendra785/seetal-gpu-v2 2>&1 | head -60 || true
+          echo "--- notebook grep ---"
+          mkdir -p /tmp/kx && kaggle kernels pull bhupendra785/seetal-gpu-v2 -p /tmp/kx 2>&1 | tail -1
+          grep -c "seetal_llm_v3" /tmp/kx/*.ipynb 2>/dev/null || echo "no seetal_llm_v3"
+          grep -o "input/\*\*" /tmp/kx/*.ipynb 2>/dev/null | head -2 || echo "no recursive glob"
           echo "--- probe kernel ---"
           kaggle kernels status bhupendra785/seetal-gpu-probe 2>&1 | tail -2
           mkdir -p /tmp/pr && kaggle kernels output bhupendra785/seetal-gpu-probe -p /tmp/pr 2>&1 | tail -2
@@ -107,3 +111,4 @@ jobs:
 # logs check 23:05
 # manual check 00:08
 # deep check 00:14
+# notebook grep check 00:15
