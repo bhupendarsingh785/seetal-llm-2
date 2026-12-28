@@ -149,6 +149,16 @@ def main():
            "steps": a.steps, "block": a.block, "batch": a.batch, "lr": a.lr,
            "val_ce": fin["val_ce"], "val_ppl": fin["val_ppl"],
            "seconds": round(time.time() - t0, 1)}
+    # checkpoint integrity: model.pt ka sha256 + size report me
+    _mp = os.path.join(a.out, "model.pt")
+    if os.path.exists(_mp):
+        import hashlib
+        _h = hashlib.sha256()
+        with open(_mp, "rb") as _fh:
+            for _chunk in iter(lambda: _fh.read(1 << 20), b""):
+                _h.update(_chunk)
+        rep["model_sha256"] = _h.hexdigest()
+        rep["model_bytes"] = os.path.getsize(_mp)
     json.dump(rep, open(os.path.join(a.out, "kaggle_report.json"), "w"), indent=1)
     print("report:", os.path.join(a.out, "kaggle_report.json"))
 

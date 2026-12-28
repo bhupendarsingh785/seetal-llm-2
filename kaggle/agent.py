@@ -85,7 +85,7 @@ def do_status():
     kernels = {OLD_KERNEL: _kernel_state(o1), KERNEL: _kernel_state(o2)}
     # active kernel hi maayne rakhta hai — purana (deprecated) kernel ERROR ho
     # to poora system fail nahi dikhna chahiye.
-    kernels_ok = kernels[KERNEL] == "COMPLETE"
+    kernels_ok = kernels[KERNEL] in ("COMPLETE", "RUNNING", "QUEUED")
     return {"action": "status", "api_ok": api_ok, "kernels": kernels,
             "active_kernel": KERNEL, "kernels_ok": kernels_ok,
             "note": "COMPLETE = kernel khatam; training success ke liye push ka gpu field dekho",

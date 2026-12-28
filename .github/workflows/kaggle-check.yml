@@ -79,6 +79,14 @@ jobs:
           git config user.name "bhupendarsingh785"
           git add reports/kaggle-status.json
           git diff --cached --quiet || (git commit -m "kaggle status: $(date -u +%FT%TZ)" && git pull --rebase -q && git push)
+      - name: self-heal (ERROR -> re-push, max 2/day)
+        if: always()
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          python3 scripts/kaggle_heal.py || true
+          git add reports/kaggle-heal.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "kaggle heal: $(date -u +%FT%TZ)" && git pull --rebase --autostash -q && git push)
 # status check 05:14
 # v4 check 05:16
 # v4b 05:19
