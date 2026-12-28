@@ -150132,3 +150132,53 @@ timing, exaggeration, solid drawing, appeal.
 {"sambandh": "padosi", "words": ["भाई", "नमस्ते"], "tum_aap": "आप", "rate": "सामान्य", "tone": "शिष्ट", "example": "नमस्ते भाई साहब।"}
 {"sambandh": "dushman", "words": ["तुम", "देख लेना"], "tum_aap": "तुम", "rate": "तेज़", "tone": "कड़क", "example": "तुम देख लेना।"}
 {"sambandh": "ajnabi", "words": ["जी", "माफ़"], "tum_aap": "आप", "rate": "सामान्य", "tone": "शिष्ट, दूर", "example": "जी, क्या चाहिए?"}
+{"shreni": "rasa", "rasa": "shringara", "rasa_hi": "शृंगार", "sthayi_bhava": "rati (रति)", "english": "erotic / love", "rang": "श्याम (dark)", "devta": "विष्णु", "bhav_hi": "प्रेम", "rate": "मीठा, धीमा", "tone": "कोमल"}
+{"shreni": "rasa", "rasa": "hasya", "rasa_hi": "हास्य", "sthayi_bhava": "hasa (हास)", "english": "comic / mirth", "rang": "सफ़ेद", "devta": "प्रमथ", "bhav_hi": "हँसी", "rate": "हल्का, तेज़", "tone": "खुला"}
+{"shreni": "rasa", "rasa": "karuna", "rasa_hi": "करुणा", "sthayi_bhava": "shoka (शोक)", "english": "pathetic / grief", "rang": "कबूतरी-धूसर", "devta": "यम", "bhav_hi": "दया", "rate": "धीमा, भीगा", "tone": "लंबा"}
+{"shreni": "rasa", "rasa": "raudra", "rasa_hi": "रौद्र", "sthayi_bhava": "krodha (क्रोध)", "english": "furious / anger", "rang": "लाल", "devta": "रुद्र", "bhav_hi": "क्रोध", "rate": "तेज़, कड़क", "tone": "कम"}
+{"shreni": "rasa", "rasa": "vira", "rasa_hi": "वीर", "sthayi_bhava": "utsaha (उत्साह)", "english": "heroic / energy", "rang": "सुनहरा", "devta": "इंद्र", "bhav_hi": "साहस", "rate": "साफ़, दृढ़", "tone": "सामान्य"}
+{"shreni": "rasa", "rasa": "bhayanaka", "rasa_hi": "भयानक", "sthayi_bhava": "bhaya (भय)", "english": "terrible / fear", "rang": "काला", "devta": "काल", "bhav_hi": "डर", "rate": "काँपता, ऊँचा", "tone": "रुक-रुक"}
+{"shreni": "rasa", "rasa": "bibhatsa", "rasa_hi": "बीभत्स", "sthayi_bhava": "jugupsa (जुगुप्सा)", "english": "odious / disgust", "rang": "नीला", "devta": "महाकाल", "bhav_hi": "घृणा", "rate": "कड़क, नीचा", "tone": "काट कर"}
+{"shreni": "rasa", "rasa": "adbhuta", "rasa_hi": "अद्भुत", "sthayi_bhava": "vismaya (विस्मय)", "english": "marvellous / wonder", "rang": "पीला", "devta": "ब्रह्मा", "bhav_hi": "आश्चर्य", "rate": "ऊँचा, चमकीला", "tone": "छोटा"}
+{"shreni": "rasa", "rasa": "shanta", "rasa_hi": "शांत", "sthayi_bhava": "shama (शम)", "english": "tranquil / peace", "rang": "सफ़ेद", "devta": "विष्णु", "bhav_hi": "शांति", "rate": "सम, धीमा", "tone": "लंबा"}
+{"shreni": "vyabhicari", "bhav_hi": "निर्वेद (उदासी/वैराग्य)"}
+{"shreni": "vyabhicari", "bhav_hi": "ग्लानि (कमज़ोरी)"}
+{"shreni": "vyabhicari", "bhav_hi": "शंका (संदेह)"}
+{"shreni": "vyabhicari", "bhav_hi": "असूया (ईर्ष्या)"}
+{"shreni": "vyabhicari", "bhav_hi": "मद (नशा)"}
+{"shreni": "vyabhicari", "bhav_hi": "श्रम (थकान)"}
+{"shreni": "vyabhicari", "bhav_hi": "आलस्य (आलस)"}
+{"shreni": "vyabhicari", "bhav_hi": "दैन्य (दीनता)"}
+{"shreni": "vyabhicari", "bhav_hi": "चिंता"}
+{"shreni": "vyabhicari", "bhav_hi": "मोह (भ्रम)"}
+{"shreni": "vyabhicari", "bhav_hi": "स्मृति (याद)"}
+{"shreni": "vyabhicari", "bhav_hi": "धृति (धैर्य)"}
+{"shreni": "vyabhicari", "bhav_hi": "व्रीड़ा (लज्जा)"}
+{"shreni": "vyabhicari", "bhav_hi": "चपलता (चंचलता)"}
+{"shreni": "vyabhicari", "bhav_hi": "हर्ष (आनंद)"}
+{"shreni": "vyabhicari", "bhav_hi": "आवेग (उछाल)"}
+{"shreni": "vyabhicari", "bhav_hi": "जड़ता (सुन्नता)"}
+{"shreni": "vyabhicari", "bhav_hi": "गर्व"}
+{"shreni": "vyabhicari", "bhav_hi": "विषाद (निराशा)"}
+{"shreni": "vyabhicari", "bhav_hi": "औत्सुक्य (उत्सुकता)"}
+{"shreni": "vyabhicari", "bhav_hi": "निद्रा"}
+{"shreni": "vyabhicari", "bhav_hi": "अपस्मार (बेहोशी)"}
+{"shreni": "vyabhicari", "bhav_hi": "सुप्त (सोता हुआ)"}
+{"shreni": "vyabhicari", "bhav_hi": "विबोध (जागना)"}
+{"shreni": "vyabhicari", "bhav_hi": "अमर्ष (चिढ़)"}
+{"shreni": "vyabhicari", "bhav_hi": "अवहित्था (छिपाना)"}
+{"shreni": "vyabhicari", "bhav_hi": "उग्रता (क्रूरता)"}
+{"shreni": "vyabhicari", "bhav_hi": "मति (समझ/संकल्प)"}
+{"shreni": "vyabhicari", "bhav_hi": "व्याधि (बीमारी)"}
+{"shreni": "vyabhicari", "bhav_hi": "उन्माद (पागलपन)"}
+{"shreni": "vyabhicari", "bhav_hi": "मरण (मृत्यु)"}
+{"shreni": "vyabhicari", "bhav_hi": "त्रास (भय)"}
+{"shreni": "vyabhicari", "bhav_hi": "वितर्क (सोच-विचार)"}
+{"shreni": "sattvika", "bhav_hi": "स्तंभ (जड़ हो जाना)"}
+{"shreni": "sattvika", "bhav_hi": "स्वेद (पसीना)"}
+{"shreni": "sattvika", "bhav_hi": "रोमांच (रोंगटे)"}
+{"shreni": "sattvika", "bhav_hi": "स्वरभेद (आवाज़ टूटना)"}
+{"shreni": "sattvika", "bhav_hi": "वेपथु (काँपना)"}
+{"shreni": "sattvika", "bhav_hi": "वैवर्ण्य (चेहरा पीला)"}
+{"shreni": "sattvika", "bhav_hi": "अश्रु (आँसू)"}
+{"shreni": "sattvika", "bhav_hi": "प्रलय (बेहोशी)"}
