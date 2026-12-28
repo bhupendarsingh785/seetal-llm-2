@@ -46,10 +46,15 @@ SIZES = {
 def find_data_dir(explicit: str = "") -> str:
     """Data folder dhoondho: explicit → /kaggle/input/seetal-data → ./data."""
     cands = [explicit] if explicit else []
-    cands += ["/kaggle/input/seetal-data", os.path.join(ROOT, "data")]
+    cands += ["/kaggle/input/seetal-data", "/kaggle/input/datasets/seetal-data",
+              os.path.join(ROOT, "data")]
     for c in cands:
         if c and os.path.exists(os.path.join(c, "corpus-open.txt")):
             return c
+    # fallback: /kaggle/input ke andar kahin bhi (datasets/<slug>/...) corpus-open.txt
+    import glob as _glob
+    for hit in _glob.glob("/kaggle/input/**/corpus-open.txt", recursive=True):
+        return os.path.dirname(hit)
     raise SystemExit("data nahi mili — Kaggle Dataset seetal-data attach karo "
                      "(corpus-open.txt + tokenizer.json chahiye)")
 
