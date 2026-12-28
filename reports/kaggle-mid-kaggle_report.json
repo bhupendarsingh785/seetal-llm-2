@@ -1,0 +1,15 @@
+{
+ "when": "2026-12-28T04:39:55",
+ "device": "cuda",
+ "size": "mid",
+ "params": 4644480,
+ "steps": 20000,
+ "block": 128,
+ "batch": 32,
+ "lr": 0.0003,
+ "val_ce": 2.5592500805854796,
+ "val_ppl": 12.92612013150321,
+ "seconds": 1860.2,
+ "model_sha256": "7bb6bf93a608c7c82f913705ba49073edb180df2c84e236de3f35b75f758cdf2",
+ "model_bytes": 55825460
+}
