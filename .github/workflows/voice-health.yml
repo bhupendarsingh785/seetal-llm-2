@@ -41,4 +41,4 @@ jobs:
           git config user.email "bhupendarsingh785@gmail.com"
           git config user.name "bhupendarsingh785"
           git add reports/voice-health.json reports/evidence-ledger.jsonl
-          git diff --cached --quiet || (git commit -m "voice health: report $(date -u +%FT%TZ)" && git pull --rebase -q && git push)
+          git diff --cached --quiet || (git commit -m "voice health: report $(date -u +%FT%TZ)" && git pull --rebase --autostash -q && git push)

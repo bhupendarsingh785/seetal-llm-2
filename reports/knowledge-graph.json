@@ -93,6 +93,10 @@
    "kind": "script"
   },
   {
+   "id": "scripts/kaggle_cancel.py",
+   "kind": "script"
+  },
+  {
    "id": "scripts/knowledge_graph.py",
    "kind": "script"
   },
@@ -201,6 +205,10 @@
    "kind": "script"
   },
   {
+   "id": "order_contract.py",
+   "kind": "script"
+  },
+  {
    "id": "plugin_registry.py",
    "kind": "script"
   },
@@ -210,6 +218,10 @@
   },
   {
    "id": "seetal_llm_shared.py",
+   "kind": "script"
+  },
+  {
+   "id": "skill_promotion.py",
    "kind": "script"
   },
   {
@@ -223,6 +235,10 @@
   {
    "id": "vision.py",
    "kind": "script"
+  },
+  {
+   "id": "docs/AGENT-BRAIN-EMOTION.md",
+   "kind": "doc"
   },
   {
    "id": "docs/AGENT.md",
@@ -329,6 +345,10 @@
    "kind": "doc"
   },
   {
+   "id": "docs/FDE-NOTE.md",
+   "kind": "doc"
+  },
+  {
    "id": "docs/FREE-COMPUTE-2026.md",
    "kind": "doc"
   },
@@ -353,11 +373,19 @@
    "kind": "doc"
   },
   {
+   "id": "docs/INFINITARY-NOTE.md",
+   "kind": "doc"
+  },
+  {
    "id": "docs/KAGGLE-AGENT.md",
    "kind": "doc"
   },
   {
    "id": "docs/LINEAGE.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/MCP-CALLING-LEADS.md",
    "kind": "doc"
   },
   {
@@ -386,6 +414,10 @@
   },
   {
    "id": "docs/PLATFORM.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/RAG-CHATGPT-INTERNALS.md",
    "kind": "doc"
   },
   {
@@ -430,6 +462,14 @@
   },
   {
    "id": "docs/SYSTEM-CHECK.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/TOKEN-COST-INTERVIEW.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/TRAIN-BUNDLE.md",
    "kind": "doc"
   },
   {
@@ -493,6 +533,10 @@
    "kind": "data"
   },
   {
+   "id": "data/hindi-gyan.txt",
+   "kind": "data"
+  },
+  {
    "id": "data/hindi-physics-math.txt",
    "kind": "data"
   },
@@ -514,6 +558,14 @@
   },
   {
    "id": "data/night-val-science-notes.txt",
+   "kind": "data"
+  },
+  {
+   "id": "data/swag-nirdesh.txt",
+   "kind": "data"
+  },
+  {
+   "id": "data/train-bundle.txt",
    "kind": "data"
   },
   {
