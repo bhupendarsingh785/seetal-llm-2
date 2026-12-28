@@ -18,11 +18,11 @@ bhav (emotion) → training. Ye file plan + shuruaat hai.
 | scripts/build_varnmala.py, build_bhavna.py, train_varnmala.py, eval_varnmala.py | — | build + train + eval |
 
 ## Naya (is turn me) — bhav ke hisab se shabdawali
-- **data/hindi-emotion-lexicon.jsonl** — 8 rasa (prem, haasya, shok, krodh, utsaah,
-  bhay, jugupsa, vismay): har ek ke 8-12 shabd + 3-4 vakya-phrases.
+- **data/hindi-emotion-lexicon.jsonl** — 10 bhav (prem, haasya, shok, krodh, utsaah,
+  bhay, jugupsa, vismay + chinta, lajja — 28 Dec): har ek ke 8-12 shabd + 3-4 vakya-phrases.
 - **scripts/hindi_lang.py** — `load_lexicon()`, `words_for(emotion)`, `phrases_for(emotion)`;
   CLI: `python3 scripts/hindi_lang.py prem` · `--list`
-- **tests/test_hindi_lang.py** — 4 test (8 rasa, shabd>=8, phrases>=3, Devanagari, no dupes) ✓
+- **tests/test_hindi_lang.py** — 7 test (10 bhav, shabd>=8, phrases>=3, Devanagari, no dupes) ✓
 
 ## 6 parat (aage ka kaam)
 1. **ध्वनि / वर्णमाला** — akshar, matra, uccharan — `hindi-varnmala.txt`

@@ -85,6 +85,10 @@
    "kind": "script"
   },
   {
+   "id": "scripts/hindi_g2p.py",
+   "kind": "script"
+  },
+  {
    "id": "scripts/hindi_lang.py",
    "kind": "script"
   },
@@ -282,6 +286,10 @@
   },
   {
    "id": "docs/BEHAVIOUR.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/BHAV-TAXONOMY.md",
    "kind": "doc"
   },
   {
@@ -525,6 +533,10 @@
    "kind": "data"
   },
   {
+   "id": "data/hindi-ai-soch.txt",
+   "kind": "data"
+  },
+  {
    "id": "data/hindi-behaviour.txt",
    "kind": "data"
   },
@@ -746,6 +758,11 @@
   {
    "from": "scripts/eval_varnmala.py",
    "to": "data/hindi-varnmala.txt",
+   "rel": "uses_data"
+  },
+  {
+   "from": "scripts/hindi_g2p.py",
+   "to": "data/vaani-sentences.jsonl",
    "rel": "uses_data"
   },
   {
@@ -1026,6 +1043,21 @@
   {
    "from": "docs/BEHAVIOUR.md",
    "to": "scripts/train_varnmala.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/BHAV-TAXONOMY.md",
+   "to": "scripts/hindi_g2p.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/BHAV-TAXONOMY.md",
+   "to": "scripts/hindi_lang.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/BHAV-TAXONOMY.md",
+   "to": "scripts/vaani_textgen.py",
    "rel": "mentions"
   },
   {

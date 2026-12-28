@@ -12,7 +12,7 @@ Cartoon/3D video (toonistaan, cartoon-studio) alag repo me hai — plan usi ko j
 
 ## B. Lip-sync / viseme (avatar)
 - Chahiye: har Devanagari akshar → viseme map + mouth shape table
-- Data: `data/vaani-sentences.jsonl` (320) + `data/vaani-crosscheck-sentences.jsonl` (94) ka phoneme seq (misaki espeak `hi` se)
+- Data: `data/vaani-sentences.jsonl` (400) + `data/vaani-crosscheck-sentences.jsonl` (94) ka phoneme seq (misaki espeak `hi` se)
 - Banane ka kaam: phoneme→viseme JSON (≈40 phonemes), avatar page me mouth shape keyframes
 - Eval: viseme match on 20 sentences + boundary test
 
