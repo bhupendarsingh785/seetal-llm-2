@@ -52,6 +52,8 @@ jobs:
           kaggle kernels status bhupendra785/seetal-vaani-train 2>&1 | tail -2
           echo "--- vaani log tail ---"
           kaggle kernels logs bhupendra785/seetal-vaani-train 2>&1 | tail -25
+          echo "--- vaani log data ---"
+          kaggle kernels logs bhupendra785/seetal-vaani-train 2>&1 | grep -iE "train.csv|src:|wavs|rows:|Loaded|wav_path|data/" | head -20
           echo "--- probe kernel ---"
           kaggle kernels status bhupendra785/seetal-gpu-probe 2>&1 | tail -2
           mkdir -p /tmp/pr && kaggle kernels output bhupendra785/seetal-gpu-probe -p /tmp/pr 2>&1 | tail -2
@@ -163,3 +165,4 @@ jobs:
 # check 12:00
 # vaani status 14:41
 # vaani log 14:43
+# vaani data grep 14:44
