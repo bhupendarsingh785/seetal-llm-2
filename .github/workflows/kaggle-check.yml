@@ -52,6 +52,10 @@ jobs:
           kaggle kernels status bhupendra785/seetal-gpu-probe 2>&1 | tail -2
           mkdir -p /tmp/pr && kaggle kernels output bhupendra785/seetal-gpu-probe -p /tmp/pr 2>&1 | tail -2
           tail -c 1500 /tmp/pr/*.log 2>/dev/null | tr '}' '}\n' | grep -o '"data":"[^"]*"' | tail -12
+          echo "--- report ---"
+          RF=$(find . -name kaggle_report.json 2>/dev/null | head -1)
+          echo "report file: $RF"
+          cat "$RF" 2>/dev/null | head -60
           echo "--- log file tail ---"
           tail -60 seetal-gpu-v2.log 2>/dev/null || echo "no log file"
       - name: save status json
@@ -114,3 +118,4 @@ jobs:
 # notebook grep check 00:15
 # running check 00:27
 # check 01:04
+# report check 01:06
