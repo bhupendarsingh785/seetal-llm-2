@@ -135,5 +135,19 @@
   "ok": false,
   "at": 1798412848,
   "when": "2026-12-27T23:07:28Z"
+ },
+ {
+  "action": "status",
+  "api_ok": false,
+  "kernels": {
+   "singh7850/seetal-gpu-train": "UNKNOWN",
+   "singh7850/seetal-gpu-v2": "UNKNOWN"
+  },
+  "active_kernel": "singh7850/seetal-gpu-v2",
+  "kernels_ok": false,
+  "note": "COMPLETE = kernel khatam; training success ke liye push ka gpu field dekho",
+  "ok": false,
+  "at": 1798416626,
+  "when": "2026-12-28T00:10:26Z"
  }
 ]
