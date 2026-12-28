@@ -48,6 +48,8 @@ jobs:
           mkdir -p /tmp/kx && kaggle kernels pull bhupendra785/seetal-gpu-v2 -p /tmp/kx 2>&1 | tail -1
           grep -c "seetal_llm_v3" /tmp/kx/*.ipynb 2>/dev/null || echo "no seetal_llm_v3"
           grep -o "input/\*\*" /tmp/kx/*.ipynb 2>/dev/null | head -2 || echo "no recursive glob"
+          echo "--- vaani kernel ---"
+          kaggle kernels status bhupendra785/seetal-vaani-train 2>&1 | tail -2
           echo "--- probe kernel ---"
           kaggle kernels status bhupendra785/seetal-gpu-probe 2>&1 | tail -2
           mkdir -p /tmp/pr && kaggle kernels output bhupendra785/seetal-gpu-probe -p /tmp/pr 2>&1 | tail -2
@@ -157,3 +159,4 @@ jobs:
 # check 09:46
 # check 10:11
 # check 12:00
+# vaani status 14:41
