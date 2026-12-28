@@ -28,7 +28,7 @@ jobs:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: |
           cp kaggle/vaani-dataset/dataset-metadata.json data/vaani-dataset/
-          kaggle datasets create -p data/vaani-dataset 2>&1 | tail -2 || kaggle datasets version -p data/vaani-dataset -m "vaani data update" 2>&1 | tail -2
+          kaggle datasets create -p data/vaani-dataset --dir-mode zip 2>&1 | tail -2 || kaggle datasets version -p data/vaani-dataset --dir-mode zip -m "vaani data update" 2>&1 | tail -2
           sleep 40
           kaggle kernels push -p kaggle/vaani-kernel 2>&1 | tail -4
           sleep 20
