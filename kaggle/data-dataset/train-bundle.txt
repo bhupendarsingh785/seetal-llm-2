@@ -150025,3 +150025,43 @@ mild → extreme) — hamara bhav vistar bhi yahi karta hai
 - Purane kaam ko **todna nahi** — judna hai.
 - Apne aap ko **nuksan se bachao** — galat code reject karo.
 - **Sach** bolo — "ho gaya" tabhi jab verify ho jaye.
+# Video aur 3D system — SEETAL notes (28 Dec 2026)
+## 1. 3D model kaise banta hai (meshgen)
+- **Mesh** = vertices (x, y, z) + faces (index list).
+- **Primitives**: box (8 verts, 6 quads), sphere (UV: rings × segs), cylinder/cone (lathe),
+  torus (segs × rings), plane.
+- **Lathe** = profile [(radius, z), ...] ko ghuma kar shape banata hai (cylinder, cone, pot).
+- **Transforms**: translate (jodna), scale, rotate_x/y/z, merge (do mesh ek me).
+- **Normals**: face normal = cross product; vertex normal = aas-paas ke faces ka average
+  (smooth shading).
+- **OBJ file**: `v x y z` (vertex), `vn x y z` (normal), `f i//i ...` (face).
+  Blender, Three.js, Unity — sab kholte hain.
+- **29 models**: house, tree, chair, table, car, lamp, bed, door, window, well, boat,
+  pot, rock, mountain, cloud, sun, fence, ladder, bench, bucket, sign, cart, stool,
+  tower, wall, road, bridge, hut, temple.
+## 2. Video smooth kaise hota hai
+- **Linear motion jerky lagti hai** — velocity har keyframe par jump karti hai.
+- **Smooth = position bhi continuous, velocity bhi continuous** (aur behtar: acceleration bhi).
+- **Easing**: smoothstep (x²(3−2x)), smootherstep, cubic in/out, ease_out_back (overshoot),
+  cubic bezier. Ease-in: dheere shuru; ease-out: dheere rukta; in-out: dono taraf.
+- **Catmull-Rom spline** — keyframes ke beech se guzarne wala smooth curve.
+- **Spacing vs timing**: timing = kitne frames; spacing = har frame kitna door.
+  Floaty/mechanical = spacing ki galti, sirf timing badalne se theek nahi hota.
+- **Jitter metrics**: max_speed, max_accel, jerk_rms, jitter = jerk_rms / max_speed.
+  jitter > 0.35 → jumps hain → Catmull-Rom se smooth karo.
+- **Camera**: dolly, orbit, pan, truck, crane, follow, handheld (shake), zoom.
+  Follow me subject ka track smooth karna zaroori hai.
+## 3. Animation ke 12 principles (video ke liye)
+squash & stretch, anticipation, staging, straight ahead / pose to pose,
+follow through & overlapping action, slow in & slow out, arcs, secondary action,
+timing, exaggeration, solid drawing, appeal.
+## 4. Awaaz + video ka jod
+- Lip-sync: phoneme → viseme (mouth shape) per frame.
+- Audio ka duration = video ka duration (sync check).
+- Bhav (emotion) se motion: krodh = tez gesture, shok = dheema, khushi = halka uchhal.
+## 5. Quality check (har video par)
+- frozen frame (frame diff 0) — fail
+- duplicate shot — fail
+- audio-video duration mismatch — fail
+- continuity: background frame-to-frame same
+- camera angle change — theek
