@@ -1,7 +1,7 @@
 {
  "data_lexicon_8": {
   "ok": true,
-  "detail": "8 bhav"
+  "detail": "10 bhav"
  },
  "data_vistar_30": {
   "ok": true,
@@ -9,7 +9,7 @@
  },
  "data_sentences": {
   "ok": true,
-  "detail": "320"
+  "detail": "400"
  },
  "data_vistar_sentences": {
   "ok": true,
@@ -57,15 +57,15 @@
  },
  "stress_2000": {
   "ok": true,
-  "detail": "checked 2167 | fail types 0"
+  "detail": "checked 2171 | fail types 0"
  },
  "knowledge_graph": {
   "ok": true,
-  "detail": "nodes 159 | edges 236"
+  "detail": "nodes 148 | edges 210"
  },
  "evidence_ledger": {
   "ok": true,
-  "detail": "55 rows"
+  "detail": "57 rows"
  },
  "platform_verified_fresh": {
   "ok": true,
@@ -76,8 +76,8 @@
   "detail": "capabilities: 26"
  },
  "ledger_verify": {
-  "ok": true,
-  "detail": "ledger verify: 55 rows, 0 issues"
+  "ok": false,
+  "detail": "ledger verify: 57 rows, 1 issues"
  },
  "notebook_exists": {
   "ok": true,
