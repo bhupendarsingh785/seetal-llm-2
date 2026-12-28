@@ -97,6 +97,10 @@
    "kind": "script"
   },
   {
+   "id": "scripts/kaggle_heal.py",
+   "kind": "script"
+  },
+  {
    "id": "scripts/knowledge_graph.py",
    "kind": "script"
   },
@@ -254,6 +258,10 @@
   },
   {
    "id": "docs/AUDIO-VIDEO-TRAINING-PLAN.md",
+   "kind": "doc"
+  },
+  {
+   "id": "docs/AUTONOMY-AUDIT-2026-12-28.md",
    "kind": "doc"
   },
   {
@@ -957,6 +965,21 @@
   },
   {
    "from": "docs/AUDIO-VIDEO-TRAINING-PLAN.md",
+   "to": "platform:kaggle",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/AUTONOMY-AUDIT-2026-12-28.md",
+   "to": "agent.py",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/AUTONOMY-AUDIT-2026-12-28.md",
+   "to": "platform:github",
+   "rel": "mentions"
+  },
+  {
+   "from": "docs/AUTONOMY-AUDIT-2026-12-28.md",
    "to": "platform:kaggle",
    "rel": "mentions"
   },
