@@ -149962,3 +149962,66 @@ mild → extreme) — hamara bhav vistar bhi yahi karta hai
 - Loss ko float() se nikalna bina grad ke.
 - Hardcoded numbers docs me — autosync se sync karo.
 - Jhootha claim "ho gaya" bina verify.
+# Automation aur self-upgrading system — SEETAL training notes (28 Dec 2026)
+## 1. Automation ke building blocks
+- **Trigger**: cron (UTC), push, workflow_dispatch.
+- **Idempotent**: do baar chale to bhi nuksan nahi — state file se pata karo.
+- **State file**: `reports/*.json` — kya ho chuka, kitni baar koshish hui.
+- **Bounded retry**: max 2 koshish/din — phir ruk jao aur batao.
+- **Self-heal**: error dikhe to pehle khud theek karo, phir ruk jao.
+- **Fail-closed**: shak ho to na karo.
+- **Concurrency group**: ek waqt me ek run — duplicate nahi.
+- **Evidence**: har kaam ka record (report json, ledger row, log link).
+- **Guard**: delete/reset se pehle batao, phir karo.
+- **Verify**: kaam ke baad output check karo — "done" tabhi jab proof ho.
+- **Timeout**: har step ka time limit — atka na rahe.
+- **Notification**: fail ho to batao — chup na raho.
+## 2. Self-upgrading system ka loop
+1. **Dekho** — halat padho (status, report, ledger, tests).
+2. **Socho** — kya kami hai, kya toota hai, kya majbut karna hai.
+3. **Karo** — chhota, safe badlav.
+4. **Verify** — test chalao (pytest), ledger verify, duplicate check.
+5. **Yaad rakho** — ledger row + docs note.
+6. **Sudharo** — galti mili to jad pakdo, fix karo, test likho.
+**Self-upgrade ke niyam:**
+- Pehle **backup** (git commit), phir badlav.
+- Chhote kadam — ek baar me ek cheez.
+- Har badlav ke baad **test** — 276 tests.
+- Fail ho to **rollback** (git checkout / revert).
+- Number kabhi haath se na badlo — **sync** karo (script se).
+- Naya gyan **judta** hai, purana **badalta nahi**.
+- Jhootha claim nahi — evidence ke saath bolo.
+## 3. Hamare repo ke automation tools
+- `night_step.py` — raat ka rotation: agla dataset uthao, train karo.
+- `night_collect.py` — naya data collect karo.
+- `night_push.py` — result push karo.
+- `night_skills.py` — skill update.
+- `kaggle_cancel.py` — queued kernel cancel (agar ho sake).
+- `evidence_ledger.py` — har kaam ka evidence (VERIFIED_COMPLETE / BLOCKED / PARTIAL).
+- `integration_check.py` — sab kuch juda hai ya nahi.
+- `check_duplicates.py` — duplicate defs.
+- `eval_golden.py`, `verify_abhyas.py` — eval.
+- `ablate.py`, `ablate_v3.py` — ablation (kaun sa badlav fayda deta hai).
+- `load_test.py`, `voice_stress_test.py` — load/stress test.
+- `browser_check.js`, `device_check.js`, `vad_browser_test.js` — browser test.
+- `platforms.py`, `reasoning_basics.py` — platform status, reasoning basics.
+## 4. Workflows (GitHub Actions)
+- `ci.yml` — push/pull_request par: pytest + checks.
+- `night.yml` — har ghante :13 UTC: rotation (dataset → train → collect → checks → commit).
+- `night-keeper.yml` — har 30 min: night atka ho to dobara dispatch.
+- `kaggle-check.yml` — har 30 min: kernel status + report + self-heal + output copy.
+- `kaggle-train.yml` — push par: dataset version + kernel push.
+- `kaggle-agent.yml` — kaggle agent status.
+- `kaggle-probe.yml` — GPU probe.
+- `voice-health.yml` — roz 02:30 UTC: voice health + ledger.
+- `pages.yml` — web/ push par: GitHub Pages deploy.
+- `train.yml` — CPU training.
+## 5. Self-upgrade me kya-kya seekhna hai
+- Kaam ko **todo** me todo, ek-ek karke poora karo.
+- Har kadam par **evidence** lo.
+- Galti par **record → jad → fix → test → verify** (6 kadam).
+- Ek hi galti dobara ho to **architecture level** par socho.
+- Naya tool banao to **test** bhi banao.
+- Purane kaam ko **todna nahi** — judna hai.
+- Apne aap ko **nuksan se bachao** — galat code reject karo.
+- **Sach** bolo — "ho gaya" tabhi jab verify ho jaye.
