@@ -20,7 +20,8 @@ jobs:
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: |
-          kaggle datasets version -p kaggle/code-dataset -m "mount fix" 2>&1 | tail -1
+          kaggle datasets version -p kaggle/data-dataset -m "data update" 2>&1 | tail -1
+          kaggle datasets version -p kaggle/code-dataset -m "code update" 2>&1 | tail -1
           sleep 40
           kaggle kernels push -p kaggle/kernel2 2>&1 | tail -5
           sleep 20
@@ -35,3 +36,4 @@ jobs:
 # push bundle 15:29
 # push after mount fix 00:10
 # v6 push (secret test) 03:02
+# push with ai-soch corpus 05:06

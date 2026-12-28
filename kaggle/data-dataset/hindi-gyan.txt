@@ -4928,3 +4928,96 @@ emotion ke base par train ho raha hai… ab batao ek emotion kitne hote hain?"
 - Emotion sirf ek list nahi — uske paas **tivrata (intensity)** bhi hoti hai (Plutchik:
   mild → extreme) — hamara bhav vistar bhi yahi karta hai
 - Visualization idea: hamare system me bhi agent ke kaam ka "brain view" ho sakta hai
+
+
+# AI soch, automation aur self-evolving system — SEETAL training notes (28 Dec 2026)
+
+## 1. Automatic kaam kaise hota hai (automation ke niyam)
+
+- **Trigger**: cron schedule (UTC), push par, ya workflow_dispatch se.
+- **Idempotent**: ek hi kaam do baar chale to nuksan na ho — state file se pata karo
+  (jaise `reports/kaggle-heal.json` me aaj ki koshish ginte hain).
+- **Bounded retry**: retry ki limit ho — jaise "ek din me max 2 baar" — warna loop chalta rahega.
+- **Self-heal**: error dikhe to pehle khud theek karne ki koshish karo, phir ruk jao aur batao.
+- **Fail-closed**: shak ho to ruk jao — galat kaam se behtar hai na karna.
+- **Concurrency group**: ek waqt me ek hi run — `cancel-in-progress: false` se duplicate nahi.
+- **Evidence**: har kaam ka record — report json, ledger row, log ka link.
+- **Guard**: destructive kaam (delete, reset) ke liye pehle socho, phir karo.
+- **Verification**: kaam ke baad check karo — "done" tabhi jab output sahi ho.
+
+## 2. Baaki kaam (pending list)
+
+- VAANI: lexicon 100+ shabd per bhav (ab ~8-12), G2P ke deeper rules (schwa position,
+  nasal placement), eval harness (Whisper WER, emotion2vec, UTMOS),
+  Kokoro-82M fine-tune (GPU 48 GB chahiye).
+- Kaggle: naya kernel push karke training dobara chalana.
+- Docs: purane numbers sync karte rehna (autosync).
+- Har kaam ke baad: tests (pytest), ledger verify, CI.
+
+## 3. Programs — kaun kya karta hai
+
+### LLM
+- `seetal_llm_2/model.py` — v2 model: RMSNorm, RoPE, GQA, SwiGLU, KV cache.
+- `seetal_llm_2/tokenizer.py` — ByteLevel BPE (vocab 2000).
+- `seetal_llm_2/train.py` — AdamW, warmup+cosine, grad clip, val loss.
+- `seetal_llm_2/bridge.py` — v1 se v2 grow (zero-padding, function-preserving).
+- `seetal_llm_v3/model.py` — v3: NTK RoPE, SDPA, sliding window, sparse MoE,
+  entropy-gated loops, MTP.
+- `seetal_llm_v3/train.py` — train_loop (resume_from ke saath), BPB.
+- `seetal_llm_v3/selfcheck.py`, `smoke_test.py` — khud ki jaanch.
+
+### Root modules
+- `agent.py`, `agent_runtime.py` — agent ka loop, state.
+- `contracts.py` — requires / ensures (contract decorator).
+- `order_contract.py` — OrderContract + route_with_vigilance (CLARIFY / CONFIRM_REQUIRED / EXECUTE).
+- `skill_promotion.py` — SkillCandidate + evaluate_promotion (QUARANTINE / READY_FOR_CANARY).
+- `knowledge.py`, `smartness.py`, `status.py` — gyan, samajh, halat.
+- `model_gateway.py`, `multimodal.py`, `plugin_registry.py`, `prompts.py`, `vision.py`.
+
+### scripts/
+- `voice_health.py` — voice system ke 22 checks.
+- `evidence_ledger.py` — har kaam ka evidence (VERIFIED_COMPLETE / BLOCKED / ...).
+- `capability_registry.py` — 26 capability, 8 state.
+- `knowledge_graph.py` — nodes + edges, impact analysis.
+- `kaggle_heal.py` — kernel ERROR ho to auto re-push (max 2/din).
+- `hindi_g2p.py` — akshar se phoneme (IPA), schwa deletion.
+- `hindi_lang.py`, `bhav_vistar.py`, `vaani_textgen.py`, `vaani_teachers.py` — bhav aur VAANI data.
+- `build_corpus.py`, `build_bhavna.py`, `build_behaviour.py`, `build_physics_math.py`,
+  `build_varnmala.py`, `build_sab.py` — corpus build.
+- `train.py`, `train_v3.py`, `train_grown.py`, `train_varnmala.py` — training.
+- `eval_golden.py`, `eval_varnmala.py`, `verify_abhyas.py` — eval.
+- `night_step.py`, `night_collect.py`, `night_push.py`, `night_skills.py` — raat ka rotation.
+- `platforms.py`, `capability_registry.py`, `reasoning_basics.py`, `av_collect.py`.
+
+### kaggle/
+- `seetal_train_gpu.py` — Kaggle GPU training (bundle padhta hai, --require-gpu, --resume, --push).
+- `agent.py` — Kaggle status/agent.
+
+## 4. Duniya ke AI kaise sochte hain (patterns)
+
+- **ChatGPT (OpenAI)**: instruction-following + RLHF se helpful/harmless; chain-of-thought
+  chhupa kar sochta hai; tool use (browsing, code interpreter); jawab seedha aur structured.
+- **Claude (Anthropic)**: Constitutional AI — principles se training; honesty, careful,
+  "I don't know" bolna; lamba context; artifacts.
+- **Gemini (Google)**: multimodal — text + image + audio + video ek hi model me.
+- **DeepSeek**: reasoning models — RL se soch ke jawab; open weights.
+- **Kimi (Moonshot)**: bahut lamba context; agentic kaam.
+- **Sarvam**: Indic languages par focus — Hindi aur Indian bhasha ke liye.
+- **Groq**: tez inference (speed par focus).
+- **Sabme common**: pretraining (next-token) → SFT → RLHF/DPO → reasoning RL →
+  tools/agents → guardrails. System prompt se behaviour set hota hai.
+- **Farak**: kitna sochta hai (reasoning effort low/medium/high/xhigh), tool use kitna,
+  kitna verbose, kab mana karta hai, kitna cite karta hai.
+
+## 5. Self-evolving system — emotions aur feelings ke saath
+
+- **Loop**: dekho → socho → karo → verify → yaad rakho → sudharo.
+- **Self-model**: capability registry (kya kar sakta hoon), evidence ledger (kya kiya),
+  knowledge graph (kaise jude hain).
+- **Emotion layer**: bhav detect karo (khushi, shok, krodh, bhay, chinta, lajja, prem,
+  vismay, jugupsa, utsaah) → jawab ka tone, shabd, speed usi hisaab se.
+- **Insan jaisa**: memory, aadat, rishte, sach, seema (boundary).
+- **Guardrail**: fail-closed, kabhi khud ko nuksan nahi, kabhi manipulate nahi,
+  "na" kehne par tone nahi badalti.
+- **Eval**: tests (pytest), ledger verify, golden eval, duplicate check.
+- **Sudhaar**: galti mile to record karo → jad pakdo → fix → test → dobara verify.
