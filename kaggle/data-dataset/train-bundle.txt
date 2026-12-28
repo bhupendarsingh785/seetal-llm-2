@@ -150362,3 +150362,50 @@ Sab ke paas ~1 million token context hai. Prices: $0.10 se $10 / million input.
 ## 7. Benchmarks jo dekhne hain
 SWE-Bench Verified / Pro, Terminal-Bench 2.0, LiveCodeBench Pro, OSWorld, MCP-Atlas,
 MMMU-Pro, Video-MMMU, LVBench, ARC-AGI-2.
+# System ko ekikrit (integrate) kaise karte hain — 2026 research + hamara system
+## 1. Integration ke building blocks
+- **API contract** — kaun kya promise karta hai (request/response shape, schema).
+  OpenAPI (HTTP) / AsyncAPI (events).
+- **API gateway** — ek jagah pe: routing, auth, rate limit, request validation.
+- **Message queue / event bus** — ek service event bheje, doosri sune (async).
+- **Event envelope (CloudEvents 1.0)** — id, source, specversion, type, time,
+  subject, dataschema, data. Dedup key = (source, id).
+- **Idempotency** — same request do baar aaye to ek hi asar (idempotency key).
+- **Outbox pattern** — state change + event ek hi transaction me; relay broker ko bheje.
+- **Inbox pattern** — consumer duplicate ko pehle pakde, phir kaam kare.
+- **Retry + backoff** — exponential backoff + jitter, attempt cap; validation error
+  par retry nahi.
+- **Dead letter queue** — jo baar-baar fail ho, alag park karo (error + context),
+  alert, phir theek karke replay.
+- **Ordering** — partition key (entity) se per-key order; queue me global order nahi.
+- **Backpressure** — consumer apni raftaar se khinche; lag = bacha kaam.
+- **Delivery semantics** — at-most-once (loss ho sakta), at-least-once (duplicate ho
+  sakte hain), exactly-once (sirf broker ke andar). End-to-end "effectively once" =
+  at-least-once + idempotent consumer + dedup store.
+- **Contract tests** — producer emitted message schema ke against test; consumer
+  recorded sample replay kare.
+## 2. Ekikrit ka test (2026 best practice)
+- Ek din ke real events replay karo.
+- Consumers band karo, core system dheema karo, duplicate bhejo.
+- Dekho: kuch kho na jaye, kuch do baar na ho.
+- Ye test har release me chalao.
+## 3. Hamara system kaise juda hai (ekikrit)
+- **GitHub Actions** — 11 workflows (ci, night, night-keeper, kaggle-check,
+  kaggle-train, kaggle-agent, kaggle-probe, kaggle-reset, voice-health, pages, vaani-train).
+- **Kaggle** — dataset (seetal-data, seetal-code, seetal-vaani-data), kernels
+  (seetal-gpu-v2, seetal-gpu-probe, seetal-vaani-train).
+- **Files** — reports/*.json (status, report), reports/evidence-ledger.jsonl (ledger),
+  data/*.jsonl (bhav, vaani, sambandh, ras-bhav, bolne-ke-tarike).
+- **Ledger** — har kaam ka record: VERIFIED_COMPLETE / PARTIALLY_COMPLETED / BLOCKED.
+- **Capability registry** — kya kar sakta hoon (26 capability).
+- **Knowledge graph** — nodes + edges (impact analysis).
+- **Self-heal** — kaggle_heal.py (ERROR → re-push, max 2/din).
+- **Night-keeper** — night atka ho to dobara dispatch.
+## 4. Ekikrit ke niyam (hamare)
+- Ek jagah ek sach: status file = asli status (report se).
+- Har kaam ka evidence (ledger row + report json).
+- Fail ho to batao — chup na raho.
+- Retry limited (max 2/din), phir ruko.
+- Ek hi kaam do jagah na likho (duplicate nahi).
+- Naya judta hai, purana badalta nahi.
+- Test har badlav ke baad (289 tests).
