@@ -5021,3 +5021,55 @@ emotion ke base par train ho raha hai… ab batao ek emotion kitne hote hain?"
   "na" kehne par tone nahi badalti.
 - **Eval**: tests (pytest), ledger verify, golden eval, duplicate check.
 - **Sudhaar**: galti mile to record karo → jad pakdo → fix → test → dobara verify.
+
+
+# 2026 ki AI training technology — SEETAL notes (28 Dec 2026)
+
+## 1. Training ka poora rasta (2026 me)
+
+1. **Pretraining** — next-token prediction. Data: web, code, books, apni bhasha.
+   - **MoE (Mixture of Experts)** — token ko sirf kuch "experts" par bhejo (Top-K routing,
+     load-balancing loss, capacity factor). Activated params kam, capacity zyada.
+     (Switch Transformer, GShard, GLaM, Mixtral, DeepSeek)
+   - **Long context** — RoPE scaling (NTK, YaRN), sliding window, attention sinks.
+   - **Optimizers** — AdamW, Muon, WSD schedule (warmup-stable-decay), EMA weights.
+2. **SFT (supervised fine-tuning)** — achhe jawabon par imitation.
+   Reasoning SFT: chain-of-thought ka data (long CoT) se model "sochna" seekhta hai.
+3. **Preference optimization** — DPO, IPO, ORPO, KTO (RLHF ka sasta roop).
+4. **RL (reinforcement learning)** — GRPO (Group Relative Policy Optimization),
+   DAPO, PPO. Model khud jawab banata hai, reward se seekhta hai.
+   - **Verifier-guided** — math/code ka answer check karke reward.
+   - **Process supervision** — sirf final answer nahi, har step ka reward.
+5. **On-Policy Distillation (OPD)** — student khud generate kare, teacher uske
+   tokens par dense signal de (reverse KL). 2026 me bahut charcha.
+   - **OPSDL** — long-context ke liye self-distillation (short-context capability
+     ko self-teacher banake long-context par supervise karo).
+   - **GRPO + OPD mix** — outcome reward + teacher token-level regularizer.
+6. **Agent training** — tool use, multi-turn, environment se seekhna (agent-level distillation).
+7. **Alignment / safety** — RLHF, Constitutional AI, red-teaming, guardrails.
+
+## 2. Kya-kya seekhna hai (hamare liye)
+
+- **Reasoning**: soch ke jawab dena (CoT), "effort" levels (low/medium/high/xhigh).
+- **Tool use**: search, code, calculator — kab bulana hai, result kaise padhna hai.
+- **Long context**: lambi baat me se sahi baat nikalna, hallucination se bachna.
+- **Self-check**: apna jawab verify karna, "pata nahi" bolna.
+- **Honesty**: jhoothi claim nahi, evidence ke saath bolna.
+- **Emotions**: bhav ke hisaab se shabd, tone, speed.
+
+## 3. Chhoti model ke liye practical baatein
+
+- 4.6M params wala model: zyada data se zyada fayda (data quality > size).
+- Overfitting se bacho: val loss dekho, dropout, weight decay.
+- Tokenizer: BPE 2000 vocab (Hindi + Hinglish + English mix).
+- Resume: checkpoint se continue (--resume) — session toota to nuksan kam.
+- Har run ka report: loss, ppl, steps, seconds, model sha256.
+
+## 4. Galtiyan jo nahi karni
+
+- Data me duplicate lines (dedupe karo — sha1 se).
+- Val data ko train me ghusana (leakage).
+- Sirf 1 batch par val karna (val_batches >= 20).
+- Loss ko float() se nikalna bina grad ke.
+- Hardcoded numbers docs me — autosync se sync karo.
+- Jhootha claim "ho gaya" bina verify.
