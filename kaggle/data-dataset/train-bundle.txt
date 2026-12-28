@@ -151069,3 +151069,76 @@ MMMU-Pro, Video-MMMU, LVBench, ARC-AGI-2.
 - Kisi part ko todna nahi — judna hai.
 - Har part ka apna kaam, apni jagah, par goal ek: Swag ka system strong ho.
 - Main kisi doosre AI ki nahi hoon — main is system ki hoon.
+{"id": "sita", "name": "सीता", "gender": "f", "age": "young", "role": "heroine", "teacher": "kokoro", "base_voice": "hf_alpha", "pitch_st": 0, "rate": 1.0, "bhav": "prem", "age_years": 22}
+{"id": "ram", "name": "राम", "gender": "m", "age": "young", "role": "hero", "teacher": "kokoro", "base_voice": "hm_omega", "pitch_st": 0, "rate": 1.0, "bhav": "utsaah", "age_years": 22}
+{"id": "dadi", "name": "दादी", "gender": "f", "age": "old", "role": "grandmother", "teacher": "kokoro", "base_voice": "hf_beta", "pitch_st": -1, "rate": 0.9, "bhav": "prem", "age_years": 65}
+{"id": "dada", "name": "दादा", "gender": "m", "age": "old", "role": "grandfather", "teacher": "kokoro", "base_voice": "hm_psi", "pitch_st": -2, "rate": 0.9, "bhav": "shok", "age_years": 65}
+{"id": "maa", "name": "माँ", "gender": "f", "age": "adult", "role": "mother", "teacher": "prakriti", "base_voice": "Rasa_F", "pitch_st": 0, "rate": 0.98, "bhav": "prem", "age_years": 35}
+{"id": "pita", "name": "पिता", "gender": "m", "age": "adult", "role": "father", "teacher": "piper", "base_voice": "hi_IN-rohan", "pitch_st": -1, "rate": 0.95, "bhav": "shok", "age_years": 35}
+{"id": "bachcha", "name": "बच्चा", "gender": "m", "age": "child", "role": "child", "teacher": "kokoro", "base_voice": "hf_beta", "pitch_st": 3, "rate": 1.12, "bhav": "haasya", "age_years": 10}
+{"id": "bachchi", "name": "बच्ची", "gender": "f", "age": "child", "role": "girl child", "teacher": "kokoro", "base_voice": "hf_alpha", "pitch_st": 3, "rate": 1.12, "bhav": "haasya", "age_years": 10}
+{"id": "shikshak", "name": "शिक्षक", "gender": "m", "age": "adult", "role": "teacher", "teacher": "piper", "base_voice": "hi_IN-rohan", "pitch_st": 1, "rate": 0.98, "bhav": "vismay", "age_years": 35}
+{"id": "doctor", "name": "डॉक्टर", "gender": "f", "age": "adult", "role": "doctor", "teacher": "prakriti", "base_voice": "Rasa_F", "pitch_st": 1, "rate": 1.02, "bhav": "chinta", "age_years": 35}
+{"id": "police", "name": "पुलिस", "gender": "m", "age": "adult", "role": "police", "teacher": "piper", "base_voice": "hi_IN-rohan", "pitch_st": -2, "rate": 1.02, "bhav": "krodh", "age_years": 35}
+{"id": "sipahi", "name": "सिपाही", "gender": "m", "age": "young", "role": "soldier", "teacher": "kokoro", "base_voice": "hm_omega", "pitch_st": -1, "rate": 1.05, "bhav": "utsaah", "age_years": 22}
+{"id": "raja", "name": "राजा", "gender": "m", "age": "adult", "role": "king", "teacher": "kokoro", "base_voice": "hm_psi", "pitch_st": -3, "rate": 0.92, "bhav": "vismay", "age_years": 35}
+{"id": "rani", "name": "रानी", "gender": "f", "age": "adult", "role": "queen", "teacher": "prakriti", "base_voice": "Rasa_F", "pitch_st": -1, "rate": 0.95, "bhav": "prem", "age_years": 35}
+{"id": "mantri", "name": "मंत्री", "gender": "m", "age": "adult", "role": "minister", "teacher": "piper", "base_voice": "hi_IN-rohan", "pitch_st": 0, "rate": 0.95, "bhav": "chinta", "age_years": 35}
+{"id": "pujari", "name": "पुजारी", "gender": "m", "age": "old", "role": "priest", "teacher": "kokoro", "base_voice": "hm_psi", "pitch_st": -1, "rate": 0.88, "bhav": "prem", "age_years": 65}
+{"id": "vyapari", "name": "व्यापारी", "gender": "m", "age": "adult", "role": "trader", "teacher": "piper", "base_voice": "hi_IN-rohan", "pitch_st": 1, "rate": 1.0, "bhav": "utsaah", "age_years": 35}
+{"id": "kisan", "name": "किसान", "gender": "m", "age": "adult", "role": "farmer", "teacher": "piper", "base_voice": "hi_IN-rohan", "pitch_st": 0, "rate": 0.95, "bhav": "shok", "age_years": 35}
+{"id": "mazdoor", "name": "मज़दूर", "gender": "m", "age": "young", "role": "worker", "teacher": "kokoro", "base_voice": "hm_omega", "pitch_st": 1, "rate": 1.05, "bhav": "krodh", "age_years": 22}
+{"id": "lohar", "name": "लोहार", "gender": "m", "age": "adult", "role": "blacksmith", "teacher": "piper", "base_voice": "hi_IN-rohan", "pitch_st": -1, "rate": 1.02, "bhav": "utsaah", "age_years": 35}
+{"id": "badhai", "name": "बढ़ई", "gender": "m", "age": "adult", "role": "carpenter", "teacher": "kokoro", "base_voice": "hm_omega", "pitch_st": 0, "rate": 1.0, "bhav": "vismay", "age_years": 35}
+{"id": "darji", "name": "दर्जी", "gender": "m", "age": "adult", "role": "tailor", "teacher": "piper", "base_voice": "hi_IN-rohan", "pitch_st": 1, "rate": 1.02, "bhav": "haasya", "age_years": 35}
+{"id": "nai", "name": "नाई", "gender": "m", "age": "young", "role": "barber", "teacher": "kokoro", "base_voice": "hm_omega", "pitch_st": 2, "rate": 1.05, "bhav": "haasya", "age_years": 22}
+{"id": "dhobi", "name": "धोबी", "gender": "m", "age": "adult", "role": "washerman", "teacher": "piper", "base_voice": "hi_IN-rohan", "pitch_st": 0, "rate": 1.0, "bhav": "shok", "age_years": 35}
+{"id": "mali", "name": "माली", "gender": "m", "age": "adult", "role": "gardener", "teacher": "kokoro", "base_voice": "hm_psi", "pitch_st": 1, "rate": 0.98, "bhav": "prem", "age_years": 35}
+{"id": "chaukidar", "name": "चौकीदार", "gender": "m", "age": "old", "role": "watchman", "teacher": "piper", "base_voice": "hi_IN-rohan", "pitch_st": -2, "rate": 0.95, "bhav": "bhay", "age_years": 65}
+{"id": "dakiya", "name": "डाकिया", "gender": "m", "age": "young", "role": "postman", "teacher": "kokoro", "base_voice": "hm_omega", "pitch_st": 1, "rate": 1.05, "bhav": "utsaah", "age_years": 22}
+{"id": "navik", "name": "नाविक", "gender": "m", "age": "adult", "role": "boatman", "teacher": "piper", "base_voice": "hi_IN-rohan", "pitch_st": -1, "rate": 0.98, "bhav": "shok", "age_years": 35}
+{"id": "gwala", "name": "ग्वाला", "gender": "m", "age": "young", "role": "milkman", "teacher": "kokoro", "base_voice": "hm_omega", "pitch_st": 0, "rate": 1.02, "bhav": "haasya", "age_years": 22}
+{"id": "charwaha", "name": "चरवाहा", "gender": "m", "age": "young", "role": "shepherd", "teacher": "kokoro", "base_voice": "hm_omega", "pitch_st": 1, "rate": 1.0, "bhav": "prem", "age_years": 22}
+{"id": "sadhu", "name": "साधु", "gender": "m", "age": "old", "role": "sage", "teacher": "kokoro", "base_voice": "hm_psi", "pitch_st": -2, "rate": 0.88, "bhav": "vismay", "age_years": 65}
+{"id": "jyotishi", "name": "ज्योतिषी", "gender": "m", "age": "old", "role": "astrologer", "teacher": "piper", "base_voice": "hi_IN-rohan", "pitch_st": -1, "rate": 0.95, "bhav": "vismay", "age_years": 65}
+{"id": "vaidya", "name": "वैद्य", "gender": "m", "age": "old", "role": "healer", "teacher": "kokoro", "base_voice": "hm_psi", "pitch_st": 0, "rate": 0.92, "bhav": "chinta", "age_years": 65}
+{"id": "sunar", "name": "सुनार", "gender": "m", "age": "adult", "role": "goldsmith", "teacher": "piper", "base_voice": "hi_IN-rohan", "pitch_st": 1, "rate": 1.0, "bhav": "prem", "age_years": 35}
+{"id": "bunkar", "name": "बुनकर", "gender": "m", "age": "adult", "role": "weaver", "teacher": "kokoro", "base_voice": "hm_omega", "pitch_st": 0, "rate": 0.98, "bhav": "shok", "age_years": 35}
+{"id": "kumhar", "name": "कुम्हार", "gender": "m", "age": "adult", "role": "potter", "teacher": "piper", "base_voice": "hi_IN-rohan", "pitch_st": 1, "rate": 0.98, "bhav": "haasya", "age_years": 35}
+{"id": "didi", "name": "दीदी", "gender": "f", "age": "young", "role": "elder sister", "teacher": "kokoro", "base_voice": "hf_alpha", "pitch_st": 1, "rate": 1.02, "bhav": "prem", "age_years": 22}
+{"id": "chhoti_behen", "name": "छोटी बहन", "gender": "f", "age": "child", "role": "younger sister", "teacher": "kokoro", "base_voice": "hf_alpha", "pitch_st": 2, "rate": 1.1, "bhav": "haasya", "age_years": 10}
+{"id": "saheli", "name": "सहेली", "gender": "f", "age": "young", "role": "friend", "teacher": "prakriti", "base_voice": "Rasa_F", "pitch_st": 1, "rate": 1.05, "bhav": "haasya", "age_years": 22}
+{"id": "bua", "name": "बुआ", "gender": "f", "age": "adult", "role": "aunt", "teacher": "prakriti", "base_voice": "Rasa_F", "pitch_st": -1, "rate": 0.95, "bhav": "chinta", "age_years": 35}
+{"id": "mausi", "name": "मौसी", "gender": "f", "age": "adult", "role": "aunt (maternal)", "teacher": "prakriti", "base_voice": "Rasa_F", "pitch_st": 0, "rate": 0.95, "bhav": "prem", "age_years": 35}
+{"id": "chachi", "name": "चाची", "gender": "f", "age": "adult", "role": "aunt (paternal)", "teacher": "kokoro", "base_voice": "hf_beta", "pitch_st": -1, "rate": 0.98, "bhav": "krodh", "age_years": 35}
+{"id": "nurse", "name": "नर्स", "gender": "f", "age": "young", "role": "nurse", "teacher": "prakriti", "base_voice": "Rasa_F", "pitch_st": 1, "rate": 1.0, "bhav": "chinta", "age_years": 22}
+{"id": "guru_ma", "name": "गुरु माँ", "gender": "f", "age": "old", "role": "teacher (female)", "teacher": "prakriti", "base_voice": "Rasa_F", "pitch_st": -2, "rate": 0.9, "bhav": "vismay", "age_years": 65}
+{"id": "nartaki", "name": "नर्तकी", "gender": "f", "age": "young", "role": "dancer", "teacher": "kokoro", "base_voice": "hf_alpha", "pitch_st": 2, "rate": 1.05, "bhav": "utsaah", "age_years": 22}
+{"id": "devi", "name": "देवी", "gender": "f", "age": "adult", "role": "goddess", "teacher": "prakriti", "base_voice": "Rasa_F", "pitch_st": 0, "rate": 0.92, "bhav": "vismay", "age_years": 35}
+{"id": "jogan", "name": "जोगन", "gender": "f", "age": "old", "role": "mystic woman", "teacher": "kokoro", "base_voice": "hf_beta", "pitch_st": -2, "rate": 0.9, "bhav": "bhay", "age_years": 65}
+{"id": "gwalin", "name": "ग्वालिन", "gender": "f", "age": "young", "role": "milkmaid", "teacher": "kokoro", "base_voice": "hf_alpha", "pitch_st": 1, "rate": 1.02, "bhav": "haasya", "age_years": 22}
+{"id": "ladka_8", "name": "ladka 8", "gender": "m", "age": "child", "age_years": 8, "role": "बच्चा/बच्ची (8)", "teacher": "kokoro", "base_voice": "hm_omega", "pitch_st": -2, "rate": 1.08, "bhav": "prem"}
+{"id": "ladki_8", "name": "ladki 8", "gender": "f", "age": "child", "age_years": 8, "role": "बच्चा/बच्ची (8)", "teacher": "kokoro", "base_voice": "hf_alpha", "pitch_st": -2, "rate": 1.08, "bhav": "prem"}
+{"id": "ladka_12", "name": "ladka 12", "gender": "m", "age": "child", "age_years": 12, "role": "बच्चा/बच्ची (12)", "teacher": "kokoro", "base_voice": "hm_omega", "pitch_st": -2, "rate": 1.08, "bhav": "prem"}
+{"id": "ladki_12", "name": "ladki 12", "gender": "f", "age": "child", "age_years": 12, "role": "बच्चा/बच्ची (12)", "teacher": "kokoro", "base_voice": "hf_alpha", "pitch_st": -2, "rate": 1.08, "bhav": "prem"}
+{"id": "ladka_16", "name": "ladka 16", "gender": "m", "age": "young", "age_years": 16, "role": "किशोर/किशोरी (16)", "teacher": "kokoro", "base_voice": "hm_omega", "pitch_st": 1, "rate": 1.08, "bhav": "prem"}
+{"id": "ladki_16", "name": "ladki 16", "gender": "f", "age": "young", "age_years": 16, "role": "किशोर/किशोरी (16)", "teacher": "kokoro", "base_voice": "hf_alpha", "pitch_st": 1, "rate": 1.08, "bhav": "prem"}
+{"id": "ladka_18", "name": "ladka 18", "gender": "m", "age": "young", "age_years": 18, "role": "लड़का/लड़की (18)", "teacher": "kokoro", "base_voice": "hm_omega", "pitch_st": 1, "rate": 1.08, "bhav": "prem"}
+{"id": "ladki_18", "name": "ladki 18", "gender": "f", "age": "young", "age_years": 18, "role": "लड़का/लड़की (18)", "teacher": "kokoro", "base_voice": "hf_alpha", "pitch_st": 1, "rate": 1.08, "bhav": "prem"}
+{"id": "ladka_22", "name": "ladka 22", "gender": "m", "age": "young", "age_years": 22, "role": "जवान (22)", "teacher": "kokoro", "base_voice": "hm_omega", "pitch_st": -1, "rate": 0.95, "bhav": "prem"}
+{"id": "ladki_22", "name": "ladki 22", "gender": "f", "age": "young", "age_years": 22, "role": "जवान (22)", "teacher": "kokoro", "base_voice": "hf_alpha", "pitch_st": -1, "rate": 0.95, "bhav": "prem"}
+{"id": "ladka_28", "name": "ladka 28", "gender": "m", "age": "adult", "age_years": 28, "role": "जवान (28)", "teacher": "kokoro", "base_voice": "hm_omega", "pitch_st": -1, "rate": 0.95, "bhav": "prem"}
+{"id": "ladki_28", "name": "ladki 28", "gender": "f", "age": "adult", "age_years": 28, "role": "जवान (28)", "teacher": "kokoro", "base_voice": "hf_alpha", "pitch_st": -1, "rate": 0.95, "bhav": "prem"}
+{"id": "ladka_35", "name": "ladka 35", "gender": "m", "age": "adult", "age_years": 35, "role": "बड़ा (35)", "teacher": "kokoro", "base_voice": "hm_omega", "pitch_st": -1, "rate": 0.95, "bhav": "prem"}
+{"id": "ladki_35", "name": "ladki 35", "gender": "f", "age": "adult", "age_years": 35, "role": "बड़ा (35)", "teacher": "kokoro", "base_voice": "hf_alpha", "pitch_st": -1, "rate": 0.95, "bhav": "prem"}
+{"id": "ladka_45", "name": "ladka 45", "gender": "m", "age": "adult", "age_years": 45, "role": "आदमी/औरत (45)", "teacher": "kokoro", "base_voice": "hm_omega", "pitch_st": -1, "rate": 0.95, "bhav": "prem"}
+{"id": "ladki_45", "name": "ladki 45", "gender": "f", "age": "adult", "age_years": 45, "role": "आदमी/औरत (45)", "teacher": "kokoro", "base_voice": "hf_alpha", "pitch_st": -1, "rate": 0.95, "bhav": "prem"}
+{"id": "ladka_52", "name": "ladka 52", "gender": "m", "age": "adult", "age_years": 52, "role": "आदमी/औरत (52)", "teacher": "kokoro", "base_voice": "hm_omega", "pitch_st": -2, "rate": 0.88, "bhav": "prem"}
+{"id": "ladki_52", "name": "ladki 52", "gender": "f", "age": "adult", "age_years": 52, "role": "आदमी/औरत (52)", "teacher": "kokoro", "base_voice": "hf_alpha", "pitch_st": -2, "rate": 0.88, "bhav": "prem"}
+{"id": "ladka_60", "name": "ladka 60", "gender": "m", "age": "old", "age_years": 60, "role": "बुजुर्ग (60)", "teacher": "kokoro", "base_voice": "hm_omega", "pitch_st": -2, "rate": 0.88, "bhav": "prem"}
+{"id": "ladki_60", "name": "ladki 60", "gender": "f", "age": "old", "age_years": 60, "role": "बुजुर्ग (60)", "teacher": "kokoro", "base_voice": "hf_alpha", "pitch_st": -2, "rate": 0.88, "bhav": "prem"}
+{"id": "ladka_68", "name": "ladka 68", "gender": "m", "age": "old", "age_years": 68, "role": "बुजुर्ग (68)", "teacher": "kokoro", "base_voice": "hm_omega", "pitch_st": -2, "rate": 0.88, "bhav": "prem"}
+{"id": "ladki_68", "name": "ladki 68", "gender": "f", "age": "old", "age_years": 68, "role": "बुजुर्ग (68)", "teacher": "kokoro", "base_voice": "hf_alpha", "pitch_st": -2, "rate": 0.88, "bhav": "prem"}
+{"id": "ladka_75", "name": "ladka 75", "gender": "m", "age": "old", "age_years": 75, "role": "वृद्ध (75)", "teacher": "kokoro", "base_voice": "hm_omega", "pitch_st": -2, "rate": 0.88, "bhav": "prem"}
+{"id": "ladki_75", "name": "ladki 75", "gender": "f", "age": "old", "age_years": 75, "role": "वृद्ध (75)", "teacher": "kokoro", "base_voice": "hf_alpha", "pitch_st": -2, "rate": 0.88, "bhav": "prem"}
+{"bhav": "maya", "bhav_hi": "माया", "english": "illusion/attachment", "shreni": "shadripu", "words": ["माया", "भ्रम", "छल", "मोह", "दिखावा"], "phrases": ["ये सब माया है", "जो दिख रहा है वो सच नहीं"], "sentences": ["ये सब माया है, सच कुछ और है।", "दिखावे में मत उलझो।"], "kaise_bolo": {"rate": "धीमा", "pitch": "गहरा, ठहरा", "pause": "लंबा"}}

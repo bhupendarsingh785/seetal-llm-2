@@ -42,6 +42,13 @@ def validate(data: dict) -> list[str]:
             problems.append(f"pitch_st range: {v.get('id')}")
         if not (0.8 <= float(v.get("rate", 1)) <= 1.2):
             problems.append(f"rate range: {v.get('id')}")
+        ay = v.get("age_years")
+        if ay is None or not (5 <= float(ay) <= 90):
+            problems.append(f"age_years range: {v.get('id')}")
+    ages = [float(v.get("age_years", 0)) for v in voices]
+    for band in (10, 18, 35, 60):
+        if not any(abs(a - band) <= 4 for a in ages):
+            problems.append(f"age band {band} missing")
     return problems
 
 

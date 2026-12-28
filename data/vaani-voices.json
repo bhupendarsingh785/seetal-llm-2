@@ -1,5 +1,5 @@
 {
- "count": 48,
+ "count": 72,
  "sr": 24000,
  "note": "VAANI character voices — har character ki apni awaaz (teacher base + pitch + rate + bhav)",
  "voices": [
@@ -13,7 +13,8 @@
    "base_voice": "hf_alpha",
    "pitch_st": 0,
    "rate": 1.0,
-   "bhav": "prem"
+   "bhav": "prem",
+   "age_years": 22
   },
   {
    "id": "ram",
@@ -25,7 +26,8 @@
    "base_voice": "hm_omega",
    "pitch_st": 0,
    "rate": 1.0,
-   "bhav": "utsaah"
+   "bhav": "utsaah",
+   "age_years": 22
   },
   {
    "id": "dadi",
@@ -37,7 +39,8 @@
    "base_voice": "hf_beta",
    "pitch_st": -1,
    "rate": 0.9,
-   "bhav": "prem"
+   "bhav": "prem",
+   "age_years": 65
   },
   {
    "id": "dada",
@@ -49,7 +52,8 @@
    "base_voice": "hm_psi",
    "pitch_st": -2,
    "rate": 0.9,
-   "bhav": "shok"
+   "bhav": "shok",
+   "age_years": 65
   },
   {
    "id": "maa",
@@ -61,7 +65,8 @@
    "base_voice": "Rasa_F",
    "pitch_st": 0,
    "rate": 0.98,
-   "bhav": "prem"
+   "bhav": "prem",
+   "age_years": 35
   },
   {
    "id": "pita",
@@ -73,7 +78,8 @@
    "base_voice": "hi_IN-rohan",
    "pitch_st": -1,
    "rate": 0.95,
-   "bhav": "shok"
+   "bhav": "shok",
+   "age_years": 35
   },
   {
    "id": "bachcha",
@@ -85,7 +91,8 @@
    "base_voice": "hf_beta",
    "pitch_st": 3,
    "rate": 1.12,
-   "bhav": "haasya"
+   "bhav": "haasya",
+   "age_years": 10
   },
   {
    "id": "bachchi",
@@ -97,7 +104,8 @@
    "base_voice": "hf_alpha",
    "pitch_st": 3,
    "rate": 1.12,
-   "bhav": "haasya"
+   "bhav": "haasya",
+   "age_years": 10
   },
   {
    "id": "shikshak",
@@ -109,7 +117,8 @@
    "base_voice": "hi_IN-rohan",
    "pitch_st": 1,
    "rate": 0.98,
-   "bhav": "vismay"
+   "bhav": "vismay",
+   "age_years": 35
   },
   {
    "id": "doctor",
@@ -121,7 +130,8 @@
    "base_voice": "Rasa_F",
    "pitch_st": 1,
    "rate": 1.02,
-   "bhav": "chinta"
+   "bhav": "chinta",
+   "age_years": 35
   },
   {
    "id": "police",
@@ -133,7 +143,8 @@
    "base_voice": "hi_IN-rohan",
    "pitch_st": -2,
    "rate": 1.02,
-   "bhav": "krodh"
+   "bhav": "krodh",
+   "age_years": 35
   },
   {
    "id": "sipahi",
@@ -145,7 +156,8 @@
    "base_voice": "hm_omega",
    "pitch_st": -1,
    "rate": 1.05,
-   "bhav": "utsaah"
+   "bhav": "utsaah",
+   "age_years": 22
   },
   {
    "id": "raja",
@@ -157,7 +169,8 @@
    "base_voice": "hm_psi",
    "pitch_st": -3,
    "rate": 0.92,
-   "bhav": "vismay"
+   "bhav": "vismay",
+   "age_years": 35
   },
   {
    "id": "rani",
@@ -169,7 +182,8 @@
    "base_voice": "Rasa_F",
    "pitch_st": -1,
    "rate": 0.95,
-   "bhav": "prem"
+   "bhav": "prem",
+   "age_years": 35
   },
   {
    "id": "mantri",
@@ -181,7 +195,8 @@
    "base_voice": "hi_IN-rohan",
    "pitch_st": 0,
    "rate": 0.95,
-   "bhav": "chinta"
+   "bhav": "chinta",
+   "age_years": 35
   },
   {
    "id": "pujari",
@@ -193,7 +208,8 @@
    "base_voice": "hm_psi",
    "pitch_st": -1,
    "rate": 0.88,
-   "bhav": "prem"
+   "bhav": "prem",
+   "age_years": 65
   },
   {
    "id": "vyapari",
@@ -205,7 +221,8 @@
    "base_voice": "hi_IN-rohan",
    "pitch_st": 1,
    "rate": 1.0,
-   "bhav": "utsaah"
+   "bhav": "utsaah",
+   "age_years": 35
   },
   {
    "id": "kisan",
@@ -217,7 +234,8 @@
    "base_voice": "hi_IN-rohan",
    "pitch_st": 0,
    "rate": 0.95,
-   "bhav": "shok"
+   "bhav": "shok",
+   "age_years": 35
   },
   {
    "id": "mazdoor",
@@ -229,7 +247,8 @@
    "base_voice": "hm_omega",
    "pitch_st": 1,
    "rate": 1.05,
-   "bhav": "krodh"
+   "bhav": "krodh",
+   "age_years": 22
   },
   {
    "id": "lohar",
@@ -241,7 +260,8 @@
    "base_voice": "hi_IN-rohan",
    "pitch_st": -1,
    "rate": 1.02,
-   "bhav": "utsaah"
+   "bhav": "utsaah",
+   "age_years": 35
   },
   {
    "id": "badhai",
@@ -253,7 +273,8 @@
    "base_voice": "hm_omega",
    "pitch_st": 0,
    "rate": 1.0,
-   "bhav": "vismay"
+   "bhav": "vismay",
+   "age_years": 35
   },
   {
    "id": "darji",
@@ -265,7 +286,8 @@
    "base_voice": "hi_IN-rohan",
    "pitch_st": 1,
    "rate": 1.02,
-   "bhav": "haasya"
+   "bhav": "haasya",
+   "age_years": 35
   },
   {
    "id": "nai",
@@ -277,7 +299,8 @@
    "base_voice": "hm_omega",
    "pitch_st": 2,
    "rate": 1.05,
-   "bhav": "haasya"
+   "bhav": "haasya",
+   "age_years": 22
   },
   {
    "id": "dhobi",
@@ -289,7 +312,8 @@
    "base_voice": "hi_IN-rohan",
    "pitch_st": 0,
    "rate": 1.0,
-   "bhav": "shok"
+   "bhav": "shok",
+   "age_years": 35
   },
   {
    "id": "mali",
@@ -301,7 +325,8 @@
    "base_voice": "hm_psi",
    "pitch_st": 1,
    "rate": 0.98,
-   "bhav": "prem"
+   "bhav": "prem",
+   "age_years": 35
   },
   {
    "id": "chaukidar",
@@ -313,7 +338,8 @@
    "base_voice": "hi_IN-rohan",
    "pitch_st": -2,
    "rate": 0.95,
-   "bhav": "bhay"
+   "bhav": "bhay",
+   "age_years": 65
   },
   {
    "id": "dakiya",
@@ -325,7 +351,8 @@
    "base_voice": "hm_omega",
    "pitch_st": 1,
    "rate": 1.05,
-   "bhav": "utsaah"
+   "bhav": "utsaah",
+   "age_years": 22
   },
   {
    "id": "navik",
@@ -337,7 +364,8 @@
    "base_voice": "hi_IN-rohan",
    "pitch_st": -1,
    "rate": 0.98,
-   "bhav": "shok"
+   "bhav": "shok",
+   "age_years": 35
   },
   {
    "id": "gwala",
@@ -349,7 +377,8 @@
    "base_voice": "hm_omega",
    "pitch_st": 0,
    "rate": 1.02,
-   "bhav": "haasya"
+   "bhav": "haasya",
+   "age_years": 22
   },
   {
    "id": "charwaha",
@@ -361,7 +390,8 @@
    "base_voice": "hm_omega",
    "pitch_st": 1,
    "rate": 1.0,
-   "bhav": "prem"
+   "bhav": "prem",
+   "age_years": 22
   },
   {
    "id": "sadhu",
@@ -373,7 +403,8 @@
    "base_voice": "hm_psi",
    "pitch_st": -2,
    "rate": 0.88,
-   "bhav": "vismay"
+   "bhav": "vismay",
+   "age_years": 65
   },
   {
    "id": "jyotishi",
@@ -385,7 +416,8 @@
    "base_voice": "hi_IN-rohan",
    "pitch_st": -1,
    "rate": 0.95,
-   "bhav": "vismay"
+   "bhav": "vismay",
+   "age_years": 65
   },
   {
    "id": "vaidya",
@@ -397,7 +429,8 @@
    "base_voice": "hm_psi",
    "pitch_st": 0,
    "rate": 0.92,
-   "bhav": "chinta"
+   "bhav": "chinta",
+   "age_years": 65
   },
   {
    "id": "sunar",
@@ -409,7 +442,8 @@
    "base_voice": "hi_IN-rohan",
    "pitch_st": 1,
    "rate": 1.0,
-   "bhav": "prem"
+   "bhav": "prem",
+   "age_years": 35
   },
   {
    "id": "bunkar",
@@ -421,7 +455,8 @@
    "base_voice": "hm_omega",
    "pitch_st": 0,
    "rate": 0.98,
-   "bhav": "shok"
+   "bhav": "shok",
+   "age_years": 35
   },
   {
    "id": "kumhar",
@@ -433,7 +468,8 @@
    "base_voice": "hi_IN-rohan",
    "pitch_st": 1,
    "rate": 0.98,
-   "bhav": "haasya"
+   "bhav": "haasya",
+   "age_years": 35
   },
   {
    "id": "didi",
@@ -445,7 +481,8 @@
    "base_voice": "hf_alpha",
    "pitch_st": 1,
    "rate": 1.02,
-   "bhav": "prem"
+   "bhav": "prem",
+   "age_years": 22
   },
   {
    "id": "chhoti_behen",
@@ -457,7 +494,8 @@
    "base_voice": "hf_alpha",
    "pitch_st": 2,
    "rate": 1.1,
-   "bhav": "haasya"
+   "bhav": "haasya",
+   "age_years": 10
   },
   {
    "id": "saheli",
@@ -469,7 +507,8 @@
    "base_voice": "Rasa_F",
    "pitch_st": 1,
    "rate": 1.05,
-   "bhav": "haasya"
+   "bhav": "haasya",
+   "age_years": 22
   },
   {
    "id": "bua",
@@ -481,7 +520,8 @@
    "base_voice": "Rasa_F",
    "pitch_st": -1,
    "rate": 0.95,
-   "bhav": "chinta"
+   "bhav": "chinta",
+   "age_years": 35
   },
   {
    "id": "mausi",
@@ -493,7 +533,8 @@
    "base_voice": "Rasa_F",
    "pitch_st": 0,
    "rate": 0.95,
-   "bhav": "prem"
+   "bhav": "prem",
+   "age_years": 35
   },
   {
    "id": "chachi",
@@ -505,7 +546,8 @@
    "base_voice": "hf_beta",
    "pitch_st": -1,
    "rate": 0.98,
-   "bhav": "krodh"
+   "bhav": "krodh",
+   "age_years": 35
   },
   {
    "id": "nurse",
@@ -517,7 +559,8 @@
    "base_voice": "Rasa_F",
    "pitch_st": 1,
    "rate": 1.0,
-   "bhav": "chinta"
+   "bhav": "chinta",
+   "age_years": 22
   },
   {
    "id": "guru_ma",
@@ -529,7 +572,8 @@
    "base_voice": "Rasa_F",
    "pitch_st": -2,
    "rate": 0.9,
-   "bhav": "vismay"
+   "bhav": "vismay",
+   "age_years": 65
   },
   {
    "id": "nartaki",
@@ -541,7 +585,8 @@
    "base_voice": "hf_alpha",
    "pitch_st": 2,
    "rate": 1.05,
-   "bhav": "utsaah"
+   "bhav": "utsaah",
+   "age_years": 22
   },
   {
    "id": "devi",
@@ -553,7 +598,8 @@
    "base_voice": "Rasa_F",
    "pitch_st": 0,
    "rate": 0.92,
-   "bhav": "vismay"
+   "bhav": "vismay",
+   "age_years": 35
   },
   {
    "id": "jogan",
@@ -565,7 +611,8 @@
    "base_voice": "hf_beta",
    "pitch_st": -2,
    "rate": 0.9,
-   "bhav": "bhay"
+   "bhav": "bhay",
+   "age_years": 65
   },
   {
    "id": "gwalin",
@@ -577,7 +624,334 @@
    "base_voice": "hf_alpha",
    "pitch_st": 1,
    "rate": 1.02,
-   "bhav": "haasya"
+   "bhav": "haasya",
+   "age_years": 22
+  },
+  {
+   "id": "ladka_8",
+   "name": "ladka 8",
+   "gender": "m",
+   "age": "child",
+   "age_years": 8,
+   "role": "बच्चा/बच्ची (8)",
+   "teacher": "kokoro",
+   "base_voice": "hm_omega",
+   "pitch_st": -2,
+   "rate": 1.08,
+   "bhav": "prem"
+  },
+  {
+   "id": "ladki_8",
+   "name": "ladki 8",
+   "gender": "f",
+   "age": "child",
+   "age_years": 8,
+   "role": "बच्चा/बच्ची (8)",
+   "teacher": "kokoro",
+   "base_voice": "hf_alpha",
+   "pitch_st": -2,
+   "rate": 1.08,
+   "bhav": "prem"
+  },
+  {
+   "id": "ladka_12",
+   "name": "ladka 12",
+   "gender": "m",
+   "age": "child",
+   "age_years": 12,
+   "role": "बच्चा/बच्ची (12)",
+   "teacher": "kokoro",
+   "base_voice": "hm_omega",
+   "pitch_st": -2,
+   "rate": 1.08,
+   "bhav": "prem"
+  },
+  {
+   "id": "ladki_12",
+   "name": "ladki 12",
+   "gender": "f",
+   "age": "child",
+   "age_years": 12,
+   "role": "बच्चा/बच्ची (12)",
+   "teacher": "kokoro",
+   "base_voice": "hf_alpha",
+   "pitch_st": -2,
+   "rate": 1.08,
+   "bhav": "prem"
+  },
+  {
+   "id": "ladka_16",
+   "name": "ladka 16",
+   "gender": "m",
+   "age": "young",
+   "age_years": 16,
+   "role": "किशोर/किशोरी (16)",
+   "teacher": "kokoro",
+   "base_voice": "hm_omega",
+   "pitch_st": 1,
+   "rate": 1.08,
+   "bhav": "prem"
+  },
+  {
+   "id": "ladki_16",
+   "name": "ladki 16",
+   "gender": "f",
+   "age": "young",
+   "age_years": 16,
+   "role": "किशोर/किशोरी (16)",
+   "teacher": "kokoro",
+   "base_voice": "hf_alpha",
+   "pitch_st": 1,
+   "rate": 1.08,
+   "bhav": "prem"
+  },
+  {
+   "id": "ladka_18",
+   "name": "ladka 18",
+   "gender": "m",
+   "age": "young",
+   "age_years": 18,
+   "role": "लड़का/लड़की (18)",
+   "teacher": "kokoro",
+   "base_voice": "hm_omega",
+   "pitch_st": 1,
+   "rate": 1.08,
+   "bhav": "prem"
+  },
+  {
+   "id": "ladki_18",
+   "name": "ladki 18",
+   "gender": "f",
+   "age": "young",
+   "age_years": 18,
+   "role": "लड़का/लड़की (18)",
+   "teacher": "kokoro",
+   "base_voice": "hf_alpha",
+   "pitch_st": 1,
+   "rate": 1.08,
+   "bhav": "prem"
+  },
+  {
+   "id": "ladka_22",
+   "name": "ladka 22",
+   "gender": "m",
+   "age": "young",
+   "age_years": 22,
+   "role": "जवान (22)",
+   "teacher": "kokoro",
+   "base_voice": "hm_omega",
+   "pitch_st": -1,
+   "rate": 0.95,
+   "bhav": "prem"
+  },
+  {
+   "id": "ladki_22",
+   "name": "ladki 22",
+   "gender": "f",
+   "age": "young",
+   "age_years": 22,
+   "role": "जवान (22)",
+   "teacher": "kokoro",
+   "base_voice": "hf_alpha",
+   "pitch_st": -1,
+   "rate": 0.95,
+   "bhav": "prem"
+  },
+  {
+   "id": "ladka_28",
+   "name": "ladka 28",
+   "gender": "m",
+   "age": "adult",
+   "age_years": 28,
+   "role": "जवान (28)",
+   "teacher": "kokoro",
+   "base_voice": "hm_omega",
+   "pitch_st": -1,
+   "rate": 0.95,
+   "bhav": "prem"
+  },
+  {
+   "id": "ladki_28",
+   "name": "ladki 28",
+   "gender": "f",
+   "age": "adult",
+   "age_years": 28,
+   "role": "जवान (28)",
+   "teacher": "kokoro",
+   "base_voice": "hf_alpha",
+   "pitch_st": -1,
+   "rate": 0.95,
+   "bhav": "prem"
+  },
+  {
+   "id": "ladka_35",
+   "name": "ladka 35",
+   "gender": "m",
+   "age": "adult",
+   "age_years": 35,
+   "role": "बड़ा (35)",
+   "teacher": "kokoro",
+   "base_voice": "hm_omega",
+   "pitch_st": -1,
+   "rate": 0.95,
+   "bhav": "prem"
+  },
+  {
+   "id": "ladki_35",
+   "name": "ladki 35",
+   "gender": "f",
+   "age": "adult",
+   "age_years": 35,
+   "role": "बड़ा (35)",
+   "teacher": "kokoro",
+   "base_voice": "hf_alpha",
+   "pitch_st": -1,
+   "rate": 0.95,
+   "bhav": "prem"
+  },
+  {
+   "id": "ladka_45",
+   "name": "ladka 45",
+   "gender": "m",
+   "age": "adult",
+   "age_years": 45,
+   "role": "आदमी/औरत (45)",
+   "teacher": "kokoro",
+   "base_voice": "hm_omega",
+   "pitch_st": -1,
+   "rate": 0.95,
+   "bhav": "prem"
+  },
+  {
+   "id": "ladki_45",
+   "name": "ladki 45",
+   "gender": "f",
+   "age": "adult",
+   "age_years": 45,
+   "role": "आदमी/औरत (45)",
+   "teacher": "kokoro",
+   "base_voice": "hf_alpha",
+   "pitch_st": -1,
+   "rate": 0.95,
+   "bhav": "prem"
+  },
+  {
+   "id": "ladka_52",
+   "name": "ladka 52",
+   "gender": "m",
+   "age": "adult",
+   "age_years": 52,
+   "role": "आदमी/औरत (52)",
+   "teacher": "kokoro",
+   "base_voice": "hm_omega",
+   "pitch_st": -2,
+   "rate": 0.88,
+   "bhav": "prem"
+  },
+  {
+   "id": "ladki_52",
+   "name": "ladki 52",
+   "gender": "f",
+   "age": "adult",
+   "age_years": 52,
+   "role": "आदमी/औरत (52)",
+   "teacher": "kokoro",
+   "base_voice": "hf_alpha",
+   "pitch_st": -2,
+   "rate": 0.88,
+   "bhav": "prem"
+  },
+  {
+   "id": "ladka_60",
+   "name": "ladka 60",
+   "gender": "m",
+   "age": "old",
+   "age_years": 60,
+   "role": "बुजुर्ग (60)",
+   "teacher": "kokoro",
+   "base_voice": "hm_omega",
+   "pitch_st": -2,
+   "rate": 0.88,
+   "bhav": "prem"
+  },
+  {
+   "id": "ladki_60",
+   "name": "ladki 60",
+   "gender": "f",
+   "age": "old",
+   "age_years": 60,
+   "role": "बुजुर्ग (60)",
+   "teacher": "kokoro",
+   "base_voice": "hf_alpha",
+   "pitch_st": -2,
+   "rate": 0.88,
+   "bhav": "prem"
+  },
+  {
+   "id": "ladka_68",
+   "name": "ladka 68",
+   "gender": "m",
+   "age": "old",
+   "age_years": 68,
+   "role": "बुजुर्ग (68)",
+   "teacher": "kokoro",
+   "base_voice": "hm_omega",
+   "pitch_st": -2,
+   "rate": 0.88,
+   "bhav": "prem"
+  },
+  {
+   "id": "ladki_68",
+   "name": "ladki 68",
+   "gender": "f",
+   "age": "old",
+   "age_years": 68,
+   "role": "बुजुर्ग (68)",
+   "teacher": "kokoro",
+   "base_voice": "hf_alpha",
+   "pitch_st": -2,
+   "rate": 0.88,
+   "bhav": "prem"
+  },
+  {
+   "id": "ladka_75",
+   "name": "ladka 75",
+   "gender": "m",
+   "age": "old",
+   "age_years": 75,
+   "role": "वृद्ध (75)",
+   "teacher": "kokoro",
+   "base_voice": "hm_omega",
+   "pitch_st": -2,
+   "rate": 0.88,
+   "bhav": "prem"
+  },
+  {
+   "id": "ladki_75",
+   "name": "ladki 75",
+   "gender": "f",
+   "age": "old",
+   "age_years": 75,
+   "role": "वृद्ध (75)",
+   "teacher": "kokoro",
+   "base_voice": "hf_alpha",
+   "pitch_st": -2,
+   "rate": 0.88,
+   "bhav": "prem"
   }
+ ],
+ "age_bands": [
+  8,
+  12,
+  16,
+  18,
+  22,
+  28,
+  35,
+  45,
+  52,
+  60,
+  68,
+  75
  ]
 }
