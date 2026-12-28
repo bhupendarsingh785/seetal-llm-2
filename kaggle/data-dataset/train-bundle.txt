@@ -150316,3 +150316,49 @@ timing, exaggeration, solid drawing, appeal.
 - Sarvam — Indic bhasha.
 - Groq — speed.
 Sabme common: pretraining → SFT → RLHF/DPO → reasoning RL → tools → guardrails.
+# Bade AI models 2026 — kya kar sakte hain, kaise kaam karte hain
+## 1. Frontier models (Nov 2026 tak)
+| Model | Vendor | Context | Modality |
+| GPT-6 Astra / 6.1 Sol / 6 Luna | OpenAI | ~1.05M tokens | text + image |
+| Claude Fable 5.1 / Opus 5.5 / Sonnet 5.5 / Haiku 5.5 | Anthropic | 1M | text + image |
+| Gemini 4 Argon / 3.8 Flash | Google | 1,048,576 | text + image + video + audio + PDF |
+| DeepSeek V4 Pro / Flash | DeepSeek | 1M | open weights |
+| Kimi K3.1 Pro | Moonshot | 1M | open weights |
+| Grok 4.7 | xAI | 500K | — |
+| gpt-oss-120b | OpenAI | 131K | open weights |
+Sab ke paas ~1 million token context hai. Prices: $0.10 se $10 / million input.
+4 models ke weights open hain: DeepSeek V4 Pro/Flash, Kimi K3.1 Pro, gpt-oss-120b.
+## 2. Kya-kya kar sakte hain
+- **Text + image** — sab.
+- **Video + audio + PDF** — Gemini (native video input; temporal reasoning — frames me
+  event, action, cause-effect samajhna). Video-MMMU 87.6% (Gemini 3 Pro), LVBench 91.7% (Gemini 4 Argon).
+- **Coding** — Claude Opus 5.5 WebDev 1818 (top), SWE-Bench Verified 83.5% (Opus 4.7),
+  Terminal-Bench 2.0 82.7% (GPT-5.5), LiveCodeBench Pro 2887 (Gemini 3.1 Pro).
+- **Agentic** — OSWorld 78.7% (GPT-5.5), MCP-Atlas tool use 77.3% (Claude Opus 4.7).
+- **Reasoning** — effort levels (low/medium/high/xhigh).
+## 3. Kaise kaam karte hain (common recipe)
+1. **Pretraining** — bahut data (text, code, image-caption, video, audio), next-token.
+2. **SFT** — achhe jawabon par fine-tune; reasoning ke liye long chain-of-thought data.
+3. **Preference** — RLHF / DPO / Constitutional AI.
+4. **RL** — GRPO / PPO, verifier-guided (math/code check), process supervision.
+5. **Distillation** — bade model ka gyan chhote me.
+6. **Tools / agents** — tool use, long-horizon tasks, MCP.
+7. **Guardrails** — safety, refusal, honesty.
+## 4. Multi-language (bhasha)
+- Bade models 100+ bhasha samajhte hain (pretraining me multilingual data).
+- Indic bhasha: Sarvam (Indic focus), Gemini, GPT — sab Hindi samajhte hain.
+- Hamara: Hinglish + Hindi (Devanagari) + English.
+## 5. Multi-coding-language (code)
+- Python, JS/TS, Java, C/C++, Go, Rust, SQL, HTML/CSS, shell — sab.
+- Ek hi model me multi-language code likhna aata hai.
+- Hamara: Python (main), JS, HTML, YAML, bash, SQL — seekhna hai.
+## 6. Hamare liye seekh (chhote model ke liye)
+- Data quality > size: 150,318 lines ka bundle (Hindi + Hinglish + code + knowledge).
+- Reasoning: "soch ke jawab" ka data (chain-of-thought).
+- Multi-language: code ke examples + Hindi/English mix.
+- Multimodal: video/audio/image samajhna — apna vision.py + VAANI + video eval.
+- Self-check: apna jawab verify karna, "pata nahi" bolna.
+- Tools: apne system ke tools use karna (kaggle, github, memory).
+## 7. Benchmarks jo dekhne hain
+SWE-Bench Verified / Pro, Terminal-Bench 2.0, LiveCodeBench Pro, OSWorld, MCP-Atlas,
+MMMU-Pro, Video-MMMU, LVBench, ARC-AGI-2.
