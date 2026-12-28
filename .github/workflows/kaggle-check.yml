@@ -79,6 +79,19 @@ jobs:
           git config user.name "bhupendarsingh785"
           git add reports/kaggle-status.json
           git diff --cached --quiet || (git commit -m "kaggle status: $(date -u +%FT%TZ)" && git pull --rebase -q && git push)
+      - name: copy kaggle output (report + model) to reports/
+        if: always()
+        run: |
+          if [ -f out/kaggle_report.json ]; then
+            cp out/kaggle_report.json reports/kaggle-mid-kaggle_report.json
+            echo "report copied"
+          fi
+          if [ -f out/model.pt ]; then
+            cp out/model.pt reports/kaggle-mid-model.pt
+            echo "model copied: $(stat -c%s reports/kaggle-mid-model.pt) bytes"
+          fi
+          git add reports/kaggle-mid-kaggle_report.json reports/kaggle-mid-model.pt 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "kaggle result: mid (kernel output)" && git pull --rebase --autostash -q && git push)
       - name: self-heal (ERROR -> re-push, max 2/day)
         if: always()
         env:
