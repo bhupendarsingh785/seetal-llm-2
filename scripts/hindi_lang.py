@@ -28,6 +28,8 @@ TEMPLATES = {
     "bhay": ["{topic} में {word} है।", "{phrase}।", "{word} — यही इस बात का भाव है।"],
     "jugupsa": ["{topic} में {word} है।", "{phrase}।", "{word} — यही इस बात का भाव है।"],
     "vismay": ["{topic} में {word} है।", "{phrase}!", "{topic} में {word} की झलक है।"],
+    "chinta": ["{topic} में {word} है।", "{phrase}।", "{topic} में {word} की छाया है।"],
+    "lajja": ["{topic} में {word} है।", "{phrase}।", "{topic} में {word} की झलक है।"],
 }
 
 # naye dhanche (variety ke liye) — 27 Dec 2026
@@ -40,6 +42,8 @@ EXTRA = {
     "bhay": ["{topic} में {word} की हलचल है।", "{word} — सँभल कर।"],
     "jugupsa": ["{topic} में {word} जागती है।", "{word} — यही सच है।"],
     "vismay": ["{topic} में {word} है।", "{word} — यकीन नहीं हो रहा।"],
+    "chinta": ["{topic} से {word} उभरती है।", "{word} — मन भारी है।"],
+    "lajja": ["{topic} से {word} उभरती है।", "{word} — सिर झुक गया।"],
 }
 for _k, _v in EXTRA.items():
     if _k in TEMPLATES:

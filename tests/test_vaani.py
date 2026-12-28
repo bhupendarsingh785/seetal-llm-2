@@ -18,11 +18,11 @@ def load():
 
 def test_counts():
     rows = load()
-    assert len(rows) == 320, len(rows)
+    assert len(rows) == 400, len(rows)
     emo = {}
     for r in rows:
         emo[r["emotion"]] = emo.get(r["emotion"], 0) + 1
-    assert len(emo) == 8
+    assert len(emo) == 10
     assert all(v == 40 for v in emo.values()), emo
 
 

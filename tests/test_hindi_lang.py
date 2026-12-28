@@ -11,7 +11,7 @@ DEV = re.compile(r"[\u0900-\u097F]")
 
 def test_lexicon_8_emotions():
     lex = hl.load_lexicon()
-    assert set(lex) == {"prem", "haasya", "shok", "krodh", "utsaah", "bhay", "jugupsa", "vismay"}
+    assert set(lex) == {"prem", "haasya", "shok", "krodh", "utsaah", "bhay", "jugupsa", "vismay", "chinta", "lajja"}
 
 
 def test_each_has_words_and_phrases():
