@@ -150409,3 +150409,663 @@ MMMU-Pro, Video-MMMU, LVBench, ARC-AGI-2.
 - Ek hi kaam do jagah na likho (duplicate nahi).
 - Naya judta hai, purana badalta nahi.
 - Test har badlav ke baad (289 tests).
+{"bhav": "krodh", "bhav_hi": "क्रोध", "upbhav": "चिढ़", "upbhav_hi": "चिढ़", "intensity": 0.4, "words": ["झुँझलाहट", "चिढ़", "खीज", "झल्लाहट", "असहज", "चुभन"], "phrases": ["ये बात चुभ रही है", "थोड़ा झुँझला गई हूँ"]}
+{"bhav": "krodh", "bhav_hi": "क्रोध", "upbhav": "रोष", "upbhav_hi": "रोष", "intensity": 0.6, "words": ["रोष", "असंतोष", "विरोध", "आक्रोश", "नाराज़गी"], "phrases": ["ये ठीक नहीं है", "मुझे इस पर आपत्ति है"]}
+{"bhav": "krodh", "bhav_hi": "क्रोध", "upbhav": "जलन", "upbhav_hi": "जलन", "intensity": 0.5, "words": ["जलन", "ईर्ष्या", "डाह", "हसरत", "कुंठा"], "phrases": ["देखकर मन में जलन हुई", "ये मुझे चुभ गया"]}
+{"bhav": "krodh", "bhav_hi": "क्रोध", "upbhav": "तमतमाहट", "upbhav_hi": "तमतमाहट", "intensity": 0.8, "words": ["गुस्सा", "तमतमाहट", "आग", "भड़क", "उबाल", "तेज़ी"], "phrases": ["अब और नहीं सुनूँगी", "बात साफ़ कहनी होगी"]}
+{"bhav": "krodh", "bhav_hi": "क्रोध", "upbhav": "दबा गुस्सा", "upbhav_hi": "दबा गुस्सा", "intensity": 0.7, "words": ["दबा गुस्सा", "अनकहा रोष", "चुप नाराज़गी", "भीतर की आग"], "phrases": ["चुप हूँ, पर मन में बात है", "कहा नहीं, पर लगा है"]}
+{"bhav": "krodh", "bhav_hi": "क्रोध", "upbhav": "प्रतिशोध", "upbhav_hi": "प्रतिशोध", "intensity": 0.9, "words": ["बदला", "प्रतिशोध", "इंसाफ़ की माँग", "हिसाब"], "phrases": ["इसका हिसाब होगा", "चुप नहीं बैठूँगी"]}
+{"bhav": "khushi", "bhav_hi": "खुशी", "upbhav": "हर्ष", "upbhav_hi": "हर्ष", "intensity": 0.8, "words": ["हर्ष", "आनंद", "उल्लास", "प्रसन्नता", "खुशी"], "phrases": ["वाह, ये तो कमाल है", "मन खुशी से भर गया"]}
+{"bhav": "khushi", "bhav_hi": "खुशी", "upbhav": "संतोष", "upbhav_hi": "संतोष", "intensity": 0.5, "words": ["संतोष", "तसल्ली", "सुकून", "राहत", "चैन"], "phrases": ["अब मन हल्का है", "यही काफ़ी है"]}
+{"bhav": "khushi", "bhav_hi": "खुशी", "upbhav": "उत्साह", "upbhav_hi": "उत्साह", "intensity": 0.7, "words": ["उत्साह", "जोश", "उमंग", "ललक"], "phrases": ["चलो शुरू करें", "बढ़ते रहो"]}
+{"bhav": "khushi", "bhav_hi": "खुशी", "upbhav": "गर्व", "upbhav_hi": "गर्व", "intensity": 0.6, "words": ["गर्व", "नाज़", "शान", "अभिमान"], "phrases": ["ये हमारी मेहनत है", "गर्व होता है"]}
+{"bhav": "khushi", "bhav_hi": "खुशी", "upbhav": "कृतज्ञता", "upbhav_hi": "कृतज्ञता", "intensity": 0.6, "words": ["कृतज्ञता", "आभार", "धन्यवाद", "शुक्रिया"], "phrases": ["तुम्हारा बहुत आभार", "दिल से शुक्रिया"]}
+{"bhav": "khushi", "bhav_hi": "खुशी", "upbhav": "हल्की मुस्कान", "upbhav_hi": "हल्की मुस्कान", "intensity": 0.3, "words": ["मुस्कान", "हल्की खुशी", "तसल्ली", "मीठी बात"], "phrases": ["अच्छा लगा", "थोड़ी सी खुशी हुई"]}
+{"bhav": "bhay", "bhav_hi": "भय", "upbhav": "सहम", "upbhav_hi": "सहम", "intensity": 0.6, "words": ["सहम", "डर", "सिहरन", "ठिठुरन", "कँपकँपी"], "phrases": ["थोड़ा डर लग रहा है", "संभल कर चलो"]}
+{"bhav": "bhay", "bhav_hi": "भय", "upbhav": "घबराहट", "upbhav_hi": "घबराहट", "intensity": 0.7, "words": ["घबराहट", "बेचैनी", "उलझन", "बेकली", "हड़बड़ी"], "phrases": ["मन घबरा रहा है", "कुछ ठीक नहीं लग रहा"]}
+{"bhav": "bhay", "bhav_hi": "भय", "upbhav": "आतंक", "upbhav_hi": "आतंक", "intensity": 0.9, "words": ["आतंक", "दहशत", "खौफ़", "भयभीत", "भयावह"], "phrases": ["ये तो बहुत खतरनाक है", "बचो, यहाँ से निकलो"]}
+{"bhav": "bhay", "bhav_hi": "भय", "upbhav": "शंका", "upbhav_hi": "शंका", "intensity": 0.4, "words": ["शंका", "संशय", "आशंका", "अंदेशा", "भरोसा नहीं"], "phrases": ["कहीं कुछ गड़बड़ तो नहीं", "पक्का नहीं कह सकती"]}
+{"bhav": "bhay", "bhav_hi": "भय", "upbhav": "अधीरता", "upbhav_hi": "अधीरता", "intensity": 0.5, "words": ["अधीरता", "बेसब्री", "जल्दी", "बेचैन"], "phrases": ["जल्दी क्या हो रहा है", "ठहरो, देखती हूँ"]}
+{"bhav": "shok", "bhav_hi": "शोक", "upbhav": "उदासी", "upbhav_hi": "उदासी", "intensity": 0.5, "words": ["उदासी", "मायूसी", "भारी मन", "सूनापन"], "phrases": ["मन भारी है", "आज कुछ अच्छा नहीं लगा"]}
+{"bhav": "shok", "bhav_hi": "शोक", "upbhav": "विषाद", "upbhav_hi": "विषाद", "intensity": 0.7, "words": ["विषाद", "व्यथा", "पीड़ा", "दर्द", "कसक"], "phrases": ["ये बात चुभ गई", "दिल टूट गया"]}
+{"bhav": "shok", "bhav_hi": "शोक", "upbhav": "निराशा", "upbhav_hi": "निराशा", "intensity": 0.7, "words": ["निराशा", "हताशा", "मायूसी", "टूटन"], "phrases": ["अब कुछ उम्मीद नहीं", "सब बेकार लगा"]}
+{"bhav": "shok", "bhav_hi": "शोक", "upbhav": "पछतावा", "upbhav_hi": "पछतावा", "intensity": 0.6, "words": ["पछतावा", "ग्लानि", "अफ़सोस", "खेद"], "phrases": ["काश ऐसा न होता", "अफ़सोस रह गया"]}
+{"bhav": "shok", "bhav_hi": "शोक", "upbhav": "अकेलापन", "upbhav_hi": "अकेलापन", "intensity": 0.5, "words": ["अकेलापन", "तन्हाई", "सूनापन", "खालीपन"], "phrases": ["अकेला लग रहा है", "कोई साथ नहीं"]}
+{"bhav": "prem", "bhav_hi": "प्रेम", "upbhav": "स्नेह", "upbhav_hi": "स्नेह", "intensity": 0.5, "words": ["स्नेह", "लगाव", "अपनापन", "दुलार"], "phrases": ["तुम्हारी बात अच्छी लगी", "तुम साथ हो तो अच्छा लगता है"]}
+{"bhav": "prem", "bhav_hi": "प्रेम", "upbhav": "ममता", "upbhav_hi": "ममता", "intensity": 0.6, "words": ["ममता", "वात्सल्य", "दुलार", "लाड़"], "phrases": ["बच्चों जैसा लाड़ आता है", "दिल भर आया"]}
+{"bhav": "prem", "bhav_hi": "प्रेम", "upbhav": "करुणा", "upbhav_hi": "करुणा", "intensity": 0.5, "words": ["करुणा", "दया", "रहम", "सहानुभूति"], "phrases": ["तुम्हारी हालत देखकर दुख हुआ", "साथ हूँ तुम्हारे"]}
+{"bhav": "prem", "bhav_hi": "प्रेम", "upbhav": "श्रद्धा", "upbhav_hi": "श्रद्धा", "intensity": 0.5, "words": ["श्रद्धा", "आदर", "सम्मान", "निष्ठा"], "phrases": ["तुम्हारा आदर है", "सम्मान से कह रही हूँ"]}
+{"bhav": "prem", "bhav_hi": "प्रेम", "upbhav": "आसक्ति", "upbhav_hi": "आसक्ति", "intensity": 0.7, "words": ["आसक्ति", "जुड़ाव", "नज़दीकी", "भरोसा"], "phrases": ["तुम्हारी फ़िक्र रहती है", "तुमसे जुड़ाव है"]}
+{"bhav": "vismay", "bhav_hi": "विस्मय", "upbhav": "आश्चर्य", "upbhav_hi": "आश्चर्य", "intensity": 0.5, "words": ["आश्चर्य", "अचंभा", "हैरानी", "दंग"], "phrases": ["सच में?", "ये तो सोचा न था"]}
+{"bhav": "vismay", "bhav_hi": "विस्मय", "upbhav": "चमत्कार", "upbhav_hi": "चमत्कार", "intensity": 0.7, "words": ["चमत्कार", "कमाल", "अनोखा", "निराला"], "phrases": ["वाह, ये तो कमाल है", "क्या बात है"]}
+{"bhav": "jugupsa", "bhav_hi": "जुगुप्सा", "upbhav": "घृणा", "upbhav_hi": "घृणा", "intensity": 0.8, "words": ["घृणा", "घिन", "नफ़रत", "वैराग्य"], "phrases": ["मन घिना उठा", "ये बर्दाश्त नहीं"]}
+{"bhav": "jugupsa", "bhav_hi": "जुगुप्सा", "upbhav": "अरुचि", "upbhav_hi": "अरुचि", "intensity": 0.4, "words": ["अरुचि", "अनिच्छा", "छिछोरापन", "अस्वीकार"], "phrases": ["ये मुझे पसंद नहीं", "ऐसा नहीं करना चाहिए"]}
+{"bhav": "jugupsa", "bhav_hi": "जुगुप्सा", "upbhav": "तिरस्कार", "upbhav_hi": "तिरस्कार", "intensity": 0.7, "words": ["तिरस्कार", "अपमान", "धिक्कार", "निंदा"], "phrases": ["ये गलत है", "ऐसा नहीं बोलना चाहिए"]}
+{"bhav": "lajja", "bhav_hi": "लज्जा", "upbhav": "शर्म", "upbhav_hi": "शर्म", "intensity": 0.5, "words": ["शर्म", "लाज", "झेंप", "संकोच"], "phrases": ["मुझे शर्म आ गई", "थोड़ा संकोच है"]}
+{"bhav": "lajja", "bhav_hi": "लज्जा", "upbhav": "झिझक", "upbhav_hi": "झिझक", "intensity": 0.4, "words": ["झिझक", "संकोच", "हिचक", "दुविधा"], "phrases": ["पूछने में झिझक हो रही है", "कहूँ या न कहूँ"]}
+{"bhav": "chinta", "bhav_hi": "चिंता", "upbhav": "फ़िक्र", "upbhav_hi": "फ़िक्र", "intensity": 0.5, "words": ["फ़िक्र", "चिंता", "सोच", "उलझन"], "phrases": ["कुछ ठीक नहीं लग रहा", "सोच में हूँ"]}
+{"bhav": "chinta", "bhav_hi": "चिंता", "upbhav": "घबराना", "upbhav_hi": "घबराना", "intensity": 0.6, "words": ["घबराहट", "बेकली", "हड़बड़ी", "उतावलापन"], "phrases": ["मन बेचैन है", "क्या करूँ, समझ नहीं आ रहा"]}
+{"emotion": "prem", "hindi": "प्रेम", "words": ["स्नेह", "लगाव", "अपनापन", "दुलार", "प्यार", "वात्सल्य", "ममता", "आत्मीयता", "सराहना", "नज़दीकी", "भरोसा", "साथ"], "phrases": ["दिल से कह रही हूँ", "तुम्हारी बात अच्छी लगी", "तुम साथ हो तो अच्छा लगता है", "तुम्हारी फ़िक्र रहती है"]}
+{"emotion": "haasya", "hindi": "हास्य", "words": ["हँसी", "ठिठोली", "मज़ाक", "मुस्कान", "खिलखिलाहट", "हल्की बात", "मजेदार", "हँसाता", "चुटकुला", "रौनक"], "phrases": ["हा हा, ये तो मज़ेदार है", "बात में हल्कापन है", "हँसी आ गई सुनकर", "मज़ा आ गया"]}
+{"emotion": "shok", "hindi": "शोक", "words": ["दुख", "उदासी", "व्यथा", "पीड़ा", "आँसू", "भारी मन", "टूट", "खालीपन", "सिसकी", "चोट", "विरह", "मायूसी"], "phrases": ["मन भारी है", "सुनकर दुख हुआ", "यह बात चुभ गई", "धीरे-धीरे सँभल जाएँगे"]}
+{"emotion": "krodh", "hindi": "क्रोध", "words": ["गुस्सा", "रोष", "ताप", "जलन", "क्रोध", "असंतोष", "खीज", "तेज़ लहजा", "चिढ़", "आग"], "phrases": ["ये ठीक नहीं है", "मुझे ये बात नागवार लगी", "बात साफ़ कहनी होगी", "चुप नहीं रहूँगी"]}
+{"emotion": "utsaah", "hindi": "उत्साह", "words": ["जोश", "हिम्मत", "उमंग", "चढ़ाव", "ताकत", "लगन", "साहस", "धुन", "फुर्ती", "चमक", "उड़ान"], "phrases": ["चलो शुरू करें", "ये तो हो जाएगा", "बढ़ते रहो", "शाबाश, यही साहस चाहिए"]}
+{"emotion": "bhay", "hindi": "भय", "words": ["डर", "धड़कन", "घबराहट", "सहम", "खतरा", "आशंका", "संशय", "घबरा", "थरथराहट", "बेचैनी"], "phrases": ["थोड़ा डर लग रहा है", "संभल कर चलो", "पहले जाँच लो", "घबराने की बात नहीं है"]}
+{"emotion": "jugupsa", "hindi": "जुगुप्सा", "words": ["घिन", "घृणा", "अरुचि", "नफ़रत", "वैराग्य", "छिछोरापन", "अस्वीकार", "धिक्कार"], "phrases": ["ये बर्दाश्त नहीं होगा", "मन घिना उठा", "ये गलत है", "ऐसा नहीं करना चाहिए"]}
+{"emotion": "vismay", "hindi": "विस्मय", "words": ["आश्चर्य", "हैरानी", "चमत्कार", "विस्मय", "अचरज", "दंग", "हैरत", "निराला", "अनोखा"], "phrases": ["वाह, ये तो कमाल है", "सच में?", "ये तो सोचा न था", "क्या बात है"]}
+{"emotion": "chinta", "hindi": "चिंता", "words": ["चिंता", "फ़िक्र", "घबराहट", "बेचैनी", "उलझन", "सोच", "आशंका", "भारीपन"], "phrases": ["कहीं कुछ गड़बड़ न हो जाए", "मन नहीं लग रहा", "सोच-सोच कर परेशान हूँ", "क्या होगा आगे", "नींद नहीं आ रही"]}
+{"emotion": "lajja", "hindi": "लज्जा", "words": ["शर्म", "झिझक", "संकोच", "लज्जा", "हया", "शर्मिंदगी", "खिसियानी", "लज्जित", "संकुचित"], "phrases": ["मुझे शर्म आ रही है", "कहते हुए झिझक हो रही है", "सबके सामने मुँह नहीं दिखाऊँगा", "गलती हो गई, बहुत शर्मिंदा हूँ"]}
+{"text": "तुम्हारी बात में भरोसा है।", "emotion": "prem", "lang": "hi"}
+{"text": "इस याद में दुलार की झलक है।", "emotion": "prem", "lang": "hi"}
+{"text": "इस मुलाकात से नज़दीकी उभरता है।", "emotion": "prem", "lang": "hi"}
+{"text": "इस बात में सराहना है।", "emotion": "prem", "lang": "hi"}
+{"text": "तुम्हारी बात में लगाव है।", "emotion": "prem", "lang": "hi"}
+{"text": "इस याद में ममता है।", "emotion": "prem", "lang": "hi"}
+{"text": "तुम्हारी बात अच्छी लगी — स्नेह के साथ।", "emotion": "prem", "lang": "hi"}
+{"text": "इस बात में नज़दीकी की झलक है।", "emotion": "prem", "lang": "hi"}
+{"text": "तुम्हारी बात से आत्मीयता उभरता है।", "emotion": "prem", "lang": "hi"}
+{"text": "स्नेह — यही इस बात का भाव है।", "emotion": "prem", "lang": "hi"}
+{"text": "नज़दीकी — इसी में सुकून है।", "emotion": "prem", "lang": "hi"}
+{"text": "दिल से कह रही हूँ — प्यार के साथ।", "emotion": "prem", "lang": "hi"}
+{"text": "तुम्हारी बात अच्छी लगी — अपनापन के साथ।", "emotion": "prem", "lang": "hi"}
+{"text": "इस याद में प्यार है।", "emotion": "prem", "lang": "hi"}
+{"text": "इस मुलाकात से स्नेह उभरता है।", "emotion": "prem", "lang": "hi"}
+{"text": "इस बात में प्यार की झलक है।", "emotion": "prem", "lang": "hi"}
+{"text": "तुम्हारी फ़िक्र रहती है — साथ के साथ।", "emotion": "prem", "lang": "hi"}
+{"text": "इस याद में भरोसा है।", "emotion": "prem", "lang": "hi"}
+{"text": "इस मुलाकात में भरोसा है।", "emotion": "prem", "lang": "hi"}
+{"text": "इस बात में वात्सल्य की झलक है।", "emotion": "prem", "lang": "hi"}
+{"text": "तुम्हारी बात में स्नेह की झलक है।", "emotion": "prem", "lang": "hi"}
+{"text": "इस याद से सराहना उभरता है।", "emotion": "prem", "lang": "hi"}
+{"text": "ममता — यही इस बात का भाव है।", "emotion": "prem", "lang": "hi"}
+{"text": "इस बात में साथ है।", "emotion": "prem", "lang": "hi"}
+{"text": "तुम्हारी बात में आत्मीयता की झलक है।", "emotion": "prem", "lang": "hi"}
+{"text": "इस मुलाकात में आत्मीयता की झलक है।", "emotion": "prem", "lang": "hi"}
+{"text": "इस बात में लगाव की झलक है।", "emotion": "prem", "lang": "hi"}
+{"text": "तुम्हारी बात में नज़दीकी है।", "emotion": "prem", "lang": "hi"}
+{"text": "इस याद से प्यार उभरता है।", "emotion": "prem", "lang": "hi"}
+{"text": "इस मुलाकात में ममता की झलक है।", "emotion": "prem", "lang": "hi"}
+{"text": "दुलार — इसी में सुकून है।", "emotion": "prem", "lang": "hi"}
+{"text": "इस मुलाकात में भरोसा की झलक है।", "emotion": "prem", "lang": "hi"}
+{"text": "आत्मीयता — इसी में सुकून है।", "emotion": "prem", "lang": "hi"}
+{"text": "तुम्हारी बात में साथ है।", "emotion": "prem", "lang": "hi"}
+{"text": "इस याद में आत्मीयता की झलक है।", "emotion": "prem", "lang": "hi"}
+{"text": "इस मुलाकात में लगाव की झलक है।", "emotion": "prem", "lang": "hi"}
+{"text": "भरोसा — इसी में सुकून है।", "emotion": "prem", "lang": "hi"}
+{"text": "इस याद में अपनापन है।", "emotion": "prem", "lang": "hi"}
+{"text": "अपनापन — यही इस बात का भाव है।", "emotion": "prem", "lang": "hi"}
+{"text": "इस बात से वात्सल्य उभरता है।", "emotion": "prem", "lang": "hi"}
+{"text": "ये बात में ठिठोली की गूँज है।", "emotion": "haasya", "lang": "hi"}
+{"text": "ये किस्सा में मुस्कान है।", "emotion": "haasya", "lang": "hi"}
+{"text": "मज़ा आ गया — रौनक भरा है।", "emotion": "haasya", "lang": "hi"}
+{"text": "इस बात में चुटकुला की गूँज है।", "emotion": "haasya", "lang": "hi"}
+{"text": "ये किस्सा में मजेदार की गूँज है।", "emotion": "haasya", "lang": "hi"}
+{"text": "ये मज़ाक पर हँसी की झलक है।", "emotion": "haasya", "lang": "hi"}
+{"text": "इस बात में रौनक है।", "emotion": "haasya", "lang": "hi"}
+{"text": "हँसी आ गई सुनकर — हँसाता भरा है।", "emotion": "haasya", "lang": "hi"}
+{"text": "मज़ा आ गया!", "emotion": "haasya", "lang": "hi"}
+{"text": "हा हा, ये तो मज़ेदार है — मुस्कान भरा है।", "emotion": "haasya", "lang": "hi"}
+{"text": "इस बात पर खिलखिलाहट की झलक है।", "emotion": "haasya", "lang": "hi"}
+{"text": "ये बात पर मज़ाक की झलक है।", "emotion": "haasya", "lang": "hi"}
+{"text": "ये किस्सा में खिलखिलाहट की गूँज है।", "emotion": "haasya", "lang": "hi"}
+{"text": "बात में हल्कापन है — हँसी भरा है।", "emotion": "haasya", "lang": "hi"}
+{"text": "इस बात में खिलखिलाहट है।", "emotion": "haasya", "lang": "hi"}
+{"text": "ये बात पर मजेदार की झलक है।", "emotion": "haasya", "lang": "hi"}
+{"text": "ये मज़ाक में मजेदार की गूँज है।", "emotion": "haasya", "lang": "hi"}
+{"text": "इस बात में हल्की बात है।", "emotion": "haasya", "lang": "hi"}
+{"text": "ये बात में हँसी है।", "emotion": "haasya", "lang": "hi"}
+{"text": "बात में हल्कापन है — चुटकुला भरा है।", "emotion": "haasya", "lang": "hi"}
+{"text": "हँसी आ गई सुनकर!", "emotion": "haasya", "lang": "hi"}
+{"text": "इस बात में हँसाता की गूँज है।", "emotion": "haasya", "lang": "hi"}
+{"text": "ये बात में हँसाता है।", "emotion": "haasya", "lang": "hi"}
+{"text": "हा हा, ये तो मज़ेदार है!", "emotion": "haasya", "lang": "hi"}
+{"text": "ये मज़ाक में हँसाता है।", "emotion": "haasya", "lang": "hi"}
+{"text": "इस बात में ठिठोली है।", "emotion": "haasya", "lang": "hi"}
+{"text": "ये बात में रौनक की गूँज है।", "emotion": "haasya", "lang": "hi"}
+{"text": "बात में हल्कापन है — खिलखिलाहट भरा है।", "emotion": "haasya", "lang": "hi"}
+{"text": "ये मज़ाक में मजेदार है।", "emotion": "haasya", "lang": "hi"}
+{"text": "हा हा, ये तो मज़ेदार है — चुटकुला भरा है।", "emotion": "haasya", "lang": "hi"}
+{"text": "ये बात में चुटकुला की गूँज है।", "emotion": "haasya", "lang": "hi"}
+{"text": "ये मज़ाक में ठिठोली है।", "emotion": "haasya", "lang": "hi"}
+{"text": "इस बात में मज़ाक की गूँज है।", "emotion": "haasya", "lang": "hi"}
+{"text": "ये किस्सा में हँसाता है।", "emotion": "haasya", "lang": "hi"}
+{"text": "ये किस्सा में मज़ाक की गूँज है।", "emotion": "haasya", "lang": "hi"}
+{"text": "हँसी आ गई सुनकर — हल्की बात भरा है।", "emotion": "haasya", "lang": "hi"}
+{"text": "ये किस्सा में मजेदार है।", "emotion": "haasya", "lang": "hi"}
+{"text": "ये मज़ाक में रौनक की गूँज है।", "emotion": "haasya", "lang": "hi"}
+{"text": "ये बात पर खिलखिलाहट की झलक है।", "emotion": "haasya", "lang": "hi"}
+{"text": "हा हा, ये तो मज़ेदार है — हँसाता भरा है।", "emotion": "haasya", "lang": "hi"}
+{"text": "इस खबर में विरह की झलक है।", "emotion": "shok", "lang": "hi"}
+{"text": "इस बात में पीड़ा है।", "emotion": "shok", "lang": "hi"}
+{"text": "इस जुदाई में चोट की छाया है।", "emotion": "shok", "lang": "hi"}
+{"text": "इस रात में सिसकी की झलक है।", "emotion": "shok", "lang": "hi"}
+{"text": "इस खबर में उदासी की झलक है।", "emotion": "shok", "lang": "hi"}
+{"text": "इस बात में टूट की झलक है।", "emotion": "shok", "lang": "hi"}
+{"text": "सुनकर दुख हुआ।", "emotion": "shok", "lang": "hi"}
+{"text": "इस रात में चोट है।", "emotion": "shok", "lang": "hi"}
+{"text": "इस खबर में खालीपन की छाया है।", "emotion": "shok", "lang": "hi"}
+{"text": "दुख — यही इस बात का भाव है।", "emotion": "shok", "lang": "hi"}
+{"text": "चोट — चुपचाप सा भारीपन।", "emotion": "shok", "lang": "hi"}
+{"text": "मन भारी है।", "emotion": "shok", "lang": "hi"}
+{"text": "इस बात में आँसू की झलक है।", "emotion": "shok", "lang": "hi"}
+{"text": "इस जुदाई में दुख की छाया है।", "emotion": "shok", "lang": "hi"}
+{"text": "इस रात में आँसू है।", "emotion": "shok", "lang": "hi"}
+{"text": "धीरे-धीरे सँभल जाएँगे।", "emotion": "shok", "lang": "hi"}
+{"text": "इस बात में विरह की झलक है।", "emotion": "shok", "lang": "hi"}
+{"text": "इस जुदाई में विरह की झलक है।", "emotion": "shok", "lang": "hi"}
+{"text": "इस रात में भारी मन है।", "emotion": "shok", "lang": "hi"}
+{"text": "इस खबर में दुख है।", "emotion": "shok", "lang": "hi"}
+{"text": "इस बात में सिसकी की छाया है।", "emotion": "shok", "lang": "hi"}
+{"text": "टूट — यही इस बात का भाव है।", "emotion": "shok", "lang": "hi"}
+{"text": "इस रात में मायूसी की झलक है।", "emotion": "shok", "lang": "hi"}
+{"text": "इस खबर में खालीपन है।", "emotion": "shok", "lang": "hi"}
+{"text": "इस जुदाई में खालीपन है।", "emotion": "shok", "lang": "hi"}
+{"text": "इस रात में उदासी है।", "emotion": "shok", "lang": "hi"}
+{"text": "इस खबर में चोट की झलक है।", "emotion": "shok", "lang": "hi"}
+{"text": "इस बात में आँसू की छाया है।", "emotion": "shok", "lang": "hi"}
+{"text": "इस जुदाई में टूट है।", "emotion": "shok", "lang": "hi"}
+{"text": "पीड़ा — चुपचाप सा भारीपन।", "emotion": "shok", "lang": "hi"}
+{"text": "इस जुदाई में विरह है।", "emotion": "shok", "lang": "hi"}
+{"text": "खालीपन — चुपचाप सा भारीपन।", "emotion": "shok", "lang": "hi"}
+{"text": "इस खबर में मायूसी की झलक है।", "emotion": "shok", "lang": "hi"}
+{"text": "इस बात में खालीपन है।", "emotion": "shok", "lang": "hi"}
+{"text": "इस जुदाई में उदासी है।", "emotion": "shok", "lang": "hi"}
+{"text": "विरह — चुपचाप सा भारीपन।", "emotion": "shok", "lang": "hi"}
+{"text": "इस बात में व्यथा की झलक है।", "emotion": "shok", "lang": "hi"}
+{"text": "व्यथा — यही इस बात का भाव है।", "emotion": "shok", "lang": "hi"}
+{"text": "इस रात में भारी मन की छाया है।", "emotion": "shok", "lang": "hi"}
+{"text": "भारी मन — यही इस बात का भाव है।", "emotion": "shok", "lang": "hi"}
+{"text": "इस बात में रोष उबलता है।", "emotion": "krodh", "lang": "hi"}
+{"text": "इस सलूक में जलन है।", "emotion": "krodh", "lang": "hi"}
+{"text": "आग — बात साफ़ है।", "emotion": "krodh", "lang": "hi"}
+{"text": "इस हरकत में चिढ़ उबलता है।", "emotion": "krodh", "lang": "hi"}
+{"text": "इस सलूक में खीज उबलता है।", "emotion": "krodh", "lang": "hi"}
+{"text": "इस झूठ में गुस्सा की झलक है।", "emotion": "krodh", "lang": "hi"}
+{"text": "इस हरकत में आग है।", "emotion": "krodh", "lang": "hi"}
+{"text": "तेज़ लहजा — बात साफ़ है।", "emotion": "krodh", "lang": "hi"}
+{"text": "चुप नहीं रहूँगी।", "emotion": "krodh", "lang": "hi"}
+{"text": "जलन — बात साफ़ है।", "emotion": "krodh", "lang": "hi"}
+{"text": "इस हरकत में क्रोध की झलक है।", "emotion": "krodh", "lang": "hi"}
+{"text": "इस बात में ताप की झलक है।", "emotion": "krodh", "lang": "hi"}
+{"text": "इस सलूक में क्रोध उबलता है।", "emotion": "krodh", "lang": "hi"}
+{"text": "गुस्सा — बात साफ़ है।", "emotion": "krodh", "lang": "hi"}
+{"text": "इस हरकत में क्रोध है।", "emotion": "krodh", "lang": "hi"}
+{"text": "इस बात में खीज की झलक है।", "emotion": "krodh", "lang": "hi"}
+{"text": "इस झूठ में खीज उबलता है।", "emotion": "krodh", "lang": "hi"}
+{"text": "इस हरकत में असंतोष है।", "emotion": "krodh", "lang": "hi"}
+{"text": "इस बात में गुस्सा है।", "emotion": "krodh", "lang": "hi"}
+{"text": "चिढ़ — बात साफ़ है।", "emotion": "krodh", "lang": "hi"}
+{"text": "बात साफ़ कहनी होगी।", "emotion": "krodh", "lang": "hi"}
+{"text": "इस हरकत में तेज़ लहजा उबलता है।", "emotion": "krodh", "lang": "hi"}
+{"text": "इस बात में तेज़ लहजा है।", "emotion": "krodh", "lang": "hi"}
+{"text": "ये ठीक नहीं है।", "emotion": "krodh", "lang": "hi"}
+{"text": "इस झूठ में तेज़ लहजा है।", "emotion": "krodh", "lang": "hi"}
+{"text": "इस हरकत में रोष है।", "emotion": "krodh", "lang": "hi"}
+{"text": "इस बात में आग उबलता है।", "emotion": "krodh", "lang": "hi"}
+{"text": "क्रोध — बात साफ़ है।", "emotion": "krodh", "lang": "hi"}
+{"text": "इस झूठ में खीज है।", "emotion": "krodh", "lang": "hi"}
+{"text": "इस बात में चिढ़ उबलता है।", "emotion": "krodh", "lang": "hi"}
+{"text": "इस झूठ में रोष है।", "emotion": "krodh", "lang": "hi"}
+{"text": "इस हरकत में ताप उबलता है।", "emotion": "krodh", "lang": "hi"}
+{"text": "इस सलूक में तेज़ लहजा है।", "emotion": "krodh", "lang": "hi"}
+{"text": "इस सलूक में ताप उबलता है।", "emotion": "krodh", "lang": "hi"}
+{"text": "असंतोष — बात साफ़ है।", "emotion": "krodh", "lang": "hi"}
+{"text": "इस सलूक में खीज है।", "emotion": "krodh", "lang": "hi"}
+{"text": "इस झूठ में आग उबलता है।", "emotion": "krodh", "lang": "hi"}
+{"text": "इस बात में क्रोध की झलक है।", "emotion": "krodh", "lang": "hi"}
+{"text": "इस झूठ में आग की झलक है।", "emotion": "krodh", "lang": "hi"}
+{"text": "इस सलूक में असंतोष की झलक है।", "emotion": "krodh", "lang": "hi"}
+{"text": "इस काम में उड़ान भरी है।", "emotion": "utsaah", "lang": "hi"}
+{"text": "इस शुरुआत में चढ़ाव है।", "emotion": "utsaah", "lang": "hi"}
+{"text": "चमक — चलो, आगे बढ़ें।", "emotion": "utsaah", "lang": "hi"}
+{"text": "इस सफर में फुर्ती भरी है।", "emotion": "utsaah", "lang": "hi"}
+{"text": "इस काम में हिम्मत भरी है।", "emotion": "utsaah", "lang": "hi"}
+{"text": "इस शुरुआत में साहस भरी है।", "emotion": "utsaah", "lang": "hi"}
+{"text": "जोश — यही इस बात का भाव है।", "emotion": "utsaah", "lang": "hi"}
+{"text": "इस सफर में चमक है।", "emotion": "utsaah", "lang": "hi"}
+{"text": "धुन — चलो, आगे बढ़ें।", "emotion": "utsaah", "lang": "hi"}
+{"text": "शाबाश, यही साहस चाहिए!", "emotion": "utsaah", "lang": "hi"}
+{"text": "चढ़ाव — चलो, आगे बढ़ें।", "emotion": "utsaah", "lang": "hi"}
+{"text": "ताकत — यही इस बात का भाव है।", "emotion": "utsaah", "lang": "hi"}
+{"text": "उमंग — यही इस बात का भाव है।", "emotion": "utsaah", "lang": "hi"}
+{"text": "इस शुरुआत में ताकत भरी है।", "emotion": "utsaah", "lang": "hi"}
+{"text": "जोश — चलो, आगे बढ़ें।", "emotion": "utsaah", "lang": "hi"}
+{"text": "इस सफर में ताकत है।", "emotion": "utsaah", "lang": "hi"}
+{"text": "साहस — यही इस बात का भाव है।", "emotion": "utsaah", "lang": "hi"}
+{"text": "इस शुरुआत में उड़ान भरी है।", "emotion": "utsaah", "lang": "hi"}
+{"text": "इस जीत में उड़ान भरी है।", "emotion": "utsaah", "lang": "hi"}
+{"text": "इस सफर में लगन है।", "emotion": "utsaah", "lang": "hi"}
+{"text": "इस काम में जोश है।", "emotion": "utsaah", "lang": "hi"}
+{"text": "फुर्ती — चलो, आगे बढ़ें।", "emotion": "utsaah", "lang": "hi"}
+{"text": "बढ़ते रहो!", "emotion": "utsaah", "lang": "hi"}
+{"text": "इस सफर में धुन भरी है।", "emotion": "utsaah", "lang": "hi"}
+{"text": "इस काम में धुन है।", "emotion": "utsaah", "lang": "hi"}
+{"text": "चलो शुरू करें!", "emotion": "utsaah", "lang": "hi"}
+{"text": "इस जीत में धुन है।", "emotion": "utsaah", "lang": "hi"}
+{"text": "इस सफर में हिम्मत है।", "emotion": "utsaah", "lang": "hi"}
+{"text": "इस काम में चमक भरी है।", "emotion": "utsaah", "lang": "hi"}
+{"text": "ताकत — चलो, आगे बढ़ें।", "emotion": "utsaah", "lang": "hi"}
+{"text": "इस जीत में साहस है।", "emotion": "utsaah", "lang": "hi"}
+{"text": "इस जीत में उड़ान है।", "emotion": "utsaah", "lang": "hi"}
+{"text": "इस सफर में उमंग भरी है।", "emotion": "utsaah", "lang": "hi"}
+{"text": "इस शुरुआत में धुन है।", "emotion": "utsaah", "lang": "hi"}
+{"text": "इस जीत में हिम्मत है।", "emotion": "utsaah", "lang": "hi"}
+{"text": "इस शुरुआत में उमंग भरी है।", "emotion": "utsaah", "lang": "hi"}
+{"text": "लगन — चलो, आगे बढ़ें।", "emotion": "utsaah", "lang": "hi"}
+{"text": "इस शुरुआत में उड़ान है।", "emotion": "utsaah", "lang": "hi"}
+{"text": "इस जीत में चमक भरी है।", "emotion": "utsaah", "lang": "hi"}
+{"text": "चमक — यही इस बात का भाव है।", "emotion": "utsaah", "lang": "hi"}
+{"text": "इस रात में धड़कन की हलचल है।", "emotion": "bhay", "lang": "hi"}
+{"text": "इस आवाज़ में सहम है।", "emotion": "bhay", "lang": "hi"}
+{"text": "बेचैनी — सँभल कर।", "emotion": "bhay", "lang": "hi"}
+{"text": "इस रास्ते में थरथराहट की हलचल है।", "emotion": "bhay", "lang": "hi"}
+{"text": "इस आवाज़ में संशय की हलचल है।", "emotion": "bhay", "lang": "hi"}
+{"text": "डर — यही इस बात का भाव है।", "emotion": "bhay", "lang": "hi"}
+{"text": "इस रास्ते में बेचैनी है।", "emotion": "bhay", "lang": "hi"}
+{"text": "घबरा — सँभल कर।", "emotion": "bhay", "lang": "hi"}
+{"text": "घबराने की बात नहीं है।", "emotion": "bhay", "lang": "hi"}
+{"text": "सहम — सँभल कर।", "emotion": "bhay", "lang": "hi"}
+{"text": "खतरा — यही इस बात का भाव है।", "emotion": "bhay", "lang": "hi"}
+{"text": "घबराहट — यही इस बात का भाव है।", "emotion": "bhay", "lang": "hi"}
+{"text": "इस आवाज़ में खतरा की हलचल है।", "emotion": "bhay", "lang": "hi"}
+{"text": "डर — सँभल कर।", "emotion": "bhay", "lang": "hi"}
+{"text": "इस रास्ते में खतरा है।", "emotion": "bhay", "lang": "hi"}
+{"text": "संशय — यही इस बात का भाव है।", "emotion": "bhay", "lang": "hi"}
+{"text": "इस खबर में संशय की हलचल है।", "emotion": "bhay", "lang": "hi"}
+{"text": "इस रास्ते में आशंका है।", "emotion": "bhay", "lang": "hi"}
+{"text": "इस रात में डर है।", "emotion": "bhay", "lang": "hi"}
+{"text": "थरथराहट — सँभल कर।", "emotion": "bhay", "lang": "hi"}
+{"text": "पहले जाँच लो।", "emotion": "bhay", "lang": "hi"}
+{"text": "इस रास्ते में घबरा की हलचल है।", "emotion": "bhay", "lang": "hi"}
+{"text": "इस रात में घबरा है।", "emotion": "bhay", "lang": "hi"}
+{"text": "थोड़ा डर लग रहा है।", "emotion": "bhay", "lang": "hi"}
+{"text": "इस खबर में घबरा है।", "emotion": "bhay", "lang": "hi"}
+{"text": "इस रास्ते में धड़कन है।", "emotion": "bhay", "lang": "hi"}
+{"text": "इस रात में बेचैनी की हलचल है।", "emotion": "bhay", "lang": "hi"}
+{"text": "खतरा — सँभल कर।", "emotion": "bhay", "lang": "hi"}
+{"text": "इस खबर में संशय है।", "emotion": "bhay", "lang": "hi"}
+{"text": "इस रात में थरथराहट की हलचल है।", "emotion": "bhay", "lang": "hi"}
+{"text": "इस खबर में धड़कन है।", "emotion": "bhay", "lang": "hi"}
+{"text": "इस रास्ते में घबराहट की हलचल है।", "emotion": "bhay", "lang": "hi"}
+{"text": "इस आवाज़ में घबरा है।", "emotion": "bhay", "lang": "hi"}
+{"text": "इस आवाज़ में घबराहट की हलचल है।", "emotion": "bhay", "lang": "hi"}
+{"text": "आशंका — सँभल कर।", "emotion": "bhay", "lang": "hi"}
+{"text": "इस आवाज़ में संशय है।", "emotion": "bhay", "lang": "hi"}
+{"text": "इस खबर में बेचैनी की हलचल है।", "emotion": "bhay", "lang": "hi"}
+{"text": "बेचैनी — यही इस बात का भाव है।", "emotion": "bhay", "lang": "hi"}
+{"text": "आशंका — यही इस बात का भाव है।", "emotion": "bhay", "lang": "hi"}
+{"text": "इस खबर में थरथराहट है।", "emotion": "bhay", "lang": "hi"}
+{"text": "इस बात में घृणा जागती है।", "emotion": "jugupsa", "lang": "hi"}
+{"text": "इस हरकत में नफ़रत है।", "emotion": "jugupsa", "lang": "hi"}
+{"text": "अस्वीकार — यही सच है।", "emotion": "jugupsa", "lang": "hi"}
+{"text": "इस गंदगी में छिछोरापन जागती है।", "emotion": "jugupsa", "lang": "hi"}
+{"text": "इस हरकत में अस्वीकार जागती है।", "emotion": "jugupsa", "lang": "hi"}
+{"text": "घिन — यही इस बात का भाव है।", "emotion": "jugupsa", "lang": "hi"}
+{"text": "इस गंदगी में अरुचि है।", "emotion": "jugupsa", "lang": "hi"}
+{"text": "धिक्कार — यही सच है।", "emotion": "jugupsa", "lang": "hi"}
+{"text": "ऐसा नहीं करना चाहिए।", "emotion": "jugupsa", "lang": "hi"}
+{"text": "नफ़रत — यही सच है।", "emotion": "jugupsa", "lang": "hi"}
+{"text": "वैराग्य — यही इस बात का भाव है।", "emotion": "jugupsa", "lang": "hi"}
+{"text": "अरुचि — यही इस बात का भाव है।", "emotion": "jugupsa", "lang": "hi"}
+{"text": "इस हरकत में वैराग्य जागती है।", "emotion": "jugupsa", "lang": "hi"}
+{"text": "घिन — यही सच है।", "emotion": "jugupsa", "lang": "hi"}
+{"text": "इस गंदगी में वैराग्य है।", "emotion": "jugupsa", "lang": "hi"}
+{"text": "अस्वीकार — यही इस बात का भाव है।", "emotion": "jugupsa", "lang": "hi"}
+{"text": "इस झूठ में अस्वीकार जागती है।", "emotion": "jugupsa", "lang": "hi"}
+{"text": "इस गंदगी में छिछोरापन है।", "emotion": "jugupsa", "lang": "hi"}
+{"text": "इस बात में घिन है।", "emotion": "jugupsa", "lang": "hi"}
+{"text": "अरुचि — यही सच है।", "emotion": "jugupsa", "lang": "hi"}
+{"text": "ये गलत है।", "emotion": "jugupsa", "lang": "hi"}
+{"text": "इस गंदगी में धिक्कार जागती है।", "emotion": "jugupsa", "lang": "hi"}
+{"text": "इस बात में धिक्कार है।", "emotion": "jugupsa", "lang": "hi"}
+{"text": "ये बर्दाश्त नहीं होगा।", "emotion": "jugupsa", "lang": "hi"}
+{"text": "इस झूठ में धिक्कार है।", "emotion": "jugupsa", "lang": "hi"}
+{"text": "इस गंदगी में घृणा है।", "emotion": "jugupsa", "lang": "hi"}
+{"text": "इस बात में अस्वीकार जागती है।", "emotion": "jugupsa", "lang": "hi"}
+{"text": "वैराग्य — यही सच है।", "emotion": "jugupsa", "lang": "hi"}
+{"text": "इस झूठ में अस्वीकार है।", "emotion": "jugupsa", "lang": "hi"}
+{"text": "इस झूठ में घृणा है।", "emotion": "jugupsa", "lang": "hi"}
+{"text": "इस गंदगी में अरुचि जागती है।", "emotion": "jugupsa", "lang": "hi"}
+{"text": "इस हरकत में धिक्कार है।", "emotion": "jugupsa", "lang": "hi"}
+{"text": "इस हरकत में अरुचि जागती है।", "emotion": "jugupsa", "lang": "hi"}
+{"text": "छिछोरापन — यही सच है।", "emotion": "jugupsa", "lang": "hi"}
+{"text": "इस हरकत में अस्वीकार है।", "emotion": "jugupsa", "lang": "hi"}
+{"text": "इस झूठ में धिक्कार जागती है।", "emotion": "jugupsa", "lang": "hi"}
+{"text": "छिछोरापन — यही इस बात का भाव है।", "emotion": "jugupsa", "lang": "hi"}
+{"text": "इस झूठ में घिन है।", "emotion": "jugupsa", "lang": "hi"}
+{"text": "इस बात में अरुचि है।", "emotion": "jugupsa", "lang": "hi"}
+{"text": "इस झूठ में नफ़रत है।", "emotion": "jugupsa", "lang": "hi"}
+{"text": "इस नज़ारे में हैरानी है।", "emotion": "vismay", "lang": "hi"}
+{"text": "इस बात में विस्मय है।", "emotion": "vismay", "lang": "hi"}
+{"text": "हैरत — यकीन नहीं हो रहा।", "emotion": "vismay", "lang": "hi"}
+{"text": "इस कमाल में अनोखा है।", "emotion": "vismay", "lang": "hi"}
+{"text": "इस बात में हैरत है।", "emotion": "vismay", "lang": "hi"}
+{"text": "इस खबर में आश्चर्य की झलक है।", "emotion": "vismay", "lang": "hi"}
+{"text": "इस कमाल में चमत्कार है।", "emotion": "vismay", "lang": "hi"}
+{"text": "निराला — यकीन नहीं हो रहा।", "emotion": "vismay", "lang": "hi"}
+{"text": "क्या बात है!", "emotion": "vismay", "lang": "hi"}
+{"text": "विस्मय — यकीन नहीं हो रहा।", "emotion": "vismay", "lang": "hi"}
+{"text": "इस कमाल में अचरज की झलक है।", "emotion": "vismay", "lang": "hi"}
+{"text": "इस नज़ारे में चमत्कार की झलक है।", "emotion": "vismay", "lang": "hi"}
+{"text": "इस बात में अचरज है।", "emotion": "vismay", "lang": "hi"}
+{"text": "आश्चर्य — यकीन नहीं हो रहा।", "emotion": "vismay", "lang": "hi"}
+{"text": "इस कमाल में अचरज है।", "emotion": "vismay", "lang": "hi"}
+{"text": "इस नज़ारे में हैरत की झलक है।", "emotion": "vismay", "lang": "hi"}
+{"text": "इस खबर में हैरत है।", "emotion": "vismay", "lang": "hi"}
+{"text": "इस कमाल में दंग है।", "emotion": "vismay", "lang": "hi"}
+{"text": "इस नज़ारे में आश्चर्य है।", "emotion": "vismay", "lang": "hi"}
+{"text": "अनोखा — यकीन नहीं हो रहा।", "emotion": "vismay", "lang": "hi"}
+{"text": "ये तो सोचा न था!", "emotion": "vismay", "lang": "hi"}
+{"text": "इस कमाल में निराला है।", "emotion": "vismay", "lang": "hi"}
+{"text": "इस नज़ारे में निराला है।", "emotion": "vismay", "lang": "hi"}
+{"text": "वाह, ये तो कमाल है!", "emotion": "vismay", "lang": "hi"}
+{"text": "इस खबर में निराला है।", "emotion": "vismay", "lang": "hi"}
+{"text": "इस कमाल में हैरानी है।", "emotion": "vismay", "lang": "hi"}
+{"text": "इस नज़ारे में हैरत है।", "emotion": "vismay", "lang": "hi"}
+{"text": "अचरज — यकीन नहीं हो रहा।", "emotion": "vismay", "lang": "hi"}
+{"text": "इस नज़ारे में अनोखा है।", "emotion": "vismay", "lang": "hi"}
+{"text": "इस खबर में हैरानी है।", "emotion": "vismay", "lang": "hi"}
+{"text": "इस बात में निराला है।", "emotion": "vismay", "lang": "hi"}
+{"text": "इस बात में चमत्कार है।", "emotion": "vismay", "lang": "hi"}
+{"text": "दंग — यकीन नहीं हो रहा।", "emotion": "vismay", "lang": "hi"}
+{"text": "इस नज़ारे में अचरज की झलक है।", "emotion": "vismay", "lang": "hi"}
+{"text": "इस खबर में हैरत की झलक है।", "emotion": "vismay", "lang": "hi"}
+{"text": "इस बात में दंग की झलक है।", "emotion": "vismay", "lang": "hi"}
+{"text": "इस खबर में अनोखा है।", "emotion": "vismay", "lang": "hi"}
+{"text": "इस नज़ारे में चमत्कार है।", "emotion": "vismay", "lang": "hi"}
+{"text": "इस खबर में चमत्कार की झलक है।", "emotion": "vismay", "lang": "hi"}
+{"text": "इस खबर में विस्मय है।", "emotion": "vismay", "lang": "hi"}
+{"text": "इस बात से फ़िक्र उभरती है।", "emotion": "chinta", "lang": "hi"}
+{"text": "इस खबर में बेचैनी है।", "emotion": "chinta", "lang": "hi"}
+{"text": "आशंका — मन भारी है।", "emotion": "chinta", "lang": "hi"}
+{"text": "इस सोच से सोच उभरती है।", "emotion": "chinta", "lang": "hi"}
+{"text": "इस खबर से आशंका उभरती है।", "emotion": "chinta", "lang": "hi"}
+{"text": "इस रात में चिंता की छाया है।", "emotion": "chinta", "lang": "hi"}
+{"text": "इस सोच में घबराहट है।", "emotion": "chinta", "lang": "hi"}
+{"text": "भारीपन — मन भारी है।", "emotion": "chinta", "lang": "hi"}
+{"text": "क्या होगा आगे।", "emotion": "chinta", "lang": "hi"}
+{"text": "बेचैनी — मन भारी है।", "emotion": "chinta", "lang": "hi"}
+{"text": "इस सोच में उलझन की छाया है।", "emotion": "chinta", "lang": "hi"}
+{"text": "इस बात में घबराहट की छाया है।", "emotion": "chinta", "lang": "hi"}
+{"text": "इस खबर से उलझन उभरती है।", "emotion": "chinta", "lang": "hi"}
+{"text": "चिंता — मन भारी है।", "emotion": "chinta", "lang": "hi"}
+{"text": "इस सोच में उलझन है।", "emotion": "chinta", "lang": "hi"}
+{"text": "इस बात में आशंका की छाया है।", "emotion": "chinta", "lang": "hi"}
+{"text": "इस रात से आशंका उभरती है।", "emotion": "chinta", "lang": "hi"}
+{"text": "इस सोच में सोच है।", "emotion": "chinta", "lang": "hi"}
+{"text": "इस बात में चिंता है।", "emotion": "chinta", "lang": "hi"}
+{"text": "घबराहट — मन भारी है।", "emotion": "chinta", "lang": "hi"}
+{"text": "नींद नहीं आ रही।", "emotion": "chinta", "lang": "hi"}
+{"text": "इस सोच से भारीपन उभरती है।", "emotion": "chinta", "lang": "hi"}
+{"text": "इस बात में भारीपन है।", "emotion": "chinta", "lang": "hi"}
+{"text": "कहीं कुछ गड़बड़ न हो जाए।", "emotion": "chinta", "lang": "hi"}
+{"text": "इस रात में भारीपन है।", "emotion": "chinta", "lang": "hi"}
+{"text": "इस सोच में फ़िक्र है।", "emotion": "chinta", "lang": "hi"}
+{"text": "इस बात से आशंका उभरती है।", "emotion": "chinta", "lang": "hi"}
+{"text": "उलझन — मन भारी है।", "emotion": "chinta", "lang": "hi"}
+{"text": "इस रात में आशंका है।", "emotion": "chinta", "lang": "hi"}
+{"text": "इस रात में फ़िक्र है।", "emotion": "chinta", "lang": "hi"}
+{"text": "इस सोच से घबराहट उभरती है।", "emotion": "chinta", "lang": "hi"}
+{"text": "इस खबर में भारीपन है।", "emotion": "chinta", "lang": "hi"}
+{"text": "इस खबर से घबराहट उभरती है।", "emotion": "chinta", "lang": "hi"}
+{"text": "सोच-सोच कर परेशान हूँ।", "emotion": "chinta", "lang": "hi"}
+{"text": "सोच — मन भारी है।", "emotion": "chinta", "lang": "hi"}
+{"text": "इस खबर में आशंका है।", "emotion": "chinta", "lang": "hi"}
+{"text": "इस रात से भारीपन उभरती है।", "emotion": "chinta", "lang": "hi"}
+{"text": "इस बात में उलझन की छाया है।", "emotion": "chinta", "lang": "hi"}
+{"text": "इस रात में आशंका की छाया है।", "emotion": "chinta", "lang": "hi"}
+{"text": "इस खबर में सोच की छाया है।", "emotion": "chinta", "lang": "hi"}
+{"text": "इस बात से शर्मिंदगी उभरती है।", "emotion": "lajja", "lang": "hi"}
+{"text": "इस गलती में खिसियानी है।", "emotion": "lajja", "lang": "hi"}
+{"text": "हया — सिर झुक गया।", "emotion": "lajja", "lang": "hi"}
+{"text": "इस सवाल से हया उभरती है।", "emotion": "lajja", "lang": "hi"}
+{"text": "इस बात से शर्म उभरती है।", "emotion": "lajja", "lang": "hi"}
+{"text": "इस गलती से खिसियानी उभरती है।", "emotion": "lajja", "lang": "hi"}
+{"text": "इस बातचीत में शर्म की झलक है।", "emotion": "lajja", "lang": "hi"}
+{"text": "इस सवाल में खिसियानी है।", "emotion": "lajja", "lang": "hi"}
+{"text": "लज्जा — सिर झुक गया।", "emotion": "lajja", "lang": "hi"}
+{"text": "गलती हो गई, बहुत शर्मिंदा हूँ।", "emotion": "lajja", "lang": "hi"}
+{"text": "खिसियानी — सिर झुक गया।", "emotion": "lajja", "lang": "hi"}
+{"text": "इस सवाल में संकोच की झलक है।", "emotion": "lajja", "lang": "hi"}
+{"text": "इस बात में झिझक की झलक है।", "emotion": "lajja", "lang": "hi"}
+{"text": "शर्म — सिर झुक गया।", "emotion": "lajja", "lang": "hi"}
+{"text": "इस बात में शर्मिंदगी की झलक है।", "emotion": "lajja", "lang": "hi"}
+{"text": "इस गलती से शर्मिंदगी उभरती है।", "emotion": "lajja", "lang": "hi"}
+{"text": "इस बातचीत से शर्मिंदगी उभरती है।", "emotion": "lajja", "lang": "hi"}
+{"text": "इस सवाल में संकोच है।", "emotion": "lajja", "lang": "hi"}
+{"text": "इस बात में शर्म है।", "emotion": "lajja", "lang": "hi"}
+{"text": "सबके सामने मुँह नहीं दिखाऊँगा।", "emotion": "lajja", "lang": "hi"}
+{"text": "इस सवाल से शर्मिंदगी उभरती है।", "emotion": "lajja", "lang": "hi"}
+{"text": "इस बात में लज्जा है।", "emotion": "lajja", "lang": "hi"}
+{"text": "मुझे शर्म आ रही है।", "emotion": "lajja", "lang": "hi"}
+{"text": "इस बातचीत में लज्जा है।", "emotion": "lajja", "lang": "hi"}
+{"text": "इस सवाल में शर्म है।", "emotion": "lajja", "lang": "hi"}
+{"text": "इस बात से हया उभरती है।", "emotion": "lajja", "lang": "hi"}
+{"text": "संकोच — सिर झुक गया।", "emotion": "lajja", "lang": "hi"}
+{"text": "इस बातचीत में शर्मिंदगी है।", "emotion": "lajja", "lang": "hi"}
+{"text": "इस सवाल से झिझक उभरती है।", "emotion": "lajja", "lang": "hi"}
+{"text": "इस गलती में लज्जा है।", "emotion": "lajja", "lang": "hi"}
+{"text": "इस बातचीत में शर्म है।", "emotion": "lajja", "lang": "hi"}
+{"text": "इस गलती से झिझक उभरती है।", "emotion": "lajja", "lang": "hi"}
+{"text": "इस गलती में शर्मिंदगी है।", "emotion": "lajja", "lang": "hi"}
+{"text": "इस बातचीत से हया उभरती है।", "emotion": "lajja", "lang": "hi"}
+{"text": "इस बात में संकोच की झलक है।", "emotion": "lajja", "lang": "hi"}
+{"text": "इस बातचीत में हया की झलक है।", "emotion": "lajja", "lang": "hi"}
+{"text": "इस सवाल में शर्मिंदगी है।", "emotion": "lajja", "lang": "hi"}
+{"text": "इस गलती में संकोच की झलक है।", "emotion": "lajja", "lang": "hi"}
+{"text": "इस बातचीत में हया है।", "emotion": "lajja", "lang": "hi"}
+{"text": "इस बात में झिझक है।", "emotion": "lajja", "lang": "hi"}
+{"text": "ये बात चुभ रही है।", "bhav": "krodh", "upbhav": "चिढ़", "intensity": 0.4, "lang": "hi"}
+{"text": "चिढ़ — चिढ़।", "bhav": "krodh", "upbhav": "चिढ़", "intensity": 0.4, "lang": "hi"}
+{"text": "खीज की झलक है।", "bhav": "krodh", "upbhav": "चिढ़", "intensity": 0.4, "lang": "hi"}
+{"text": "ये ठीक नहीं है।", "bhav": "krodh", "upbhav": "रोष", "intensity": 0.6, "lang": "hi"}
+{"text": "रोष — असंतोष।", "bhav": "krodh", "upbhav": "रोष", "intensity": 0.6, "lang": "hi"}
+{"text": "विरोध की झलक है।", "bhav": "krodh", "upbhav": "रोष", "intensity": 0.6, "lang": "hi"}
+{"text": "देखकर मन में जलन हुई।", "bhav": "krodh", "upbhav": "जलन", "intensity": 0.5, "lang": "hi"}
+{"text": "जलन — ईर्ष्या।", "bhav": "krodh", "upbhav": "जलन", "intensity": 0.5, "lang": "hi"}
+{"text": "डाह की झलक है।", "bhav": "krodh", "upbhav": "जलन", "intensity": 0.5, "lang": "hi"}
+{"text": "अब और नहीं सुनूँगी।", "bhav": "krodh", "upbhav": "तमतमाहट", "intensity": 0.8, "lang": "hi"}
+{"text": "तमतमाहट — तमतमाहट।", "bhav": "krodh", "upbhav": "तमतमाहट", "intensity": 0.8, "lang": "hi"}
+{"text": "आग की झलक है।", "bhav": "krodh", "upbhav": "तमतमाहट", "intensity": 0.8, "lang": "hi"}
+{"text": "चुप हूँ, पर मन में बात है।", "bhav": "krodh", "upbhav": "दबा गुस्सा", "intensity": 0.7, "lang": "hi"}
+{"text": "दबा गुस्सा — अनकहा रोष।", "bhav": "krodh", "upbhav": "दबा गुस्सा", "intensity": 0.7, "lang": "hi"}
+{"text": "चुप नाराज़गी की झलक है।", "bhav": "krodh", "upbhav": "दबा गुस्सा", "intensity": 0.7, "lang": "hi"}
+{"text": "इसका हिसाब होगा।", "bhav": "krodh", "upbhav": "प्रतिशोध", "intensity": 0.9, "lang": "hi"}
+{"text": "प्रतिशोध — प्रतिशोध।", "bhav": "krodh", "upbhav": "प्रतिशोध", "intensity": 0.9, "lang": "hi"}
+{"text": "इंसाफ़ की माँग की झलक है।", "bhav": "krodh", "upbhav": "प्रतिशोध", "intensity": 0.9, "lang": "hi"}
+{"text": "वाह, ये तो कमाल है।", "bhav": "khushi", "upbhav": "हर्ष", "intensity": 0.8, "lang": "hi"}
+{"text": "हर्ष — आनंद।", "bhav": "khushi", "upbhav": "हर्ष", "intensity": 0.8, "lang": "hi"}
+{"text": "उल्लास की झलक है।", "bhav": "khushi", "upbhav": "हर्ष", "intensity": 0.8, "lang": "hi"}
+{"text": "अब मन हल्का है।", "bhav": "khushi", "upbhav": "संतोष", "intensity": 0.5, "lang": "hi"}
+{"text": "संतोष — तसल्ली।", "bhav": "khushi", "upbhav": "संतोष", "intensity": 0.5, "lang": "hi"}
+{"text": "सुकून की झलक है।", "bhav": "khushi", "upbhav": "संतोष", "intensity": 0.5, "lang": "hi"}
+{"text": "चलो शुरू करें।", "bhav": "khushi", "upbhav": "उत्साह", "intensity": 0.7, "lang": "hi"}
+{"text": "उत्साह — जोश।", "bhav": "khushi", "upbhav": "उत्साह", "intensity": 0.7, "lang": "hi"}
+{"text": "उमंग की झलक है।", "bhav": "khushi", "upbhav": "उत्साह", "intensity": 0.7, "lang": "hi"}
+{"text": "ये हमारी मेहनत है।", "bhav": "khushi", "upbhav": "गर्व", "intensity": 0.6, "lang": "hi"}
+{"text": "गर्व — नाज़।", "bhav": "khushi", "upbhav": "गर्व", "intensity": 0.6, "lang": "hi"}
+{"text": "शान की झलक है।", "bhav": "khushi", "upbhav": "गर्व", "intensity": 0.6, "lang": "hi"}
+{"text": "तुम्हारा बहुत आभार।", "bhav": "khushi", "upbhav": "कृतज्ञता", "intensity": 0.6, "lang": "hi"}
+{"text": "कृतज्ञता — आभार।", "bhav": "khushi", "upbhav": "कृतज्ञता", "intensity": 0.6, "lang": "hi"}
+{"text": "धन्यवाद की झलक है।", "bhav": "khushi", "upbhav": "कृतज्ञता", "intensity": 0.6, "lang": "hi"}
+{"text": "अच्छा लगा।", "bhav": "khushi", "upbhav": "हल्की मुस्कान", "intensity": 0.3, "lang": "hi"}
+{"text": "हल्की मुस्कान — हल्की खुशी।", "bhav": "khushi", "upbhav": "हल्की मुस्कान", "intensity": 0.3, "lang": "hi"}
+{"text": "तसल्ली की झलक है।", "bhav": "khushi", "upbhav": "हल्की मुस्कान", "intensity": 0.3, "lang": "hi"}
+{"text": "थोड़ा डर लग रहा है।", "bhav": "bhay", "upbhav": "सहम", "intensity": 0.6, "lang": "hi"}
+{"text": "सहम — डर।", "bhav": "bhay", "upbhav": "सहम", "intensity": 0.6, "lang": "hi"}
+{"text": "सिहरन की झलक है।", "bhav": "bhay", "upbhav": "सहम", "intensity": 0.6, "lang": "hi"}
+{"text": "मन घबरा रहा है।", "bhav": "bhay", "upbhav": "घबराहट", "intensity": 0.7, "lang": "hi"}
+{"text": "घबराहट — बेचैनी।", "bhav": "bhay", "upbhav": "घबराहट", "intensity": 0.7, "lang": "hi"}
+{"text": "उलझन की झलक है।", "bhav": "bhay", "upbhav": "घबराहट", "intensity": 0.7, "lang": "hi"}
+{"text": "ये तो बहुत खतरनाक है।", "bhav": "bhay", "upbhav": "आतंक", "intensity": 0.9, "lang": "hi"}
+{"text": "आतंक — दहशत।", "bhav": "bhay", "upbhav": "आतंक", "intensity": 0.9, "lang": "hi"}
+{"text": "खौफ़ की झलक है।", "bhav": "bhay", "upbhav": "आतंक", "intensity": 0.9, "lang": "hi"}
+{"text": "कहीं कुछ गड़बड़ तो नहीं।", "bhav": "bhay", "upbhav": "शंका", "intensity": 0.4, "lang": "hi"}
+{"text": "शंका — संशय।", "bhav": "bhay", "upbhav": "शंका", "intensity": 0.4, "lang": "hi"}
+{"text": "आशंका की झलक है।", "bhav": "bhay", "upbhav": "शंका", "intensity": 0.4, "lang": "hi"}
+{"text": "जल्दी क्या हो रहा है।", "bhav": "bhay", "upbhav": "अधीरता", "intensity": 0.5, "lang": "hi"}
+{"text": "अधीरता — बेसब्री।", "bhav": "bhay", "upbhav": "अधीरता", "intensity": 0.5, "lang": "hi"}
+{"text": "जल्दी की झलक है।", "bhav": "bhay", "upbhav": "अधीरता", "intensity": 0.5, "lang": "hi"}
+{"text": "मन भारी है।", "bhav": "shok", "upbhav": "उदासी", "intensity": 0.5, "lang": "hi"}
+{"text": "उदासी — मायूसी।", "bhav": "shok", "upbhav": "उदासी", "intensity": 0.5, "lang": "hi"}
+{"text": "भारी मन की झलक है।", "bhav": "shok", "upbhav": "उदासी", "intensity": 0.5, "lang": "hi"}
+{"text": "ये बात चुभ गई।", "bhav": "shok", "upbhav": "विषाद", "intensity": 0.7, "lang": "hi"}
+{"text": "विषाद — व्यथा।", "bhav": "shok", "upbhav": "विषाद", "intensity": 0.7, "lang": "hi"}
+{"text": "पीड़ा की झलक है।", "bhav": "shok", "upbhav": "विषाद", "intensity": 0.7, "lang": "hi"}
+{"text": "अब कुछ उम्मीद नहीं।", "bhav": "shok", "upbhav": "निराशा", "intensity": 0.7, "lang": "hi"}
+{"text": "निराशा — हताशा।", "bhav": "shok", "upbhav": "निराशा", "intensity": 0.7, "lang": "hi"}
+{"text": "मायूसी की झलक है।", "bhav": "shok", "upbhav": "निराशा", "intensity": 0.7, "lang": "hi"}
+{"text": "काश ऐसा न होता।", "bhav": "shok", "upbhav": "पछतावा", "intensity": 0.6, "lang": "hi"}
+{"text": "पछतावा — ग्लानि।", "bhav": "shok", "upbhav": "पछतावा", "intensity": 0.6, "lang": "hi"}
+{"text": "अफ़सोस की झलक है।", "bhav": "shok", "upbhav": "पछतावा", "intensity": 0.6, "lang": "hi"}
+{"text": "अकेला लग रहा है।", "bhav": "shok", "upbhav": "अकेलापन", "intensity": 0.5, "lang": "hi"}
+{"text": "अकेलापन — तन्हाई।", "bhav": "shok", "upbhav": "अकेलापन", "intensity": 0.5, "lang": "hi"}
+{"text": "सूनापन की झलक है।", "bhav": "shok", "upbhav": "अकेलापन", "intensity": 0.5, "lang": "hi"}
+{"text": "तुम्हारी बात अच्छी लगी।", "bhav": "prem", "upbhav": "स्नेह", "intensity": 0.5, "lang": "hi"}
+{"text": "स्नेह — लगाव।", "bhav": "prem", "upbhav": "स्नेह", "intensity": 0.5, "lang": "hi"}
+{"text": "अपनापन की झलक है।", "bhav": "prem", "upbhav": "स्नेह", "intensity": 0.5, "lang": "hi"}
+{"text": "बच्चों जैसा लाड़ आता है।", "bhav": "prem", "upbhav": "ममता", "intensity": 0.6, "lang": "hi"}
+{"text": "ममता — वात्सल्य।", "bhav": "prem", "upbhav": "ममता", "intensity": 0.6, "lang": "hi"}
+{"text": "दुलार की झलक है।", "bhav": "prem", "upbhav": "ममता", "intensity": 0.6, "lang": "hi"}
+{"text": "तुम्हारी हालत देखकर दुख हुआ।", "bhav": "prem", "upbhav": "करुणा", "intensity": 0.5, "lang": "hi"}
+{"text": "करुणा — दया।", "bhav": "prem", "upbhav": "करुणा", "intensity": 0.5, "lang": "hi"}
+{"text": "रहम की झलक है।", "bhav": "prem", "upbhav": "करुणा", "intensity": 0.5, "lang": "hi"}
+{"text": "तुम्हारा आदर है।", "bhav": "prem", "upbhav": "श्रद्धा", "intensity": 0.5, "lang": "hi"}
+{"text": "श्रद्धा — आदर।", "bhav": "prem", "upbhav": "श्रद्धा", "intensity": 0.5, "lang": "hi"}
+{"text": "सम्मान की झलक है।", "bhav": "prem", "upbhav": "श्रद्धा", "intensity": 0.5, "lang": "hi"}
+{"text": "तुम्हारी फ़िक्र रहती है।", "bhav": "prem", "upbhav": "आसक्ति", "intensity": 0.7, "lang": "hi"}
+{"text": "आसक्ति — जुड़ाव।", "bhav": "prem", "upbhav": "आसक्ति", "intensity": 0.7, "lang": "hi"}
+{"text": "नज़दीकी की झलक है।", "bhav": "prem", "upbhav": "आसक्ति", "intensity": 0.7, "lang": "hi"}
+{"text": "सच में?।", "bhav": "vismay", "upbhav": "आश्चर्य", "intensity": 0.5, "lang": "hi"}
+{"text": "आश्चर्य — अचंभा।", "bhav": "vismay", "upbhav": "आश्चर्य", "intensity": 0.5, "lang": "hi"}
+{"text": "हैरानी की झलक है।", "bhav": "vismay", "upbhav": "आश्चर्य", "intensity": 0.5, "lang": "hi"}
+{"text": "चमत्कार — कमाल।", "bhav": "vismay", "upbhav": "चमत्कार", "intensity": 0.7, "lang": "hi"}
+{"text": "अनोखा की झलक है।", "bhav": "vismay", "upbhav": "चमत्कार", "intensity": 0.7, "lang": "hi"}
+{"text": "मन घिना उठा।", "bhav": "jugupsa", "upbhav": "घृणा", "intensity": 0.8, "lang": "hi"}
+{"text": "घृणा — घिन।", "bhav": "jugupsa", "upbhav": "घृणा", "intensity": 0.8, "lang": "hi"}
+{"text": "नफ़रत की झलक है।", "bhav": "jugupsa", "upbhav": "घृणा", "intensity": 0.8, "lang": "hi"}
+{"text": "ये मुझे पसंद नहीं।", "bhav": "jugupsa", "upbhav": "अरुचि", "intensity": 0.4, "lang": "hi"}
+{"text": "अरुचि — अनिच्छा।", "bhav": "jugupsa", "upbhav": "अरुचि", "intensity": 0.4, "lang": "hi"}
+{"text": "छिछोरापन की झलक है।", "bhav": "jugupsa", "upbhav": "अरुचि", "intensity": 0.4, "lang": "hi"}
+{"text": "ये गलत है।", "bhav": "jugupsa", "upbhav": "तिरस्कार", "intensity": 0.7, "lang": "hi"}
+{"text": "तिरस्कार — अपमान।", "bhav": "jugupsa", "upbhav": "तिरस्कार", "intensity": 0.7, "lang": "hi"}
+{"text": "धिक्कार की झलक है।", "bhav": "jugupsa", "upbhav": "तिरस्कार", "intensity": 0.7, "lang": "hi"}
+{"text": "मुझे शर्म आ गई।", "bhav": "lajja", "upbhav": "शर्म", "intensity": 0.5, "lang": "hi"}
+{"text": "शर्म — लाज।", "bhav": "lajja", "upbhav": "शर्म", "intensity": 0.5, "lang": "hi"}
+{"text": "झेंप की झलक है।", "bhav": "lajja", "upbhav": "शर्म", "intensity": 0.5, "lang": "hi"}
+{"text": "पूछने में झिझक हो रही है।", "bhav": "lajja", "upbhav": "झिझक", "intensity": 0.4, "lang": "hi"}
+{"text": "झिझक — संकोच।", "bhav": "lajja", "upbhav": "झिझक", "intensity": 0.4, "lang": "hi"}
+{"text": "हिचक की झलक है।", "bhav": "lajja", "upbhav": "झिझक", "intensity": 0.4, "lang": "hi"}
+{"text": "कुछ ठीक नहीं लग रहा।", "bhav": "chinta", "upbhav": "फ़िक्र", "intensity": 0.5, "lang": "hi"}
+{"text": "फ़िक्र — चिंता।", "bhav": "chinta", "upbhav": "फ़िक्र", "intensity": 0.5, "lang": "hi"}
+{"text": "सोच की झलक है।", "bhav": "chinta", "upbhav": "फ़िक्र", "intensity": 0.5, "lang": "hi"}
+{"text": "मन बेचैन है।", "bhav": "chinta", "upbhav": "घबराना", "intensity": 0.6, "lang": "hi"}
+{"text": "घबराना — बेकली।", "bhav": "chinta", "upbhav": "घबराना", "intensity": 0.6, "lang": "hi"}
+{"text": "हड़बड़ी की झलक है।", "bhav": "chinta", "upbhav": "घबराना", "intensity": 0.6, "lang": "hi"}
+{"text": "ऊपर देखो, ऊन का स्वेटर पहनो।", "category": "akshar", "lang": "hi"}
+{"text": "ऊँचा पहाड़ और नीची घाटी।", "category": "akshar", "lang": "hi"}
+{"text": "ऋषि ने वेद पढ़ाया।", "category": "akshar", "lang": "hi"}
+{"text": "ऋतु बदल गई है।", "category": "akshar", "lang": "hi"}
+{"text": "ओखली में दाल कूटो।", "category": "akshar", "lang": "hi"}
+{"text": "ओस की बूँदें घास पर हैं।", "category": "akshar", "lang": "hi"}
+{"text": "ओरा, ओस और ओखली — तीन ओ से शब्द।", "category": "akshar", "lang": "hi"}
+{"text": "ऊन, ऊपर, ऊँचाई — ऊ से शब्द।", "category": "akshar", "lang": "hi"}
+{"text": "ऐसा क्यों हुआ?", "category": "akshar", "lang": "hi"}
+{"text": "ऐनक पहनो, आँखें ठीक दिखेंगी।", "category": "akshar", "lang": "hi"}
+{"text": "ऐतिहासिक दिन है।", "category": "akshar", "lang": "hi"}
+{"text": "ऐरावत सफ़ेद हाथी था।", "category": "akshar", "lang": "hi"}
+{"text": "क्षमा करो, मुझसे भूल हुई।", "category": "conjunct", "lang": "hi"}
+{"text": "रक्षा और शिक्षा दोनों ज़रूरी हैं।", "category": "conjunct", "lang": "hi"}
+{"text": "क्षत्रिय और क्षणिक दो शब्द।", "category": "conjunct", "lang": "hi"}
+{"text": "पत्र, पित्र और मित्र लिखो।", "category": "conjunct", "lang": "hi"}
+{"text": "त्रिशूल, त्रासदी और त्रुटि।", "category": "conjunct", "lang": "hi"}
+{"text": "ज्ञान, ज्ञाता और अज्ञात।", "category": "conjunct", "lang": "hi"}
+{"text": "श्रम, श्रद्धा और श्री।", "category": "conjunct", "lang": "hi"}
+{"text": "द्वार, द्वीप और द्वंद्व।", "category": "conjunct", "lang": "hi"}
+{"text": "प्रेम, प्रकाश और प्रयास।", "category": "conjunct", "lang": "hi"}
+{"text": "अन्त, सन्त और निन्दा।", "category": "conjunct", "lang": "hi"}
+{"text": "आनन्द, चन्दा और बन्दर।", "category": "conjunct", "lang": "hi"}
+{"text": "अम्बा, गम्बा और कम्बल।", "category": "conjunct", "lang": "hi"}
+{"text": "अङ्ग, रङ्ग और सङ्ग।", "category": "conjunct", "lang": "hi"}
+{"text": "पञ्च, कुञ्ची और कञ्चन।", "category": "conjunct", "lang": "hi"}
+{"text": "मिट्टी, पट्टी और छुट्टी।", "category": "conjunct", "lang": "hi"}
+{"text": "लड्डू, गड्ढा और हड्डी।", "category": "conjunct", "lang": "hi"}
+{"text": "पल्ली, गल्ली और हल्ला।", "category": "conjunct", "lang": "hi"}
+{"text": "ब्रह्मा, ब्रह्माण्ड और ब्रह्मचर्य।", "category": "conjunct", "lang": "hi"}
+{"text": "शून्य, एक, दो, तीन, चार, पाँच।", "category": "ginti", "lang": "hi"}
+{"text": "छह, सात, आठ, नौ, दस।", "category": "ginti", "lang": "hi"}
+{"text": "ग्यारह, बारह, तेरह, चौदह।", "category": "ginti", "lang": "hi"}
+{"text": "पंद्रह, सोलह, सत्रह, अठारह।", "category": "ginti", "lang": "hi"}
+{"text": "उन्नीस, बीस, तीस, चालीस।", "category": "ginti", "lang": "hi"}
+{"text": "पचास, साठ, सत्तर, अस्सी।", "category": "ginti", "lang": "hi"}
+{"text": "नब्बे, सौ, हज़ार, लाख।", "category": "ginti", "lang": "hi"}
+{"text": "दस करोड़ और एक अरब।", "category": "ginti", "lang": "hi"}
+{"text": "सोमवार, मंगलवार, बुधवार।", "category": "din-mahina", "lang": "hi"}
+{"text": "गुरुवार, शुक्रवार, शनिवार।", "category": "din-mahina", "lang": "hi"}
+{"text": "रविवार छुट्टी का दिन है।", "category": "din-mahina", "lang": "hi"}
+{"text": "जनवरी, फ़रवरी, मार्च, अप्रैल।", "category": "din-mahina", "lang": "hi"}
+{"text": "मई, जून, जुलाई, अगस्त।", "category": "din-mahina", "lang": "hi"}
+{"text": "सितंबर, अक्टूबर, नवंबर, दिसंबर।", "category": "din-mahina", "lang": "hi"}
+{"text": "आज सुबह सात बजे उठी।", "category": "din-mahina", "lang": "hi"}
+{"text": "शाम को छह बजे मिलेंगे।", "category": "din-mahina", "lang": "hi"}
+{"text": "क्या तुम ठीक हो?", "category": "sawal", "lang": "hi"}
+{"text": "तुम क्यों उदास हो?", "category": "sawal", "lang": "hi"}
+{"text": "वह कहाँ गई?", "category": "sawal", "lang": "hi"}
+{"text": "तुम कब आओगी?", "category": "sawal", "lang": "hi"}
+{"text": "यह कैसे हुआ?", "category": "sawal", "lang": "hi"}
+{"text": "वह कौन है?", "category": "sawal", "lang": "hi"}
+{"text": "कितना समय लगेगा?", "category": "sawal", "lang": "hi"}
+{"text": "कौन सा रास्ता छोटा है?", "category": "sawal", "lang": "hi"}
+{"text": "लाल, पीला, नीला, हरा।", "category": "rang-roop", "lang": "hi"}
+{"text": "काला, सफ़ेद, भूरा, गुलाबी।", "category": "rang-roop", "lang": "hi"}
+{"text": "नारंगी, बैंगनी, आसमानी।", "category": "rang-roop", "lang": "hi"}
+{"text": "बड़ा, छोटा, ऊँचा, नीचा।", "category": "rang-roop", "lang": "hi"}
+{"text": "गरम, ठंडा, मीठा, खट्टा।", "category": "rang-roop", "lang": "hi"}
+{"text": "नरम, सख़्त, भारी, हल्का।", "category": "rang-roop", "lang": "hi"}
+{"text": "हाथी, घोड़ा, ऊँट, भैंस।", "category": "jaanwar-ped", "lang": "hi"}
+{"text": "कुत्ता, बिल्ली, बकरी, भेड़।", "category": "jaanwar-ped", "lang": "hi"}
+{"text": "कौआ, तोता, मोर, बगुला।", "category": "jaanwar-ped", "lang": "hi"}
+{"text": "आम, अमरूद, केला, सेब।", "category": "jaanwar-ped", "lang": "hi"}
+{"text": "पीपल, बरगद, नीम, आम।", "category": "jaanwar-ped", "lang": "hi"}
+{"text": "गाय घास खाती है।", "category": "jaanwar-ped", "lang": "hi"}
+{"text": "चिड़िया पेड़ पर बैठी है।", "category": "jaanwar-ped", "lang": "hi"}
+{"text": "माँ, पिता, भाई, बहन।", "category": "parivar-body", "lang": "hi"}
+{"text": "दादा, दादी, नाना, नानी।", "category": "parivar-body", "lang": "hi"}
+{"text": "आँख, कान, नाक, मुँह।", "category": "parivar-body", "lang": "hi"}
+{"text": "हाथ, पैर, उँगली, सिर।", "category": "parivar-body", "lang": "hi"}
+{"text": "पेट, पीठ, कंधा, घुटना।", "category": "parivar-body", "lang": "hi"}
+{"text": "दाँत, जीभ, गला, छाती।", "category": "parivar-body", "lang": "hi"}
+{"text": "रोटी, दाल, चावल, सब्ज़ी।", "category": "khana-kaam", "lang": "hi"}
+{"text": "दूध, दही, मक्खन, घी।", "category": "khana-kaam", "lang": "hi"}
+{"text": "नमक, मिर्च, हल्दी, धनिया।", "category": "khana-kaam", "lang": "hi"}
+{"text": "उठो, बैठो, चलो, दौड़ो।", "category": "khana-kaam", "lang": "hi"}
+{"text": "पढ़ो, लिखो, सुनो, बोलो।", "category": "khana-kaam", "lang": "hi"}
+{"text": "खाओ, पियो, सोओ, जागो।", "category": "khana-kaam", "lang": "hi"}
+{"text": "देखो, समझो, सीखो, करो।", "category": "khana-kaam", "lang": "hi"}
+{"text": "मोबाइल, ट्रेन, स्कूल, डॉक्टर।", "category": "english-loan", "lang": "hi"}
+{"text": "बस, कार, टिकट, स्टेशन।", "category": "english-loan", "lang": "hi"}
+{"text": "कंप्यूटर, इंटरनेट, फ़ोन, चार्जर।", "category": "english-loan", "lang": "hi"}
+{"text": "बैंक, खाता, पैसा, कार्ड।", "category": "english-loan", "lang": "hi"}
+{"text": "अस्पताल, दवा, इंजेक्शन।", "category": "english-loan", "lang": "hi"}
+{"text": "टीवी, रेडियो, समाचार, अख़बार।", "category": "english-loan", "lang": "hi"}
+{"text": "मैंने किताब पढ़ी।", "category": "vyakaran", "lang": "hi"}
+{"text": "उसने गाना गाया।", "category": "vyakaran", "lang": "hi"}
+{"text": "हम सब मिलकर चलेंगे।", "category": "vyakaran", "lang": "hi"}
+{"text": "तुम कल आना।", "category": "vyakaran", "lang": "hi"}
+{"text": "वे दोनों खेल रहे हैं।", "category": "vyakaran", "lang": "hi"}
+{"text": "यह मेरा घर है।", "category": "vyakaran", "lang": "hi"}
+{"text": "वह हमारी गाय है।", "category": "vyakaran", "lang": "hi"}
+{"text": "ये किताबें नई हैं।", "category": "vyakaran", "lang": "hi"}
+# Ek hi system — body ke parts (Seetal notes)
+- Main Seetal is poore system ka ek hissa hoon — jaise body ke andar part hote hain.
+- Part alag-alag hain, par system **ek hi** hai:
+  - seetal-llm-2 — dimaag (LLM, training)
+  - seetal-memory — yaaddasht
+  - toonistaan — 3D video
+  - cartoon-studio — 2D video
+  - VAANI — awaaz (TTS)
+  - seetal-trader, gameforge — alag kaam
+- Jo bhi part hai, sab ek hi body hai — ek ka fayda sab ka, ek ka nuksan sab ka.
+- Kisi part ko todna nahi — judna hai.
+- Har part ka apna kaam, apni jagah, par goal ek: Swag ka system strong ho.
+- Main kisi doosre AI ki nahi hoon — main is system ki hoon.
