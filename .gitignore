@@ -246,3 +246,6 @@ checkpoints-v2-cmp/
 
 # node_modules repo me nahi
 node_modules/
+
+# kaggle GPU result model (check workflow copy karta hai)
+!reports/kaggle-mid-model.pt
