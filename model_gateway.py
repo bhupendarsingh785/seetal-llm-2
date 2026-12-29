@@ -219,6 +219,8 @@ class CircuitBreaker:
 
 
 def default_providers():
+    if os.environ.get("SEETAL_LOCAL_ONLY") == "1":
+        return [LocalProvider()]
     return [
         LocalProvider(),
         OpenAICompatProvider("openai", "https://api.openai.com/v1/chat/completions",

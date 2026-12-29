@@ -117,7 +117,19 @@ def _demo_registry():
     def report(p, d):
         return {"final": d["mul"], "text": f"answer = {d['mul']}"}
 
-    return {"add": add, "mul": mul, "report": report}
+    def ask(p, d):
+        """model_gateway se jawab — runtime <-> AI wiring."""
+        from model_gateway import ModelGateway
+        out = ModelGateway().complete(p["prompt"], max_tokens=int(p.get("max_tokens", 16)))
+        return out.get("text", "")
+
+    return {"add": add, "mul": mul, "report": report, "ask": ask}
+
+
+def gateway_plan(prompt: str, max_tokens: int = 16):
+    """Ek step ka plan: model_gateway se jawab (runtime wiring)."""
+    return [{"id": "ask", "fn": "ask", "deps": [],
+             "params": {"prompt": prompt, "max_tokens": max_tokens}}]
 
 
 def demo_plan():

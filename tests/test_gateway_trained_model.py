@@ -59,3 +59,23 @@ class TestAuditFixes(unittest.TestCase):
     def test_verify_sh_pipefail(self):
         s = open(os.path.join(ROOT, "verify.sh"), encoding="utf-8").read()
         self.assertIn("set -o pipefail", s)
+
+
+class TestAudit2Fixes(unittest.TestCase):
+    def test_local_only_mode(self):
+        import model_gateway as MG
+        os.environ["SEETAL_LOCAL_ONLY"] = "1"
+        try:
+            ps = MG.default_providers()
+            self.assertEqual([p.name for p in ps], ["local"])
+        finally:
+            os.environ.pop("SEETAL_LOCAL_ONLY", None)
+
+    def test_agent_runtime_gateway_wired(self):
+        import agent_runtime as A
+        reg = A._demo_registry()
+        self.assertIn("ask", reg)
+        self.assertTrue(callable(A.gateway_plan))
+
+    def test_serve_script_exists(self):
+        self.assertTrue(os.path.exists(os.path.join(ROOT, "scripts", "serve.py")))
