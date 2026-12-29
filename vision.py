@@ -314,3 +314,35 @@ def main(argv=None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+def continuity(path: str, fps: float = 2.0, cut_thresh: float = 25.0) -> dict:
+    """Frame-to-frame continuity: background kitna stable, kitne scene cuts."""
+    frames = read_frames(path, fps=fps)
+    n = len(frames)
+    if n < 2:
+        return {"frames": n, "error": "bahut kam frames"}
+    diffs = [float(np.mean(np.abs(frames[i].astype(np.int16) - frames[i - 1].astype(np.int16))))
+             for i in range(1, n)]
+    cuts = [i + 1 for i, d in enumerate(diffs) if d > cut_thresh]
+    stable = sum(1 for d in diffs if d < 5.0)
+    return {"frames": n, "fps": fps,
+            "diff_mean": round(float(np.mean(diffs)), 2),
+            "diff_max": round(float(np.max(diffs)), 2),
+            "scene_cuts": cuts,
+            "stable_ratio": round(stable / len(diffs), 3)}
+
+
+def av_sync(video_path: str, audio_path: str, tol_s: float = 0.5) -> dict:
+    """Audio-video duration sync check (ffprobe-less: cv2 + wave)."""
+    import wave
+    import cv2
+    cap = cv2.VideoCapture(video_path)
+    fps = cap.get(cv2.CAP_PROP_FPS) or 0
+    vf = cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0
+    cap.release()
+    vdur = (vf / fps) if fps else 0.0
+    with wave.open(audio_path, "rb") as w:
+        adur = w.getnframes() / float(w.getframerate() or 1)
+    diff = abs(vdur - adur)
+    return {"video_s": round(vdur, 2), "audio_s": round(adur, 2),
+            "diff_s": round(diff, 2), "ok": diff <= tol_s}

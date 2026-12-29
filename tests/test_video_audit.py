@@ -15,3 +15,10 @@ class TestVideoAudit(unittest.TestCase):
 
     def test_script_exists(self):
         self.assertTrue(os.path.exists(os.path.join(ROOT, "scripts", "video_audit.py")))
+
+
+class TestVisionStrengthened(unittest.TestCase):
+    def test_continuity_and_avsync_exist(self):
+        import vision
+        self.assertTrue(callable(getattr(vision, "continuity", None)))
+        self.assertTrue(callable(getattr(vision, "av_sync", None)))
