@@ -53,7 +53,7 @@
  },
  "pytest_voice": {
   "ok": true,
-  "detail": "16 passed in 0.04s"
+  "detail": "16 passed in 0.05s"
  },
  "stress_2000": {
   "ok": true,
@@ -65,7 +65,7 @@
  },
  "evidence_ledger": {
   "ok": true,
-  "detail": "95 rows"
+  "detail": "98 rows"
  },
  "platform_verified_fresh": {
   "ok": true,
@@ -77,7 +77,7 @@
  },
  "ledger_verify": {
   "ok": false,
-  "detail": "ledger verify: 95 rows, 3 issues"
+  "detail": "ledger verify: 98 rows, 3 issues"
  },
  "notebook_exists": {
   "ok": true,
