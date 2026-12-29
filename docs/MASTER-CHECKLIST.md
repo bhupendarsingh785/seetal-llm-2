@@ -77,3 +77,14 @@
 | 73 | doc: SEETAL-TTS | `docs/SEETAL-TTS.md` | ✓ |
 | 74 | doc: BADA-MODEL-PLAN | `docs/BADA-MODEL-PLAN.md` | ✓ |
 | 75 | doc: TEST-NUMBERS | `docs/TEST-NUMBERS.md` | ✓ |
+
+## System items (dono ek saath — LLM + VAANI)
+
+| # | Cheez | File | Status |
+|---|---|---|---|
+| 76 | KAMIYAN-LIST (23 kamiyan, live) | `docs/KAMIYAN-LIST.md` | ✓ |
+| 77 | seetal-llm-2 repo (text model) | `seetal_llm_v3/model.py` | ✓ |
+| 78 | VAANI kernel (Kokoro fine-tune) | `kaggle/vaani-kernel/vaani_kokoro.ipynb` | ✓ |
+| 79 | auto-dispatch (slot free -> dono training) | `.github/workflows/kaggle-check.yml` | ✓ |
+| 80 | vaani audit | `scripts/vaani_audit.py` | ✓ |
+| 81 | test numbers | `scripts/test_numbers.py` | ✓ |
