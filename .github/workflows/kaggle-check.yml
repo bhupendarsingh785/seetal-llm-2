@@ -134,7 +134,15 @@ jobs:
             echo "slot busy - skip auto-dispatch"
             exit 0
           fi
-          echo "slot free -> dispatch kaggle-train + vaani-train"
+          echo "slot free -> check pending data"
+          H=$(sha1sum kaggle/data-dataset/train-bundle.txt | cut -d" " -f1)
+          LAST=$(python3 -c "import json;print(json.load(open('reports/kaggle-autodispatch.json')).get('bundle_sha1',''))" 2>/dev/null || echo "")
+          echo "bundle $H | last $LAST"
+          if [ "$H" = "$LAST" ]; then
+            echo "no new data - skip auto-dispatch"
+            exit 0
+          fi
+          echo "naya data -> dispatch kaggle-train + vaani-train"
           curl -s -X POST -H "Authorization: Bearer $GH_TOKEN" \
             -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/${{ github.repository }}/actions/workflows/kaggle-train.yml/dispatches" \
@@ -144,6 +152,8 @@ jobs:
             -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/${{ github.repository }}/actions/workflows/vaani-train.yml/dispatches" \
             -d '{"ref":"main"}' | head -3
+          python3 -c "import json;json.dump({'bundle_sha1':'$H','when':'$(date -u +%FT%TZ)'},open('reports/kaggle-autodispatch.json','w'))"
+          git add reports/kaggle-autodispatch.json && git -c user.email=actions@github.com -c user.name=actions commit -m "kaggle auto-dispatch: $H" && git pull --rebase --autostash -q && git push
 # status check 05:14
 # v4 check 05:16
 # v4b 05:19
