@@ -45,3 +45,6 @@
 | 41 | model kamiyan report | `docs/SEETAL-MODEL-KAMIYAN-2026-12-29.md` | ✓ |
 | 42 | test numbers | `docs/TEST-NUMBERS.md` | ✓ |
 | 43 | bada model plan | `docs/BADA-MODEL-PLAN.md` | ✓ |
+| 44 | chalna (gait numbers) | `data/hindi-chalna.jsonl` | ✓ |
+| 45 | multi-coding-language (Python/JS/HTML/SQL/bash/Java/C++) | `data/hindi-multicode.txt` | ✓ |
+| 46 | bahubhasha (Tamil, Telugu, Bengali, Marathi, Gujarati, Kannada, Malayalam, Punjabi, Odia, Urdu) | `data/hindi-bahubhasha.txt` | ✓ |
