@@ -22,3 +22,18 @@ class TestVideoDataset(unittest.TestCase):
         self.assertGreater(len(rows), 0)
         self.assertIn("prompt", rows[0])
         self.assertIn("response", rows[0])
+
+
+class TestVideoModels(unittest.TestCase):
+    def test_registry(self):
+        import video_models as VM
+        ms = VM.load()
+        self.assertGreater(len(ms), 5)
+        names = [m["name"] for m in ms]
+        self.assertTrue(any("WeMM" in n for n in names))
+        self.assertTrue(VM.fits_t4([m for m in ms if m["name"] == "WeMM-Video-2B/4B"][0]))
+
+    def test_license_present(self):
+        import video_models as VM
+        for m in VM.load():
+            self.assertTrue(m.get("license"))
