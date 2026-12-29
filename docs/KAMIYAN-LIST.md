@@ -39,8 +39,8 @@
 | F6 | text kernel purane mid config se queue me tha | fixed | fresh push big+SFT |
 | F7 | VAANI ka log audit nahi tha | fixed | scripts/vaani_audit.py + workflow step |
 | F8 | kaggle-status.json me vaani nahi tha | fixed | vaani bhi add |
-| T11 | SFT pairs 401 (kam) | open | 1000+ chahiye |
-| T12 | tokenizer vocab 2000, fertility 3.68 (Sarvam 1.4-2.1) | open | naya tokenizer 8000+ vocab |
+| T11 | SFT pairs 401 (kam) | **fixed** | 1,241 pairs (shabdawali + bhav-vistar + sambandh + bolne-ke-tarike + awaz-realism + chalna) |
+| T12 | tokenizer vocab 2000, fertility 3.39 (Sarvam 1.4-2.1) | partial | 4k -> 3.23, 8k -> 3.20 (1.5M char subset); poora corpus tokenizer baaki (10.7M chars par OOM) |
 | T13 | koi benchmark score nahi (perplexity ke alawa) | open | MMLU-type Hindi eval chahiye |
 | V3 | VAANI = Kokoro (doosre ke weights) | open | seetal_tts apna model (A1-A4) |
 | A7 | seetal_tts bhav conditioning untrained | open | GPU training ke baad |

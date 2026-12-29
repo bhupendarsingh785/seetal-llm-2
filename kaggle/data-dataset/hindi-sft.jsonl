@@ -399,3 +399,843 @@
 {"prompt": "घोड़ा का उच्चारण क्या है?", "response": "ɡʱoːɖaː"}
 {"prompt": "चटखती का उच्चारण क्या है?", "response": "tʃəʈəkʰət̪iː"}
 {"prompt": "चढ़ाव का उच्चारण क्या है?", "response": "tʃəɖʱaːʋ"}
+{"prompt": "चन्दा का उच्चारण क्या है?", "response": "tʃənd̪aː"}
+{"prompt": "चमक का उच्चारण क्या है?", "response": "tʃəmək"}
+{"prompt": "चमकती का उच्चारण क्या है?", "response": "tʃəməkət̪iː"}
+{"prompt": "चमकीली का उच्चारण क्या है?", "response": "tʃəməkiːliː"}
+{"prompt": "चमत्कार का उच्चारण क्या है?", "response": "tʃəmət̪kaːr"}
+{"prompt": "चल का उच्चारण क्या है?", "response": "tʃəl"}
+{"prompt": "चलता का उच्चारण क्या है?", "response": "tʃələt̪aː"}
+{"prompt": "चलते का उच्चारण क्या है?", "response": "tʃələt̪eː"}
+{"prompt": "चलाना का उच्चारण क्या है?", "response": "tʃəlaːnaː"}
+{"prompt": "चलें का उच्चारण क्या है?", "response": "tʃəleː̃"}
+{"prompt": "चलेंगे का उच्चारण क्या है?", "response": "tʃəleː̃geː"}
+{"prompt": "चलो का उच्चारण क्या है?", "response": "tʃəloː"}
+{"prompt": "चाँद का उच्चारण क्या है?", "response": "tʃaː̃d̪"}
+{"prompt": "चाँदनी का उच्चारण क्या है?", "response": "tʃaː̃d̪əniː"}
+{"prompt": "चाय का उच्चारण क्या है?", "response": "tʃaːj"}
+{"prompt": "चार का उच्चारण क्या है?", "response": "tʃaːr"}
+{"prompt": "चारों का उच्चारण क्या है?", "response": "tʃaːroː̃"}
+{"prompt": "चार्जर का उच्चारण क्या है?", "response": "tʃaːrdʒər"}
+{"prompt": "चालीस का उच्चारण क्या है?", "response": "tʃaːliːs"}
+{"prompt": "चावल का उच्चारण क्या है?", "response": "tʃaːʋəl"}
+{"prompt": "चाह का उच्चारण क्या है?", "response": "tʃaːh"}
+{"prompt": "चाहता का उच्चारण क्या है?", "response": "tʃaːhət̪aː"}
+{"prompt": "चाहिए का उच्चारण क्या है?", "response": "tʃaːhɪeː"}
+{"prompt": "चिंता का उच्चारण क्या है?", "response": "tʃɪ̃t̪aː"}
+{"prompt": "चिड़िया का उच्चारण क्या है?", "response": "tʃɪɖɪjaː"}
+{"prompt": "चिढ़ का उच्चारण क्या है?", "response": "tʃɪɖʱ"}
+{"prompt": "चुटकुला का उच्चारण क्या है?", "response": "tʃʊʈəkʊlaː"}
+{"prompt": "चुप का उच्चारण क्या है?", "response": "tʃʊp"}
+{"prompt": "चुप नाराज़गी का उच्चारण क्या है?", "response": "tʃʊpə naːraːdʒəgiː"}
+{"prompt": "चुपचाप का उच्चारण क्या है?", "response": "tʃʊpətʃaːp"}
+{"prompt": "चुप्पी का उच्चारण क्या है?", "response": "tʃʊppiː"}
+{"prompt": "चुभ का उच्चारण क्या है?", "response": "tʃʊbʱ"}
+{"prompt": "चुभन का उच्चारण क्या है?", "response": "tʃʊbʱən"}
+{"prompt": "चूल्हे का उच्चारण क्या है?", "response": "tʃuːlheː"}
+{"prompt": "चेहरा का उच्चारण क्या है?", "response": "tʃeːhəraː"}
+{"prompt": "चैन का उच्चारण क्या है?", "response": "tʃɛːn"}
+{"prompt": "चोट का उच्चारण क्या है?", "response": "tʃoːʈ"}
+{"prompt": "चौड़ी का उच्चारण क्या है?", "response": "tʃɔːɖiː"}
+{"prompt": "चौदह का उच्चारण क्या है?", "response": "tʃɔːd̪əh"}
+{"prompt": "छत का उच्चारण क्या है?", "response": "tʃʰət̪"}
+{"prompt": "छल का उच्चारण क्या है?", "response": "tʃʰəl"}
+{"prompt": "छह का उच्चारण क्या है?", "response": "tʃʰəh"}
+{"prompt": "छाती का उच्चारण क्या है?", "response": "tʃʰaːt̪iː"}
+{"prompt": "छाया का उच्चारण क्या है?", "response": "tʃʰaːjaː"}
+{"prompt": "छिछोरापन का उच्चारण क्या है?", "response": "tʃʰɪtʃʰoːraːpən"}
+{"prompt": "छिपाना का उच्चारण क्या है?", "response": "tʃʰɪpaːnaː"}
+{"prompt": "छुट्टी का उच्चारण क्या है?", "response": "tʃʰʊʈʈiː"}
+{"prompt": "छोटा का उच्चारण क्या है?", "response": "tʃʰoːʈaː"}
+{"prompt": "छोटी का उच्चारण क्या है?", "response": "tʃʰoːʈiː"}
+{"prompt": "छोटे का उच्चारण क्या है?", "response": "tʃʰoːʈeː"}
+{"prompt": "छोड़ना का उच्चारण क्या है?", "response": "tʃʰoːɖənaː"}
+{"prompt": "छोड़ने का उच्चारण क्या है?", "response": "tʃʰoːɖəneː"}
+{"prompt": "जंगल का उच्चारण क्या है?", "response": "dʒ̃əgəl"}
+{"prompt": "जनवरी का उच्चारण क्या है?", "response": "dʒənəʋəriː"}
+{"prompt": "जरूर का उच्चारण क्या है?", "response": "dʒəruːr"}
+{"prompt": "जलन का उच्चारण क्या है?", "response": "dʒələn"}
+{"prompt": "जल्दी का उच्चारण क्या है?", "response": "dʒəld̪iː"}
+{"prompt": "जवान का उच्चारण क्या है?", "response": "dʒəʋaːn"}
+{"prompt": "ज़माना का उच्चारण क्या है?", "response": "dʒəmaːnaː"}
+{"prompt": "ज़रा का उच्चारण क्या है?", "response": "dʒəraː"}
+{"prompt": "ज़रूर का उच्चारण क्या है?", "response": "dʒəruːr"}
+{"prompt": "ज़रूरी का उच्चारण क्या है?", "response": "dʒəruːriː"}
+{"prompt": "ज़्यादा का उच्चारण क्या है?", "response": "dʒjaːd̪aː"}
+{"prompt": "जाँच का उच्चारण क्या है?", "response": "dʒaː̃tʃ"}
+{"prompt": "जाए का उच्चारण क्या है?", "response": "dʒaːeː"}
+{"prompt": "जाएँगे का उच्चारण क्या है?", "response": "dʒaːeː̃geː"}
+{"prompt": "जाएगा का उच्चारण क्या है?", "response": "dʒaːeːgaː"}
+{"prompt": "जाओ का उच्चारण क्या है?", "response": "dʒaːoː"}
+{"prompt": "जागती का उच्चारण क्या है?", "response": "dʒaːgət̪iː"}
+{"prompt": "जागो का उच्चारण क्या है?", "response": "dʒaːgoː"}
+{"prompt": "जाता का उच्चारण क्या है?", "response": "dʒaːt̪aː"}
+{"prompt": "जान का उच्चारण क्या है?", "response": "dʒaːn"}
+{"prompt": "जानना का उच्चारण क्या है?", "response": "dʒaːnənaː"}
+{"prompt": "जाना का उच्चारण क्या है?", "response": "dʒaːnaː"}
+{"prompt": "जाने का उच्चारण क्या है?", "response": "dʒaːneː"}
+{"prompt": "जानो का उच्चारण क्या है?", "response": "dʒaːnoː"}
+{"prompt": "जिज्ञासा का उच्चारण क्या है?", "response": "dʒɪdʒɲaːsaː"}
+{"prompt": "जी का उच्चारण क्या है?", "response": "dʒiː"}
+{"prompt": "जीत का उच्चारण क्या है?", "response": "dʒiːt̪"}
+{"prompt": "जीभ का उच्चारण क्या है?", "response": "dʒiːbʱ"}
+{"prompt": "जुड़ाव का उच्चारण क्या है?", "response": "dʒʊɖaːʋ"}
+{"prompt": "जुड़े का उच्चारण क्या है?", "response": "dʒʊɖeː"}
+{"prompt": "जुदाई का उच्चारण क्या है?", "response": "dʒʊd̪aːiː"}
+{"prompt": "जुलाई का उच्चारण क्या है?", "response": "dʒʊlaːiː"}
+{"prompt": "जून का उच्चारण क्या है?", "response": "dʒuːn"}
+{"prompt": "जैसा का उच्चारण क्या है?", "response": "dʒɛːsaː"}
+{"prompt": "जो का उच्चारण क्या है?", "response": "dʒoː"}
+{"prompt": "जोड़ का उच्चारण क्या है?", "response": "dʒoːɖ"}
+{"prompt": "जोश का उच्चारण क्या है?", "response": "dʒoːʃ"}
+{"prompt": "ज्ञाता का उच्चारण क्या है?", "response": "dʒɲaːt̪aː"}
+{"prompt": "ज्ञान का उच्चारण क्या है?", "response": "dʒɲaːn"}
+{"prompt": "झगड़ा का उच्चारण क्या है?", "response": "dʒʱəgəɖaː"}
+{"prompt": "झलक का उच्चारण क्या है?", "response": "dʒʱələk"}
+{"prompt": "झल्लाहट का उच्चारण क्या है?", "response": "dʒʱəllaːhəʈ"}
+{"prompt": "झिझक का उच्चारण क्या है?", "response": "dʒʱɪdʒʱək"}
+{"prompt": "झिड़की का उच्चारण क्या है?", "response": "dʒʱɪɖəkiː"}
+{"prompt": "झींगुर का उच्चारण क्या है?", "response": "dʒʱiː̃gʊr"}
+{"prompt": "झुँझला का उच्चारण क्या है?", "response": "dʒʱʊ̃dʒʱəlaː"}
+{"prompt": "झुँझलाहट का उच्चारण क्या है?", "response": "dʒʱʊ̃dʒʱəlaːhəʈ"}
+{"prompt": "झुक का उच्चारण क्या है?", "response": "dʒʱʊk"}
+{"prompt": "झुका का उच्चारण क्या है?", "response": "dʒʱʊkaː"}
+{"prompt": "झुकी का उच्चारण क्या है?", "response": "dʒʱʊkiː"}
+{"prompt": "झूठ का उच्चारण क्या है?", "response": "dʒʱuːʈʰ"}
+{"prompt": "झूलते का उच्चारण क्या है?", "response": "dʒʱuːlət̪eː"}
+{"prompt": "झेंप का उच्चारण क्या है?", "response": "dʒʱeː̃p"}
+{"prompt": "टप-टप का उच्चारण क्या है?", "response": "ʈəpə-ʈəp"}
+{"prompt": "टिकट का उच्चारण क्या है?", "response": "ʈɪkəʈ"}
+{"prompt": "टीवी का उच्चारण क्या है?", "response": "ʈiːʋiː"}
+{"prompt": "टूट का उच्चारण क्या है?", "response": "ʈuːʈ"}
+{"prompt": "टूटन का उच्चारण क्या है?", "response": "ʈuːʈən"}
+{"prompt": "टूटा का उच्चारण क्या है?", "response": "ʈuːʈaː"}
+{"prompt": "ट्रेन का उच्चारण क्या है?", "response": "ʈreːn"}
+{"prompt": "ठंडा का उच्चारण क्या है?", "response": "ʈʰ̃əɖaː"}
+{"prompt": "ठंडी का उच्चारण क्या है?", "response": "ʈʰ̃əɖiː"}
+{"prompt": "ठहरा का उच्चारण क्या है?", "response": "ʈʰəhəraː"}
+{"prompt": "ठहरो का उच्चारण क्या है?", "response": "ʈʰəhəroː"}
+{"prompt": "ठिठुरन का उच्चारण क्या है?", "response": "ʈʰɪʈʰʊrən"}
+{"prompt": "ठिठोली का उच्चारण क्या है?", "response": "ʈʰɪʈʰoːliː"}
+{"prompt": "ठीक का उच्चारण क्या है?", "response": "ʈʰiːk"}
+{"prompt": "डर का उच्चारण क्या है?", "response": "ɖər"}
+{"prompt": "डरा का उच्चारण क्या है?", "response": "ɖəraː"}
+{"prompt": "डाह का उच्चारण क्या है?", "response": "ɖaːh"}
+{"prompt": "डॉक्टर का उच्चारण क्या है?", "response": "ɖɔkʈər"}
+{"prompt": "ढका का उच्चारण क्या है?", "response": "ɖʱəkaː"}
+{"prompt": "ढोल का उच्चारण क्या है?", "response": "ɖʱoːl"}
+{"prompt": "तन्हाई का उच्चारण क्या है?", "response": "t̪ənhaːiː"}
+{"prompt": "तमतमाहट का उच्चारण क्या है?", "response": "t̪əmət̪əmaːhəʈ"}
+{"prompt": "तय का उच्चारण क्या है?", "response": "t̪əj"}
+{"prompt": "तसल्ली का उच्चारण क्या है?", "response": "t̪əsəlliː"}
+{"prompt": "ताकत का उच्चारण क्या है?", "response": "t̪aːkət̪"}
+{"prompt": "ताज़ी का उच्चारण क्या है?", "response": "t̪aːdʒiː"}
+{"prompt": "ताना का उच्चारण क्या है?", "response": "t̪aːnaː"}
+{"prompt": "ताप का उच्चारण क्या है?", "response": "t̪aːp"}
+{"prompt": "तारीफ का उच्चारण क्या है?", "response": "t̪aːriːpʰ"}
+{"prompt": "तारीफ़ का उच्चारण क्या है?", "response": "t̪aːriːpʰ"}
+{"prompt": "तिरस्कार का उच्चारण क्या है?", "response": "t̪ɪrəskaːr"}
+{"prompt": "तीखा का उच्चारण क्या है?", "response": "t̪iːkʰaː"}
+{"prompt": "तीन का उच्चारण क्या है?", "response": "t̪iːn"}
+{"prompt": "तीस का उच्चारण क्या है?", "response": "t̪iːs"}
+{"prompt": "तुतलाता का उच्चारण क्या है?", "response": "t̪ʊt̪əlaːt̪aː"}
+{"prompt": "तुम का उच्चारण क्या है?", "response": "t̪ʊm"}
+{"prompt": "तुमने का उच्चारण क्या है?", "response": "t̪ʊməneː"}
+{"prompt": "तुमसे का उच्चारण क्या है?", "response": "t̪ʊməseː"}
+{"prompt": "तुम्हारा का उच्चारण क्या है?", "response": "t̪ʊmhaːraː"}
+{"prompt": "तुम्हारी का उच्चारण क्या है?", "response": "t̪ʊmhaːriː"}
+{"prompt": "तुम्हारे का उच्चारण क्या है?", "response": "t̪ʊmhaːreː"}
+{"prompt": "तुम्हें का उच्चारण क्या है?", "response": "t̪ʊmheː̃"}
+{"prompt": "तू का उच्चारण क्या है?", "response": "t̪uː"}
+{"prompt": "तू/तुम का उच्चारण क्या है?", "response": "t̪uː/t̪ʊm"}
+{"prompt": "तेज़ का उच्चारण क्या है?", "response": "t̪eːdʒ"}
+{"prompt": "तेज़ लहजा का उच्चारण क्या है?", "response": "t̪eːdʒə ləhədʒaː"}
+{"prompt": "तेज़ी का उच्चारण क्या है?", "response": "t̪eːdʒiː"}
+{"prompt": "तेरह का उच्चारण क्या है?", "response": "t̪eːrəh"}
+{"prompt": "तेरी का उच्चारण क्या है?", "response": "t̪eːriː"}
+{"prompt": "तो का उच्चारण क्या है?", "response": "t̪oː"}
+{"prompt": "तोता का उच्चारण क्या है?", "response": "t̪oːt̪aː"}
+{"prompt": "त्योहार का उच्चारण क्या है?", "response": "t̪joːhaːr"}
+{"prompt": "त्रासदी का उच्चारण क्या है?", "response": "t̪raːsəd̪iː"}
+{"prompt": "त्रिशूल का उच्चारण क्या है?", "response": "t̪rɪʃuːl"}
+{"prompt": "त्रुटि का उच्चारण क्या है?", "response": "t̪rʊʈɪ"}
+{"prompt": "थक का उच्चारण क्या है?", "response": "t̪ʰək"}
+{"prompt": "थका का उच्चारण क्या है?", "response": "t̪ʰəkaː"}
+{"prompt": "थकान का उच्चारण क्या है?", "response": "t̪ʰəkaːn"}
+{"prompt": "थरथराहट का उच्चारण क्या है?", "response": "t̪ʰərət̪ʰəraːhəʈ"}
+{"prompt": "था का उच्चारण क्या है?", "response": "t̪ʰaː"}
+{"prompt": "थोड़ा का उच्चारण क्या है?", "response": "t̪ʰoːɖaː"}
+{"prompt": "थोड़ी का उच्चारण क्या है?", "response": "t̪ʰoːɖiː"}
+{"prompt": "दंग का उच्चारण क्या है?", "response": "d̪̃əg"}
+{"prompt": "दक्षिण का उच्चारण क्या है?", "response": "d̪əkʂɪɳ"}
+{"prompt": "दबा का उच्चारण क्या है?", "response": "d̪əbaː"}
+{"prompt": "दबा गुस्सा का उच्चारण क्या है?", "response": "d̪əbaː gʊssaː"}
+{"prompt": "दमदार का उच्चारण क्या है?", "response": "d̪əməd̪aːr"}
+{"prompt": "दया का उच्चारण क्या है?", "response": "d̪əjaː"}
+{"prompt": "दरवाज़ा का उच्चारण क्या है?", "response": "d̪ərəʋaːdʒaː"}
+{"prompt": "दरवाज़े का उच्चारण क्या है?", "response": "d̪ərəʋaːdʒeː"}
+{"prompt": "दर्द का उच्चारण क्या है?", "response": "d̪ərd̪"}
+{"prompt": "दवा का उच्चारण क्या है?", "response": "d̪əʋaː"}
+{"prompt": "दस का उच्चारण क्या है?", "response": "d̪əs"}
+{"prompt": "दहशत का उच्चारण क्या है?", "response": "d̪əhəʃət̪"}
+{"prompt": "दही का उच्चारण क्या है?", "response": "d̪əhiː"}
+{"prompt": "दाँत का उच्चारण क्या है?", "response": "d̪aː̃t̪"}
+{"prompt": "दादा का उच्चारण क्या है?", "response": "d̪aːd̪aː"}
+{"prompt": "दादाजी का उच्चारण क्या है?", "response": "d̪aːd̪aːdʒiː"}
+{"prompt": "दादी का उच्चारण क्या है?", "response": "d̪aːd̪iː"}
+{"prompt": "दाल का उच्चारण क्या है?", "response": "d̪aːl"}
+{"prompt": "दिख का उच्चारण क्या है?", "response": "d̪ɪkʰ"}
+{"prompt": "दिखाऊँगा का उच्चारण क्या है?", "response": "d̪ɪkʰaːuː̃gaː"}
+{"prompt": "दिखाया का उच्चारण क्या है?", "response": "d̪ɪkʰaːjaː"}
+{"prompt": "दिखावा का उच्चारण क्या है?", "response": "d̪ɪkʰaːʋaː"}
+{"prompt": "दिखावे का उच्चारण क्या है?", "response": "d̪ɪkʰaːʋeː"}
+{"prompt": "दिखेंगी का उच्चारण क्या है?", "response": "d̪ɪkʰeː̃giː"}
+{"prompt": "दिन का उच्चारण क्या है?", "response": "d̪ɪn"}
+{"prompt": "दिल का उच्चारण क्या है?", "response": "d̪ɪl"}
+{"prompt": "दिलासा का उच्चारण क्या है?", "response": "d̪ɪlaːsaː"}
+{"prompt": "दिसंबर का उच्चारण क्या है?", "response": "d̪ɪs̃əbər"}
+{"prompt": "दीदी का उच्चारण क्या है?", "response": "d̪iːd̪iː"}
+{"prompt": "दुख का उच्चारण क्या है?", "response": "d̪ʊkʰ"}
+{"prompt": "दुलार का उच्चारण क्या है?", "response": "d̪ʊlaːr"}
+{"prompt": "दुविधा का उच्चारण क्या है?", "response": "d̪ʊʋɪd̪ʱaː"}
+{"prompt": "दूध का उच्चारण क्या है?", "response": "d̪uːd̪ʱ"}
+{"prompt": "दूर का उच्चारण क्या है?", "response": "d̪uːr"}
+{"prompt": "दूसरे का उच्चारण क्या है?", "response": "d̪uːsəreː"}
+{"prompt": "दृढ़ का उच्चारण क्या है?", "response": "d̪rɪɖʱ"}
+{"prompt": "दें का उच्चारण क्या है?", "response": "d̪eː̃"}
+{"prompt": "देख का उच्चारण क्या है?", "response": "d̪eːkʰ"}
+{"prompt": "देखकर का उच्चारण क्या है?", "response": "d̪eːkʰəkər"}
+{"prompt": "देखता का उच्चारण क्या है?", "response": "d̪eːkʰət̪aː"}
+{"prompt": "देखती का उच्चारण क्या है?", "response": "d̪eːkʰət̪iː"}
+{"prompt": "देखना का उच्चारण क्या है?", "response": "d̪eːkʰənaː"}
+{"prompt": "देखो का उच्चारण क्या है?", "response": "d̪eːkʰoː"}
+{"prompt": "देते का उच्चारण क्या है?", "response": "d̪eːt̪eː"}
+{"prompt": "देर का उच्चारण क्या है?", "response": "d̪eːr"}
+{"prompt": "देस का उच्चारण क्या है?", "response": "d̪eːs"}
+{"prompt": "दो का उच्चारण क्या है?", "response": "d̪oː"}
+{"prompt": "दोनों का उच्चारण क्या है?", "response": "d̪oːnoː̃"}
+{"prompt": "दौड़ो का उच्चारण क्या है?", "response": "d̪ɔːɖoː"}
+{"prompt": "द्वंद्व का उच्चारण क्या है?", "response": "d̪ʋ̃əd̪ʋ"}
+{"prompt": "द्वार का उच्चारण क्या है?", "response": "d̪ʋaːr"}
+{"prompt": "द्वीप का उच्चारण क्या है?", "response": "d̪ʋiːp"}
+{"prompt": "धड़कन का उच्चारण क्या है?", "response": "d̪ʱəɖəkən"}
+{"prompt": "धनिया का उच्चारण क्या है?", "response": "d̪ʱənɪjaː"}
+{"prompt": "धन्यवाद का उच्चारण क्या है?", "response": "d̪ʱənjəʋaːd̪"}
+{"prompt": "धिक्कार का उच्चारण क्या है?", "response": "d̪ʱɪkkaːr"}
+{"prompt": "धीमा का उच्चारण क्या है?", "response": "d̪ʱiːmaː"}
+{"prompt": "धीमी का उच्चारण क्या है?", "response": "d̪ʱiːmiː"}
+{"prompt": "धीरे का उच्चारण क्या है?", "response": "d̪ʱiːreː"}
+{"prompt": "धीरे-धीरे का उच्चारण क्या है?", "response": "d̪ʱiːreː-d̪ʱiːreː"}
+{"prompt": "धुआँ का उच्चारण क्या है?", "response": "d̪ʱʊaː̃"}
+{"prompt": "धुन का उच्चारण क्या है?", "response": "d̪ʱʊn"}
+{"prompt": "धूप का उच्चारण क्या है?", "response": "d̪ʱuːp"}
+{"prompt": "धूल का उच्चारण क्या है?", "response": "d̪ʱuːl"}
+{"prompt": "धैर्य का उच्चारण क्या है?", "response": "d̪ʱɛːrj"}
+{"prompt": "ध्यान का उच्चारण क्या है?", "response": "d̪ʱjaːn"}
+{"prompt": "न का उच्चारण क्या है?", "response": "n"}
+{"prompt": "नई का उच्चारण क्या है?", "response": "niː"}
+{"prompt": "नज़दीकी का उच्चारण क्या है?", "response": "nədʒəd̪iːkiː"}
+{"prompt": "नज़र का उच्चारण क्या है?", "response": "nədʒər"}
+{"prompt": "नज़ारे का उच्चारण क्या है?", "response": "nədʒaːreː"}
+{"prompt": "नदी का उच्चारण क्या है?", "response": "nəd̪iː"}
+{"prompt": "नफरत का उच्चारण क्या है?", "response": "nəpʰərət̪"}
+{"prompt": "नफ़रत का उच्चारण क्या है?", "response": "nəpʰərət̪"}
+{"prompt": "नब्बे का उच्चारण क्या है?", "response": "nəbbeː"}
+{"prompt": "नमक का उच्चारण क्या है?", "response": "nəmək"}
+{"prompt": "नमस्ते का उच्चारण क्या है?", "response": "nəməst̪eː"}
+{"prompt": "नरम का उच्चारण क्या है?", "response": "nərəm"}
+{"prompt": "नवंबर का उच्चारण क्या है?", "response": "nəʋ̃əbər"}
+{"prompt": "नहीं का उच्चारण क्या है?", "response": "nəhiː̃"}
+{"prompt": "ना का उच्चारण क्या है?", "response": "naː"}
+{"prompt": "नाक का उच्चारण क्या है?", "response": "naːk"}
+{"prompt": "नागवार का उच्चारण क्या है?", "response": "naːgəʋaːr"}
+{"prompt": "नाज़ का उच्चारण क्या है?", "response": "naːdʒ"}
+{"prompt": "नाना का उच्चारण क्या है?", "response": "naːnaː"}
+{"prompt": "नानी का उच्चारण क्या है?", "response": "naːniː"}
+{"prompt": "नारंगी का उच्चारण क्या है?", "response": "naːr̃əgiː"}
+{"prompt": "नाराज़ का उच्चारण क्या है?", "response": "naːraːdʒ"}
+{"prompt": "नाराज़गी का उच्चारण क्या है?", "response": "naːraːdʒəgiː"}
+{"prompt": "निंदा का उच्चारण क्या है?", "response": "nɪ̃d̪aː"}
+{"prompt": "निकलो का उच्चारण क्या है?", "response": "nɪkəloː"}
+{"prompt": "निन्दा का उच्चारण क्या है?", "response": "nɪnd̪aː"}
+{"prompt": "निराला का उच्चारण क्या है?", "response": "nɪraːlaː"}
+{"prompt": "निराशा का उच्चारण क्या है?", "response": "nɪraːʃaː"}
+{"prompt": "निष्ठा का उच्चारण क्या है?", "response": "nɪʂʈʰaː"}
+{"prompt": "नींद का उच्चारण क्या है?", "response": "niː̃d̪"}
+{"prompt": "नीचा का उच्चारण क्या है?", "response": "niːtʃaː"}
+{"prompt": "नीची का उच्चारण क्या है?", "response": "niːtʃiː"}
+{"prompt": "नीम का उच्चारण क्या है?", "response": "niːm"}
+{"prompt": "नीला का उच्चारण क्या है?", "response": "niːlaː"}
+{"prompt": "ने का उच्चारण क्या है?", "response": "neː"}
+{"prompt": "नौ का उच्चारण क्या है?", "response": "nɔː"}
+{"prompt": "पंजाबी का उच्चारण क्या है?", "response": "p̃ədʒaːbiː"}
+{"prompt": "पंद्रह का उच्चारण क्या है?", "response": "p̃əd̪rəh"}
+{"prompt": "पक्का का उच्चारण क्या है?", "response": "pəkkaː"}
+{"prompt": "पक्षी का उच्चारण क्या है?", "response": "pəkʂiː"}
+{"prompt": "पचास का उच्चारण क्या है?", "response": "pətʃaːs"}
+{"prompt": "पछतावा का उच्चारण क्या है?", "response": "pətʃʰət̪aːʋaː"}
+{"prompt": "पञ्च का उच्चारण क्या है?", "response": "pəɲtʃ"}
+{"prompt": "पट्टी का उच्चारण क्या है?", "response": "pəʈʈiː"}
+{"prompt": "पड़ेगा का उच्चारण क्या है?", "response": "pəɖeːgaː"}
+{"prompt": "पढ़ा-लिखा का उच्चारण क्या है?", "response": "pəɖʱaː-lɪkʰaː"}
+{"prompt": "पढ़ाया का उच्चारण क्या है?", "response": "pəɖʱaːjaː"}
+{"prompt": "पढ़ी का उच्चारण क्या है?", "response": "pəɖʱiː"}
+{"prompt": "पढ़ो का उच्चारण क्या है?", "response": "pəɖʱoː"}
+{"prompt": "पता का उच्चारण क्या है?", "response": "pət̪aː"}
+{"prompt": "पत्ते का उच्चारण क्या है?", "response": "pət̪t̪eː"}
+{"prompt": "पत्तों का उच्चारण क्या है?", "response": "pət̪t̪oː̃"}
+{"prompt": "पत्र का उच्चारण क्या है?", "response": "pət̪r"}
+{"prompt": "पधारो का उच्चारण क्या है?", "response": "pəd̪ʱaːroː"}
+{"prompt": "पर का उच्चारण क्या है?", "response": "pər"}
+{"prompt": "परेशान का उच्चारण क्या है?", "response": "pəreːʃaːn"}
+{"prompt": "पल्ली का उच्चारण क्या है?", "response": "pəlliː"}
+{"prompt": "पसंद का उच्चारण क्या है?", "response": "pəs̃əd̪"}
+{"prompt": "पहनो का उच्चारण क्या है?", "response": "pəhənoː"}
+{"prompt": "पहला का उच्चारण क्या है?", "response": "pəhəlaː"}
+{"prompt": "पहले का उच्चारण क्या है?", "response": "pəhəleː"}
+{"prompt": "पहाड़ का उच्चारण क्या है?", "response": "pəhaːɖ"}
+{"prompt": "पाँच का उच्चारण क्या है?", "response": "paː̃tʃ"}
+{"prompt": "पानी का उच्चारण क्या है?", "response": "paːniː"}
+{"prompt": "पास का उच्चारण क्या है?", "response": "paːs"}
+{"prompt": "पिता का उच्चारण क्या है?", "response": "pɪt̪aː"}
+{"prompt": "पित्र का उच्चारण क्या है?", "response": "pɪt̪r"}
+{"prompt": "पियो का उच्चारण क्या है?", "response": "pɪjoː"}
+{"prompt": "पी का उच्चारण क्या है?", "response": "piː"}
+{"prompt": "पीछे का उच्चारण क्या है?", "response": "piːtʃʰeː"}
+{"prompt": "पीठ का उच्चारण क्या है?", "response": "piːʈʰ"}
+{"prompt": "पीड़ा का उच्चारण क्या है?", "response": "piːɖaː"}
+{"prompt": "पीपल का उच्चारण क्या है?", "response": "piːpəl"}
+{"prompt": "पीला का उच्चारण क्या है?", "response": "piːlaː"}
+{"prompt": "पूछने का उच्चारण क्या है?", "response": "puːtʃʰəneː"}
+{"prompt": "पूरा का उच्चारण क्या है?", "response": "puːraː"}
+{"prompt": "पेट का उच्चारण क्या है?", "response": "peːʈ"}
+{"prompt": "पेड़ का उच्चारण क्या है?", "response": "peːɖ"}
+{"prompt": "पैर का उच्चारण क्या है?", "response": "pɛːr"}
+{"prompt": "पैसा का उच्चारण क्या है?", "response": "pɛːsaː"}
+{"prompt": "प्यार का उच्चारण क्या है?", "response": "pjaːr"}
+{"prompt": "प्रकाश का उच्चारण क्या है?", "response": "prəkaːʃ"}
+{"prompt": "प्रतिशोध का उच्चारण क्या है?", "response": "prət̪ɪʃoːd̪ʱ"}
+{"prompt": "प्रभु का उच्चारण क्या है?", "response": "prəbʱʊ"}
+{"prompt": "प्रयास का उच्चारण क्या है?", "response": "prəjaːs"}
+{"prompt": "प्रश्न का उच्चारण क्या है?", "response": "prəʃn"}
+{"prompt": "प्रसन्नता का उच्चारण क्या है?", "response": "prəsənnət̪aː"}
+{"prompt": "प्रार्थना का उच्चारण क्या है?", "response": "praːrt̪ʰənaː"}
+{"prompt": "प्रेम का उच्चारण क्या है?", "response": "preːm"}
+{"prompt": "फ़रवरी का उच्चारण क्या है?", "response": "pʰərəʋəriː"}
+{"prompt": "फ़र्क का उच्चारण क्या है?", "response": "pʰərk"}
+{"prompt": "फ़िक्र का उच्चारण क्या है?", "response": "pʰɪkr"}
+{"prompt": "फ़ोन का उच्चारण क्या है?", "response": "pʰoːn"}
+{"prompt": "फायदा का उच्चारण क्या है?", "response": "pʰaːjəd̪aː"}
+{"prompt": "फिर का उच्चारण क्या है?", "response": "pʰɪr"}
+{"prompt": "फुर्ती का उच्चारण क्या है?", "response": "pʰʊrt̪iː"}
+{"prompt": "फैली का उच्चारण क्या है?", "response": "pʰɛːliː"}
+{"prompt": "बंद का उच्चारण क्या है?", "response": "b̃əd̪"}
+{"prompt": "बकरी का उच्चारण क्या है?", "response": "bəkəriː"}
+{"prompt": "बगुला का उच्चारण क्या है?", "response": "bəgʊlaː"}
+{"prompt": "बचाओ का उच्चारण क्या है?", "response": "bətʃaːoː"}
+{"prompt": "बचो का उच्चारण क्या है?", "response": "bətʃoː"}
+{"prompt": "बच्चा का उच्चारण क्या है?", "response": "bətʃtʃaː"}
+{"prompt": "बच्चों का उच्चारण क्या है?", "response": "bətʃtʃoː̃"}
+{"prompt": "बजे का उच्चारण क्या है?", "response": "bədʒeː"}
+{"prompt": "बड़ा का उच्चारण क्या है?", "response": "bəɖaː"}
+{"prompt": "बड़ों/अनजान का उच्चारण क्या है?", "response": "bəɖoː̃/ənədʒaːn"}
+{"prompt": "बढ़ते का उच्चारण क्या है?", "response": "bəɖʱət̪eː"}
+{"prompt": "बढ़िया का उच्चारण क्या है?", "response": "bəɖʱɪjaː"}
+{"prompt": "बढ़ें का उच्चारण क्या है?", "response": "bəɖʱeː̃"}
+{"prompt": "बता का उच्चारण क्या है?", "response": "bət̪aː"}
+{"prompt": "बताइए का उच्चारण क्या है?", "response": "bət̪aːɪeː"}
+{"prompt": "बताओ का उच्चारण क्या है?", "response": "bət̪aːoː"}
+{"prompt": "बदल का उच्चारण क्या है?", "response": "bəd̪əl"}
+{"prompt": "बदला का उच्चारण क्या है?", "response": "bəd̪əlaː"}
+{"prompt": "बन्दर का उच्चारण क्या है?", "response": "bənd̪ər"}
+{"prompt": "बरगद का उच्चारण क्या है?", "response": "bərəgəd̪"}
+{"prompt": "बर्दाश्त का उच्चारण क्या है?", "response": "bərd̪aːʃt̪"}
+{"prompt": "बस का उच्चारण क्या है?", "response": "bəs"}
+{"prompt": "बहती का उच्चारण क्या है?", "response": "bəhət̪iː"}
+{"prompt": "बहन का उच्चारण क्या है?", "response": "bəhən"}
+{"prompt": "बहुत का उच्चारण क्या है?", "response": "bəhʊt̪"}
+{"prompt": "बा का उच्चारण क्या है?", "response": "baː"}
+{"prompt": "बाज़ार का उच्चारण क्या है?", "response": "baːdʒaːr"}
+{"prompt": "बात का उच्चारण क्या है?", "response": "baːt̪"}
+{"prompt": "बातचीत का उच्चारण क्या है?", "response": "baːt̪ətʃiːt̪"}
+{"prompt": "बाप का उच्चारण क्या है?", "response": "baːp"}
+{"prompt": "बार-बार का उच्चारण क्या है?", "response": "baːrə-baːr"}
+{"prompt": "बारह का उच्चारण क्या है?", "response": "baːrəh"}
+{"prompt": "बारिश का उच्चारण क्या है?", "response": "baːrɪʃ"}
+{"prompt": "बारी का उच्चारण क्या है?", "response": "baːriː"}
+{"prompt": "बिना का उच्चारण क्या है?", "response": "bɪnaː"}
+{"prompt": "बिल्कुल का उच्चारण क्या है?", "response": "bɪlkʊl"}
+{"prompt": "बिल्ली का उच्चारण क्या है?", "response": "bɪlliː"}
+{"prompt": "बीस का उच्चारण क्या है?", "response": "biːs"}
+{"prompt": "बुधवार का उच्चारण क्या है?", "response": "bʊd̪ʱəʋaːr"}
+{"prompt": "बूँदें का उच्चारण क्या है?", "response": "buː̃d̪eː̃"}
+{"prompt": "बूढ़ा का उच्चारण क्या है?", "response": "buːɖʱaː"}
+{"prompt": "बेकली का उच्चारण क्या है?", "response": "beːkəliː"}
+{"prompt": "बेकार का उच्चारण क्या है?", "response": "beːkaːr"}
+{"prompt": "बेचारा का उच्चारण क्या है?", "response": "beːtʃaːraː"}
+{"prompt": "बेचैन का उच्चारण क्या है?", "response": "beːtʃɛːn"}
+{"prompt": "बेचैनी का उच्चारण क्या है?", "response": "beːtʃɛːniː"}
+{"prompt": "बेटा का उच्चारण क्या है?", "response": "beːʈaː"}
+{"prompt": "बेसब्री का उच्चारण क्या है?", "response": "beːsəbriː"}
+{"prompt": "बैंक का उच्चारण क्या है?", "response": "bɛː̃k"}
+{"prompt": "बैंगनी का उच्चारण क्या है?", "response": "bɛː̃gəniː"}
+{"prompt": "बैठना का उच्चारण क्या है?", "response": "bɛːʈʰənaː"}
+{"prompt": "बैठी का उच्चारण क्या है?", "response": "bɛːʈʰiː"}
+{"prompt": "बैठूँगी का उच्चारण क्या है?", "response": "bɛːʈʰuː̃giː"}
+{"prompt": "बैठो का उच्चारण क्या है?", "response": "bɛːʈʰoː"}
+{"prompt": "बोल का उच्चारण क्या है?", "response": "boːl"}
+{"prompt": "बोलते का उच्चारण क्या है?", "response": "boːlət̪eː"}
+{"prompt": "बोलना का उच्चारण क्या है?", "response": "boːlənaː"}
+{"prompt": "बोलने का उच्चारण क्या है?", "response": "boːləneː"}
+{"prompt": "बोलो का उच्चारण क्या है?", "response": "boːloː"}
+{"prompt": "ब्रह्मचर्य का उच्चारण क्या है?", "response": "brəhmətʃərj"}
+{"prompt": "ब्रह्मा का उच्चारण क्या है?", "response": "brəhmaː"}
+{"prompt": "ब्रह्माण्ड का उच्चारण क्या है?", "response": "brəhmaːɳɖ"}
+{"prompt": "भक्ति का उच्चारण क्या है?", "response": "bʱəkt̪ɪ"}
+{"prompt": "भगाना का उच्चारण क्या है?", "response": "bʱəgaːnaː"}
+{"prompt": "भटकतीं का उच्चारण क्या है?", "response": "bʱəʈəkət̪iː̃"}
+{"prompt": "भड़क का उच्चारण क्या है?", "response": "bʱəɖək"}
+{"prompt": "भयभीत का उच्चारण क्या है?", "response": "bʱəjəbʱiːt̪"}
+{"prompt": "भयावह का उच्चारण क्या है?", "response": "bʱəjaːʋəh"}
+{"prompt": "भर का उच्चारण क्या है?", "response": "bʱər"}
+{"prompt": "भरा का उच्चारण क्या है?", "response": "bʱəraː"}
+{"prompt": "भरी का उच्चारण क्या है?", "response": "bʱəriː"}
+{"prompt": "भरीं का उच्चारण क्या है?", "response": "bʱəriː̃"}
+{"prompt": "भरोसा का उच्चारण क्या है?", "response": "bʱəroːsaː"}
+{"prompt": "भरोसा नहीं का उच्चारण क्या है?", "response": "bʱəroːsaː nəhiː̃"}
+{"prompt": "भाई का उच्चारण क्या है?", "response": "bʱaːiː"}
+{"prompt": "भाग का उच्चारण क्या है?", "response": "bʱaːg"}
+{"prompt": "भारतीय का उच्चारण क्या है?", "response": "bʱaːrət̪iːj"}
+{"prompt": "भारी का उच्चारण क्या है?", "response": "bʱaːriː"}
+{"prompt": "भारी मन का उच्चारण क्या है?", "response": "bʱaːriː mən"}
+{"prompt": "भारीपन का उच्चारण क्या है?", "response": "bʱaːriːpən"}
+{"prompt": "भाव का उच्चारण क्या है?", "response": "bʱaːʋ"}
+{"prompt": "भावपूर्ण का उच्चारण क्या है?", "response": "bʱaːʋəpuːrɳ"}
+{"prompt": "भी का उच्चारण क्या है?", "response": "bʱiː"}
+{"prompt": "भीगा का उच्चारण क्या है?", "response": "bʱiːgaː"}
+{"prompt": "भीगी का उच्चारण क्या है?", "response": "bʱiːgiː"}
+{"prompt": "भीड़ का उच्चारण क्या है?", "response": "bʱiːɖ"}
+{"prompt": "भीतर की आग का उच्चारण क्या है?", "response": "bʱiːt̪ərə kiː aːg"}
+{"prompt": "भूरा का उच्चारण क्या है?", "response": "bʱuːraː"}
+{"prompt": "भूल का उच्चारण क्या है?", "response": "bʱuːl"}
+{"prompt": "भेड़ का उच्चारण क्या है?", "response": "bʱeːɖ"}
+{"prompt": "भैंस का उच्चारण क्या है?", "response": "bʱɛː̃s"}
+{"prompt": "भोजपुरी का उच्चारण क्या है?", "response": "bʱoːdʒəpʊriː"}
+{"prompt": "भ्रम का उच्चारण क्या है?", "response": "bʱrəm"}
+{"prompt": "मंगलवार का उच्चारण क्या है?", "response": "m̃əgələʋaːr"}
+{"prompt": "मई का उच्चारण क्या है?", "response": "miː"}
+{"prompt": "मक्खन का उच्चारण क्या है?", "response": "məkkʰən"}
+{"prompt": "मजबूरी का उच्चारण क्या है?", "response": "mədʒəbuːriː"}
+{"prompt": "मज़ा का उच्चारण क्या है?", "response": "mədʒaː"}
+{"prompt": "मज़ाक का उच्चारण क्या है?", "response": "mədʒaːk"}
+{"prompt": "मज़ेदार का उच्चारण क्या है?", "response": "mədʒeːd̪aːr"}
+{"prompt": "मजेदार का उच्चारण क्या है?", "response": "mədʒeːd̪aːr"}
+{"prompt": "मत का उच्चारण क्या है?", "response": "mət̪"}
+{"prompt": "मत्सर का उच्चारण क्या है?", "response": "mət̪sər"}
+{"prompt": "मदद का उच्चारण क्या है?", "response": "məd̪əd̪"}
+{"prompt": "मन का उच्चारण क्या है?", "response": "mən"}
+{"prompt": "मन्ने का उच्चारण क्या है?", "response": "mənneː"}
+{"prompt": "ममता का उच्चारण क्या है?", "response": "məmət̪aː"}
+{"prompt": "मराठी का उच्चारण क्या है?", "response": "məraːʈʰiː"}
+{"prompt": "माँ का उच्चारण क्या है?", "response": "maː̃"}
+{"prompt": "माँग का उच्चारण क्या है?", "response": "maː̃g"}
+{"prompt": "मात्सर्य का उच्चारण क्या है?", "response": "maːt̪sərj"}
+{"prompt": "मानता का उच्चारण क्या है?", "response": "maːnət̪aː"}
+{"prompt": "माफ़ का उच्चारण क्या है?", "response": "maːpʰ"}
+{"prompt": "माफ़ी का उच्चारण क्या है?", "response": "maːpʰiː"}
+{"prompt": "माया का उच्चारण क्या है?", "response": "maːjaː"}
+{"prompt": "मायूसी का उच्चारण क्या है?", "response": "maːjuːsiː"}
+{"prompt": "मार्च का उच्चारण क्या है?", "response": "maːrtʃ"}
+{"prompt": "मिट्टी का उच्चारण क्या है?", "response": "mɪʈʈiː"}
+{"prompt": "मिठाई का उच्चारण क्या है?", "response": "mɪʈʰaːiː"}
+{"prompt": "मित्र का उच्चारण क्या है?", "response": "mɪt̪r"}
+{"prompt": "मिर्च का उच्चारण क्या है?", "response": "mɪrtʃ"}
+{"prompt": "मिल का उच्चारण क्या है?", "response": "mɪl"}
+{"prompt": "मिलकर का उच्चारण क्या है?", "response": "mɪləkər"}
+{"prompt": "मिलता का उच्चारण क्या है?", "response": "mɪlət̪aː"}
+{"prompt": "मिला का उच्चारण क्या है?", "response": "mɪlaː"}
+{"prompt": "मिला-जुला का उच्चारण क्या है?", "response": "mɪlaː-dʒʊlaː"}
+{"prompt": "मिले का उच्चारण क्या है?", "response": "mɪleː"}
+{"prompt": "मिलेंगे का उच्चारण क्या है?", "response": "mɪleː̃geː"}
+{"prompt": "मीटिंग का उच्चारण क्या है?", "response": "miːʈɪ̃g"}
+{"prompt": "मीठा का उच्चारण क्या है?", "response": "miːʈʰaː"}
+{"prompt": "मीठी बात का उच्चारण क्या है?", "response": "miːʈʰiː baːt̪"}
+{"prompt": "मुँह का उच्चारण क्या है?", "response": "mʊ̃h"}
+{"prompt": "मुझसे का उच्चारण क्या है?", "response": "mʊdʒʱəseː"}
+{"prompt": "मुझे का उच्चारण क्या है?", "response": "mʊdʒʱeː"}
+{"prompt": "मुलाकात का उच्चारण क्या है?", "response": "mʊlaːkaːt̪"}
+{"prompt": "मुश्किल का उच्चारण क्या है?", "response": "mʊʃkɪl"}
+{"prompt": "मुस्कान का उच्चारण क्या है?", "response": "mʊskaːn"}
+{"prompt": "में का उच्चारण क्या है?", "response": "meː̃"}
+{"prompt": "मेरा का उच्चारण क्या है?", "response": "meːraː"}
+{"prompt": "मेरी का उच्चारण क्या है?", "response": "meːriː"}
+{"prompt": "मेरे का उच्चारण क्या है?", "response": "meːreː"}
+{"prompt": "मेहनत का उच्चारण क्या है?", "response": "meːhənət̪"}
+{"prompt": "मेहमान का उच्चारण क्या है?", "response": "meːhəmaːn"}
+{"prompt": "मैं का उच्चारण क्या है?", "response": "mɛː̃"}
+{"prompt": "मैंने का उच्चारण क्या है?", "response": "mɛː̃neː"}
+{"prompt": "मैडम का उच्चारण क्या है?", "response": "mɛːɖəm"}
+{"prompt": "मोबाइल का उच्चारण क्या है?", "response": "moːbaːɪl"}
+{"prompt": "मोर का उच्चारण क्या है?", "response": "moːr"}
+{"prompt": "मोह का उच्चारण क्या है?", "response": "moːh"}
+{"prompt": "म्हणतोस का उच्चारण क्या है?", "response": "mhəɳət̪oːs"}
+{"prompt": "म्हारे का उच्चारण क्या है?", "response": "mhaːreː"}
+{"prompt": "यकीन का उच्चारण क्या है?", "response": "jəkiːn"}
+{"prompt": "यह का उच्चारण क्या है?", "response": "jəh"}
+{"prompt": "यहाँ का उच्चारण क्या है?", "response": "jəhaː̃"}
+{"prompt": "यही का उच्चारण क्या है?", "response": "jəhiː"}
+{"prompt": "या का उच्चारण क्या है?", "response": "jaː"}
+{"prompt": "याद का उच्चारण क्या है?", "response": "jaːd̪"}
+{"prompt": "यार का उच्चारण क्या है?", "response": "jaːr"}
+{"prompt": "ये का उच्चारण क्या है?", "response": "jeː"}
+{"prompt": "रंग का उच्चारण क्या है?", "response": "r̃əg"}
+{"prompt": "रक्षा का उच्चारण क्या है?", "response": "rəkʂaː"}
+{"prompt": "रखता का उच्चारण क्या है?", "response": "rəkʰət̪aː"}
+{"prompt": "रङ्ग का उच्चारण क्या है?", "response": "rəŋg"}
+{"prompt": "रविवार का उच्चारण क्या है?", "response": "rəʋɪʋaːr"}
+{"prompt": "रह का उच्चारण क्या है?", "response": "rəh"}
+{"prompt": "रहती का उच्चारण क्या है?", "response": "rəhət̪iː"}
+{"prompt": "रहना का उच्चारण क्या है?", "response": "rəhənaː"}
+{"prompt": "रहने का उच्चारण क्या है?", "response": "rəhəneː"}
+{"prompt": "रहम का उच्चारण क्या है?", "response": "rəhəm"}
+{"prompt": "रहा का उच्चारण क्या है?", "response": "rəhaː"}
+{"prompt": "रही का उच्चारण क्या है?", "response": "rəhiː"}
+{"prompt": "रहूँगी का उच्चारण क्या है?", "response": "rəhuː̃giː"}
+{"prompt": "रहे का उच्चारण क्या है?", "response": "rəheː"}
+{"prompt": "रहो का उच्चारण क्या है?", "response": "rəhoː"}
+{"prompt": "राजस्थानी का उच्चारण क्या है?", "response": "raːdʒəst̪ʰaːniː"}
+{"prompt": "रात का उच्चारण क्या है?", "response": "raːt̪"}
+{"prompt": "रास्ता का उच्चारण क्या है?", "response": "raːst̪aː"}
+{"prompt": "रास्ते का उच्चारण क्या है?", "response": "raːst̪eː"}
+{"prompt": "राहत का उच्चारण क्या है?", "response": "raːhət̪"}
+{"prompt": "रुक-रुक का उच्चारण क्या है?", "response": "rʊkə-rʊk"}
+{"prompt": "रुकना का उच्चारण क्या है?", "response": "rʊkənaː"}
+{"prompt": "रुके का उच्चारण क्या है?", "response": "rʊkeː"}
+{"prompt": "रे का उच्चारण क्या है?", "response": "reː"}
+{"prompt": "रेडियो का उच्चारण क्या है?", "response": "reːɖɪjoː"}
+{"prompt": "रोककर का उच्चारण क्या है?", "response": "roːkəkər"}
+{"prompt": "रोटी का उच्चारण क्या है?", "response": "roːʈiː"}
+{"prompt": "रोशनी का उच्चारण क्या है?", "response": "roːʃəniː"}
+{"prompt": "रोष का उच्चारण क्या है?", "response": "roːʂ"}
+{"prompt": "रौनक का उच्चारण क्या है?", "response": "rɔːnək"}
+{"prompt": "लंबा का उच्चारण क्या है?", "response": "l̃əbaː"}
+{"prompt": "लंबी का उच्चारण क्या है?", "response": "l̃əbiː"}
+{"prompt": "लग का उच्चारण क्या है?", "response": "ləg"}
+{"prompt": "लगता का उच्चारण क्या है?", "response": "ləgət̪aː"}
+{"prompt": "लगन का उच्चारण क्या है?", "response": "ləgən"}
+{"prompt": "लगा का उच्चारण क्या है?", "response": "ləgaː"}
+{"prompt": "लगाव का उच्चारण क्या है?", "response": "ləgaːʋ"}
+{"prompt": "लगी का उच्चारण क्या है?", "response": "ləgiː"}
+{"prompt": "लगेगा का उच्चारण क्या है?", "response": "ləgeːgaː"}
+{"prompt": "लज्जा का उच्चारण क्या है?", "response": "lədʒdʒaː"}
+{"prompt": "लज्जित का उच्चारण क्या है?", "response": "lədʒdʒɪt̪"}
+{"prompt": "लड्डू का उच्चारण क्या है?", "response": "ləɖɖuː"}
+{"prompt": "लपटें का उच्चारण क्या है?", "response": "ləpəʈeː̃"}
+{"prompt": "ललक का उच्चारण क्या है?", "response": "lələk"}
+{"prompt": "लहज़ा का उच्चारण क्या है?", "response": "ləhədʒaː"}
+{"prompt": "लहजा का उच्चारण क्या है?", "response": "ləhədʒaː"}
+{"prompt": "लाख का उच्चारण क्या है?", "response": "laːkʰ"}
+{"prompt": "लाज का उच्चारण क्या है?", "response": "laːdʒ"}
+{"prompt": "लाड का उच्चारण क्या है?", "response": "laːɖ"}
+{"prompt": "लाड़ का उच्चारण क्या है?", "response": "laːɖ"}
+{"prompt": "लाल का उच्चारण क्या है?", "response": "laːl"}
+{"prompt": "लालच का उच्चारण क्या है?", "response": "laːlətʃ"}
+{"prompt": "लालसा का उच्चारण क्या है?", "response": "laːləsaː"}
+{"prompt": "लिखो का उच्चारण क्या है?", "response": "lɪkʰoː"}
+{"prompt": "लिया का उच्चारण क्या है?", "response": "lɪjaː"}
+{"prompt": "लीं का उच्चारण क्या है?", "response": "liː̃"}
+{"prompt": "लेना का उच्चारण क्या है?", "response": "leːnaː"}
+{"prompt": "लो का उच्चारण क्या है?", "response": "loː"}
+{"prompt": "लोगे का उच्चारण क्या है?", "response": "loːgeː"}
+{"prompt": "लोभ का उच्चारण क्या है?", "response": "loːbʱ"}
+{"prompt": "वह का उच्चारण क्या है?", "response": "ʋəh"}
+{"prompt": "वहीं का उच्चारण क्या है?", "response": "ʋəhiː̃"}
+{"prompt": "वाक्य का उच्चारण क्या है?", "response": "ʋaːkj"}
+{"prompt": "वात्सल्य का उच्चारण क्या है?", "response": "ʋaːt̪səlj"}
+{"prompt": "वाला का उच्चारण क्या है?", "response": "ʋaːlaː"}
+{"prompt": "वाह का उच्चारण क्या है?", "response": "ʋaːh"}
+{"prompt": "विरह का उच्चारण क्या है?", "response": "ʋɪrəh"}
+{"prompt": "विरोध का उच्चारण क्या है?", "response": "ʋɪroːd̪ʱ"}
+{"prompt": "विश्वास का उच्चारण क्या है?", "response": "ʋɪʃʋaːs"}
+{"prompt": "विषय का उच्चारण क्या है?", "response": "ʋɪʂəj"}
+{"prompt": "विषाद का उच्चारण क्या है?", "response": "ʋɪʂaːd̪"}
+{"prompt": "विस्फोट का उच्चारण क्या है?", "response": "ʋɪspʰoːʈ"}
+{"prompt": "विस्मय का उच्चारण क्या है?", "response": "ʋɪsməj"}
+{"prompt": "वे का उच्चारण क्या है?", "response": "ʋeː"}
+{"prompt": "वेद का उच्चारण क्या है?", "response": "ʋeːd̪"}
+{"prompt": "वैराग्य का उच्चारण क्या है?", "response": "ʋɛːraːgj"}
+{"prompt": "वो का उच्चारण क्या है?", "response": "ʋoː"}
+{"prompt": "व्यथा का उच्चारण क्या है?", "response": "ʋjət̪ʰaː"}
+{"prompt": "शंका का उच्चारण क्या है?", "response": "ʃ̃əkaː"}
+{"prompt": "शनिवार का उच्चारण क्या है?", "response": "ʃənɪʋaːr"}
+{"prompt": "शब्द का उच्चारण क्या है?", "response": "ʃəbd̪"}
+{"prompt": "शरमीला का उच्चारण क्या है?", "response": "ʃərəmiːlaː"}
+{"prompt": "शर्म का उच्चारण क्या है?", "response": "ʃərm"}
+{"prompt": "शर्मिंदगी का उच्चारण क्या है?", "response": "ʃərmɪ̃d̪əgiː"}
+{"prompt": "शर्मिंदा का उच्चारण क्या है?", "response": "ʃərmɪ̃d̪aː"}
+{"prompt": "शहर का उच्चारण क्या है?", "response": "ʃəhər"}
+{"prompt": "शांत का उच्चारण क्या है?", "response": "ʃaː̃t̪"}
+{"prompt": "शांति का उच्चारण क्या है?", "response": "ʃaː̃t̪ɪ"}
+{"prompt": "शान का उच्चारण क्या है?", "response": "ʃaːn"}
+{"prompt": "शाबाश का उच्चारण क्या है?", "response": "ʃaːbaːʃ"}
+{"prompt": "शाम का उच्चारण क्या है?", "response": "ʃaːm"}
+{"prompt": "शिक्षा का उच्चारण क्या है?", "response": "ʃɪkʂaː"}
+{"prompt": "शिष्ट का उच्चारण क्या है?", "response": "ʃɪʂʈ"}
+{"prompt": "शुक्रवार का उच्चारण क्या है?", "response": "ʃʊkrəʋaːr"}
+{"prompt": "शुक्रिया का उच्चारण क्या है?", "response": "ʃʊkrɪjaː"}
+{"prompt": "शुरुआत का उच्चारण क्या है?", "response": "ʃʊrʊaːt̪"}
+{"prompt": "शुरू का उच्चारण क्या है?", "response": "ʃʊruː"}
+{"prompt": "शून्य का उच्चारण क्या है?", "response": "ʃuːnj"}
+{"prompt": "श्रद्धा का उच्चारण क्या है?", "response": "ʃrəd̪d̪ʱaː"}
+{"prompt": "श्रम का उच्चारण क्या है?", "response": "ʃrəm"}
+{"prompt": "श्री का उच्चारण क्या है?", "response": "ʃriː"}
+{"prompt": "सँभल का उच्चारण क्या है?", "response": "s̃əbʱəl"}
+{"prompt": "संकुचित का उच्चारण क्या है?", "response": "s̃əkʊtʃɪt̪"}
+{"prompt": "संकोच का उच्चारण क्या है?", "response": "s̃əkoːtʃ"}
+{"prompt": "संतोष का उच्चारण क्या है?", "response": "s̃ət̪oːʂ"}
+{"prompt": "संदेह का उच्चारण क्या है?", "response": "s̃əd̪eːh"}
+{"prompt": "संभल का उच्चारण क्या है?", "response": "s̃əbʱəl"}
+{"prompt": "संशय का उच्चारण क्या है?", "response": "s̃əʃəj"}
+{"prompt": "सकता का उच्चारण क्या है?", "response": "səkət̪aː"}
+{"prompt": "सकती का उच्चारण क्या है?", "response": "səkət̪iː"}
+{"prompt": "सकते का उच्चारण क्या है?", "response": "səkət̪eː"}
+{"prompt": "सख़्त का उच्चारण क्या है?", "response": "səkʰt̪"}
+{"prompt": "सङ्ग का उच्चारण क्या है?", "response": "səŋg"}
+{"prompt": "सच का उच्चारण क्या है?", "response": "sətʃ"}
+{"prompt": "सड़क का उच्चारण क्या है?", "response": "səɖək"}
+{"prompt": "सतर्क का उच्चारण क्या है?", "response": "sət̪ərk"}
+{"prompt": "सत्तर का उच्चारण क्या है?", "response": "sət̪t̪ər"}
+{"prompt": "सत्रह का उच्चारण क्या है?", "response": "sət̪rəh"}
+{"prompt": "सन्त का उच्चारण क्या है?", "response": "sənt̪"}
+{"prompt": "सफर का उच्चारण क्या है?", "response": "səpʰər"}
+{"prompt": "सफ़ेद का उच्चारण क्या है?", "response": "səpʰeːd̪"}
+{"prompt": "सब का उच्चारण क्या है?", "response": "səb"}
+{"prompt": "सबके का उच्चारण क्या है?", "response": "səbəkeː"}
+{"prompt": "सब्ज़ी का उच्चारण क्या है?", "response": "səbdʒiː"}
+{"prompt": "समझ का उच्चारण क्या है?", "response": "səmədʒʱ"}
+{"prompt": "समझो का उच्चारण क्या है?", "response": "səmədʒʱoː"}
+{"prompt": "समय का उच्चारण क्या है?", "response": "səməj"}
+{"prompt": "समाचार का उच्चारण क्या है?", "response": "səmaːtʃaːr"}
+{"prompt": "सम्मान का उच्चारण क्या है?", "response": "səmmaːn"}
+{"prompt": "सर का उच्चारण क्या है?", "response": "sər"}
+{"prompt": "सरल का उच्चारण क्या है?", "response": "sərəl"}
+{"prompt": "सरसराती का उच्चारण क्या है?", "response": "sərəsəraːt̪iː"}
+{"prompt": "सरसराहट का उच्चारण क्या है?", "response": "sərəsəraːhəʈ"}
+{"prompt": "सराहना का उच्चारण क्या है?", "response": "səraːhənaː"}
+{"prompt": "सलूक का उच्चारण क्या है?", "response": "səluːk"}
+{"prompt": "सवाल का उच्चारण क्या है?", "response": "səʋaːl"}
+{"prompt": "सहज का उच्चारण क्या है?", "response": "səhədʒ"}
+{"prompt": "सहम का उच्चारण क्या है?", "response": "səhəm"}
+{"prompt": "सहानुभूति का उच्चारण क्या है?", "response": "səhaːnʊbʱuːt̪ɪ"}
+{"prompt": "सहारा का उच्चारण क्या है?", "response": "səhaːraː"}
+{"prompt": "सा का उच्चारण क्या है?", "response": "saː"}
+{"prompt": "साँस का उच्चारण क्या है?", "response": "saː̃s"}
+{"prompt": "साठ का उच्चारण क्या है?", "response": "saːʈʰ"}
+{"prompt": "सात का उच्चारण क्या है?", "response": "saːt̪"}
+{"prompt": "साथ का उच्चारण क्या है?", "response": "saːt̪ʰ"}
+{"prompt": "साफ का उच्चारण क्या है?", "response": "saːpʰ"}
+{"prompt": "साफ़ का उच्चारण क्या है?", "response": "saːpʰ"}
+{"prompt": "सामने का उच्चारण क्या है?", "response": "saːməneː"}
+{"prompt": "सामान्य का उच्चारण क्या है?", "response": "saːmaːnj"}
+{"prompt": "सामान्य-तेज़ का उच्चारण क्या है?", "response": "saːmaːnjə-t̪eːdʒ"}
+{"prompt": "साहब का उच्चारण क्या है?", "response": "saːhəb"}
+{"prompt": "साहस का उच्चारण क्या है?", "response": "saːhəs"}
+{"prompt": "सिकुड़ीं का उच्चारण क्या है?", "response": "sɪkʊɖiː̃"}
+{"prompt": "सिकुड़े का उच्चारण क्या है?", "response": "sɪkʊɖeː"}
+{"prompt": "सितंबर का उच्चारण क्या है?", "response": "sɪt̪̃əbər"}
+{"prompt": "सिर का उच्चारण क्या है?", "response": "sɪr"}
+{"prompt": "सिसकी का उच्चारण क्या है?", "response": "sɪsəkiː"}
+{"prompt": "सिहरन का उच्चारण क्या है?", "response": "sɪhərən"}
+{"prompt": "सी का उच्चारण क्या है?", "response": "siː"}
+{"prompt": "सीखो का उच्चारण क्या है?", "response": "siːkʰoː"}
+{"prompt": "सीधा का उच्चारण क्या है?", "response": "siːd̪ʱaː"}
+{"prompt": "सुकून का उच्चारण क्या है?", "response": "sʊkuːn"}
+{"prompt": "सुण्या का उच्चारण क्या है?", "response": "sʊɳjaː"}
+{"prompt": "सुन का उच्चारण क्या है?", "response": "sʊn"}
+{"prompt": "सुनकर का उच्चारण क्या है?", "response": "sʊnəkər"}
+{"prompt": "सुनिए का उच्चारण क्या है?", "response": "sʊnɪeː"}
+{"prompt": "सुनूँगी का उच्चारण क्या है?", "response": "sʊnuː̃giː"}
+{"prompt": "सुनो का उच्चारण क्या है?", "response": "sʊnoː"}
+{"prompt": "सुबह का उच्चारण क्या है?", "response": "sʊbəh"}
+{"prompt": "सूनापन का उच्चारण क्या है?", "response": "suːnaːpən"}
+{"prompt": "से का उच्चारण क्या है?", "response": "seː"}
+{"prompt": "सेब का उच्चारण क्या है?", "response": "seːb"}
+{"prompt": "सै का उच्चारण क्या है?", "response": "sɛː"}
+{"prompt": "सोओ का उच्चारण क्या है?", "response": "soːoː"}
+{"prompt": "सोच का उच्चारण क्या है?", "response": "soːtʃ"}
+{"prompt": "सोच-सोच का उच्चारण क्या है?", "response": "soːtʃə-soːtʃ"}
+{"prompt": "सोचता का उच्चारण क्या है?", "response": "soːtʃət̪aː"}
+{"prompt": "सोचा का उच्चारण क्या है?", "response": "soːtʃaː"}
+{"prompt": "सोमवार का उच्चारण क्या है?", "response": "soːməʋaːr"}
+{"prompt": "सोलह का उच्चारण क्या है?", "response": "soːləh"}
+{"prompt": "सौ का उच्चारण क्या है?", "response": "sɔː"}
+{"prompt": "स्कूल का उच्चारण क्या है?", "response": "skuːl"}
+{"prompt": "स्टेशन का उच्चारण क्या है?", "response": "sʈeːʃən"}
+{"prompt": "स्थिर का उच्चारण क्या है?", "response": "st̪ʰɪr"}
+{"prompt": "स्नेह का उच्चारण क्या है?", "response": "sneːh"}
+{"prompt": "स्पष्ट का उच्चारण क्या है?", "response": "spəʂʈ"}
+{"prompt": "स्वागत का उच्चारण क्या है?", "response": "sʋaːgət̪"}
+{"prompt": "स्वेटर का उच्चारण क्या है?", "response": "sʋeːʈər"}
+{"prompt": "हँसाता का उच्चारण क्या है?", "response": "h̃əsaːt̪aː"}
+{"prompt": "हँसी का उच्चारण क्या है?", "response": "h̃əsiː"}
+{"prompt": "हज़ार का उच्चारण क्या है?", "response": "hədʒaːr"}
+{"prompt": "हट का उच्चारण क्या है?", "response": "həʈ"}
+{"prompt": "हटना का उच्चारण क्या है?", "response": "həʈənaː"}
+{"prompt": "हटो का उच्चारण क्या है?", "response": "həʈoː"}
+{"prompt": "हड़बड़ी का उच्चारण क्या है?", "response": "həɖəbəɖiː"}
+{"prompt": "हड्डी का उच्चारण क्या है?", "response": "həɖɖiː"}
+{"prompt": "हताशा का उच्चारण क्या है?", "response": "hət̪aːʃaː"}
+{"prompt": "हम का उच्चारण क्या है?", "response": "həm"}
+{"prompt": "हमारी का उच्चारण क्या है?", "response": "həmaːriː"}
+{"prompt": "हम्म का उच्चारण क्या है?", "response": "həmm"}
+{"prompt": "हया का उच्चारण क्या है?", "response": "həjaː"}
+{"prompt": "हरकत का उच्चारण क्या है?", "response": "hərəkət̪"}
+{"prompt": "हरा का उच्चारण क्या है?", "response": "həraː"}
+{"prompt": "हरियाणवी का उच्चारण क्या है?", "response": "hərɪjaːɳəʋiː"}
+{"prompt": "हर्ष का उच्चारण क्या है?", "response": "hərʂ"}
+{"prompt": "हल का उच्चारण क्या है?", "response": "həl"}
+{"prompt": "हलचल का उच्चारण क्या है?", "response": "hələtʃəl"}
+{"prompt": "हल्का का उच्चारण क्या है?", "response": "həlkaː"}
+{"prompt": "हल्कापन का उच्चारण क्या है?", "response": "həlkaːpən"}
+{"prompt": "हल्की का उच्चारण क्या है?", "response": "həlkiː"}
+{"prompt": "हल्की खुशी का उच्चारण क्या है?", "response": "həlkiː kʰʊʃiː"}
+{"prompt": "हल्की बात का उच्चारण क्या है?", "response": "həlkiː baːt̪"}
+{"prompt": "हल्के का उच्चारण क्या है?", "response": "həlkeː"}
+{"prompt": "हल्दी का उच्चारण क्या है?", "response": "həld̪iː"}
+{"prompt": "हल्ला का उच्चारण क्या है?", "response": "həllaː"}
+{"prompt": "हवा का उच्चारण क्या है?", "response": "həʋaː"}
+{"prompt": "हसरत का उच्चारण क्या है?", "response": "həsərət̪"}
+{"prompt": "हा का उच्चारण क्या है?", "response": "haː"}
+{"prompt": "हाँ का उच्चारण क्या है?", "response": "haː̃"}
+{"prompt": "हाँ/ना का उच्चारण क्या है?", "response": "haː̃/naː"}
+{"prompt": "हाथ का उच्चारण क्या है?", "response": "haːt̪ʰ"}
+{"prompt": "हाथी का उच्चारण क्या है?", "response": "haːt̪ʰiː"}
+{"prompt": "हाय का उच्चारण क्या है?", "response": "haːj"}
+{"prompt": "हार का उच्चारण क्या है?", "response": "haːr"}
+{"prompt": "हाल का उच्चारण क्या है?", "response": "haːl"}
+{"prompt": "हालत का उच्चारण क्या है?", "response": "haːlət̪"}
+{"prompt": "हिंदी का उच्चारण क्या है?", "response": "hɪ̃d̪iː"}
+{"prompt": "हिचक का उच्चारण क्या है?", "response": "hɪtʃək"}
+{"prompt": "हिम्मत का उच्चारण क्या है?", "response": "hɪmmət̪"}
+{"prompt": "हिसाब का उच्चारण क्या है?", "response": "hɪsaːb"}
+{"prompt": "ही का उच्चारण क्या है?", "response": "hiː"}
+{"prompt": "हुआ का उच्चारण क्या है?", "response": "hʊaː"}
+{"prompt": "हुई का उच्चारण क्या है?", "response": "hʊiː"}
+{"prompt": "हुए का उच्चारण क्या है?", "response": "hʊeː"}
+{"prompt": "हूँ का उच्चारण क्या है?", "response": "huː̃"}
+{"prompt": "हे का उच्चारण क्या है?", "response": "heː"}
+{"prompt": "है का उच्चारण क्या है?", "response": "hɛː"}
+{"prompt": "हैं का उच्चारण क्या है?", "response": "hɛː̃"}
+{"prompt": "हैरत का उच्चारण क्या है?", "response": "hɛːrət̪"}
+{"prompt": "हैरानी का उच्चारण क्या है?", "response": "hɛːraːniː"}
+{"prompt": "हो का उच्चारण क्या है?", "response": "hoː"}
+{"prompt": "होंठ का उच्चारण क्या है?", "response": "hoː̃ʈʰ"}
+{"prompt": "होगा का उच्चारण क्या है?", "response": "hoːgaː"}
+{"prompt": "होगी का उच्चारण क्या है?", "response": "hoːgiː"}
+{"prompt": "होता का उच्चारण क्या है?", "response": "hoːt̪aː"}
+{"prompt": "होना का उच्चारण क्या है?", "response": "hoːnaː"}
+{"prompt": "krodh क्या भाव है?", "response": "{\"bhav\": \"krodh\", \"bhav_hi\": \"क्रोध\", \"upbhav\": \"चिढ़\", \"upbhav_hi\": \"चिढ़\", \"intensity\": 0.4, \"words\": [\"झुँझलाहट\", \"चिढ़\", \"खीज\", \"झल्लाहट\", \"असहज\", \"चुभन\"], \"phrases\": [\"ये बात चुभ रही है\", \"थोड़ा झुँझला गई हूँ\"]}"}
+{"prompt": "krodh क्या भाव है?", "response": "{\"bhav\": \"krodh\", \"bhav_hi\": \"क्रोध\", \"upbhav\": \"रोष\", \"upbhav_hi\": \"रोष\", \"intensity\": 0.6, \"words\": [\"रोष\", \"असंतोष\", \"विरोध\", \"आक्रोश\", \"नाराज़गी\"], \"phrases\": [\"ये ठीक नहीं है\", \"मुझे इस पर आपत्ति है\"]}"}
+{"prompt": "krodh क्या भाव है?", "response": "{\"bhav\": \"krodh\", \"bhav_hi\": \"क्रोध\", \"upbhav\": \"जलन\", \"upbhav_hi\": \"जलन\", \"intensity\": 0.5, \"words\": [\"जलन\", \"ईर्ष्या\", \"डाह\", \"हसरत\", \"कुंठा\"], \"phrases\": [\"देखकर मन में जलन हुई\", \"ये मुझे चुभ गया\"]}"}
+{"prompt": "krodh क्या भाव है?", "response": "{\"bhav\": \"krodh\", \"bhav_hi\": \"क्रोध\", \"upbhav\": \"तमतमाहट\", \"upbhav_hi\": \"तमतमाहट\", \"intensity\": 0.8, \"words\": [\"गुस्सा\", \"तमतमाहट\", \"आग\", \"भड़क\", \"उबाल\", \"तेज़ी\"], \"phrases\": [\"अब और नहीं सुनूँगी\", \"बात साफ़ कहनी होगी\"]}"}
+{"prompt": "krodh क्या भाव है?", "response": "{\"bhav\": \"krodh\", \"bhav_hi\": \"क्रोध\", \"upbhav\": \"दबा गुस्सा\", \"upbhav_hi\": \"दबा गुस्सा\", \"intensity\": 0.7, \"words\": [\"दबा गुस्सा\", \"अनकहा रोष\", \"चुप नाराज़गी\", \"भीतर की आग\"], \"phrases\": [\"चुप हूँ, पर मन में बात है\", \"कहा नहीं, पर लगा है\"]}"}
+{"prompt": "krodh क्या भाव है?", "response": "{\"bhav\": \"krodh\", \"bhav_hi\": \"क्रोध\", \"upbhav\": \"प्रतिशोध\", \"upbhav_hi\": \"प्रतिशोध\", \"intensity\": 0.9, \"words\": [\"बदला\", \"प्रतिशोध\", \"इंसाफ़ की माँग\", \"हिसाब\"], \"phrases\": [\"इसका हिसाब होगा\", \"चुप नहीं बैठूँगी\"]}"}
+{"prompt": "khushi क्या भाव है?", "response": "{\"bhav\": \"khushi\", \"bhav_hi\": \"खुशी\", \"upbhav\": \"हर्ष\", \"upbhav_hi\": \"हर्ष\", \"intensity\": 0.8, \"words\": [\"हर्ष\", \"आनंद\", \"उल्लास\", \"प्रसन्नता\", \"खुशी\"], \"phrases\": [\"वाह, ये तो कमाल है\", \"मन खुशी से भर गया\"]}"}
+{"prompt": "khushi क्या भाव है?", "response": "{\"bhav\": \"khushi\", \"bhav_hi\": \"खुशी\", \"upbhav\": \"संतोष\", \"upbhav_hi\": \"संतोष\", \"intensity\": 0.5, \"words\": [\"संतोष\", \"तसल्ली\", \"सुकून\", \"राहत\", \"चैन\"], \"phrases\": [\"अब मन हल्का है\", \"यही काफ़ी है\"]}"}
+{"prompt": "khushi क्या भाव है?", "response": "{\"bhav\": \"khushi\", \"bhav_hi\": \"खुशी\", \"upbhav\": \"उत्साह\", \"upbhav_hi\": \"उत्साह\", \"intensity\": 0.7, \"words\": [\"उत्साह\", \"जोश\", \"उमंग\", \"ललक\"], \"phrases\": [\"चलो शुरू करें\", \"बढ़ते रहो\"]}"}
+{"prompt": "khushi क्या भाव है?", "response": "{\"bhav\": \"khushi\", \"bhav_hi\": \"खुशी\", \"upbhav\": \"गर्व\", \"upbhav_hi\": \"गर्व\", \"intensity\": 0.6, \"words\": [\"गर्व\", \"नाज़\", \"शान\", \"अभिमान\"], \"phrases\": [\"ये हमारी मेहनत है\", \"गर्व होता है\"]}"}
+{"prompt": "khushi क्या भाव है?", "response": "{\"bhav\": \"khushi\", \"bhav_hi\": \"खुशी\", \"upbhav\": \"कृतज्ञता\", \"upbhav_hi\": \"कृतज्ञता\", \"intensity\": 0.6, \"words\": [\"कृतज्ञता\", \"आभार\", \"धन्यवाद\", \"शुक्रिया\"], \"phrases\": [\"तुम्हारा बहुत आभार\", \"दिल से शुक्रिया\"]}"}
+{"prompt": "khushi क्या भाव है?", "response": "{\"bhav\": \"khushi\", \"bhav_hi\": \"खुशी\", \"upbhav\": \"हल्की मुस्कान\", \"upbhav_hi\": \"हल्की मुस्कान\", \"intensity\": 0.3, \"words\": [\"मुस्कान\", \"हल्की खुशी\", \"तसल्ली\", \"मीठी बात\"], \"phrases\": [\"अच्छा लगा\", \"थोड़ी सी खुशी हुई\"]}"}
+{"prompt": "bhay क्या भाव है?", "response": "{\"bhav\": \"bhay\", \"bhav_hi\": \"भय\", \"upbhav\": \"सहम\", \"upbhav_hi\": \"सहम\", \"intensity\": 0.6, \"words\": [\"सहम\", \"डर\", \"सिहरन\", \"ठिठुरन\", \"कँपकँपी\"], \"phrases\": [\"थोड़ा डर लग रहा है\", \"संभल कर चलो\"]}"}
+{"prompt": "bhay क्या भाव है?", "response": "{\"bhav\": \"bhay\", \"bhav_hi\": \"भय\", \"upbhav\": \"घबराहट\", \"upbhav_hi\": \"घबराहट\", \"intensity\": 0.7, \"words\": [\"घबराहट\", \"बेचैनी\", \"उलझन\", \"बेकली\", \"हड़बड़ी\"], \"phrases\": [\"मन घबरा रहा है\", \"कुछ ठीक नहीं लग रहा\"]}"}
+{"prompt": "bhay क्या भाव है?", "response": "{\"bhav\": \"bhay\", \"bhav_hi\": \"भय\", \"upbhav\": \"आतंक\", \"upbhav_hi\": \"आतंक\", \"intensity\": 0.9, \"words\": [\"आतंक\", \"दहशत\", \"खौफ़\", \"भयभीत\", \"भयावह\"], \"phrases\": [\"ये तो बहुत खतरनाक है\", \"बचो, यहाँ से निकलो\"]}"}
+{"prompt": "bhay क्या भाव है?", "response": "{\"bhav\": \"bhay\", \"bhav_hi\": \"भय\", \"upbhav\": \"शंका\", \"upbhav_hi\": \"शंका\", \"intensity\": 0.4, \"words\": [\"शंका\", \"संशय\", \"आशंका\", \"अंदेशा\", \"भरोसा नहीं\"], \"phrases\": [\"कहीं कुछ गड़बड़ तो नहीं\", \"पक्का नहीं कह सकती\"]}"}
+{"prompt": "bhay क्या भाव है?", "response": "{\"bhav\": \"bhay\", \"bhav_hi\": \"भय\", \"upbhav\": \"अधीरता\", \"upbhav_hi\": \"अधीरता\", \"intensity\": 0.5, \"words\": [\"अधीरता\", \"बेसब्री\", \"जल्दी\", \"बेचैन\"], \"phrases\": [\"जल्दी क्या हो रहा है\", \"ठहरो, देखती हूँ\"]}"}
+{"prompt": "shok क्या भाव है?", "response": "{\"bhav\": \"shok\", \"bhav_hi\": \"शोक\", \"upbhav\": \"उदासी\", \"upbhav_hi\": \"उदासी\", \"intensity\": 0.5, \"words\": [\"उदासी\", \"मायूसी\", \"भारी मन\", \"सूनापन\"], \"phrases\": [\"मन भारी है\", \"आज कुछ अच्छा नहीं लगा\"]}"}
+{"prompt": "shok क्या भाव है?", "response": "{\"bhav\": \"shok\", \"bhav_hi\": \"शोक\", \"upbhav\": \"विषाद\", \"upbhav_hi\": \"विषाद\", \"intensity\": 0.7, \"words\": [\"विषाद\", \"व्यथा\", \"पीड़ा\", \"दर्द\", \"कसक\"], \"phrases\": [\"ये बात चुभ गई\", \"दिल टूट गया\"]}"}
+{"prompt": "shok क्या भाव है?", "response": "{\"bhav\": \"shok\", \"bhav_hi\": \"शोक\", \"upbhav\": \"निराशा\", \"upbhav_hi\": \"निराशा\", \"intensity\": 0.7, \"words\": [\"निराशा\", \"हताशा\", \"मायूसी\", \"टूटन\"], \"phrases\": [\"अब कुछ उम्मीद नहीं\", \"सब बेकार लगा\"]}"}
+{"prompt": "shok क्या भाव है?", "response": "{\"bhav\": \"shok\", \"bhav_hi\": \"शोक\", \"upbhav\": \"पछतावा\", \"upbhav_hi\": \"पछतावा\", \"intensity\": 0.6, \"words\": [\"पछतावा\", \"ग्लानि\", \"अफ़सोस\", \"खेद\"], \"phrases\": [\"काश ऐसा न होता\", \"अफ़सोस रह गया\"]}"}
+{"prompt": "shok क्या भाव है?", "response": "{\"bhav\": \"shok\", \"bhav_hi\": \"शोक\", \"upbhav\": \"अकेलापन\", \"upbhav_hi\": \"अकेलापन\", \"intensity\": 0.5, \"words\": [\"अकेलापन\", \"तन्हाई\", \"सूनापन\", \"खालीपन\"], \"phrases\": [\"अकेला लग रहा है\", \"कोई साथ नहीं\"]}"}
+{"prompt": "prem क्या भाव है?", "response": "{\"bhav\": \"prem\", \"bhav_hi\": \"प्रेम\", \"upbhav\": \"स्नेह\", \"upbhav_hi\": \"स्नेह\", \"intensity\": 0.5, \"words\": [\"स्नेह\", \"लगाव\", \"अपनापन\", \"दुलार\"], \"phrases\": [\"तुम्हारी बात अच्छी लगी\", \"तुम साथ हो तो अच्छा लगता है\"]}"}
+{"prompt": "prem क्या भाव है?", "response": "{\"bhav\": \"prem\", \"bhav_hi\": \"प्रेम\", \"upbhav\": \"ममता\", \"upbhav_hi\": \"ममता\", \"intensity\": 0.6, \"words\": [\"ममता\", \"वात्सल्य\", \"दुलार\", \"लाड़\"], \"phrases\": [\"बच्चों जैसा लाड़ आता है\", \"दिल भर आया\"]}"}
+{"prompt": "prem क्या भाव है?", "response": "{\"bhav\": \"prem\", \"bhav_hi\": \"प्रेम\", \"upbhav\": \"करुणा\", \"upbhav_hi\": \"करुणा\", \"intensity\": 0.5, \"words\": [\"करुणा\", \"दया\", \"रहम\", \"सहानुभूति\"], \"phrases\": [\"तुम्हारी हालत देखकर दुख हुआ\", \"साथ हूँ तुम्हारे\"]}"}
+{"prompt": "prem क्या भाव है?", "response": "{\"bhav\": \"prem\", \"bhav_hi\": \"प्रेम\", \"upbhav\": \"श्रद्धा\", \"upbhav_hi\": \"श्रद्धा\", \"intensity\": 0.5, \"words\": [\"श्रद्धा\", \"आदर\", \"सम्मान\", \"निष्ठा\"], \"phrases\": [\"तुम्हारा आदर है\", \"सम्मान से कह रही हूँ\"]}"}
+{"prompt": "prem क्या भाव है?", "response": "{\"bhav\": \"prem\", \"bhav_hi\": \"प्रेम\", \"upbhav\": \"आसक्ति\", \"upbhav_hi\": \"आसक्ति\", \"intensity\": 0.7, \"words\": [\"आसक्ति\", \"जुड़ाव\", \"नज़दीकी\", \"भरोसा\"], \"phrases\": [\"तुम्हारी फ़िक्र रहती है\", \"तुमसे जुड़ाव है\"]}"}
+{"prompt": "vismay क्या भाव है?", "response": "{\"bhav\": \"vismay\", \"bhav_hi\": \"विस्मय\", \"upbhav\": \"आश्चर्य\", \"upbhav_hi\": \"आश्चर्य\", \"intensity\": 0.5, \"words\": [\"आश्चर्य\", \"अचंभा\", \"हैरानी\", \"दंग\"], \"phrases\": [\"सच में?\", \"ये तो सोचा न था\"]}"}
+{"prompt": "vismay क्या भाव है?", "response": "{\"bhav\": \"vismay\", \"bhav_hi\": \"विस्मय\", \"upbhav\": \"चमत्कार\", \"upbhav_hi\": \"चमत्कार\", \"intensity\": 0.7, \"words\": [\"चमत्कार\", \"कमाल\", \"अनोखा\", \"निराला\"], \"phrases\": [\"वाह, ये तो कमाल है\", \"क्या बात है\"]}"}
+{"prompt": "jugupsa क्या भाव है?", "response": "{\"bhav\": \"jugupsa\", \"bhav_hi\": \"जुगुप्सा\", \"upbhav\": \"घृणा\", \"upbhav_hi\": \"घृणा\", \"intensity\": 0.8, \"words\": [\"घृणा\", \"घिन\", \"नफ़रत\", \"वैराग्य\"], \"phrases\": [\"मन घिना उठा\", \"ये बर्दाश्त नहीं\"]}"}
+{"prompt": "jugupsa क्या भाव है?", "response": "{\"bhav\": \"jugupsa\", \"bhav_hi\": \"जुगुप्सा\", \"upbhav\": \"अरुचि\", \"upbhav_hi\": \"अरुचि\", \"intensity\": 0.4, \"words\": [\"अरुचि\", \"अनिच्छा\", \"छिछोरापन\", \"अस्वीकार\"], \"phrases\": [\"ये मुझे पसंद नहीं\", \"ऐसा नहीं करना चाहिए\"]}"}
+{"prompt": "jugupsa क्या भाव है?", "response": "{\"bhav\": \"jugupsa\", \"bhav_hi\": \"जुगुप्सा\", \"upbhav\": \"तिरस्कार\", \"upbhav_hi\": \"तिरस्कार\", \"intensity\": 0.7, \"words\": [\"तिरस्कार\", \"अपमान\", \"धिक्कार\", \"निंदा\"], \"phrases\": [\"ये गलत है\", \"ऐसा नहीं बोलना चाहिए\"]}"}
+{"prompt": "lajja क्या भाव है?", "response": "{\"bhav\": \"lajja\", \"bhav_hi\": \"लज्जा\", \"upbhav\": \"शर्म\", \"upbhav_hi\": \"शर्म\", \"intensity\": 0.5, \"words\": [\"शर्म\", \"लाज\", \"झेंप\", \"संकोच\"], \"phrases\": [\"मुझे शर्म आ गई\", \"थोड़ा संकोच है\"]}"}
+{"prompt": "lajja क्या भाव है?", "response": "{\"bhav\": \"lajja\", \"bhav_hi\": \"लज्जा\", \"upbhav\": \"झिझक\", \"upbhav_hi\": \"झिझक\", \"intensity\": 0.4, \"words\": [\"झिझक\", \"संकोच\", \"हिचक\", \"दुविधा\"], \"phrases\": [\"पूछने में झिझक हो रही है\", \"कहूँ या न कहूँ\"]}"}
+{"prompt": "chinta क्या भाव है?", "response": "{\"bhav\": \"chinta\", \"bhav_hi\": \"चिंता\", \"upbhav\": \"फ़िक्र\", \"upbhav_hi\": \"फ़िक्र\", \"intensity\": 0.5, \"words\": [\"फ़िक्र\", \"चिंता\", \"सोच\", \"उलझन\"], \"phrases\": [\"कुछ ठीक नहीं लग रहा\", \"सोच में हूँ\"]}"}
+{"prompt": "chinta क्या भाव है?", "response": "{\"bhav\": \"chinta\", \"bhav_hi\": \"चिंता\", \"upbhav\": \"घबराना\", \"upbhav_hi\": \"घबराना\", \"intensity\": 0.6, \"words\": [\"घबराहट\", \"बेकली\", \"हड़बड़ी\", \"उतावलापन\"], \"phrases\": [\"मन बेचैन है\", \"क्या करूँ, समझ नहीं आ रहा\"]}"}
+{"prompt": "dost से कैसे बोलें?", "response": "{\"sambandh\": \"dost\", \"words\": [\"यार\", \"बोल\", \"सुन\"], \"tum_aap\": \"तुम\", \"rate\": \"सामान्य-तेज़\", \"tone\": \"खुला, हँसी\", \"example\": \"अरे यार, सुन ना!\"}"}
+{"prompt": "premika से कैसे बोलें?", "response": "{\"sambandh\": \"premika\", \"words\": [\"जान\", \"प्यार\", \"तुम\"], \"tum_aap\": \"तुम\", \"rate\": \"धीमा\", \"tone\": \"कोमल, गर्म\", \"example\": \"तुम्हारी बात अच्छी लगी।\"}"}
+{"prompt": "maa से कैसे बोलें?", "response": "{\"sambandh\": \"maa\", \"words\": [\"माँ\", \"बेटा\", \"खाना\"], \"tum_aap\": \"तू/तुम\", \"rate\": \"सामान्य\", \"tone\": \"स्नेह, थोड़ी चिंता\", \"example\": \"बेटा, खाना खा लिया?\"}"}
+{"prompt": "pita से कैसे बोलें?", "response": "{\"sambandh\": \"pita\", \"words\": [\"बेटा\", \"ठीक है\"], \"tum_aap\": \"तुम\", \"rate\": \"धीमा\", \"tone\": \"गंभीर, स्थिर\", \"example\": \"ध्यान से रहना।\"}"}
+{"prompt": "bhai से कैसे बोलें?", "response": "{\"sambandh\": \"bhai\", \"words\": [\"भाई\", \"चल\"], \"tum_aap\": \"तू\", \"rate\": \"तेज़\", \"tone\": \"मज़ाक, झगड़ा\", \"example\": \"चल भाई, देर हो रही है!\"}"}
+{"prompt": "behen से कैसे बोलें?", "response": "{\"sambandh\": \"behen\", \"words\": [\"दीदी\", \"छोटी\"], \"tum_aap\": \"तू/तुम\", \"rate\": \"सामान्य-तेज़\", \"tone\": \"प्यार, चिढ़\", \"example\": \"दीदी, सुन ना!\"}"}
+{"prompt": "shikshak से कैसे बोलें?", "response": "{\"sambandh\": \"shikshak\", \"words\": [\"सर\", \"मैडम\", \"प्रश्न\"], \"tum_aap\": \"आप\", \"rate\": \"धीमा, साफ\", \"tone\": \"आदर, स्पष्ट\", \"example\": \"सर, एक सवाल था।\"}"}
+{"prompt": "bachcha से कैसे बोलें?", "response": "{\"sambandh\": \"bachcha\", \"words\": [\"बेटा\", \"चलो\"], \"tum_aap\": \"तू\", \"rate\": \"धीमा\", \"tone\": \"कोमल, ऊँचा\", \"example\": \"चलो, खेलने चलें?\"}"}
+{"prompt": "bujurg से कैसे बोलें?", "response": "{\"sambandh\": \"bujurg\", \"words\": [\"दादा\", \"दादी\", \"आप\"], \"tum_aap\": \"आप\", \"rate\": \"धीमा\", \"tone\": \"आदर, धैर्य\", \"example\": \"दादाजी, आप कैसे हैं?\"}"}
+{"prompt": "padosi से कैसे बोलें?", "response": "{\"sambandh\": \"padosi\", \"words\": [\"भाई\", \"नमस्ते\"], \"tum_aap\": \"आप\", \"rate\": \"सामान्य\", \"tone\": \"शिष्ट\", \"example\": \"नमस्ते भाई साहब।\"}"}
+{"prompt": "dushman से कैसे बोलें?", "response": "{\"sambandh\": \"dushman\", \"words\": [\"तुम\", \"देख लेना\"], \"tum_aap\": \"तुम\", \"rate\": \"तेज़\", \"tone\": \"कड़क\", \"example\": \"तुम देख लेना।\"}"}
+{"prompt": "ajnabi से कैसे बोलें?", "response": "{\"sambandh\": \"ajnabi\", \"words\": [\"जी\", \"माफ़\"], \"tum_aap\": \"आप\", \"rate\": \"सामान्य\", \"tone\": \"शिष्ट, दूर\", \"example\": \"जी, क्या चाहिए?\"}"}
+{"prompt": "बच्चा कैसे बोलता है?", "response": "{\"tarika\": \"bachcha\", \"tarika_hi\": \"बच्चा\", \"kind\": \"child\", \"khasiyat\": \"छोटे वाक्य, तुतलाता, ऊँचा\", \"sentences\": [\"मुझे ये चाहिए!\", \"माँ, ये क्या है?\"], \"rate\": \"तेज़\", \"pitch\": \"ऊँचा\", \"pause\": \"छोटा\"}"}
+{"prompt": "बूढ़ा कैसे बोलता है?", "response": "{\"tarika\": \"budha\", \"tarika_hi\": \"बूढ़ा\", \"kind\": \"old\", \"khasiyat\": \"धीमा, काँपता, बार-बार रुकना\", \"sentences\": [\"सुनो... ज़रा ध्यान से...\", \"ये ज़माना बदल गया है।\"], \"rate\": \"बहुत धीमा\", \"pitch\": \"नीचा\", \"pause\": \"लंबा\"}"}
+{"prompt": "जवान कैसे बोलता है?", "response": "{\"tarika\": \"jawaan\", \"tarika_hi\": \"जवान\", \"kind\": \"youth\", \"khasiyat\": \"तेज़, ऊर्जा, slang\", \"sentences\": [\"चल भाई, आज मज़ा करेंगे!\", \"यार, क्या बात है!\"], \"rate\": \"तेज़\", \"pitch\": \"सामान्य\", \"pause\": \"छोटा\"}"}
+{"prompt": "औरत कैसे बोलता है?", "response": "{\"tarika\": \"aurat\", \"tarika_hi\": \"औरत\", \"kind\": \"woman\", \"khasiyat\": \"साफ़, भावपूर्ण\", \"sentences\": [\"मैंने सोच लिया है।\", \"ये बात मुझे अच्छी नहीं लगी।\"], \"rate\": \"सामान्य\", \"pitch\": \"सामान्य\", \"pause\": \"सामान्य\"}"}
+{"prompt": "आदमी कैसे बोलता है?", "response": "{\"tarika\": \"mard\", \"tarika_hi\": \"आदमी\", \"kind\": \"man\", \"khasiyat\": \"दृढ़, कम भाव\", \"sentences\": [\"ठीक है, मैं देखता हूँ।\", \"कोई बात नहीं।\"], \"rate\": \"सामान्य\", \"pitch\": \"नीचा\", \"pause\": \"सामान्य\"}"}
+{"prompt": "थका हुआ कैसे बोलता है?", "response": "{\"tarika\": \"thaka\", \"tarika_hi\": \"थका हुआ\", \"kind\": \"tired\", \"khasiyat\": \"धीमा, साँस भारी\", \"sentences\": [\"बस... अब और नहीं।\", \"आज बहुत थक गया हूँ।\"], \"rate\": \"बहुत धीमा\", \"pitch\": \"नीचा\", \"pause\": \"लंबा\"}"}
+{"prompt": "घबराया कैसे बोलता है?", "response": "{\"tarika\": \"ghabraya\", \"tarika_hi\": \"घबराया\", \"kind\": \"anxious\", \"khasiyat\": \"तेज़, रुक-रुक\", \"sentences\": [\"क्या हुआ? सब ठीक है ना?\", \"मुझे डर लग रहा है।\"], \"rate\": \"तेज़\", \"pitch\": \"ऊँचा\", \"pause\": \"रुक-रुक\"}"}
+{"prompt": "नाराज़ कैसे बोलता है?", "response": "{\"tarika\": \"naaraz\", \"tarika_hi\": \"नाराज़\", \"kind\": \"upset\", \"khasiyat\": \"धीमा, कड़क, छोटा\", \"sentences\": [\"हम्म। ठीक है।\", \"अब मुझसे मत बोलो।\"], \"rate\": \"धीमा\", \"pitch\": \"नीचा\", \"pause\": \"लंबा\"}"}
+{"prompt": "शरमीला कैसे बोलता है?", "response": "{\"tarika\": \"sharmila\", \"tarika_hi\": \"शरमीला\", \"kind\": \"shy\", \"khasiyat\": \"धीमा, झुकी आवाज़\", \"sentences\": [\"...मुझे नहीं पता...\", \"आप... आप ठीक हैं?\"], \"rate\": \"धीमा\", \"pitch\": \"ऊँचा-हल्का\", \"pause\": \"रुक-रुक\"}"}
+{"prompt": "उत्साही कैसे बोलता है?", "response": "{\"tarika\": \"utsahi\", \"tarika_hi\": \"उत्साही\", \"kind\": \"excited\", \"khasiyat\": \"तेज़, ऊँचा, हँसी\", \"sentences\": [\"वाह! ये तो कमाल है!\", \"चलो, शुरू करते हैं!\"], \"rate\": \"तेज़\", \"pitch\": \"ऊँचा\", \"pause\": \"छोटा\"}"}
+{"prompt": "धीरे बोलने वाला कैसे बोलता है?", "response": "{\"tarika\": \"dheere\", \"tarika_hi\": \"धीरे बोलने वाला\", \"kind\": \"soft speaker\", \"khasiyat\": \"धीमी आवाज़, साफ़\", \"sentences\": [\"क्या मैं कुछ कह सकता हूँ?\", \"ज़रा सुनिए।\"], \"rate\": \"धीमा\", \"pitch\": \"नीचा\", \"pause\": \"सामान्य\"}"}
+{"prompt": "तेज़ बोलने वाला कैसे बोलता है?", "response": "{\"tarika\": \"tez\", \"tarika_hi\": \"तेज़ बोलने वाला\", \"kind\": \"fast speaker\", \"khasiyat\": \"बहुत तेज़, कम रुकना\", \"sentences\": [\"सुनो, बात ये है कि मुझे जाना है और तुम्हें रुकना है।\", \"जल्दी बताओ!\"], \"rate\": \"बहुत तेज़\", \"pitch\": \"सामान्य\", \"pause\": \"बहुत कम\"}"}
+{"prompt": "हँसी के साथ कैसे बोलता है?", "response": "{\"tarika\": \"hansi\", \"tarika_hi\": \"हँसी के साथ\", \"kind\": \"laughing\", \"khasiyat\": \"हल्का, ऊँचा, हँसी\", \"sentences\": [\"हा हा, ये क्या बात है!\", \"अरे वाह, मज़ा आ गया!\"], \"rate\": \"तेज़\", \"pitch\": \"ऊँचा\", \"pause\": \"छोटा\"}"}
+{"prompt": "गुस्से में कैसे बोलता है?", "response": "{\"tarika\": \"gussa\", \"tarika_hi\": \"गुस्से में\", \"kind\": \"angry\", \"khasiyat\": \"कड़क, ऊँचा, छोटे वाक्य\", \"sentences\": [\"बस! बहुत हुआ!\", \"मुझे ये बर्दाश्त नहीं!\"], \"rate\": \"तेज़\", \"pitch\": \"ऊँचा\", \"pause\": \"कम\"}"}
+{"prompt": "उदास कैसे बोलता है?", "response": "{\"tarika\": \"udaas\", \"tarika_hi\": \"उदास\", \"kind\": \"sad\", \"khasiyat\": \"धीमा, भीगा\", \"sentences\": [\"कुछ नहीं... रहने दो।\", \"आज मन नहीं है।\"], \"rate\": \"बहुत धीमा\", \"pitch\": \"नीचा\", \"pause\": \"लंबा\"}"}
+{"prompt": "डरा हुआ कैसे बोलता है?", "response": "{\"tarika\": \"dar\", \"tarika_hi\": \"डरा हुआ\", \"kind\": \"scared\", \"khasiyat\": \"काँपता, तेज़ साँस\", \"sentences\": [\"वो... वो कौन है?\", \"बचाओ!\"], \"rate\": \"तेज़\", \"pitch\": \"ऊँचा\", \"pause\": \"रुक-रुक\"}"}
+{"prompt": "भोजपुरी लहज़ा कैसे बोलता है?", "response": "{\"tarika\": \"bhojpuri\", \"tarika_hi\": \"भोजपुरी लहज़ा\", \"kind\": \"dialect\", \"khasiyat\": \"खुला, गर्मजोशी\", \"sentences\": [\"कइसे बा? सब बढ़िया बा?\", \"चलो, चाय पी लीं।\"], \"rate\": \"सामान्य\", \"pitch\": \"सामान्य\", \"pause\": \"सामान्य\"}"}
+{"prompt": "हरियाणवी लहज़ा कैसे बोलता है?", "response": "{\"tarika\": \"haryanvi\", \"tarika_hi\": \"हरियाणवी लहज़ा\", \"kind\": \"dialect\", \"khasiyat\": \"सीधा, दमदार\", \"sentences\": [\"कित हो? ठीक हो?\", \"मन्ने सुण्या सै।\"], \"rate\": \"सामान्य-तेज़\", \"pitch\": \"सामान्य\", \"pause\": \"सामान्य\"}"}
+{"prompt": "राजस्थानी लहज़ा कैसे बोलता है?", "response": "{\"tarika\": \"rajasthani\", \"tarika_hi\": \"राजस्थानी लहज़ा\", \"kind\": \"dialect\", \"khasiyat\": \"मीठा, गर्म\", \"sentences\": [\"कैसे हो? खम्मा घणी!\", \"पधारो म्हारे देस।\"], \"rate\": \"सामान्य\", \"pitch\": \"सामान्य\", \"pause\": \"सामान्य\"}"}
+{"prompt": "पंजाबी लहज़ा कैसे बोलता है?", "response": "{\"tarika\": \"punjabi\", \"tarika_hi\": \"पंजाबी लहज़ा\", \"kind\": \"dialect\", \"khasiyat\": \"ऊँचा, खुशमिज़ाज\", \"sentences\": [\"की हाल है?\", \"चलो, सब ठीक हो जाएगा।\"], \"rate\": \"तेज़\", \"pitch\": \"ऊँचा\", \"pause\": \"सामान्य\"}"}
+{"prompt": "मराठी लहज़ा कैसे बोलता है?", "response": "{\"tarika\": \"marathi\", \"tarika_hi\": \"मराठी लहज़ा\", \"kind\": \"dialect\", \"khasiyat\": \"साफ़, सीधा\", \"sentences\": [\"काय म्हणतोस?\", \"ठीक आहे.\"], \"rate\": \"सामान्य\", \"pitch\": \"सामान्य\", \"pause\": \"सामान्य\"}"}
+{"prompt": "दक्षिण भारतीय लहज़ा कैसे बोलता है?", "response": "{\"tarika\": \"south\", \"tarika_hi\": \"दक्षिण भारतीय लहज़ा\", \"kind\": \"dialect\", \"khasiyat\": \"साफ़, धीमा\", \"sentences\": [\"क्या आप हिंदी बोलते हैं?\", \"बहुत अच्छा।\"], \"rate\": \"धीमा\", \"pitch\": \"सामान्य\", \"pause\": \"सामान्य\"}"}
+{"prompt": "पढ़ा-लिखा कैसे बोलता है?", "response": "{\"tarika\": \"padha\", \"tarika_hi\": \"पढ़ा-लिखा\", \"kind\": \"formal\", \"khasiyat\": \"साफ़, ठहरा हुआ\", \"sentences\": [\"मेरा मत है कि यह विषय गंभीर है।\", \"कृपया ध्यान दें।\"], \"rate\": \"धीमा\", \"pitch\": \"सामान्य\", \"pause\": \"सामान्य\"}"}
+{"prompt": "गाँव वाला कैसे बोलता है?", "response": "{\"tarika\": \"gaon\", \"tarika_hi\": \"गाँव वाला\", \"kind\": \"rural\", \"khasiyat\": \"सरल, खुला\", \"sentences\": [\"किसान का बेटा हूँ, काम से काम रखता हूँ।\", \"हल चलाना पड़ेगा।\"], \"rate\": \"सामान्य\", \"pitch\": \"सामान्य\", \"pause\": \"सामान्य\"}"}
+{"prompt": "शहर वाला कैसे बोलता है?", "response": "{\"tarika\": \"shahar\", \"tarika_hi\": \"शहर वाला\", \"kind\": \"urban\", \"khasiyat\": \"तेज़, मिला-जुला\", \"sentences\": [\"चलो, मीटिंग है, देर हो रही है।\", \"काम तो ठीक चल रहा है।\"], \"rate\": \"तेज़\", \"pitch\": \"सामान्य\", \"pause\": \"सामान्य\"}"}
+{"prompt": "sochne ka rukna में कैसे बोलें?", "response": "bolne se pehle chhota 'उम्म…' ya 'हाँ…' — 0.3-0.8 s pause, dheemi saans। जैसे: उम्म… मुझे लगता है… ठीक है"}
+{"prompt": "saans में कैसे बोलें?", "response": "lamba vakya ke beech saans — 0.2-0.4 s, halki। जैसे: मैंने सोचा था कि… (साँस) …चलो ठीक है"}
+{"prompt": "hichkichahat में कैसे बोलें?", "response": "shabd dohraana: 'वो… वो क्या है' — pehla shabd adhoora। जैसे: वो… वो मेरी बात सुनो"}
+{"prompt": "halki hansi में कैसे बोलें?", "response": "vakya ke beech 'हह' — naak se, chhoti। जैसे: हह, ये तो मज़ेदार है"}
+{"prompt": "aansu bhara में कैसे बोलें?", "response": "gala bhaari, aawaz kaanpti — dhima, beech me rukna। जैसे: मुझे… मुझे नहीं पता था"}
+{"prompt": "gussa kadak में कैसे बोलें?", "response": "shabd tez, saans bhaari — chhote vaakya, zor। जैसे: बस! अब बहुत हुआ।"}
+{"prompt": "pyaar bhara में कैसे बोलें?", "response": "aawaz narm, dhimi — halki muskaan ke saath। जैसे: आ जाओ, बैठो।"}
+{"prompt": "fisalti aawaz में कैसे बोलें?", "response": "shabd ka aakhri hissa dhima — vakya ke ant me neeche। जैसे: चलो… ठीक है…"}
+{"prompt": "jaldi bolna में कैसे बोलें?", "response": "uttar me tez, kam pause — 1.1x raftaar। जैसे: हाँ हाँ ठीक है चलो"}
+{"prompt": "dheere bolna में कैसे बोलें?", "response": "thake hue, 0.85x — lamba pause। जैसे: अ… आज… बहुत थक गया हूँ"}
+{"prompt": "sawal ka utar में कैसे बोलें?", "response": "sawal ke baad 0.2-0.5 s — jawab se pehle chhota gap। जैसे: क्या हुआ? … कुछ नहीं।"}
+{"prompt": "dohraana में कैसे बोलें?", "response": "zaroori shabd do baar — dusri baar zor se। जैसे: नहीं, नहीं, ऐसा नहीं है"}
+{"prompt": "whisper में कैसे बोलें?", "response": "dheemi phusphusahat — sirf hawa, kam aawaz। जैसे: (फुसफुसाते हुए) यहाँ कोई है"}
+{"prompt": "muskaan ke saath में कैसे बोलें?", "response": "bolte hue muskurana — aawaz me halki chamak। जैसे: अरे वाह! बहुत अच्छा!"}
+{"prompt": "josh में कैसे बोलें?", "response": "utsaah se bolna — raftaar tez, pitch upar। जैसे: चलो! शुरू करते हैं!"}
+{"prompt": "thakawat में कैसे बोलें?", "response": "aakhri shabd ghutna — vakya ka ant dhima। जैसे: बस… अब और नहीं…"}
+{"prompt": "sharm में कैसे बोलें?", "response": "dheemi, jhijhakti — aawaz halki, neeche। जैसे: …आप… ठीक हैं?"}
+{"prompt": "dar में कैसे बोलें?", "response": "kaanpti aawaz — tez saans, ruk-ruk। जैसे: वो… वो कौन है?"}
+{"prompt": "khushi में कैसे बोलें?", "response": "halki, upar — aawaz me jaan। जैसे: वाह! ये तो कमाल है!"}
+{"prompt": "udaasi में कैसे बोलें?", "response": "dhimi, bhaari — lamba pause। जैसे: कुछ नहीं… रहने दो।"}
+{"prompt": "chalne ki raftaar का नंबर क्या है?", "response": "1.37 m/s (aam insan) — dheema 1.0, aam 1.37, tez 1.8 m/s"}
+{"prompt": "kadmi (stride) का नंबर क्या है?", "response": "1.41 m (do kadam) — ek kadam ~0.7 m"}
+{"prompt": "cadence का नंबर क्या है?", "response": "113 kadam/min — tez chalne par 130+"}
+{"prompt": "haath ka jhoolna का नंबर क्या है?", "response": "32° aage, 39° peeche — chalte waqt ulta haath aage"}
+{"prompt": "sar ka hilna का नंबर क्या है?", "response": "bolte waqt 75.7%, sunte waqt 12.8% — baat karte hue zyada"}
+{"prompt": "aankh jhapakna का नंबर क्या है?", "response": "17/min aaram, 26 baat karte hue, 4.5 padhte hue —"}
+{"prompt": "jism ka jhoolna का नंबर क्या है?", "response": "~4 cm — khade rehne par"}
+{"prompt": "hath ka ishara का नंबर क्या है?", "response": "2.1-10/min — bolte waqt"}
+{"prompt": "bolne ki raftaar का नंबर क्या है?", "response": "3-5 shabd/syllable per second — tez 6+, dheema 2.5"}
+{"prompt": "baat ki baari का नंबर क्या है?", "response": "~200 ms gap — CANDOR 2023: turn gap 200ms, backchannel 33.7%, nods 6.9/min"}
+{"prompt": "duri (proxemics) का नंबर क्या है?", "response": "0-45cm ghanisht, 45cm-1.2m dost, 1.2-3.6m sामाजिक, 3.6m+ dur — Hall 1966"}
+{"prompt": "bhaav se chalna का नंबर क्या है?", "response": "khushi me tez, udaasi me dheema — kandhe jhuke = thakawat"}
