@@ -125,3 +125,27 @@ class TestShabdawali(unittest.TestCase):
     def test_fallback_unknown_word(self):
         from seetal_tts import phonemes as P
         self.assertGreater(len(P.text_to_ids("ज़ज़्ज़क")), 0)
+
+
+class TestUchcharan(unittest.TestCase):
+    def test_describe_word(self):
+        from seetal_tts import uchcharan as U
+        aks = U.describe("कमल")
+        self.assertEqual(len(aks), 3)
+        self.assertTrue(all(a["swar"] for a in aks))
+
+    def test_matra_swar(self):
+        from seetal_tts import uchcharan as U
+        aks = U.describe("काम")
+        self.assertEqual(aks[0]["matra"], "ा")
+        self.assertEqual(aks[0]["swar"], "आ")
+
+    def test_halant_no_swar(self):
+        from seetal_tts import uchcharan as U
+        aks = U.describe("क्या")
+        self.assertTrue(any(a["swar"] is None for a in aks))
+
+    def test_rules_and_ipa(self):
+        from seetal_tts import uchcharan as U
+        self.assertGreaterEqual(len(U.rules()), 10)
+        self.assertGreater(len(U.ipa("प्रेम")), 2)

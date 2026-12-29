@@ -42,3 +42,9 @@ python3 -m seetal_tts.train --steps 2000 --batch 8           # asli training (GP
   bhav-vistar, vaani sentences, bhav-gehrai, vatavaran se
 - `seetal_tts/shabdawali.py` — word-level lookup (`load`, `lookup`)
 - `phonemes.text_to_phonemes` ab **pehle shabdawali** dekhta hai, phir g2p fallback
+
+## Uchcharan — swar, matra, niyam (29 Dec 2026)
+- `data/hindi-swar-uchcharan.jsonl` — 11 swar: IPA, lambai (छोटा/लंबा), **kaise bolo** (muh, hoth, jeebh), udaharan
+- `data/hindi-matra-uchcharan.jsonl` — 14 matra: kya badalti hai, jaise, udaharan
+- `data/hindi-uchcharan-niyam.jsonl` — 12 niyam: halant, anusvara, chandrabindu, nukta, sanyukt akshar, ant ka 'a', dirgh swar, ह, ड़, व, य, श/ष/स
+- `seetal_tts/uchcharan.py` — `describe(word)` (akshar -> swar, matra, kaise bolo), `ipa(word)`, `rules()`

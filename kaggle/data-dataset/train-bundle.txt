@@ -157443,3 +157443,40 @@ def stayed_objects(frames, thresh: int = THRESH, min_area: int = MIN_AREA) -> Li
 {"word": "होगी", "phonemes": "hoːgiː"}
 {"word": "होता", "phonemes": "hoːt̪aː"}
 {"word": "होना", "phonemes": "hoːnaː"}
+{"swar": "अ", "roman": "a", "ipa": "ə", "lambai": "छोटा", "kaise_bolo": "मुँह आधा खुला, होंठ सपाट, जीभ बीच में", "udaharan": "अनार, अब, कमल"}
+{"swar": "आ", "roman": "aa", "ipa": "aː", "lambai": "लंबा", "kaise_bolo": "मुँह पूरा खुला, होंठ गोल नहीं, जीभ नीचे", "udaharan": "आम, आकाश, नाना"}
+{"swar": "इ", "roman": "i", "ipa": "ɪ", "lambai": "छोटा", "kaise_bolo": "होंठ चौड़े (मुस्कान जैसे), मुँह थोड़ा खुला, जीभ आगे-ऊपर", "udaharan": "इमली, दिन"}
+{"swar": "ई", "roman": "ee", "ipa": "iː", "lambai": "लंबा", "kaise_bolo": "होंठ चौड़े, जीभ ऊपर-आगे, तनाव", "udaharan": "ईख, नदी"}
+{"swar": "उ", "roman": "u", "ipa": "ʊ", "lambai": "छोटा", "kaise_bolo": "होंठ गोल (छोटा), जीभ पीछे", "udaharan": "उल्लू, गुल"}
+{"swar": "ऊ", "roman": "oo", "ipa": "uː", "lambai": "लंबा", "kaise_bolo": "होंठ गोल-छोटा (सुराख), जीभ पीछे", "udaharan": "ऊन, फूल"}
+{"swar": "ऋ", "roman": "ri", "ipa": "rɪ", "lambai": "छोटा", "kaise_bolo": "र + इ — जैसे 'कृषि'", "udaharan": "ऋषि, ऋण"}
+{"swar": "ए", "roman": "e", "ipa": "eː", "lambai": "लंबा", "kaise_bolo": "मुँह आधा खुला, जीभ आगे-बीच", "udaharan": "एक, मेला"}
+{"swar": "ऐ", "roman": "ai", "ipa": "ɛː", "lambai": "लंबा", "kaise_bolo": "मुँह ज़्यादा खुला, जीभ नीचे-आगे", "udaharan": "ऐनक, मैदान"}
+{"swar": "ओ", "roman": "o", "ipa": "oː", "lambai": "लंबा", "kaise_bolo": "होंठ गोल, मुँह आधा खुला", "udaharan": "ओस, मोर"}
+{"swar": "औ", "roman": "au", "ipa": "ɔː", "lambai": "लंबा", "kaise_bolo": "होंठ गोल, मुँह ज़्यादा खुला", "udaharan": "औरत, दौड़"}
+{"matra": "ा", "roman": "aa", "kaise_bolo": "लंबा आ", "jaise": "क → का (kaa)", "udaharan": "काम, राम"}
+{"matra": "ि", "roman": "i", "kaise_bolo": "छोटा इ — खड़ी पाई बाईं ओर", "jaise": "क → कि (ki)", "udaharan": "किताब"}
+{"matra": "ी", "roman": "ee", "kaise_bolo": "लंबा ई — दोहरी पाई", "jaise": "क → की (kee)", "udaharan": "नदी"}
+{"matra": "ु", "roman": "u", "kaise_bolo": "छोटा उ — नीचे छोटा हुक", "jaise": "क → कु (ku)", "udaharan": "गुलाब"}
+{"matra": "ू", "roman": "oo", "kaise_bolo": "लंबा ऊ — नीचे बड़ा हुक", "jaise": "क → कू (koo)", "udaharan": "फूल"}
+{"matra": "ृ", "roman": "ri", "kaise_bolo": "ऋ की मात्रा", "jaise": "क → कृ (kri)", "udaharan": "कृषि"}
+{"matra": "े", "roman": "e", "kaise_bolo": "लंबा ए", "jaise": "क → के (ke)", "udaharan": "मेला"}
+{"matra": "ै", "roman": "ai", "kaise_bolo": "लंबा ऐ", "jaise": "क → कै (kai)", "udaharan": "मैदान"}
+{"matra": "ो", "roman": "o", "kaise_bolo": "लंबा ओ", "jaise": "क → को (ko)", "udaharan": "मोर"}
+{"matra": "ौ", "roman": "au", "kaise_bolo": "लंबा औ", "jaise": "क → कौ (kau)", "udaharan": "दौड़"}
+{"matra": "ं", "roman": "an/nasal", "kaise_bolo": "अनुनासिक — नाक से", "jaise": "क → कं (kan)", "udaharan": "अंगूर"}
+{"matra": "ँ", "roman": "~", "kaise_bolo": "चंद्रबिंदु — नाक में गूँज", "jaise": "क → कँ (kã)", "udaharan": "आँख"}
+{"matra": "ः", "roman": "ah", "kaise_bolo": "विसर्ग — ह की हल्की आवाज़", "jaise": "क → कः (kah)", "udaharan": "अतः"}
+{"matra": "्", "roman": "(halant)", "kaise_bolo": "हलंत — स्वर नहीं बोलता", "jaise": "क् (k)", "udaharan": "क्या"}
+{"niyam": "हलंत (्)", "kya": "व्यंजन के नीचे ् — उसके बाद स्वर नहीं बोलता: क् = k", "udaharan": "क्या, प्रेम"}
+{"niyam": "अनुस्वार (ं)", "kya": "नाक से 'न्' की गूँज: रंग → rang", "udaharan": "रंग, अंदर"}
+{"niyam": "चंद्रबिंदु (ँ)", "kya": "नाक में गूँज: आँख → ãːkʰ", "udaharan": "आँख, माँ"}
+{"niyam": "नुकता (़)", "kya": "ज़ फ़ ख़ — उर्दू से आए: ज़ → z", "udaharan": "ज़रा, फ़ौज"}
+{"niyam": "संयुक्त अक्षर (क्ष, त्र, ज्ञ, श्र)", "kya": "क्ष → kʃ, त्र → tr, ज्ञ → gjɲ, श्र → ʃr", "udaharan": "क्षमा, त्रिशूल, ज्ञान"}
+{"niyam": "शब्द के अंत का 'अ'", "kya": "'कमल' में आख़िरी 'ल' का 'अ' हल्का/गायब: kamal", "udaharan": "कमल, घर"}
+{"niyam": "दीर्घ स्वर", "kya": "आ ई ऊ ए ऐ ओ औ = लंबे; अ इ उ = छोटे", "udaharan": "आम vs अब"}
+{"niyam": "ह (h)", "kya": "हल्की साँस: हाथ, होना", "udaharan": "हाथ"}
+{"niyam": "ड़ / ढ़", "kya": "ड़ → ɽ (जीभ पलट), ढ़ → ɽʱ", "udaharan": "बड़ा, पढ़ना"}
+{"niyam": "व → व/व़", "kya": "व = v/ʋ; 'व' होंठ-दाँत से", "udaharan": "वायु"}
+{"niyam": "य → y/j", "kya": "य = j (या)", "udaharan": "या"}
+{"niyam": "श/ष/स", "kya": "श = ʃ (शान), ष = ʂ (मोटा स), स = s", "udaharan": "शान, राष्ट्र, सूरज"}

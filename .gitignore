@@ -260,3 +260,6 @@ data/vaani-dataset/
 !data/hindi-bhav-gehrai.jsonl
 !data/hindi-vatavaran-bhav.jsonl
 !data/hindi-shabdawali.jsonl
+!data/hindi-swar-uchcharan.jsonl
+!data/hindi-matra-uchcharan.jsonl
+!data/hindi-uchcharan-niyam.jsonl
