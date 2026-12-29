@@ -151243,7 +151243,6 @@ Cron is UTC (GitHub Actions schedule always UTC).
 - Kaggle kernel runs on Kaggle's GPU machine — independent of the phone.
 - Caveat: GitHub `schedule` cron is best-effort (can be delayed); observed gap: kaggle-check cron did not fire between 23:05 and 00:08 UTC.
 ## 4. Kaggle GPU — verified
-| Item | Value | Evidence |
 | Account | bhupendra785 | kaggle config view (log) |
 | Quota | 30.00h, used 0.20h, 29.80h left, refresh 2027-01-02 | kaggle quota |
 | Kernel | bhupendra785/seetal-gpu-v2 | metadata |
@@ -151398,8 +151397,6 @@ aur unse **9 rasa** bante hain.
 - `data/hindi-ras-bhav.jsonl` — 9 rasa + 33 vyabhicari + 8 sattvika (naya)
 - `data/hindi-bhav-ichchha.jsonl` — 15 bhav/ichchha (kaise bolo: rate, pitch, pause)
 - `data/hindi-sambandh.jsonl` — 12 sambandh (तू/तुम/आप, tone)
-- `data/hindi-bhav-vistar.jsonl` — 36 up-bhav (words, phrases, intensity)
-- `data/hindi-emotion-lexicon.jsonl` — 10 bhav ke shabd + phrases
 - `data/vaani-sentences.jsonl` — 400 sentences (10 bhav × 40)
 ## 6. Sources
 - Natyashastra ch. 6-7 (rasa, sthayi/vyabhicari/sattvika bhava)
@@ -151579,40 +151576,14 @@ def main():
 if __name__ == "__main__":
     sys.exit(main())
 ## CODE: scripts/ablate_v3.py
-#!/usr/bin/env python3
 """ablate_v3.py — v3 ke naye features ka asli asar naapo.
     python3 scripts/ablate_v3.py --steps 800
 Same seed, same data, same steps — sirf ek feature badalta hai.
 Report: reports/ablation-v3.json
-"""
-from __future__ import annotations
-import json
-import os
-import sys
-import time
-import torch
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, ROOT)
 from seetal_llm_2.tokenizer import BPE, encode_chunks   # noqa: E402
 from seetal_llm_v3 import SeetalConfig, SeetalLLM       # noqa: E402
 from seetal_llm_v3.train import TrainConfig, train_loop  # noqa: E402
-def main():
-    import argparse
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--steps", type=int, default=800)
-    ap.add_argument("--dim", type=int, default=128)
-    ap.add_argument("--layers", type=int, default=4)
-    ap.add_argument("--heads", type=int, default=4)
-    ap.add_argument("--kv-heads", type=int, default=2)
-    ap.add_argument("--hidden", type=int, default=256)
-    ap.add_argument("--block", type=int, default=64)
-    ap.add_argument("--batch", type=int, default=8)
     ap.add_argument("--lr", type=float, default=1.65e-3)
-    ap.add_argument("--seed", type=int, default=7)
-    a = ap.parse_args()
-    tok = BPE.load(os.path.join(ROOT, "checkpoints", "tokenizer.json"))
-    text = open(os.path.join(ROOT, "data", "corpus-open.txt"), encoding="utf-8").read()
-    vtext = open(os.path.join(ROOT, "data", "corpus-open-val.txt"), encoding="utf-8").read()
     tr = torch.tensor(encode_chunks(tok, text), dtype=torch.long)
     va = torch.tensor(encode_chunks(tok, vtext), dtype=torch.long)
     def make_gb(gen, val_gen):
@@ -151622,7 +151593,6 @@ def main():
             return (torch.stack([data[i:i + a.block] for i in ix]),
                     torch.stack([data[i + 1:i + a.block + 1] for i in ix]))
         return gb
-    variants = [
         ("baseline", {"qk_norm": False}),
         ("qk_norm", {"qk_norm": True}),
         ("mtp1", {"qk_norm": False, "mtp_tokens": 1}),
@@ -151630,14 +151600,8 @@ def main():
         ("loops2", {"qk_norm": False, "loops": 2}),
         ("rope_ntk", {"qk_norm": False, "rope_scale_type": "ntk", "rope_scale_factor": 2.0}),
         ("sliding16", {"qk_norm": False, "sliding_window": 16}),
-    ]
-    out = []
     for name, extra in variants:
-        t0 = time.time()
-        torch.manual_seed(a.seed)
         cfg = SeetalConfig(vocab_size=tok.vocab_size, dim=a.dim, layers=a.layers,
-                           heads=a.heads, kv_heads=a.kv_heads, hidden=a.hidden,
-                           max_seq_len=a.block, **extra)
         m = SeetalLLM(cfg)
         gen = torch.Generator().manual_seed(a.seed)
         val_gen = torch.Generator().manual_seed(123)   # same val batches for all
@@ -151655,24 +151619,15 @@ def main():
         print(f"{name:12s} val_ce {fin['val_ce']:.4f}  ppl {fin['val_ppl']:.1f}  "
               f"params {m.count_parameters()}  {time.time()-t0:.0f}s", flush=True)
     base = next(r["val_ce"] for r in out if r["name"] == "baseline")
-    for r in out:
         r["delta_vs_baseline"] = round(r["val_ce"] - base, 4)
     json.d
 ## CODE: scripts/av_collect.py
-#!/usr/bin/env python3
 """av_collect.py — audio-video data collection (manifest + checksum + stats).
     python3 scripts/av_collect.py init          # pehla batch banao
     python3 scripts/av_collect.py stats
     python3 scripts/av_collect.py add --kind video --path ... --source ... --licence ...
-"""
-from __future__ import annotations
-import argparse
 import hashlib
-import json
-import os
-import sys
 from datetime import date
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AV = os.path.join(ROOT, "data", "audio-video")
 MANIFEST = os.path.join(AV, "manifest.jsonl")
 T2V_PROMPTS = [
@@ -151726,7 +151681,6 @@ T2V_PROMPTS = [
     ("movement", "darwaza khulta hai, roshni andar aati hai"),
     ("movement", "seedhi chadhna, camera piche se"),
     ("movement", "ghadi ki suiyan ghoomti hain"),
-]
 SFX = [
     ("rain", "tez barish ki awaaz"), ("rain", "chhat par boondein"),
     ("wind", "hawa ki sarsarahat"), ("wind", "toofan"),
@@ -151737,18 +151691,13 @@ SFX = [
     ("door", "darwaza khulna"), ("door", "dastak"),
     ("bell", "mandir ki ghanti"), ("bell", 
 ## CODE: scripts/av_fetch_repo.py
-#!/usr/bin/env python3
 """av_fetch_repo.py — repo-library-manifest se audio files download karo (training ke liye).
     python3 scripts/av_fetch_repo.py --limit 50 --out data/audio-video/repo-audio
 Har file: gh api contents -> base64 decode.
-"""
 import argparse, base64, json, os, subprocess
 MAN = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "audio-video", "repo-library-manifest.jsonl")
-def main():
-    ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=20)
     ap.add_argument("--out", default="data/audio-video/repo-audio")
-    a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     rows = [json.loads(l) for l in open(MAN, encoding="utf-8") if l.strip()]
     done = 0
@@ -151766,25 +151715,15 @@ def main():
         except Exception as e:
             print("skip", r["name"], str(e)[:40])
     print("downloaded", done, "->", a.out)
-if __name__ == "__main__":
     main()
 ## CODE: scripts/bhav_vistar.py
-#!/usr/bin/env python3
 """bhav_vistar.py — bhav ka vistaar: up-bhav (krodh -> chidh, rosh, jalan...) + shabd + phrases.
     python3 scripts/bhav_vistar.py --list
     python3 scripts/bhav_vistar.py krodh
     python3 scripts/bhav_vistar.py --gen      # data/vaani-vistar-sentences.jsonl
-"""
-from __future__ import annotations
-import argparse
-import json
-import os
-import sys
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = os.path.join(ROOT, "data", "hindi-bhav-vistar.jsonl")
 OUT = os.path.join(ROOT, "data", "vaani-vistar-sentences.jsonl")
 def load(path: str = P) -> list[dict]:
-    out = []
     with open(path, encoding="utf-8") as f:
         for line in f:
             if line.strip():
@@ -151806,18 +151745,15 @@ def sentences(per: int = 3) -> list[dict]:
             "{u} — {w}।",
             "{w} की झलक है।",
             "{w} — यही {u} का भाव है।",
-        ]
         for i in range(per):
             t = tpl[i % len(tpl)]
             s = t.format(p=ph[i % len(ph)], w=w[i % len(w)], u=r["upbhav"])
             if s in seen:
-                continue
             seen.add(s)
             rows.append({"text": s, "bhav": r["bhav"], "upbhav": r["upbhav"],
                          "intensity": r["intensity"], "lang": "hi"})
     return rows
 def main(argv: list[str]) -> int:
-    ap = argparse.ArgumentParser()
     ap.add_argument("bhav", nargs="?", default=None)
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--gen", action="store_true")
@@ -151829,22 +151765,17 @@ def main(argv: list[str]) -> int:
             for r in rows:
                 f.write(json.dumps(r, ensure_ascii=False) + "\n")
         print(len(rows), "sentences ->", OUT)
-        return 0
     d = by_bhav()
     if a.list or not a.bhav:
         for k, v in d.items():
             print(k, "—", ", ".join(x["upbhav"] for x in v))
-        return 0
     if a.bhav not in d:
         print("nahi mila:", a.bhav, "| available:", " ".join(d))
         return 1
     for r in d[a.bhav]:
         print(f"  {r['upbhav']} ({r['intensity']}) — {' '.join(r['words'])}")
-    return 0
-if __name__ == "__main__":
     raise SystemExit(main(sys.argv[1:]))
 ## CODE: scripts/build_behaviour.py
-#!/usr/bin/env python3
 """build_behaviour.py — इंसान का व्यवहार (behaviour) ka training text.
     python3 scripts/build_behaviour.py
 Output: data/hindi-behaviour.txt
@@ -151857,10 +151788,6 @@ Source (deep research):
 - human_data.py — gait 1.37 m/s, cadence 113/min, step 0.71m, arm swing 32°
 - Bentivoglio (1991) — blink 17/min rest, 26 talking, 4.5 reading
 - Hadar — head moves 75.7% talking vs 12.8% listening
-"""
-from __future__ import annotations
-import os
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "hindi-behaviour.txt")
 ABHYAS_REPEAT = 150   # hard lines — 150x (Memorization Without Overfitting)
 BASE_REPEAT = 10      # mixture baseline — 10x
@@ -151870,7 +151797,6 @@ DURI = [
     ("व्यक्तिगत दूरी", "45 सेंटीमीटर से 1.2 मीटर — दोस्त से बात, हाथ की दूरी"),
     ("सामाजिक दूरी", "1.2 मीटर से 3.6 मीटर — अजनबी, दफ़्तर, काम की बात"),
     ("सार्वजनिक दूरी", "3.6 मीटर से आगे — भाषण, भीड़, मंच"),
-]
 # ── 2. बातचीत की बारी — turn-taking ───────────────────────────────
 BARI = [
     ("बातचीत में बारी बदलने का अंतर", "औसतन 200 मिलीसेकंड — एक पलक जितना"),
@@ -151878,20 +151804,17 @@ BARI = [
     ("बिना इशारे के बारी बदलना", "धीमा — 283 मिलीसेकंड"),
     ("बारी का अंत", "सुनने वाला पहले से अनुमान लगाता है, फिर बोलता है"),
     ("बारी लेना", "दूसरे की बात रुकने पर ही बोलना — बीच में नहीं"),
-]
 # ── 3. बैकचैनल — "हाँ", "अच्छा", "जी" ───────────────────────────
 BACKCHANNEL = [
     ("बैकचैनल कब", "सुनते समय बीच-बीच में — हाँ, अच्छा, जी, ठीक है"),
     ("बैकचैनल की दर", "हर तीन बारी में एक बार — 33.7 प्रतिशत"),
     ("लंबी बात पर बैकचैनल", "पाँच शब्द से लंबी बात में 65.5 प्रतिशत बार"),
     ("एक घंटे में बैकचैनल", "लगभग 1000 बार"),
-]
 # ── 4. सिर हिलाना — nod ─────────────────────────────────────────
 NOD = [
     ("सिर हिलाने की दर", "मिनट में औसतन 6.9 बार"),
     ("एक बार सिर हिलाना", "1.14 सेकंड"),
     ("सिर हिलाने का ढंग", "ज़्यादातर दो या ज़्यादा बार ऊपर-नीचे — 78 प्रतिशत"),
-]
 # ── 5. आँख — gaze ───────────────────────────────────────────────
 GAZE = [
     ("आँख मिलाना", "भरोसा और ध्यान दिखाता है"),
@@ -151899,14 +151822,12 @@ GAZE = [
     ("बोलते समय आँख", "सुनने से कम मिलती है — बीच-बीच में हटती है"),
     ("बड़ों से आँख मिलाना", "भारत में सम्मान की बात नहीं — नज़र नीची रखना"),
     ("आँख से दूरी", "आँख मिलाने से दूरी कम लगती है, नज़र हटाने से ज़्यादा"),
-]
 # ── 6. पलक — blink ──────────────────────────────────────────────
 BLINK = [
     ("आराम में पलक", "मिनट में 17 बार"),
     ("बोलते समय पलक", "मिनट में 26 बार"),
     ("पढ़ते समय पलक", "मिनट में 4.5 बार"),
     ("एक पलक का समय", "120 से 180 मिलीसेकंड"),
-]
 # ── 7. सिर — head ───────────────────────────────────────────────
 HEAD = [
     ("बोलते समय सिर हिलना", "75.7 प्रतिशत समय"),
@@ -151914,7 +151835,6 @@ HEAD = [
     ("पीछे से आवाज़ आए", "मुड़कर देखना और जवाब देना"),
     ("पीछे से कोई छुए", "वह पलटकर देखता है"),
     ("दरवाज़ा खटखटाए", "अंदर से मालिक खोलेगा, फिर मेहमान अंदर आएगा"),
-]
 # ── 8. चलना — gait ──────────────────────────────────────────────
 GAIT = [
     ("चलने की रफ़्तार", "1.37 मीटर प्रति सेकंड"),
@@ -151923,12 +151843,10 @@ GAIT = [
     ("पूरा चक्र", "1.41 मीटर — दो कदम"),
     ("चलते समय हाथ का झूला", "32 डिग्री — तेज़ चलने पर 39 डिग्री"),
     ("चलते समय बात", "सामने देखते हुए, हल्की आवाज़ में"),
-]
 # ── 9. हाथ के इशारे — gesture ───────────────────────────────────
 GESTURE = [
     ("बोलते समय हाथ के इशारे", "मिनट म
 ## CODE: scripts/build_bhavna.py
-#!/usr/bin/env python3
 """build_bhavna.py — भावनाएँ + षड्रिपु (क्रोध, लोभ, मोह, माया...) ka training text.
     python3 scripts/build_bhavna.py
 Output: data/hindi-bhavna.txt
@@ -151937,10 +151855,6 @@ samjhao aur tum bhi samjho... train karna hai acche se deep research deep
 learning ke sath."
 Source (research): Bhagavad Gita 2.62-63, 16.21 · Shandilya Upanishad (shadripu)
 · Wikipedia Arishadvargas · Indian Journal of Psychiatry (emotions, rasas)
-"""
-from __future__ import annotations
-import os
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "hindi-bhavna.txt")
 # Abhyas = dohrana. Arjun: "abhyas ko kam se kam 150 guna bada karo".
 # Chhote model ko memorize karne ke liye bahut repeat chahiye
@@ -151960,7 +151874,6 @@ RASA = [
     ("भय", "bhay", "डर", "डर लगना"),
     ("जुगुप्सा", "jugupsa", "घृणा", "मन का घिन करना"),
     ("विस्मय", "vismay", "आश्चर्य", "हैरान होना"),
-]
 # aam bhavnaayein
 BHAV = [
     ("खुशी", "khushi", "आनंद", "मन प्रसन्न होना"),
@@ -151973,7 +151886,6 @@ BHAV = [
     ("गर्व", "garv", "अभिमान", "अपने पर गर्व"),
     ("आशा", "aasha", "उम्मीद", "आगे की उम्मीद"),
     ("निराशा", "nirasha", "हताशा", "उम्मीद टूटना"),
-]
 # shadripu — chhah shatru (Shandilya Upanishad, Gita 16.21)
 SHADRIPU = [
     ("काम", "kaam", "इच्छा, लालसा", "बार-बार और चाहना", "संयम, वैराग्य"),
@@ -151982,12 +151894,10 @@ SHADRIPU = [
     ("मोह", "moh", "माया, भ्रम", "अपना-पराया का भेद", "विवेक"),
     ("मद", "mad", "अहंकार", "मैं बड़ा हूँ", "विनय"),
     ("मत्सर", "matsar", "ईर्ष्या, जलन", "दूसरों की तरक्की पर जलना", "मुदिता"),
-]
 MAYA = [
     ("माया", "maya", "भ्रम, धोखा", "जो दिखता है वही सच नहीं होता"),
     ("अहंकार", "ahankaar", "मैं-पन", "मैं और मेरा का भाव"),
     ("विवेक", "vivek", "भेद-बुद्धि", "सही-गलत पहचानना"),
-]
 # upay (antidotes)
 UPAY = [
     ("क्षमा", "kshama", "क्रोध का उपाय", "माफ़ करना"),
@@ -151998,7 +151908,6 @@ UPAY = [
     ("मुदिता", "mudita", "मत्सर का उपाय", "दूसरों की खुशी में खुश होना"),
     ("वैराग्य", "vairagya", "काम का उपाय", "लगाव छोड़ना"),
     ("संयम", "sanyam", "काम का उपाय", "खुद पर काबू"),
-]
 def build_text():
     """Poora dataset text banao (file ko chhue bina)."""
     L = []
@@ -152012,11 +151921,9 @@ def build_text():
     L.append("## आम भावनाएँ\n")
     for n, pr, mt, kd in BHAV:
         L.append(f"{n} — भावना, उच्चारण: {pr}, मतलब: {mt}, कैसा लगता है: {kd}")
-    L.append("")
     L.append("## षड्रिपु — छह शत्रु\n")
     for n, pr, mt, kd, up 
 ## CODE: scripts/build_corpus.py
-#!/usr/bin/env python3
 """build_open_corpus.py — open-source data se SEETAL ka training corpus banao.
 Arjun: *"open source platform se ya GitHub main research karke hamain
 trening karni hai apne system ki"*
@@ -152034,14 +151941,7 @@ theek. Commercial use se pehle us part ko hatao ya badlo.
     python3 scripts/build_open_corpus.py            # corpus banao
     python3 scripts/build_open_corpus.py --dry      # sirf naapo
 Data git me NAHI jaata (DATA-RULE: data/ gitignored hai).
-"""
-from __future__ import annotations
-import hashlib
-import json
-import os
-import sys
 import urllib.request
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(ROOT, "data", "open-raw")
 OUT_TRAIN = os.path.join(ROOT, "data", "corpus-open.txt")
 OUT_VAL = os.path.join(ROOT, "data", "corpus-open-val.txt")
@@ -152065,7 +151965,6 @@ def _download(url, dest):
             if not chunk:
                 break
             fh.write(chunk)
-    return dest
 def load_hindi():
     import pandas as pd
     p = _download(HINDI_PARQUET, os.path.join(RAW, "hindi_sample.parquet"))
@@ -152078,35 +151977,25 @@ def load_wiki():
     return [ln.strip() for ln in open(WIKI_HI, encoding="utf-8") if ln.strip()]
 def load_hinglish():
     p = _download(HINGLISH_JSONL, os.path.join(RAW, "hinglish.json"))
-    out = []
     with open(p, encoding="utf-8") as fh:
         for i, line in enumerate(fh):
             if i >= MAX_HINGLISH:
-                break
-            try:
                 d = json.loads(line)
             except Exception:
-                continue
             t = (d.get("translation") or {}).get("hi_ng", "")
             t = str(t).strip()
             if t:
                 out.append(t)
-    return out
 def clean(docs):
     """strip + min length + exact dedupe (hash)."""
     seen = set()
-    out = []
     for d in docs:
         d = " ".join(d.split())
         if len(d) < MIN_LEN:
-            continue
         h = hashlib.md5(d.encode("utf-8")).hexdigest()
         if h in seen:
-            continue
         seen.add(h)
         out.append(d)
-    return out
-def main():
     dry = "--dry" in sys.argv
     print("1. load")
     hi = clean(load_hindi())
@@ -152115,24 +152004,15 @@ def main():
     print(f"   hindi   {len(hi):6d} docs  {sum(map(len, hi)):>10,} chars")
     p
 ## CODE: scripts/build_dashboard.py
-#!/usr/bin/env python3
 """build_dashboard.py — SEETAL-LLM (v2+v3) ka HTML dashboard banao.
     python3 scripts/build_dashboard.py
 reports/*.json se numbers leta hai -> docs/dashboard.html (self-contained).
 Chromium test: node scripts/browser_check.js
-"""
-from __future__ import annotations
-import json
-import os
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "docs", "dashboard.html")
 def _j(name):
     p = os.path.join(ROOT, "reports", name)
-    try:
         return json.load(open(p, encoding="utf-8"))
-    except Exception:
         return {}
-def main():
     tr = _j("train.json")
     grown = _j("train-grown.json")
     big = _j("train-big.json")
@@ -152145,7 +152025,6 @@ def main():
         ("big (4.97M)", "4,972,800", "3.3298", "27.9", "undertrained — data kam"),
         ("varnmala.pt", "846,976", "0.4524", f"eval {ev_v.get('ok','?')}/{ev_v.get('total','?')}", "skill — 100%"),
         ("bhavna.pt", "846,976", "0.052", f"eval {ev_b.get('ok','?')}/{ev_b.get('total','?')}", "skill — 100%"),
-    ]
     trs = "".join(
         f"<tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td><td>{e}</td></tr>"
         for a, b, c, d, e in rows)
@@ -152202,7 +152081,6 @@ python3 scripts/generate_v3.py --ckpt checkpoints-v3/model.pt --prompt "नम�
 python3 scripts/check_duplicates.py
 python3 -m 
 ## CODE: scripts/build_physics_math.py
-#!/usr/bin/env python3
 """build_physics_math.py — भौतिकी + गणित ke सूत्रों ka training text.
     python3 scripts/build_physics_math.py
 Output: data/hindi-physics-math.txt
@@ -152210,12 +152088,7 @@ deep research karke, fir trening kro acche se"
 Source: system ka verified formula bank (physics.py + mathx.py — har formula
 ka selftest hai). 24 Dec 2026 me 59 naye formula jode (28 physics + 31 maths)
 aur 2 duplicate hataye (area_circle, volume_sphere physics me bhi the).
-"""
-from __future__ import annotations
 import importlib
-import os
-import sys
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "hindi-physics-math.txt")
 BANK = os.environ.get("SEETAL_BANK", os.path.join(ROOT, "bank"))
 ABHYAS_REPEAT = 150   # sab content lines barabar (behaviour ka sabak)
@@ -152227,9 +152100,7 @@ def load_bank(bank_dir):
         m = importlib.import_module(mod)
         F = getattr(m, "F_", None) or getattr(m, "F", None)
         out[mod] = F
-    return out
 def build_text(bank):
-    L = []
     L.append("# भौतिकी और गणित के सूत्र\n")
     L.append("हर सूत्र का नाम, मतलब और इकाई नीचे है। सब जाँचे हुए हैं।\n")
     content = []
@@ -152242,41 +152113,29 @@ def build_text(bank):
             line = f"{hi}: {name} — {desc} | इकाई: {u}"
             L.append(line)
             content.append(line)
-        L.append("")
     L.append("## अभ्यास — सभी पंक्तियाँ\n")
     for _ in range(ABHYAS_REPEAT):
         L.extend(content)
-    L.append("")
     return "\n".join(L) + "\n", len(content)
-def main():
     bank = load_bank(BANK)
     text, n = build_text(bank)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     open(OUT, "w", encoding="utf-8").write(text)
     print(f"likha: {OUT} ({len(text)} chars, {len(text.splitlines())} lines, {n} sutra)")
-    return 0
-if __name__ == "__main__":
     raise SystemExit(main())
 ## CODE: scripts/build_sab.py
-#!/usr/bin/env python3
 """build_sab.py — SAB skill datasets ek training text me jodo.
     python3 scripts/build_sab.py
 Output: data/hindi-sab.txt
 Pehle har skill alag fine-tune thi (varnmala.pt, bhavna.pt, behaviour.pt,
 physics-math.pt) — koi ek model sab nahi jaanta tha. Ab sab ek saath:
 varnmala + bhavna + behaviour + physics-math.
-"""
-from __future__ import annotations
-import os
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "hindi-sab.txt")
 PARTS = [
     ("hindi-varnmala.txt", "हिंदी वर्णमाला"),
     ("hindi-bhavna.txt", "भावनाएँ और षड्रिपु"),
     ("hindi-behaviour.txt", "व्यवहार"),
     ("hindi-physics-math.txt", "भौतिकी और गणित"),
-]
-def build_text():
     L = ["# सब कुछ — एक साथ\n"]
     for fn, title in PARTS:
         p = os.path.join(ROOT, "data", fn)
@@ -152284,15 +152143,9 @@ def build_text():
         L.append(f"\n# ===== {title} =====\n")
         L.append(text)
     return "\n".join(L)
-def main():
     text = build_text()
-    open(OUT, "w", encoding="utf-8").write(text)
     print(f"likha: {OUT} ({len(text)} chars, {len(text.splitlines())} lines)")
-    return 0
-if __name__ == "__main__":
-    raise SystemExit(main())
 ## CODE: scripts/build_varnmala.py
-#!/usr/bin/env python3
 """build_varnmala.py — Hindi varnmala ka training text + uchcharan (pronunciation).
     python3 scripts/build_varnmala.py
 Output: data/hindi-varnmala.txt
@@ -152300,12 +152153,7 @@ Output: data/hindi-varnmala.txt
   har akshar ka uchcharan + har udaharan shabd ka uchcharan.
 Arjun: "ab hindi varnmala ko train karo system ko or tumko bhi"
        + "or sath main shabdon ko bolne ka uccharan"
-"""
-from __future__ import annotations
-import os
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "hindi-varnmala.txt")
-ABHYAS_REPEAT = 150
 # (akshar, naam, uchcharan, [(shabd, uchcharan), ...])
 SWAR = [
     ("अ", "अ", "a", [("अनार", "anaar"), ("अमरूद", "amrood"), ("अब", "ab")]),
@@ -152321,7 +152169,6 @@ SWAR = [
     ("औ", "औ", "au", [("औरत", "aurat"), ("औषधि", "aushadhi"), ("औज़ार", "auzaar")]),
     ("अं", "अं", "an", [("अंगूर", "angoor"), ("अंक", "ank"), ("अंधेरा", "andhera")]),
     ("अः", "अः", "ah", [("अतः", "atah"), ("अंतः", "antah"), ("प्रातः", "praatah")]),
-]
 # (akshar, varg, uchcharan, [(shabd, uchcharan), ...])
 VYANJAN = [
     ("क", "कवर्ग", "ka", [("कमल", "kamal"), ("कबूतर", "kabootar"), ("किताब", "kitaab")]),
@@ -152350,18 +152197,11 @@ VYANJAN = [
     ("भ", "पवर्ग", "bha", [("भालू", "bhaaloo"), ("भोजन", "bhojan"), ("भाई", "bhaai")]),
     ("म", "पवर्ग", "ma", [("मछली", "
 ## CODE: scripts/capability_registry.py
-#!/usr/bin/env python3
 """capability_registry.py — 26 capability ka registry, 8 states ke saath (grounded).
     python3 scripts/capability_registry.py            # table
     python3 scripts/capability_registry.py --json
 Report: reports/capability-registry.json
-"""
-from __future__ import annotations
-import json
-import os
 import subprocess
-import sys
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 S_VER = "AVAILABLE_AND_VERIFIED"
 S_UNTESTED = "AVAILABLE_BUT_UNTESTED"
 S_PARTIAL = "PARTIALLY_AVAILABLE"
@@ -152373,17 +152213,13 @@ S_RES = "RESOURCE_LIMITED"
 def _exists(rel):
     return os.path.exists(os.path.join(ROOT, rel))
 def _pytest_count():
-    try:
         r = subprocess.run([sys.executable, "-m", "pytest", "-q", "--collect-only"],
                            cwd=ROOT, capture_output=True, text=True, timeout=120)
         return r.stdout.strip().splitlines()[-1][:60]
-    except Exception:
         return "?"
 def _gh_ok():
-    try:
         r = subprocess.run(["gh", "auth", "status"], capture_output=True, text=True, timeout=20)
         return r.returncode == 0
-    except Exception:
         return False
 # 26 capabilities (spec Module 5 list). Har entry: state, component, evidence, limit
 CAPS = [
@@ -152413,37 +152249,26 @@ CAPS = [
     ("workflow_automation", S_VER, "GitHub Actions (night, voice-health)", "runs success", "—"),
     ("scientific_knowledge_processing", S_PARTIAL, "bank/ physics/mathx", "258 sutra", "—"),
     ("learning_and_evaluation", S_PARTIAL, "tests + voice_health + eval_golden", "golden 10/10", "benchmarks nahi"),
-]
 def verify_claims(rows):
     """Har claim ka component path disk par hai ya nahi — jhoothi claim pak
 ## CODE: scripts/check_duplicates.py
-#!/usr/bin/env python3
 """check_duplicates.py — repo me duplicate code dhundho (qualified names).
-    python3 scripts/check_duplicates.py
 v2 (seetal_llm_2) aur v3 (seetal_llm_v3) ab ek hi LLM hain — same kaam
 do jagah na ho. Ye script qualified name (Class / Class.method / func)
 se compare karta hai (difflib similarity >= 0.5) aur duplicate batata hai.
-"""
-from __future__ import annotations
 import ast
 import difflib
-import os
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PKGS = ["seetal_llm_2", "seetal_llm_v3"]
 THRESH = 0.5
 def _collect(pkg: str):
     """qualified name -> (file, source segment)"""
-    out = {}
     base = os.path.join(ROOT, pkg)
     for f in sorted(os.listdir(base)):
         if not f.endswith(".py"):
-            continue
         p = os.path.join(base, f)
         src = open(p, encoding="utf-8").read()
-        try:
             t = ast.parse(src)
         except SyntaxError:
-            continue
         for n in t.body:
             if isinstance(n, ast.ClassDef):
                 seg = ast.get_source_segment(src, n) or ""
@@ -152454,10 +152279,6 @@ def _collect(pkg: str):
                         out.setdefault(f"{n.name}.{m.name}", []).append(
                             (f"{pkg}/{f}", mseg))
             elif isinstance(n, ast.FunctionDef):
-                seg = ast.get_source_segment(src, n) or ""
-                out.setdefault(n.name, []).append((f"{pkg}/{f}", seg))
-    return out
-def main():
     a, b = _collect(PKGS[0]), _collect(PKGS[1])
     dups = []
     for name in sorted(set(a) & set(b)):
@@ -152470,10 +152291,7 @@ def main():
     for n, pa, pb, r in dups:
         print(f"  {n:24s} {pa:24s} <-> {pb:24s} sim {r}")
     return 1 if dups else 0
-if __name__ == "__main__":
-    raise SystemExit(main())
 ## CODE: scripts/collect_more.py
-#!/usr/bin/env python3
 """collect_more.py — ek AI ko jo data chahiye (multi-source, quality-filtered).
 Sources (sab allowlisted, open):
   simple-en : simple.wikipedia.org  (CC BY-SA) — aasan English gyaan
@@ -152481,15 +152299,7 @@ Sources (sab allowlisted, open):
   arxiv     : export.arxiv.org      — nayi research ke abstracts (cs.CL, cs.AI, cs.LG, math, physics)
 Output: data-collected/<file>.txt — ek paragraph per line
 Dedupe: pehle 80 chars se. Bekar data nahi (quality filter).
-"""
-from __future__ import annotations
-import argparse
-import json
-import os
-import time
-import urllib.request
 import xml.etree.ElementTree as ET
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUTDIR = os.path.join(ROOT, "data-collected")
 UA = ("SeetalLLM-Research/1.0 "
       "(https://github.com/bhupendarsingh785/seetal-llm-2; bhupendarsingh785@gmail.com)")
@@ -152501,34 +152311,25 @@ def _get(url: str, timeout: int = 60) -> bytes:
 def good_en(t: str) -> bool:
     """English text quality filter — bekar data nahi."""
     if len(t) < 200:
-        return False
     letters = sum(1 for c in t if c.isalpha())
     if letters / len(t) < 0.55:
-        return False
     if any(c.isdigit() for c in t) and sum(c.isdigit() for c in t) / len(t) > 0.15:
-        return False
     if t.count(",") / len(t) > 0.06:
-        return False
     low = t.lower()
     for bad in ("may refer to", "disambiguation", "this article is a stub"):
         if bad in low:
-            return False
     return True
 def wiki_random(lang: str, requests: int, sleep: float = 1.0):
     api = (f"https://{lang}.wikipedia.org/w/api.php?action=query&generator=random"
            "&grnnamespace=0&grnlimit=20&prop=extracts&explaintext=1&exintro=1"
            "&exlimit=max&format=json")
     for _ in range(requests):
-        try:
             d = json.loads(_get(api).decode("utf-8"))
-        except Exception as e:
             print("wiki error:", e)
             time.sleep(3)
-            continue
         pages = d.get("query", {}).get("pages", {})
         for p in pages.values():
             t = " ".join((p.get("extract") or "").split())
-            if t:
                 yield t
         time.sleep(sleep)
 def arxiv(max_results: int, sleep: float = 3.0):
@@ -152537,12 +152338,9 @@ def arxiv(max_results: int, sleep: float = 3.0):
         url = ("https://export.arxiv.org/api/query?search_query=cat:%s"
                "&start=0&max_results=%d&sortBy=submittedDate&sortOrder=descending"
                % (cat, max_results))
-        try:
             root = ET.fromstring(_get(url).decode("utf-8", "replace"))
-        except Exception as e:
             print("arxiv error:", cat, e)
             time.sleep(5)
-            continue
         for e in root.findall("a:entry", ns):
             ti = e.find("a:title", ns)
             su = e.find("a:summary", ns)
@@ -152550,7 +152348,6 @@ def arxiv(max_results: int, sleep: float = 3.0):
             summ = " ".join((su.text or "").split()) if su is not None else ""
             if title and summ:
                 yield f"{title}: {summ}"
-        time.sleep(sleep)
 SOURCES = {
     "simple-en": ("simple-en.txt", lambda n: wiki_random("simple", n)),
     "en-wiki": ("wiki-en.txt", lambda n: wiki_random("en", n)),
@@ -152571,29 +152368,17 @@ def append_new(out_path: str, texts, good) -> int:
         with open(out_path, "a", encoding="utf-8") as fh:
             for t in new:
 ## CODE: scripts/eval_golden.py
-#!/usr/bin/env python3
 """eval_golden.py — golden/ eval set chalao aur report banao.
 golden/cases.jsonl: {"id","tag","kind","input","expect"}
 kinds: prompt (prompts.render), plugin (plugin_registry call), knowledge (KnowledgeIndex.search)
     python3 scripts/eval_golden.py [--min 0.9]
 Exit 1 agar pass rate < --min.
-"""
-from __future__ import annotations
-import argparse
-import json
-import os
-import sys
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, ROOT)
 CASES = os.path.join(ROOT, "golden", "cases.jsonl")
 OUT = os.path.join(ROOT, "reports", "eval-golden.json")
 def _cases():
-    out = []
     for line in open(CASES, encoding="utf-8"):
         line = line.strip()
         if line:
-            out.append(json.loads(line))
-    return out
 def _run_prompt(inp):
     import prompts
     return prompts.render(inp["name"], **inp.get("vars", {}))
@@ -152613,9 +152398,7 @@ def check(case: dict) -> tuple:
     kind = case["kind"]
     inp = case["input"]
     exp = case.get("expect", {})
-    try:
         res = {"prompt": _run_prompt, "plugin": _run_plugin, "knowledge": _run_knowledge}[kind](inp)
-    except Exception as e:
         return False, f"error: {str(e)[:80]}"
     if kind in ("prompt",):
         text = res if isinstance(res, str) else str(res)
@@ -152633,16 +152416,13 @@ def check(case: dict) -> tuple:
         for k2 in exp.get("has_keys", []):
             if k2 not in res:
                 return False, f"missing key: {k2}"
-        return True, "ok"
     if kind == "knowledge":
         top = res[0]["source"] if res else ""
         want = exp.get("top_source_contains", "")
         return (want in top), f"top={top}"
     return False, "unknown kind"
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser()
     ap.add_argument("--min", type=float, default=0.9)
-    a = ap.parse_args(argv)
     cases = _cases()
     rows, passed = [], 0
     per_tag = {}
@@ -152658,36 +152438,20 @@ def main(argv=None) -> int:
     rep = {"total": total, "passed": passed, "rate": round(rate, 3),
            "per_tag": {k: {"passed": v[0], "total": v[1]} for k, v in per_tag.items()},
            "cases": rows}
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(rep, open(OUT, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print(f"golden eval: {passed}/{total} = {rate:.0%} | per-tag: " +
           ", ".join(f"{k} {v[0]}/{v[1]}" for k, v in per_tag.items()))
-    for r in rows:
         if not r["ok"]:
             print("  FAIL", r["id"], r["why"])
     return 0 if rate >= a.min else 1
-if __name__ == "__main__":
-    raise SystemExit(main())
 ## CODE: scripts/eval_varnmala.py
-#!/usr/bin/env python3
 """eval_varnmala.py — varnmala model ki asli jaanch: line complete karta hai?
 Har content line ka pehla hissa prompt banta hai -> model se aage generate ->
 asli line se match. Accuracy = kitni lines sahi.
     python3 scripts/eval_varnmala.py [--ckpt checkpoints/varnmala.pt]
-"""
-from __future__ import annotations
-import argparse
-import json
-import os
-import sys
-import torch
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, ROOT)
 from seetal_llm_2.model import SEETAL2      # noqa: E402
 from seetal_llm_2.tokenizer import BPE      # noqa: E402
 VAR = os.path.join(ROOT, "data", "hindi-varnmala.txt")
-def main():
-    ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", default=os.path.join(ROOT, "checkpoints", "varnmala.pt"))
     ap.add_argument("--tok", default=os.path.join(ROOT, "checkpoints", "tokenizer.json"))
     ap.add_argument("--n", type=int, default=0, help="kitni lines (0 = sab)")
@@ -152696,7 +152460,6 @@ def main():
     ap.add_argument("--all-lines", action="store_true",
                     help="saari content lines (marker wali + baki '—' wali)")
     ap.add_argument("--tag", default="", help="report naam me suffix (eval-<data>-<tag>.json)")
-    a = ap.parse_args()
     m = SEETAL2.load(a.ckpt)
     if m.cfg.max_seq_len < 128:
         from seetal_llm_2.model import rope_cache
@@ -152725,7 +152488,6 @@ def main():
         want = tail.strip()
         if got.split("\n")[0].strip() == want:
             ok += 1
-        else:
             bad.append({"prompt": prompt[:40], "want": want[:50], "got": got[:50]})
     acc = ok / len(lines) if lines else 0.0
     print(f"varnmala accuracy: {ok}/{len(lines)} = {acc*100:.1f}%")
@@ -152738,24 +152500,14 @@ def main():
                "bad": bad[:20]}, open(rep, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print("report:", rep)
     return 0 if acc >= 0.9 else 1
-if __name__ == "__main__":
-    raise SystemExit(main())
 ## CODE: scripts/evidence_ledger.py
-#!/usr/bin/env python3
 """evidence_ledger.py — per-task evidence ledger (append-only, JSONL).
     python3 scripts/evidence_ledger.py --add "task" --status VERIFIED_COMPLETE --evidence "..."
     python3 scripts/evidence_ledger.py --list
     python3 scripts/evidence_ledger.py --summary
 File: reports/evidence-ledger.jsonl
-"""
-from __future__ import annotations
-import argparse
-import json
-import os
-import sys
 import uuid
 from datetime import datetime, timezone
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEDGER = os.path.join(ROOT, "reports", "evidence-ledger.jsonl")
 STATES = ["CREATED", "VALIDATING", "WAITING_FOR_PERMISSION", "CONNECTING", "CONNECTED_UNVERIFIED",
           "EXECUTING", "VERIFYING", "COMPLETED_VERIFIED", "PARTIALLY_COMPLETED", "FAILED",
@@ -152771,43 +152523,35 @@ def record(task, status, executed, verified, evidence, error=None, task_id=None)
         "evidence": evidence,
         "error": error,
         "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-    }
     os.makedirs(os.path.dirname(LEDGER), exist_ok=True)
     with open(LEDGER, "a", encoding="utf-8") as f:
         f.write(json.dumps(row, ensure_ascii=False) + "\n")
     return row
 def load():
     if not os.path.exists(LEDGER):
-        return []
     return [json.loads(l) for l in open(LEDGER, encoding="utf-8") if l.strip()]
 def main() -> int:
-    ap = argparse.ArgumentParser()
     ap.add_argument("--add")
     ap.add_argument("--status", default="UNVERIFIED")
     ap.add_argument("--evidence", default="")
     ap.add_argument("--executed", action="store_true")
     ap.add_argument("--verified", action="store_true")
     ap.add_argument("--error", default=None)
-    ap.add_argument("--list", action="store_true")
     ap.add_argument("--summary", action="store_true")
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--verify", action="store_true")
-    a = ap.parse_args()
     if a.add:
         if a.status == "VERIFIED_COMPLETE" and (not a.evidence.strip() or not a.verified):
             print("RUKO: VERIFIED_COMPLETE ke liye --evidence aur --verified zaroori hai (jhooth band)")
             return 2
         if a.status not in STATES:
             print("status galat — ye chalte hain:", ", ".join(STATES))
-            return 1
         r = record(a.add, a.status, a.executed, a.verified, a.evidence, a.error)
         print(json.dumps(r, ensure_ascii=False))
-        return 0
     rows = load()
     if a.verify:
         import re
         bad = 0
-        for r in rows:
             ev = r.get("evidence") or ""
             if r["status"] == "VERIFIED_COMPLETE" and not ev.strip():
                 print("NO-EVIDENCE:", r["task"]); bad += 1
@@ -152822,86 +152566,51 @@ def main() -> int:
     if a.report:
         from collections import defaultdict
         g = defaultdict(list)
-        for r in rows:
             g[r["status"]].append(r)
         print("# Task report (evidence ledger)")
         for st in ("VERIFIED_COMPLETE", "PARTIALLY_COMPLETED", "BLOCKED", "NOT_EXECUTED", "FAILED", "UNVERIFIED"):
             if st not i
 ## CODE: scripts/fetch_wiki.py
-#!/usr/bin/env python3
 """fetch_wiki.py — Hindi Wikipedia se open text laao (CC BY-SA 4.0).
     python3 scripts/fetch_wiki.py --requests 200
 Wikimedia API: random articles, `exintro=1` (20 intros per request).
 User-Agent ZAROORI hai (warna "too many requests"). 1s gap — rate limit.
 Output: data/open-raw/wiki_hi.txt (ek paragraph per line).
-"""
-from __future__ import annotations
-import json
-import os
-import sys
-import time
-import urllib.request
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "open-raw", "wiki_hi.txt")
-UA = ("SeetalLLM-Research/1.0 "
-      "(https://github.com/bhupendarsingh785/seetal-llm-2; bhupendarsingh785@gmail.com)")
 API = ("https://hi.wikipedia.org/w/api.php?action=query&generator=random"
-       "&grnnamespace=0&grnlimit=20&prop=extracts&explaintext=1&exintro=1"
-       "&exlimit=max&format=json")
 def good(t: str) -> bool:
     """Bekar data nahi — quality filter (Arjun: 'bekar data nahin lena hai').
     - 200 char se chhota = stub -> nahi
     - Devanagari ratio 0.5 se kam -> Hindi text nahi
     - list/table jaisa (bahut numbers/commas) -> nahi
-    """
-    if len(t) < 200:
-        return False
     dev = sum(1 for ch in t if "\u0900" <= ch <= "\u097f")
     if dev / max(1, len(t)) < 0.5:
-        return False
     digits = sum(1 for ch in t if ch.isdigit())
     if digits / len(t) > 0.15:
-        return False
     if t.count(",") / len(t) > 0.05:
-        return False
-    return True
 def fetch_once():
     req = urllib.request.Request(API, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=60) as r:
         return json.loads(r.read().decode("utf-8"))
-def main():
-    import argparse
-    ap = argparse.ArgumentParser()
     ap.add_argument("--requests", type=int, default=200)
     ap.add_argument("--sleep", type=float, default=1.0)
-    a = ap.parse_args()
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    seen = set()
     if os.path.exists(OUT):
         for ln in open(OUT, encoding="utf-8"):
             seen.add(ln.strip()[:80])
     lines = []
     n_ok = 0
     for i in range(a.requests):
-        try:
             d = fetch_once()
-            pages = d.get("query", {}).get("pages", {})
             got = 0
-            for p in pages.values():
                 t = (p.get("extract") or "").strip().replace("\n", " ")
                 if not good(t):
-                    continue
                 k = t[:80]
                 if k in seen:
-                    continue
                 seen.add(k)
                 lines.append(t)
                 got += 1
             n_ok += got
-        except Exception as e:
             print(f"  req {i}: {type(e).__name__}: {e}", flush=True)
-            time.sleep(5)
-            continue
         if (i + 1) % 20 == 0:
             print(f"  {i+1}/{a.requests} requests | {n_ok} paragraphs | {sum(map(len, lines)):,} chars",
                   flush=True)
@@ -152910,89 +152619,38 @@ def main():
         for ln in lines:
             fh.write(ln + "\n")
     print(f"done: +{n_ok} paragraphs | file {os.path.getsize(OUT):,} B")
-    return 0
-if __name__ == "__main__":
-    sys.exit(main())
 ## CODE: scripts/generate.py
-#!/usr/bin/env python3
 """generate.py — checkpoint se text banao.
     python3 scripts/generate.py --ckpt checkpoints/model.pt --prompt "नमस्ते" --tokens 30
-"""
-from __future__ import annotations
-import os
-import sys
-import torch
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, ROOT)
 from seetal_llm_2.model import SEETAL2     # noqa: E402
 from seetal_llm_2.tokenizer import BPE     # noqa: E402
-def main():
-    import argparse
-    ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", default=os.path.join(ROOT, "checkpoints", "model.pt"))
-    ap.add_argument("--tok", default=os.path.join(ROOT, "checkpoints", "tokenizer.json"))
     ap.add_argument("--prompt", default="नमस्ते")
     ap.add_argument("--tokens", type=int, default=30)
     ap.add_argument("--temperature", type=float, default=0.8)
     ap.add_argument("--top-k", type=int, default=50)
     ap.add_argument("--seed", type=int, default=0)
-    a = ap.parse_args()
-    torch.manual_seed(a.seed)
-    m = SEETAL2.load(a.ckpt)
-    m.eval()
-    tok = BPE.load(a.tok)
     ids = torch.tensor([tok.encode(a.prompt)], dtype=torch.long)
     out = m.generate(ids, max_new_tokens=a.tokens,
                      temperature=a.temperature, top_k=a.top_k)
     print(tok.decode(out[0].tolist()))
-    return 0
-if __name__ == "__main__":
-    sys.exit(main())
 ## CODE: scripts/generate_v3.py
-#!/usr/bin/env python3
 """generate_v3.py — v3 checkpoint se text banao.
-    python3 scripts/generate_v3.py --ckpt checkpoints-v3/model.pt --prompt "नमस्ते"
-"""
-from __future__ import annotations
-import argparse
-import os
-import sys
-import torch
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, ROOT)
 from seetal_llm_2.tokenizer import BPE              # noqa: E402
 from seetal_llm_v3 import SeetalConfig, SeetalLLM   # noqa: E402
 def load_v3(path):
     ck = torch.load(path, map_location="cpu", weights_only=False)
     cfg = SeetalConfig(**ck["model_config"])
-    m = SeetalLLM(cfg)
     m.load_state_dict(ck["model_state"])
-    m.eval()
     return m
-def main():
-    ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", default=os.path.join(ROOT, "checkpoints-v3", "model.pt"))
-    ap.add_argument("--tok", default=os.path.join(ROOT, "checkpoints", "tokenizer.json"))
-    ap.add_argument("--prompt", default="नमस्ते")
     ap.add_argument("--tokens", type=int, default=40)
-    ap.add_argument("--temperature", type=float, default=0.8)
-    ap.add_argument("--top-k", type=int, default=50)
-    ap.add_argument("--seed", type=int, default=0)
-    a = ap.parse_args()
-    torch.manual_seed(a.seed)
     m = load_v3(a.ckpt)
-    tok = BPE.load(a.tok)
-    ids = torch.tensor([tok.encode(a.prompt)], dtype=torch.long)
     out, ents = m.generate(ids, max_new_tokens=a.tokens, temperature=a.temperature,
                            top_k=a.top_k, return_confidence=True)
-    print(tok.decode(out[0].tolist()))
     if ents:
         print(f"mean entropy: {sum(ents) / len(ents):.2f} nats")
-    return 0
-if __name__ == "__main__":
-    raise SystemExit(main())
 ## CODE: scripts/hindi_g2p.py
-#!/usr/bin/env python3
 """hindi_g2p.py — Hindi (Devanagari) shabd -> phoneme (IPA-ish) string.
 VAANI stage 2: "har shabd ke hisaab se bolna" — akshar se dhwani.
     python3 scripts/hindi_g2p.py नमस्ते
@@ -153005,11 +152663,6 @@ Rules (simple, tested):
   - anusvar (ं) -> nasalization (◌̃), chandrabindu (ँ) -> ◌̃
   - visarga (ः) -> h
   - nukta letters: क़ ख़ ग़ ज़ ड़ ढ़ फ़
-"""
-from __future__ import annotations
-import json
-import os
-import sys
 # consonant -> IPA
 CONS = {
     "क": "k", "ख": "kʰ", "ग": "g", "घ": "ɡʱ", "ङ": "ŋ",
@@ -153021,17 +152674,14 @@ CONS = {
     "श": "ʃ", "ष": "ʂ", "स": "s", "ह": "h",
     "क़": "q", "ख़": "x", "ग़": "ɣ", "ज़": "z", "ड़": "ɽ", "ढ़": "ɽʱ", "फ़": "f",
     "ॿ": "b", "य़": "j",
-}
 # independent vowels
 VOW_IND = {
     "अ": "ə", "आ": "aː", "इ": "ɪ", "ई": "iː", "उ": "ʊ", "ऊ": "uː",
     "ऋ": "rɪ", "ए": "eː", "ऐ": "ɛː", "ओ": "oː", "औ": "ɔː", "ऑ": "ɔ",
-}
 # matras
 VOW_SIGN = {
     "ा": "aː", "ि": "ɪ", "ी": "iː", "ु": "ʊ", "ू": "uː",
     "ृ": "rɪ", "े": "eː", "ै": "ɛː", "ो": "oː", "ौ": "ɔː", "ॉ": "ɔ",
-}
 SCHWA = "ə"
 NASAL = "\u0303"
 NUKTA = "\u093c"
@@ -153048,83 +152698,48 @@ def word_to_phonemes(word: str) -> str:
         ch = word[i]
         if ch == NUKTA:
             i += 1
-            continue
         if ch == HALANT:
             # pichhle consonant ka schwa hata do
             if pending_schwa and out:
-                pending_schwa = False
-            i += 1
-            continue
         if ch in VOW_IND:
             if pending_schwa:
-                pending_schwa = False
             out.append(VOW_IND[ch])
-            i += 1
-            continue
         if ch in VOW_SIGN:
             # matra: pichhle consonant ka schwa replace
-            if pending_schwa:
-                pending_schwa = False
             out.append(VOW_SIGN[ch])
-            i += 1
-            continue
         if ch in CONS:
-            if pending_schwa:
                 out.append(SCHWA)
             out.append(CONS[ch])
             pending_schwa = True
-            i += 1
-            continue
         if ch in ("ं", "ँ"):
             out.append(NASAL)
-            i += 1
-            continue
         if ch == "ः":
             out.append("h")
-            i += 1
-            continue
         # koi aur char (space, punctuation, latin) — waise hi
-        if pending_schwa:
-            out.append(SCHWA)
-            pending_schwa = False
         out.append(ch)
-        i += 1
     # word-final schwa deletion
-    if pending_schwa:
-        pending_schwa = False
     return "".join(out)
 def sentence_to_phonemes(text: str) -> str:
     return " ".join(word_to_phonemes(w) for w in text.split())
-def main(argv=None) -> int:
     a = list(sys.argv[1:] if argv is None else argv)
     if not a:
         print("usage: hindi_g2p.py <word> | --sentence \"...\" | --file x.jsonl")
-        return 2
     if a[0] == "--sentence":
         print(sentence_to_phonemes(" ".join(a[1:])))
-        return 0
     if a[0] == "--file":
         for line in open(a[1], encoding="utf-8"):
             r = json.loads(line)
             print(r.get("emotion", ""), "|", r.get("text", "")[:60], "|", sentence_to_phonemes(r.get("text", ""))[:80])
-        return 0
     for w in a:
         print(w, "->", word_to
 ## CODE: scripts/hindi_lang.py
-#!/usr/bin/env python3
 """hindi_lang.py — SEETAL ka apna Hindi bhasha system.
     python3 scripts/hindi_lang.py prem            # shabd + phrases
     python3 scripts/hindi_lang.py --list          # saare bhav
     python3 scripts/hindi_lang.py --sentence shok "बारिश"
     python3 scripts/hindi_lang.py --sentences prem 5
 Bhav (emotion) ke hisab se shabdawali + vakya banata hai.
-"""
-from __future__ import annotations
-import json
-import os
 import random
-import sys
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEX = os.path.join(ROOT, "data", "hindi-emotion-lexicon.jsonl")
 # vakya ke dhanche (template). {word} = bhav ka shabd, {phrase} = bhav ka vaakya,
 # {topic} = jo baat ho rahi hai. Danda (।) Hindi ka poorn viram hai.
@@ -153139,7 +152754,6 @@ TEMPLATES = {
     "vismay": ["{topic} में {word} है।", "{phrase}!", "{topic} में {word} की झलक है।"],
     "chinta": ["{topic} में {word} है।", "{phrase}।", "{topic} में {word} की छाया है।"],
     "lajja": ["{topic} में {word} है।", "{phrase}।", "{topic} में {word} की झलक है।"],
-}
 # naye dhanche (variety ke liye) — 27 Dec 2026
 EXTRA = {
     "prem": ["{topic} से {word} उभरता है।", "{word} — इसी में सुकून है।"],
@@ -153152,38 +152766,25 @@ EXTRA = {
     "vismay": ["{topic} में {word} है।", "{word} — यकीन नहीं हो रहा।"],
     "chinta": ["{topic} से {word} उभरती है।", "{word} — मन भारी है।"],
     "lajja": ["{topic} से {word} उभरती है।", "{word} — सिर झुक गया।"],
-}
 for _k, _v in EXTRA.items():
     if _k in TEMPLATES:
         TEMPLATES[_k] = TEMPLATES[_k] + _v
 DEFAULT_TOPIC = {
     "prem": "तुम्हारी बात", "haasya": "इस बात", "shok": "इस खबर", "krodh": "इस बात",
     "utsaah": "इस काम", "bhay": "इस रात", "jugupsa": "इस बात", "vismay": "इस नज़ारे",
-}
 def load_lexicon(path: str = LEX) -> dict:
     """emotion -> {hindi, words, phrases}"""
-    out = {}
-    with open(path, encoding="utf-8") as f:
-        for line in f:
-            line = line.strip()
             if not line:
-                continue
-            d = json.loads(line)
             out[d["emotion"]] = d
-    return out
 def words_for(emotion: str, lexicon: dict | None = None) -> list[str]:
     lex = lexicon or load_lexicon()
     e = lex.get(emotion)
     return list(e["words"]) if e else []
 def phrases_for(emotion: str, lexicon: dict | None = None) -> list[str]:
-    lex = lexicon or load_lexicon()
-    e = lex.get(emotion)
     return list(e["phrases"]) if e else []
 def sentence(emotion: str, topic: str | None = None, seed: int | None = None,
              lexicon: dict | None = None) -> str | None:
     """Ek vakya banao — bhav ke shabd + template se. emotion na mile to None."""
-    lex = lexicon or load_lexicon()
-    e = lex.get(emotion)
     if not e:
         return None
     rnd = random.Random(seed)
@@ -153193,7 +152794,6 @@ def sentence(emotion: str, topic: str | None = None, seed: int | None = None,
         phrase=rnd.choice(e["phrases"]),
         topic=topic or D
 ## CODE: scripts/integration_check.py
-#!/usr/bin/env python3
 """integration_check.py — poora system ekikrit hai ya nahi (deep cross-check).
 Checks:
   1. PLATFORM modules: file hai + import hota hai + status.py me listed hai
@@ -153202,36 +152802,22 @@ Checks:
   4. harness files (AGENTS.md, progress.md, init.sh, verify.sh) hain
   5. duplicates 0 (scripts/check_duplicates.py)
   6. tests discover count
-"""
-from __future__ import annotations
-import importlib
-import json
-import os
-import subprocess
-import sys
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 FAILS: list[str] = []
 def check(ok: bool, msg: str) -> None:
     print(("PASS " if ok else "FAIL ") + msg)
     if not ok:
         FAILS.append(msg)
-def main() -> int:
     import status as st
     mods = st.PLATFORM_MODULES
     for m in mods:
         p = os.path.join(ROOT, m + ".py")
         ok = os.path.isfile(p)
         if ok:
-            try:
                 importlib.import_module(m)
-            except Exception as e:
                 ok = False
                 msg = f"{m}: import fail {str(e)[:60]}"
-            else:
                 msg = f"{m}: file + import ok"
-        else:
             msg = f"{m}: file nahi"
         check(ok, msg)
     import night_step as ns
@@ -153249,20 +152835,12 @@ def main() -> int:
     check(bool(out) and out[0].endswith(": 0"), "duplicates: " + (out[0] if out else "?"))
     print(f"\n{'ALL OK' if not FAILS else str(len(FAILS)) + ' FAIL'}")
     return 0 if not FAILS else 1
-if __name__ == "__main__":
-    raise SystemExit(main())
 ## CODE: scripts/kaggle_cancel.py
-#!/usr/bin/env python3
 """kaggle_cancel.py — queued kernel session cancel karo (Kaggle SDK se).
     python3 scripts/kaggle_cancel.py 2      # session id (= version number)
 Kaggle API: POST /api/v1/kernels/cancel-session/{kernel_session_id}
-"""
-from __future__ import annotations
-import sys
-def main() -> int:
     if len(sys.argv) < 2:
         print("usage: kaggle_cancel.py <kernel_session_id>")
-        return 2
     sid = int(sys.argv[1])
     from kaggle.api.kaggle_api_extended import KaggleApi
     from kagglesdk.kernels.services.kernels_api_service import ApiCancelKernelSessionRequest
@@ -153271,17 +152849,10 @@ def main() -> int:
     client = api.build_kaggle_client()
     req = ApiCancelKernelSessionRequest()
     req.kernel_session_id = sid
-    try:
         resp = client.kernels.kernels_api_client.cancel_kernel_session(req)
         print("cancel response:", resp.to_dict() if hasattr(resp, "to_dict") else resp)
-    except Exception as e:
         print("cancel error:", str(e)[:300])
-        return 1
-    return 0
-if __name__ == "__main__":
-    raise SystemExit(main())
 ## CODE: scripts/kaggle_heal.py
-#!/usr/bin/env python3
 """kaggle_heal.py — kernel ERROR ho to apne aap re-push (bounded retry).
     python3 scripts/kaggle_heal.py          # check + heal
     python3 scripts/kaggle_heal.py --dry    # sirf batao, push mat karo
@@ -153289,14 +152860,7 @@ Niyam:
   - status ERROR / CANCEL -> heal (ek din me max 2 baar)
   - attempts: reports/kaggle-heal.json
   - push: kaggle kernels push -p kaggle/kernel2
-"""
-from __future__ import annotations
 import datetime
-import json
-import os
-import subprocess
-import sys
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATUS = os.path.join(ROOT, "reports", "kaggle-status.json")
 HEAL = os.path.join(ROOT, "reports", "kaggle-heal.json")
 KERNEL_DIR = os.path.join(ROOT, "kaggle", "kernel2")
@@ -153305,30 +152869,21 @@ BAD = ("ERROR", "CANCEL")
 def should_heal(status: str, attempts_today: int, max_per_day: int = MAX_PER_DAY) -> bool:
     """Pure decision: heal tabhi jab status kharab ho aur aaj ki koshish baaki ho."""
     return str(status).upper() in BAD and attempts_today < max_per_day
-def main(argv=None) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
     dry = "--dry" in args
     today = datetime.date.today().isoformat()
     state = {}
     if os.path.exists(HEAL):
-        try:
             state = json.load(open(HEAL, encoding="utf-8"))
-        except Exception:
-            state = {}
     attempts = int(state.get(today, 0))
     status = "UNKNOWN"
     if os.path.exists(STATUS):
-        try:
             status = json.load(open(STATUS, encoding="utf-8")).get("seetal-gpu-v2", "UNKNOWN")
-        except Exception:
-            status = "UNKNOWN"
     print(f"status={status} attempts_today={attempts}/{MAX_PER_DAY}")
     if not should_heal(status, attempts):
         print("heal nahi chahiye")
-        return 0
     if dry:
         print("DRY: push karta")
-        return 0
     r = subprocess.run(["kaggle", "kernels", "push", "-p", KERNEL_DIR],
                        capture_output=True, text=True)
     print((r.stdout or "")[-300:])
@@ -153337,25 +152892,12 @@ def main(argv=None) -> int:
     os.makedirs(os.path.dirname(HEAL), exist_ok=True)
     json.dump(state, open(HEAL, "w", encoding="utf-8"))
     print("heal attempt:", attempts + 1)
-    return 0
-if __name__ == "__main__":
-    raise SystemExit(main())
 ## CODE: scripts/knowledge_graph.py
-#!/usr/bin/env python3
 """knowledge_graph.py — repo ka graph: files, scripts, docs, data, platforms + edges.
     python3 scripts/knowledge_graph.py            # stats
     python3 scripts/knowledge_graph.py --json
 Output: reports/knowledge-graph.json
-"""
-from __future__ import annotations
-import ast
-import json
-import os
-import re
-import sys
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def _read(p):
-    try:
         return open(p, encoding="utf-8", errors="ignore").read()
     except OSError:
         return ""
@@ -153368,10 +152910,7 @@ def build():
     for d in ("scripts", "."):
         base = os.path.join(ROOT, d)
         if not os.path.isdir(base):
-            continue
-        for f in sorted(os.listdir(base)):
             if f.endswith(".py"):
-                p = os.path.join(base, f)
                 rel = os.path.relpath(p, ROOT)
                 scripts.append(rel)
                 node(rel, "script")
@@ -153394,12 +152933,10 @@ def build():
                 node(rel, "data")
     # platforms (from platforms.py)
     plats = []
-    try:
         src = _read(os.path.join(ROOT, "scripts", "platforms.py"))
         m = re.search(r"PLATFORMS\s*=\s*\{(.*?)\n\}", src, re.S)
         if m:
             plats = re.findall(r'^\s{4}"([a-z0-9\-]+)":', m.group(1), re.M)
-    except Exception:
         pass
     for p in plats:
         node("platform:" + p, "platform")
@@ -153411,34 +152948,25 @@ def build():
                 edges.append({"from": rel, "to": d, "rel": "uses_data"})
         for other in scripts:
             if other == rel:
-                continue
             base = os.path.splitext(os.path.basename(other))[0]
             if re.search(r"\b(import|from)\s+" + re.escape(base) + r"\b", txt):
                 edges.append({"from": rel, "to": other, "rel": "imports"})
-        try:
             tree = ast.parse(txt)
             for n in ast.walk(tree):
                 if isinstance(n, (ast.Import, ast.ImportFrom)):
                     mod = getattr(n, "module", None) or ""
                     if mod in ("hindi_lang", "voice_text", "bhav_vistar", "platforms"):
                         edges.append({"from": rel, "to": "scripts/" + mod + ".py", "rel": "imports"})
-        except SyntaxError:
-            pass
     for rel in docs:
-        txt = _read(os.path.join(ROOT, rel))
         for s in scripts:
             if os.path.basename(s) in txt:
                 edges.append({"from": rel, "to": s, "rel": "mentions"})
-        for p in plats:
             if p in txt.lower():
                 edges.append({"from": rel, "to": "platform:" + p, "rel": "mentions"})
     # dedupe edges
     seen, out = set(), []
     for e in edges:
         k = (e["from"], e["to"], e["rel"])
-        if k in seen:
-            continue
-        seen.add(k)
         out.append(e)
     return {"nodes": list(nodes.values()), "edges": out}
 def impact(g, target):
@@ -153449,35 +152977,20 @@ def impact(g, target):
 def _print_impact(g, target):
     r
 ## CODE: scripts/ledger_pdf.py
-#!/usr/bin/env python3
 """ledger_pdf.py — evidence ledger se PDF task report.
     python3 scripts/ledger_pdf.py [out.pdf]
-"""
-from __future__ import annotations
-import json
-import os
-import sys
-from collections import defaultdict
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.lib.units import mm
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LEDGER = os.path.join(ROOT, "reports", "evidence-ledger.jsonl")
-def main() -> int:
     out = sys.argv[1] if len(sys.argv) > 1 else "/scratch/output/SEETAL-TASK-REPORT.pdf"
     rows = [json.loads(l) for l in open(LEDGER, encoding="utf-8") if l.strip()] if os.path.exists(LEDGER) else []
-    g = defaultdict(list)
-    for r in rows:
-        g[r["status"]].append(r)
     ss = getSampleStyleSheet()
     doc = SimpleDocTemplate(out, pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm,
                             topMargin=16 * mm, bottomMargin=16 * mm)
     story = [Paragraph("SEETAL — Task Report (evidence ledger)", ss["Title"]), Spacer(1, 6 * mm),
              Paragraph(f"Total rows: {len(rows)}", ss["Normal"]), Spacer(1, 4 * mm)]
-    for st in ("VERIFIED_COMPLETE", "PARTIALLY_COMPLETED", "BLOCKED", "NOT_EXECUTED", "FAILED", "UNVERIFIED"):
         if st not in g:
-            continue
         story.append(Paragraph(f"{st} ({len(g[st])})", ss["Heading2"]))
         for r in g[st]:
             ev = (r.get("evidence") or "").replace("&", "&amp;").replace("<", "&lt;")
@@ -153485,30 +152998,16 @@ def main() -> int:
         story.append(Spacer(1, 3 * mm))
     doc.build(story)
     print("PDF:", out)
-    return 0
-if __name__ == "__main__":
-    raise SystemExit(main())
 ## CODE: scripts/load_test.py
-#!/usr/bin/env python3
 """load_test.py — SEETAL backend par load test (Phase G: production hardening).
     python3 scripts/load_test.py --requests 200 --concurrency 8
 Server in-process (thread) khada karta hai, C threads se N requests bhejta hai,
 latency p50/p95 aur error rate naapta hai. Output JSON.
-"""
-from __future__ import annotations
-import argparse
 import http.client
-import json
-import os
-import sys
 import threading
-import time
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, ROOT)
 from backend.app import App, make_server  # noqa: E402
 def _one(port: int, path: str, lat: list, errors: list):
     t0 = time.perf_counter()
-    try:
         c = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
         c.request("GET", path)
         r = c.getresponse()
@@ -153528,7 +153027,6 @@ def run(requests: int = 100, concurrency: int = 4, path: str = "/health") -> dic
     def worker():
         for _ in range(per):
             _one(port, path, lat, errors)
-    t0 = time.time()
     ts = [threading.Thread(target=worker) for _ in range(concurrency)]
     [t.start() for t in ts]
     [t.join() for t in ts]
@@ -153543,31 +153041,17 @@ def run(requests: int = 100, concurrency: int = 4, path: str = "/health") -> dic
             "rps": round(n / elapsed, 1) if elapsed else 0,
             "p50_ms": round(p(0.50), 2), "p95_ms": round(p(0.95), 2),
             "max_ms": round(lat[-1], 2) if n else 0}
-def main(argv=None) -> int:
-    ap = argparse.ArgumentParser()
     ap.add_argument("--requests", type=int, default=100)
     ap.add_argument("--concurrency", type=int, default=4)
     ap.add_argument("--path", default="/health")
-    a = ap.parse_args(argv)
     print(json.dumps(run(a.requests, a.concurrency, a.path), indent=1))
-    return 0
-if __name__ == "__main__":
-    raise SystemExit(main())
 ## CODE: scripts/night_collect.py
-#!/usr/bin/env python3
 """night_collect.py — raat me naya kaam ka data: Hindi Wikipedia (quality filter).
 fetch_wiki.py chala kar naye paragraphs laata hai aur unhe
 data-collected/wiki-extra.txt me jodta hai (repo me track hota hai).
 Bekar data nahi — fetch_wiki.good() filter lagta hai.
-"""
-from __future__ import annotations
-import os
-import subprocess
-import sys
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(ROOT, "data", "open-raw", "wiki_hi.txt")
 OUT = os.path.join(ROOT, "data-collected", "wiki-extra.txt")
-def main() -> int:
     n = os.environ.get("NIGHT_COLLECT_REQUESTS", "25")
     r = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "fetch_wiki.py"),
                         "--requests", n, "--sleep", "1"], cwd=ROOT)
@@ -153576,25 +153060,14 @@ def main() -> int:
         return r.returncode
     if not os.path.exists(RAW):
         print("raw file nahi bana")
-        return 1
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    have = set()
-    if os.path.exists(OUT):
         have = {l.strip()[:80] for l in open(OUT, encoding="utf-8") if l.strip()}
-    new = []
     for l in open(RAW, encoding="utf-8"):
         t = l.strip()
         if t and t[:80] not in have:
-            have.add(t[:80])
-            new.append(t)
-    if new:
-        with open(OUT, "a", encoding="utf-8") as fh:
-            for t in new:
                 fh.write(t + "\n")
     size = os.path.getsize(OUT) if os.path.exists(OUT) else 0
     print(f"night collect: +{len(new)} paragraphs | wiki-extra {size:,} B")
     # extra sources (rotation: simple-en / en-wiki / arxiv) — ek round me ek source
-    import datetime
     extra = ["simple-en", "en-wiki", "arxiv"]
     pick = extra[datetime.date.today().toordinal() % len(extra)]
     r2 = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "collect_more.py"),
@@ -153604,11 +153077,7 @@ def main() -> int:
     r3 = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "night_skills.py"),
                          "--repos", "1"], cwd=ROOT)
     print(f"night collect: github skills rc={r3.returncode}")
-    return 0
-if __name__ == "__main__":
-    raise SystemExit(main())
 ## CODE: scripts/night_push.py
-#!/usr/bin/env python3
 """night_push.py — night ka result commit + push, conflict-proof.
 Problem: do night runs overlap ho jaate hain (schedule + tick). Dono purana state
 padhte hain, dono commit karte hain -> rebase conflict (night-log.json, wiki-extra.txt).
@@ -153618,17 +153087,9 @@ Fix: pehle normal commit + rebase + push. Conflict aaye to:
   3. union-merge: night-log entries (by 'when'), night-state index = max,
      data-collected/*.txt lines (by pehle 80 chars)
   4. commit + push
-"""
-from __future__ import annotations
 import glob
-import json
-import os
 import shutil
-import subprocess
-import sys
 import tempfile
-import time
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PATHS = ["reports/night-log.json", "reports/night-state.json", "data-collected"]
 def run(cmd):
     r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
@@ -153636,23 +153097,17 @@ def run(cmd):
     print(f"$ {' '.join(cmd)} -> {r.returncode}")
     if out.strip():
         print(out.strip()[-1500:])
-    return r.returncode
-def _read(p):
     return open(p, encoding="utf-8").read() if os.path.exists(p) else ""
 def union_txt(local, remote):
-    seen, out = set(), []
     for src in (remote, local):
         for line in src.splitlines():
             k = line.strip()[:80]
             if line.strip() and k not in seen:
-                seen.add(k)
                 out.append(line)
     return "\n".join(out) + "\n"
 def union_log(local, remote):
-    try:
         a = json.loads(remote) if remote.strip() else []
         b = json.loads(local) if local.strip() else []
-    except Exception:
         return local
     seen = {e.get("when") for e in a}
     for e in b:
@@ -153662,14 +153117,9 @@ def union_log(local, remote):
     a.sort(key=lambda e: e.get("when") or "")
     return json.dumps(a, indent=1)
 def union_state(local, remote):
-    try:
         a = json.loads(remote) if remote.strip() else {"index": 0}
         b = json.loads(local) if local.strip() else {"index": 0}
-    except Exception:
-        return local
     a["index"] = max(int(a.get("index", 0)), int(b.get("index", 0)))
-    return json.dumps(a, indent=1)
-def main() -> int:
     msg = f"night: round {time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}"
     run(["git", "add", "-A", "reports", "data-collected"])
     run(["git", "commit", "-m", msg])          # no change -> ignore
@@ -153694,30 +153144,15 @@ def main() -> int:
         dst = os.path.join(ROOT, "data-collected", os.path.basename(f))
         open(dst, "w", encoding="utf-8").write(union_txt(_read(f), _read(dst)))
     print("conflict resolve: union merge done")
-    run(["git", "add", "-A", "reports", "data-collected"])
     run(["git", "commit", "-m", msg + " (union merge)"])
     run(["git", "pull", "--rebase", "-q", "origin", "main"])
-    return run(["git", "push"])
-if __name__ == "__main__":
-    raise SystemExit(main())
 ## CODE: scripts/night_skills.py
-#!/usr/bin/env python3
 """night_skills.py — raat me GitHub se skill repos khod kar training data banao.
 Har run: top skill repos (stars) me se ek repo uthata hai (rotate state),
 uske SKILL.md files padhta hai, aur data-collected/github-skills.txt me jodta hai.
     python3 scripts/night_skills.py            # ek repo
     python3 scripts/night_skills.py --repos 2  # do repo
-"""
-from __future__ import annotations
-import argparse
 import base64
-import hashlib
-import json
-import os
-import re
-import subprocess
-import sys
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data-collected", "github-skills.txt")
 STATE = os.path.join(ROOT, "reports", "skills-rotate.json")
 SEEN = os.path.join(ROOT, "reports", "github-skills-seen.json")
@@ -153726,7 +153161,6 @@ MAX_FILES = 20
 MAX_CHARS = 2500
 def gh(path: str) -> str:
     r = subprocess.run(["gh", "api", path], capture_output=True, text=True, timeout=120)
-    if r.returncode != 0:
         raise RuntimeError(f"gh api fail: {path}: {r.stderr[:200]}")
     return r.stdout
 def search_repos() -> list[str]:
@@ -153735,18 +153169,12 @@ def search_repos() -> list[str]:
     return [it["full_name"] for it in d.get("items", []) if it["full_name"] != "affaan-m/ECC"]  # ECC alag se hai
 def skill_paths(repo: str) -> list[str]:
     out = gh(f"repos/{repo}/git/trees/HEAD?recursive=1")
-    d = json.loads(out)
     return [t["path"] for t in d.get("tree", [])
             if t["path"].endswith("SKILL.md") and t.get("type") == "blob"][:MAX_FILES]
 def fetch_text(repo: str, path: str) -> str:
     out = gh(f"repos/{repo}/contents/{path}")
-    d = json.loads(out)
     return base64.b64decode(d.get("content", "")).decode("utf-8", errors="ignore")
-def main(argv=None) -> int:
-    ap = argparse.ArgumentParser()
     ap.add_argument("--repos", type=int, default=1)
-    a = ap.parse_args(argv)
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
     state = json.load(open(STATE)) if os.path.exists(STATE) else {"index": 0, "repos": []}
     if not state.get("repos"):
         state["repos"] = search_repos()
@@ -153756,19 +153184,11 @@ def main(argv=None) -> int:
     added = 0
     for _ in range(a.repos):
         repo = state["repos"][state["index"] % len(state["repos"])]
-        try:
             paths = skill_paths(repo)
-        except Exception as e:
             print("skip", repo, str(e)[:80]); paths = []
         for p in paths:
-            try:
                 txt = fetch_text(repo, p)
-            except Exception:
-                continue
             h = hashlib.sha1(txt[:4000].encode()).hexdigest()
-            if h in seen:
-                continue
-            seen.add(h)
             body = txt[:MAX_CHARS]
             with open(OUT, "a", encoding="utf-8") as f:
                 f.write(f"\n\n### repo: {repo} :: {p}\n{body}\n")
@@ -153778,22 +153198,10 @@ def main(argv=None) -> int:
     json.dump(state, open(STATE, "w"), indent=1)
     json.dump(sorted(seen), open(SEEN, "w"))
     print("added:", added, "total chars:", os.path.getsize(OUT) if os.path.exists(OUT) else 0)
-    return 0
-if __name__ == "__main__":
-    raise SystemExit(main())
 ## CODE: scripts/night_step.py
-#!/usr/bin/env python3
 """night_step.py — raat ka rotation: agla dataset chuno, train karo, report likho.
 State: reports/night-state.json (index), Log: reports/night-log.json
 Har ghante ek alag dataset (corpus, sab, varnmala, bhavna, behaviour, physics-math).
-"""
-from __future__ import annotations
-import json
-import os
-import subprocess
-import sys
-import time
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "reports", "night-state.json")
 LOG = os.path.join(ROOT, "reports", "night-log.json")
 OUT = os.path.join(ROOT, "checkpoints-v3-night")
@@ -153820,7 +153228,6 @@ DATASETS = [
     ("github-skills", "data-collected/github-skills.txt"),
     ("skill-harness-engineering", "data-collected/skill-harness-engineering.txt"),
     ("skill-rattle-blood", "data-collected/skill-rattle-blood.txt"),
-]
 STEPS = int(os.environ.get("NIGHT_STEPS", "6000"))
 def make_split(name: str, path: str):
     """corpus ke liye fixed val; baaki ke liye 95/5 split — val lines train me NAHI jaati."""
@@ -153833,7 +153240,6 @@ def make_split(name: str, path: str):
     open(tr, "w", encoding="utf-8").write("\n".join(lines[:cut]) + "\n")
     open(vp, "w", encoding="utf-8").write("\n".join(lines[cut:]) + "\n")
     return tr, vp
-def main() -> int:
     state = {"index": 0}
     if os.path.exists(STATE):
         state = json.load(open(STATE, encoding="utf-8"))
@@ -153845,10 +153251,8 @@ def main() -> int:
         full = os.path.join(ROOT, pth)
         if os.path.exists(full) and os.path.getsize(full) > 5000:
             name, path = nm, pth
-            break
     if name is None:
         print("koi dataset file nahi mili")
-        return 1
     print(f"night round: dataset={name} path={path} steps={STEPS}")
     tr_path, va_path = make_split(name, os.path.join(ROOT, path))
     cmd = [sys.executable, os.path.join(ROOT, "scripts", "train_v3.py"),
@@ -153859,7 +153263,6 @@ def main() -> int:
            "--kv-heads", "2", "--hidden", "256",
            "--qk-norm", "--moe", "--sliding", "16", "--mtp", "1",
            "--out", OUT]
-    t0 = time.time()
     r = subprocess.run(cmd, cwd=ROOT)
     secs = round(time.time() - t0, 1)
     entry = {"when": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -153869,7 +153272,6 @@ def main() -> int:
     if r.returncode == 0 and os.path.exists(rep):
         d = json.load(open(rep
 ## CODE: scripts/platforms.py
-#!/usr/bin/env python3
 """platforms.py — SEETAL ka platform capability registry (ek jagah sab ka status).
     python3 scripts/platforms.py            # sab platforms ka status
     python3 scripts/platforms.py github     # ek platform ki detail
@@ -153878,19 +153280,9 @@ Design (adapter pattern):
   har platform ek entry hai: name, kya deta hai (capability), kaise juda hai
   (connect), status kaise check hota hai (check), aur agla kadam (next).
   Naya platform jodna = PLATFORMS me ek entry add karna.
-"""
-from __future__ import annotations
-import json
-import os
-import shutil
-import subprocess
-import sys
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def _run(cmd, timeout=20):
-    try:
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
         return r.returncode, (r.stdout or r.stderr).strip()
-    except Exception as e:
         return 1, str(e)
 def _gh_auth():
     if not shutil.which("gh"):
@@ -153904,18 +153296,14 @@ def _verified(name, max_days=7):
     p = os.path.join(ROOT, "reports", "platform-verified.json")
     if not os.path.exists(p):
         return None, "never verified"
-    try:
         v = _j.load(open(p, encoding="utf-8")).get(name)
         if not v:
-            return None, "never verified"
         age = (_d.today() - _d.fromisoformat(v["verified_at"])).days
         if age > max_days:
             return False, f"stale ({age} din purani verification, {v['verified_at']})"
         return True, f"verified {v['verified_at']}"
-    except Exception as e:
         return None, str(e)[:40]
 def _file(rel):
-    return os.path.exists(os.path.join(ROOT, rel))
 PLATFORMS = {
     "github": {
         "capability": "code + data repo, Actions (2000 min/month CPU), Pages",
@@ -153927,54 +153315,35 @@ PLATFORMS = {
         "capability": "Worker /chat (Workers AI), Pages seetal-device, D1, KV",
         "connect": "Cloudflare MCP execute (account ke andar)",
         "check": lambda: (lambda ok, msg: ("configured (MCP) — " + msg) if ok else msg)(*_verified("cloudflare")),
-        "next": "—",
-    },
     "supabase": {
         "capability": "edge function probe (Worker ko call karne ke liye)",
         "connect": "Supabase MCP (project seetal-trader)",
         "check": lambda: (lambda ok, msg: ("configured (MCP) — " + msg) if ok else msg)(*_verified("supabase")),
-        "next": "—",
-    },
     "lightning-ai": {
         "capability": "GPU T4/L4/A100 40GB tak (free credits), CPU studio",
         "connect": "signup + phone; free credits (card optional)",
         "check": lambda: "not signed up",
         "next": "lightning.ai -> signup -> free credits",
-    },
     "github-actions": {
         "capability": "CPU CI — 2000 min/month free (night rotation + voice health)",
         "connect": "GitHub account (already connected via gh)",
-        "check": _gh_auth,
-        "next": "—",
-    },
     "oracle-cloud": {
         "capability": "Always Free: 2 OCPU / 12 GB ARM, 200 GB disk (24x7 CPU)",
         "connect": "Oracle Cloud signup + card verification",
-        "check": lambda: "not signed up",
         "next": "cloud.oracle.com -> Always Free -> ARM VM",
-    },
     "modal": {
         "capability": "GPU T4-H100, $30/month compute credit",
         "connect": "signup + card",
-        "check": lambda: "not signed up",
         "next": "modal.com -> starter plan",
-    },
     "colab": {
         "capability": "GPU T4 16 GB (free) — VAANI fine-tune",
         "connect": "user ka Google login (browser) — notebook repo me hai",
         "check": lambda: "notebook ready" if _file("notebooks/vaani-kokoro-colab.ipynb") else "missing",
         "ne
 ## CODE: scripts/reasoning_basics.py
-#!/usr/bin/env python3
 """reasoning_basics.py — chhote, asli reasoning helpers (temporal, spatial, evidence-check).
     from reasoning_basics import order_events, duration_s, relative_position, check_claim
-"""
-from __future__ import annotations
-import json
-import os
 from datetime import datetime
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LEDGER = os.path.join(ROOT, "reports", "evidence-ledger.jsonl")
 def order_events(events):
     """[(iso_time, name), ...] -> time ke hisab se sorted names."""
     return [n for _, n in sorted(events, key=lambda e: datetime.fromisoformat(e[0]))]
@@ -153996,60 +153365,31 @@ def relative_position(a, b):
     return "below" if dy > 0 else "above"
 def check_claim(task_substr):
     """Evidence ledger me task dhundo -> (status, evidence) ya (None, None)."""
-    if not os.path.exists(LEDGER):
         return None, None
     hit = None
     for l in open(LEDGER, encoding="utf-8"):
         if not l.strip():
-            continue
         r = json.loads(l)
         if task_substr.lower() in r["task"].lower():
             hit = r
     if not hit:
-        return None, None
     return hit["status"], hit["evidence"]
 ## CODE: scripts/train.py
-#!/usr/bin/env python3
 """train.py — SEETAL-LLM-2 ko open corpus par train karo.
     python3 scripts/train.py --steps 2000
     python3 scripts/train.py --steps 300 --d-model 64 --layers 2   # smoke
 Data: data/corpus-open.txt (train) + data/corpus-open-val.txt (val)
   — `scripts/build_corpus.py` se banta hai (HuggingFace open datasets).
-"""
-from __future__ import annotations
-import json
-import os
-import sys
-import time
-import torch
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, ROOT)
-from seetal_llm_2.model import SEETAL2, ModelConfig   # noqa: E402
-from seetal_llm_2.tokenizer import BPE, encode_chunks  # noqa: E402
-from seetal_llm_2.train import train, val_loss        # noqa: E402
-def main():
-    import argparse
-    ap = argparse.ArgumentParser()
     ap.add_argument("--data", default=os.path.join(ROOT, "data", "corpus-open.txt"))
     ap.add_argument("--val", default=os.path.join(ROOT, "data", "corpus-open-val.txt"))
     ap.add_argument("--steps", type=int, default=2000)
-    ap.add_argument("--block", type=int, default=64)
-    ap.add_argument("--batch", type=int, default=8)
-    ap.add_argument("--lr", type=float, default=3e-3)
     ap.add_argument("--d-model", type=int, default=128)
-    ap.add_argument("--heads", type=int, default=4)
-    ap.add_argument("--kv-heads", type=int, default=2)
-    ap.add_argument("--layers", type=int, default=4)
-    ap.add_argument("--hidden", type=int, default=256)
     ap.add_argument("--vocab", type=int, default=2000)
-    ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--out", default=os.path.join(ROOT, "checkpoints"))
     ap.add_argument("--compile", action="store_true", help="torch.compile (dheema compile, tez run)")
     ap.add_argument("--schedule", choices=["cosine", "wsd"], default="wsd",
                     help="lr schedule (ablation: wsd -0.21 val loss vs cosine)")
     ap.add_argument("--qk-norm", action="store_true", help="QK-Norm (ablation: neutral)")
-    a = ap.parse_args()
-    torch.manual_seed(a.seed)
     text = open(a.data, encoding="utf-8").read()
     vtext = open(a.val, encoding="utf-8").read()
     print(f"train {len(text):,} chars | val {len(vtext):,} chars")
@@ -154057,19 +153397,13 @@ def main():
     if os.path.exists(tokp) and "--retrain-tokenizer" not in sys.argv:
         tok = BPE.load(tokp)
         print(f"tokenizer: load ({tok.vocab_size} vocab)")
-    else:
         tok = BPE.train(text, vocab_size=a.vocab)
-        os.makedirs(a.out, exist_ok=True)
         tok.save(tokp)
         print(f"tokenizer: train ({tok.vocab_size} vocab)")
     # chunked — poora text ek saath encode karne se OOM (exit 137)
-    ids = torch.tensor(encode_chunks(tok, text), dtype=torch.long)
-    vids = torch.tensor(encode_chunks(tok, vtext), dtype=torch.long)
     print(f"tokens: train {len(ids):,} | val {len(vids):,}")
     cfg = ModelConfig(vocab_size=tok.vocab_size, dim=a.d_model, layers=a.layers,
-                      heads=a.heads, kv_heads=a.kv_heads, hidden=a.hidden,
                       max_seq_len=a.block, qk_norm=a.qk_norm)
-    m = SEETAL2(cfg)
     print(f"params: {m.n_params():,} | {cfg}")
     v0, p0 = val_loss(m, vids, a.block, a.batch)
     print(f"val (pehle): loss {v0:.3f} ppl {p0:.1f}")
@@ -154077,9 +153411,7 @@ def main():
     hist = train(model, ids, steps=a.steps, block=a.block, batch_size=a.batch,
                  lr=a.lr, seed=a.seed, log_every=max(1, a.steps // 10),
                  val_ids=vids, schedule=a.schedule)
-    v1, p1 = val_loss(m, vids, a.block, a.batch)
     print(f"val (baad me): loss {v1:.3f} ppl {p1:.1f} | time {hist['seconds']}s")
-    os.makedirs(a.out, exist_ok=True)
     m.save(os.path.join(a.out, "model.pt"))
     rep = {
         "when": time.strftime("%Y-%m-%dT%H:%M:%S"),
@@ -154088,7 +153420,6 @@ def main():
         "train_tokens": int(len(ids)), "val_tokens": int(len(vids)),
         "steps": a.steps, "block": a.block, "bat
 ## CODE: scripts/train_grown.py
-#!/usr/bin/env python3
 """train_grown.py — v1 ke weights se v2 "grow" karke aage train karo.
     python3 scripts/train_grown.py --v1 ../sllm/checkpoints/model.npz --steps 2000
 Kya hota hai:
@@ -154096,82 +153427,38 @@ Kya hota hai:
   2. val loss naapo (v1 jaisa hi hona chahiye — verify!)
   3. v2 ko aage train karo — v1 ka seekha hua kho nahi jaata
   4. checkpoint: checkpoints/grown.pt + reports/train-grown.json
-"""
-from __future__ import annotations
-import json
-import os
-import sys
-import time
-import torch
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, ROOT)
 from seetal_llm_2.bridge import expand          # noqa: E402
-from seetal_llm_2.tokenizer import BPE, encode_chunks  # noqa: E402
 from seetal_llm_2.train import train, val_loss  # noqa: E402
-def main():
-    import argparse
-    ap = argparse.ArgumentParser()
     ap.add_argument("--v1", required=True, help="v1 checkpoint (model.npz)")
-    ap.add_argument("--data", default=os.path.join(ROOT, "data", "corpus-open.txt"))
-    ap.add_argument("--val", default=os.path.join(ROOT, "data", "corpus-open-val.txt"))
-    ap.add_argument("--steps", type=int, default=2000)
-    ap.add_argument("--batch", type=int, default=8)
     ap.add_argument("--lr", type=float, default=1e-3)
-    ap.add_argument("--seed", type=int, default=7)
-    ap.add_argument("--out", default=os.path.join(ROOT, "checkpoints"))
-    a = ap.parse_args()
-    tokp = os.path.join(a.out, "tokenizer.json")
     tok = BPE.load(tokp) if os.path.exists(tokp) else BPE.load(
         os.path.join(os.path.dirname(a.v1), "tokenizer.json"))
     print(f"tokenizer: {tok.vocab_size} vocab")
-    text = open(a.data, encoding="utf-8").read()
-    vtext = open(a.val, encoding="utf-8").read()
-    ids = torch.tensor(encode_chunks(tok, text), dtype=torch.long)
-    vids = torch.tensor(encode_chunks(tok, vtext), dtype=torch.long)
     m = expand(a.v1)
     print(f"grown: params {m.n_params():,} | {m.cfg}")
     block = m.cfg.max_seq_len
     v0, p0 = val_loss(m, vids, block, a.batch)
     print(f"val (grow ke baad, train se pehle): loss {v0:.3f} ppl {p0:.1f}")
-    torch.manual_seed(a.seed)
     hist = train(m, ids, steps=a.steps, block=block, batch_size=a.batch,
-                 lr=a.lr, seed=a.seed, log_every=max(1, a.steps // 10),
                  val_ids=vids)
     v1l, p1 = val_loss(m, vids, block, a.batch)
     print(f"val (train ke baad): loss {v1l:.3f} ppl {p1:.1f} | {hist['seconds']}s")
-    os.makedirs(a.out, exist_ok=True)
     m.save(os.path.join(a.out, "grown.pt"))
-    rep = {
-        "when": time.strftime("%Y-%m-%dT%H:%M:%S"),
         "model": "seetal-llm-2-grown", "v1": os.path.basename(a.v1),
         "cfg": m.cfg.__dict__, "params": int(m.n_params()),
         "steps": a.steps, "batch": a.batch, "lr": a.lr, "seconds": hist["seconds"],
         "val_loss_after_grow": round(v0, 4), "val_ppl_after_grow": round(p0, 2),
         "val_loss_after_train": round(v1l, 4), "val_ppl_after_train": round(p1, 2),
         "note": "v1 ke weights se grow kiya, phir aage train — ek hi lineage",
-    }
-    os.makedirs(os.path.join(ROOT, "reports"), exist_ok=True)
     with open(os.path.join(ROOT, "reports", "train-grown.json"), "w", encoding="utf-8") as fh:
         json.dump(rep, fh, indent=1, ensure_ascii=False)
     print("report: reports/train-grown.json")
-    return 0
-if __name__ == "__main__":
-    sys.exit(main())
 ## CODE: scripts/train_v3.py
-#!/usr/bin/env python3
 """train_v3.py — SEETAL-LLM v3 (uncapped) ko open corpus par train karo.
     python3 scripts/train_v3.py --steps 200
     python3 scripts/train_v3.py --steps 3000 --d-model 128 --layers 4
 Data: data/corpus-open.txt + data/corpus-open-val.txt
 Tokenizer: seetal_llm_2.tokenizer (shared — duplicate nahi).
-"""
-from __future__ import annotations
-import argparse
-import os
-import sys
-import torch
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, ROOT)
 from seetal_llm_2.tokenizer import BPE, encode_chunks       # noqa: E402
 from seetal_llm_v3 import SeetalConfig, SeetalLLM           # noqa: E402
 from seetal_llm_v3.train import TrainConfig, train_loop     # noqa: E402
@@ -154183,21 +153470,8 @@ def make_get_batch(tr, va, block, batch, gen):
         y = torch.stack([data[i + 1:i + block + 1] for i in ix])
         return x, y
     return get_batch
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--data", default=os.path.join(ROOT, "data", "corpus-open.txt"))
-    ap.add_argument("--val", default=os.path.join(ROOT, "data", "corpus-open-val.txt"))
     ap.add_argument("--steps", type=int, default=200)
-    ap.add_argument("--block", type=int, default=64)
-    ap.add_argument("--batch", type=int, default=8)
     ap.add_argument("--lr", type=float, default=3e-4)
-    ap.add_argument("--d-model", type=int, default=128)
-    ap.add_argument("--heads", type=int, default=4)
-    ap.add_argument("--kv-heads", type=int, default=2)
-    ap.add_argument("--layers", type=int, default=4)
-    ap.add_argument("--hidden", type=int, default=256)
-    ap.add_argument("--vocab", type=int, default=2000)
-    ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--out", default=os.path.join(ROOT, "checkpoints-v3"))
     ap.add_argument("--qk-norm", action="store_true")
     ap.add_argument("--schedule", choices=["wsd", "cosine"], default="wsd")
@@ -154210,79 +153484,45 @@ def main():
     ap.add_argument("--top-k", type=int, default=2)
     ap.add_argument("--sliding", type=int, default=0, help="sliding window (0 = off)")
     ap.add_argument("--mtp", type=int, default=0, help="MTP heads (0 = off)")
-    a = ap.parse_args()
-    torch.manual_seed(a.seed)
-    text = open(a.data, encoding="utf-8").read()
-    vtext = open(a.val, encoding="utf-8").read()
     tokp = os.path.join(ROOT, "checkpoints", "tokenizer.json")
     tok = BPE.load(tokp) if os.path.exists(tokp) else BPE.train(text, vocab_size=a.vocab)
-    tr = torch.tensor(encode_chunks(tok, text), dtype=torch.long)
-    va = torch.tensor(encode_chunks(tok, vtext), dtype=torch.long)
     print(f"train {len(tr):,} tok | val {len(va):,} tok | vocab {tok.vocab_size}")
     cfg = SeetalConfig(vocab_size=tok.vocab_size, dim=a.d_model, layers=a.layers,
-                       heads=a.heads, kv_heads=a.kv_heads, hidden=a.hidden,
                        max_seq_len=max(a.block, 64), qk_norm=a.qk_norm, init_std=a.init_std,
                        mlp_type="moe" if a.moe else "swiglu",
                        num_experts=a.experts, top_k_experts=a.top_k,
                        sliding_window=a.sliding or None, mtp_tokens=a.mtp)
     model = SeetalLLM(cfg)
     print("params:", model.count_parameters())
-    gen = torch.Generator().manual_seed(a.seed)
     gb = make_get_batch(tr, va, a.block, a.batch, gen)
-    tcfg = TrainConfig(max_steps=a.steps, batch_size=a.batch, seq_len=a.block,
                        lr=a.lr, schedule=a.schedule, weight_decay=a.weight_decay,
 ## CODE: scripts/train_varnmala.py
-#!/usr/bin/env python3
 """train_varnmala.py — Hindi varnmala par model ko fine-tune karo.
     python3 scripts/train_varnmala.py --steps 600
 Base: checkpoints/model.pt (v2, 846,976 params, open corpus)
 Data: data/hindi-varnmala.txt  (scripts/build_varnmala.py se)
 Out:  checkpoints/varnmala.pt + reports/train-varnmala.json
-"""
-from __future__ import annotations
-import argparse
-import json
-import os
-import sys
-import time
-import torch
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, ROOT)
 from seetal_llm_2.model import SEETAL2            # noqa: E402
-from seetal_llm_2.tokenizer import BPE, encode_chunks  # noqa: E402
 from seetal_llm_2.train import train, val_loss      # noqa: E402
-VAR = os.path.join(ROOT, "data", "hindi-varnmala.txt")
 BASE = os.path.join(ROOT, "checkpoints", "model.pt")
 OUT = os.path.join(ROOT, "checkpoints", "varnmala.pt")
-def main():
-    ap = argparse.ArgumentParser()
     ap.add_argument("--steps", type=int, default=600)
     ap.add_argument("--block", type=int, default=128)
-    ap.add_argument("--batch", type=int, default=8)
-    ap.add_argument("--lr", type=float, default=1e-3)
-    ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--out", default=OUT)
     ap.add_argument("--data", default=VAR, help="training text (default varnmala)")
     ap.add_argument("--base", default=BASE, help="kis checkpoint se shuru (default base model)")
     ap.add_argument("--max-seq", type=int, default=128,
                     help="context length (base 64 tha; varnmala line lambi hoti hai)")
-    a = ap.parse_args()
-    tok = BPE.load(os.path.join(ROOT, "checkpoints", "tokenizer.json"))
-    text = open(a.data, encoding="utf-8").read()
-    ids = torch.tensor(encode_chunks(tok, text), dtype=torch.long)
     cut = int(len(ids) * 0.9)
     tr, va = ids[:cut], ids[cut:]
     print(f"varnmala: {len(text)} chars | {len(ids)} tokens | train {len(tr)} val {len(va)}")
     m = SEETAL2.load(a.base)
     if a.max_seq > m.cfg.max_seq_len:
-        from seetal_llm_2.model import rope_cache
         m.cfg.max_seq_len = a.max_seq
         m.cos, m.sin = rope_cache(a.max_seq, m.cfg.dim // m.cfg.heads, m.cfg.rope_theta)
         print(f"context {a.max_seq} tak badhaya (RoPE tables dobara)")
     v0, p0 = val_loss(m, va, a.block, a.batch)
-    print(f"val (pehle): loss {v0:.3f} ppl {p0:.1f}")
     hist = train(m, tr, steps=a.steps, block=a.block, batch_size=a.batch,
-                 lr=a.lr, seed=a.seed, log_every=max(1, a.steps // 10),
                  val_ids=va, schedule="wsd")
     v1, p1 = val_loss(m, va, a.block, a.batch)
     print(f"val (baad): loss {v1:.3f} ppl {p1:.1f} | {hist['seconds']}s")
@@ -154300,19 +153540,11 @@ def main():
     os.makedirs(os.path.dirname(rp), exist_ok=True)
     json.dump(rep, open(rp, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print(f"saved: {a.out}\nreport: {rp}")
-    return 0
-if __name__ == "__main__":
-    raise SystemExit(main())
 ## CODE: scripts/vaani_crosscheck.py
-#!/usr/bin/env python3
 """vaani_crosscheck.py — cross-check sentences: jo akshar/conjunct/shabd
 dataset me nahi the unko cover karta hai (27 Dec 2026).
     python3 scripts/vaani_crosscheck.py
 Output: data/vaani-crosscheck-sentences.jsonl
-"""
-import json
-import os
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "vaani-crosscheck-sentences.jsonl")
 S = {
  "akshar": ["ऊपर देखो, ऊन का स्वेटर पहनो।", "ऊँचा पहाड़ और नीची घाटी।", "ऋषि ने वेद पढ़ाया।",
@@ -154345,24 +153577,13 @@ S = {
                   "बैंक, खाता, पैसा, कार्ड।", "अस्पताल, दवा, इंजेक्शन।", "टीवी, रेडियो, समाचार, अख़बार।"],
  "vyakaran": ["मैंने किताब पढ़ी।", "उसने गाना गाया।", "हम सब मिलकर चलेंगे।", "तुम कल आना।",
               "वे दोनों खेल रहे हैं।", "यह मेरा घर है।", "वह हमारी गाय है।", "ये किताबें नई हैं।"],
-}
-def main() -> int:
-    rows, seen = [], set()
     for cat, lines in S.items():
         for t in lines:
             if t in seen:
-                continue
             seen.add(t)
             rows.append({"text": t, "category": cat, "lang": "hi"})
-    with open(OUT, "w", encoding="utf-8") as f:
-        for r in rows:
-            f.write(json.dumps(r, ensure_ascii=False) + "\n")
     print(len(rows), "cross-check sentences ->", OUT)
-    return 0
-if __name__ == "__main__":
-    raise SystemExit(main())
 ## CODE: scripts/vaani_dataset.py
-#!/usr/bin/env python3
 """vaani_dataset.py — VAANI (Kokoro-82M fine-tune) ka dataset banata hai.
     python3 scripts/vaani_dataset.py                 # data/vaani-dataset/
     python3 scripts/vaani_dataset.py --min-dur 3.0   # chhoti clips jod kar >= 3s
@@ -154372,19 +153593,12 @@ Output: data/vaani-dataset/
           wavs/NNNN.wav      24 kHz mono 16-bit
           train.csv          id,target_audio,text   (Kokoro recipe format)
           meta.json          counts, emotions, teachers, total seconds
-Niyam:
   - sab 24 kHz mono me resample (linear)
   - min-dur se chhoti clip ko usi teacher+emotion ke agle clip se jodo
     (text bhi jod do, beech me ek chhota silence)
-"""
-from __future__ import annotations
-import argparse
 import csv
-import json
-import os
 import wave
 import numpy as np
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = os.path.join(ROOT, "data", "vaani-teacher", "manifest.jsonl")
 OUT = os.path.join(ROOT, "data", "vaani-dataset")
 SR = 24000
@@ -154400,7 +153614,6 @@ def read_wav(path: str):
         x = np.frombuffer(raw, dtype="<i2").astype(np.float32) / 32768.0
     elif sw == 1:
         x = (np.frombuffer(raw, dtype=np.uint8).astype(np.float32) - 128.0) / 128.0
-    else:
         raise ValueError(f"sampwidth {sw} not supported: {path}")
     if ch > 1:
         x = x.reshape(-1, ch).mean(axis=1)
@@ -154423,7 +153636,6 @@ def write_wav(path: str, x: np.ndarray, sr: int = SR) -> None:
         w.writeframes(pcm.tobytes())
 def join_clips(clips, min_dur: float, sr: int = SR, gap_s: float = 0.12):
     """Chhoti clips ko jodo jab tak >= min_dur ho. -> [(samples, text)]"""
-    out = []
     buf, texts = [], []
     gap = np.zeros(int(sr * gap_s), dtype=np.float32)
     for x, text in clips:
@@ -154433,15 +153645,11 @@ def join_clips(clips, min_dur: float, sr: int = SR, gap_s: float = 0.12):
         dur = sum(len(b) for b in buf) / sr
         if dur >= min_dur:
             out.append((np.concatenate(buf), " ".join(texts)))
-            buf, texts = [], []
     if buf and sum(len(b) for b in buf) / sr >= min_dur:
-        out.append((np.concatenate(buf), " ".join(texts)))
-    return out
 def build(manifest: str = MANIFEST, out: str = OUT, min_dur: float = 3.0,
           max_dur: float = 25.0, dry: bool = False) -> dict:
     rows = [json.loads(l) for l in open(manifest, encoding="utf-8") if l.strip()]
     groups: dict[tuple, list] = {}
-    for r in rows:
         groups.setdefault((r.get("teacher", ""), r.get("emotion", "")), []).append(r)
     wav_dir = os.path.join(out, "wavs")
     csv_rows = []
@@ -154462,7 +153670,6 @@ def build(manifest: str = MANIFEST, out: str = OUT, min_dur: float = 3.0,
             total_s += dur
             name = f"{n:04d}.wav"
 ## CODE: scripts/vaani_eval.py
-#!/usr/bin/env python3
 """vaani_eval.py — VAANI (awaaz) ka eval harness.
     python3 scripts/vaani_eval.py                 # data/vaani-dataset/ par basic metrics
     python3 scripts/vaani_eval.py --wer           # Whisper WER (agar whisper hai)
@@ -154475,23 +153682,8 @@ Optional (agar library hai):
   - UTMOS — speechmos (na ho to skip)
 Report me har metric ke saath "measured" ya "skipped: <wajah>" likha hota hai —
 jhoothi report nahi.
-"""
-from __future__ import annotations
-import argparse
-import csv
-import json
-import os
-import sys
-import wave
-import numpy as np
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data", "vaani-dataset")
-def read_wav(path: str):
-    with wave.open(path, "rb") as w:
         sr, n = w.getframerate(), w.getnframes()
-        raw = w.readframes(n)
-    x = np.frombuffer(raw, dtype="<i2").astype(np.float32) / 32768.0
-    return sr, x
 def basic_metrics(x: np.ndarray, sr: int, silence_db: float = -45.0) -> dict:
     if len(x) == 0:
         return {"dur": 0.0, "rms_db": -120.0, "silence_ratio": 1.0, "clip_ratio": 0.0}
@@ -154503,7 +153695,6 @@ def basic_metrics(x: np.ndarray, sr: int, silence_db: float = -45.0) -> dict:
         fr = x[: nf * frame].reshape(nf, frame)
         frms = np.sqrt(np.mean(fr ** 2, axis=1) + 1e-12)
         silence = float(np.mean(20 * np.log10(frms) < silence_db))
-    else:
         silence = 0.0
     clip = float(np.mean(np.abs(x) > 0.999))
     return {"dur": round(len(x) / sr, 2), "rms_db": round(rms_db, 1),
@@ -154515,16 +153706,13 @@ HUMAN_BANDS = {"0-300": 0.15, "300-1k": 0.30, "1-3k": 0.30, "3-6k": 0.15, "6-8k"
 NATURAL_TARGETS = {"utmos": 3.8, "wer": 0.05, "emotion_match": 0.60}
 def spectral_bands(x: np.ndarray, sr: int) -> dict:
     """Band energy share (0-8 kHz). Sum = 1 (agar energy ho)."""
-    if len(x) == 0:
         return {k: 0.0 for k in HUMAN_BANDS}
     spec = np.abs(np.fft.rfft(x)) ** 2
     freqs = np.fft.rfftfreq(len(x), 1.0 / sr)
     edges = [(0, 300), (300, 1000), (1000, 3000), (3000, 6000), (6000, 8000)]
     tot = float(spec.sum()) + 1e-12
-    out = {}
     for (lo, hi), key in zip(edges, HUMAN_BANDS):
         out[key] = round(float(spec[(freqs >= lo) & (freqs < hi)].sum()) / tot, 3)
-    return out
 def f0_stats(x: np.ndarray, sr: int, fmin: float = 70.0, fmax: float = 400.0) -> dict:
     """Autocorrelation se F0 (median) + variation (semitones std)."""
     frame = int(sr * 0.04)
@@ -154533,12 +153721,10 @@ def f0_stats(x: np.ndarray, sr: int, fmin: float = 70.0, fmax: float = 400.0) ->
     for i in range(0, max(1, len(x) - frame), hop):
         fr = x[i:i + frame]
         if np.sqrt(np.mean(fr ** 2)) < 1e-4:
-            continue
         fr = fr - fr.mean()
         ac = np.correlate(fr, fr, mode="full")[len(fr) - 1:]
         lo, hi = int(sr / fmax), int(sr / fmin)
         if hi >= len(ac):
-            continue
         k = int(np.argmax(ac[lo:hi])) + lo
         if ac[k] > 0.3 * ac[0]:
             f0s.append(sr / k)
@@ -154555,19 +153741,10 @@ def naturalness(x: np.ndarray, sr: int) -> dict:
     dev = float(np.mean([abs(b[k] - HUMAN_BANDS[k]) for k in HUMAN_BANDS]))
     return {"bands": b, "band_d
 ## CODE: scripts/vaani_teachers.py
-#!/usr/bin/env python3
 """vaani_teachers.py — VAANI ke liye sab TTS "teachers" se audio banao (distillation).
     python3 scripts/vaani_teachers.py --bhav prem shok krodh vismay
     python3 scripts/vaani_teachers.py --limit 2
 Output: data/vaani-teacher/<teacher>/<emotion>_<i>.wav + data/vaani-teacher/manifest.jsonl
-"""
-from __future__ import annotations
-import argparse
-import json
-import os
-import subprocess
-import sys
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUTDIR = os.path.join(ROOT, "data", "vaani-teacher")
 SENT = os.path.join(ROOT, "data", "vaani-sentences.jsonl")
 WORK = "/scratch/work"
@@ -154580,97 +153757,62 @@ TV = {"prem": "conv", "haasya": "happy", "shok": "sad", "krodh": "anger",
 def _piper(text, emo, out):
     model = os.path.join(WORK, "hi_IN-rohan-medium.onnx")
     if not os.path.exists(model):
-        return False
     p = subprocess.run([sys.executable, "-m", "piper", "--model", model, "--output_file", out],
                        input=text.encode(), capture_output=True)
     return p.returncode == 0 and os.path.exists(out)
 def _tinyvoca(text, emo, out):
     sp = os.path.join(WORK, "tiny-voca", "speak.py")
     if not os.path.exists(sp):
-        return False
     p = subprocess.run([sys.executable, sp, text, "--voice", "hi", "--style", TV.get(emo, "neutral"),
                         "--out", out], cwd=os.path.join(WORK, "tiny-voca"), capture_output=True)
-    return p.returncode == 0 and os.path.exists(out)
 _PIPE = None
 def _trim():
     """glibc ko freed memory OS ko wapas dene ko bolo (1.5 GB cgroup limit)."""
-    try:
         import ctypes
         ctypes.CDLL("libc.so.6").malloc_trim(0)
-    except Exception:
-        pass
 def _kokoro(text, emo, out):
     global _PIPE
-    try:
-        import numpy as np
         import soundfile as sf
-        import torch
         torch.set_num_threads(1)
         from kokoro import KPipeline
         if _PIPE is None:
             _PIPE = KPipeline(lang_code="h")   # ek baar load, warna OOM (exit 137)
         chunks = [np.asarray(a) for _, _, a in _PIPE(text, voice="hf_alpha")]
         if not chunks:
-            return False
         sf.write(out, np.concatenate(chunks), 24000)
         _trim()
-        return True
-    except Exception:
-        return False
 def _prakriti(text, emo, out):
-    try:
         import espeakng_loader
         os.environ.setdefault("PHONEMIZER_ESPEAK_LIBRARY", str(espeakng_loader.get_library_path()))
         os.environ.setdefault("PHONEMIZER_ESPEAK_DATA_PATH", str(espeakng_loader.get_data_path()))
-        import soundfile as sf
         from prakriti.tts import Prakriti
         global _P
-        try:
             _P
         except NameError:
             _P = Prakriti.from_pretrained()
         em, inten = PRAKRITI.get(emo, ("neutral", 1.0))
         a = _P.synthesize(text, voice="Rasa_F", emotion=em, intensity=inten)
         sf.write(out, a, 24000)
-        _trim()
-        return True
-    except Exception:
-        return False
 TEACHERS = {"piper": _piper, "tinyvoca": _tinyvoca, "kokoro": _kokoro, "prakriti": _prakriti}
 def load_sentences(bhavs=None, limit=None):
     rows = []
     with open(SENT, encoding="utf-8") as f:
-        for line in f:
-            if line.strip():
                 rows.append(json.loads(line))
     if bhavs:
         rows = [r for r in rows if r["emotion"] in bhavs]
     # ek emotion ke ek-ek sentence
     out, seen = [], {}
-    for r in rows:
         seen[r["emotion"]] = seen.get(r["emotion"], 0) + 1
         if limit and seen[r["emotion"]] > limit:
-            continue
         out.append(r)
-    return out
 def main(argv):
-    ap = argparse.ArgumentParser()
     ap.add_argumen
 ## CODE: scripts/vaani_textgen.py
-#!/usr/bin/env python3
 """vaani_textgen.py — SEETAL VAANI (apna Hindi TTS) ka pehla data step.
 hindi_lang.py ke bhav + template se sentences banata hai, emotion label ke saath.
     python3 scripts/vaani_textgen.py            # data/vaani-sentences.jsonl
     python3 scripts/vaani_textgen.py --n 40
 Output line: {"text": "...", "emotion": "shok", "lang": "hi"}
-"""
-from __future__ import annotations
-import argparse
-import json
-import os
-import sys
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import hindi_lang as hl  # noqa: E402
 OUT = os.path.join(ROOT, "data", "vaani-sentences.jsonl")
 # topic words per bhav (vakya me daalne ke liye) — aage bada hoga
@@ -154685,37 +153827,21 @@ TOPICS = {
     "vismay": ["इस नज़ारे", "इस बात", "इस खबर", "इस कमाल"],
     "chinta": ["इस बात", "इस खबर", "इस रात", "इस सोच"],
     "lajja": ["इस बात", "इस गलती", "इस बातचीत", "इस सवाल"],
-}
 def build(n: int = 40) -> list[dict]:
     lex = hl.load_lexicon()
-    rows, seen = [], set()
     for emo in lex:
         topics = TOPICS.get(emo, ["इस बात"])
         for i in range(n * 6):
             if sum(1 for r in rows if r["emotion"] == emo) >= n:
-                break
             t = topics[i % len(topics)]
             s = hl.sentence(emo, t, seed=1000 + i, lexicon=lex)
             if not s or s in seen:
-                continue
-            seen.add(s)
             rows.append({"text": s, "emotion": emo, "lang": "hi"})
-    return rows
-def main(argv: list[str]) -> int:
-    ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=40)
-    ap.add_argument("--out", default=OUT)
-    a = ap.parse_args(argv)
     rows = build(a.n)
     with open(a.out, "w", encoding="utf-8") as f:
-        for r in rows:
-            f.write(json.dumps(r, ensure_ascii=False) + "\n")
     print(f"{len(rows)} sentences -> {a.out}")
-    return 0
-if __name__ == "__main__":
-    raise SystemExit(main(sys.argv[1:]))
 ## CODE: scripts/vaani_train.py
-#!/usr/bin/env python3
 """vaani_train.py — VAANI (Kokoro-82M fine-tune) ka training launcher.
     python3 scripts/vaani_train.py --check      # taiyari ka report (kuch nahi chalta)
     python3 scripts/vaani_train.py --plan       # kya-kya chalega, kaise
@@ -154724,17 +153850,6 @@ Readiness check (har cheez ka sach):
   - dataset: data/vaani-dataset/train.csv + wavs
   - GPU: torch.cuda + VRAM >= 12 GB
   - deps: torch, numpy; recipe repo (Jeevav62/tts-finetune-recipes)
-"""
-from __future__ import annotations
-import argparse
-import csv
-import json
-import os
-import shutil
-import subprocess
-import sys
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA = os.path.join(ROOT, "data", "vaani-dataset")
 MIN_VRAM_GB = 12.0
 MIN_CLIPS = 200
 def readiness(data_dir: str = DATA) -> dict:
@@ -154746,20 +153861,15 @@ def readiness(data_dir: str = DATA) -> dict:
         wavs = [r for r in rows if os.path.exists(os.path.join(data_dir, r["target_audio"]))]
         rep["dataset"] = {"csv_rows": len(rows), "wavs_found": len(wavs),
                           "ok": len(wavs) >= MIN_CLIPS}
-    else:
         rep["dataset"] = {"csv_rows": 0, "wavs_found": 0, "ok": False,
                           "note": "train.csv nahi hai — pehle vaani_dataset.py chalao"}
-    try:
-        import torch
         cuda = bool(torch.cuda.is_available())
         if cuda:
             gb = torch.cuda.get_device_properties(0).total_memory / (1024 ** 3)
             rep["gpu"] = {"cuda": True, "vram_gb": round(gb, 1),
                           "name": torch.cuda.get_device_name(0),
                           "ok": gb >= MIN_VRAM_GB}
-        else:
             rep["gpu"] = {"cuda": False, "ok": False, "note": "GPU nahi mila"}
-    except Exception as e:
         rep["gpu"] = {"cuda": False, "ok": False, "note": f"torch nahi: {e}"}
     rep["ready"] = bool(rep["dataset"].get("ok") and rep["gpu"].get("ok"))
     return rep
@@ -154770,51 +153880,32 @@ PLAN = [
     "4. config: stage2.batch_size=1, joint_epoch=99, max_len=180 (16 GB config)",
     "5. GPU: python3 scripts/vaani_train.py --launch",
     "6. eval (WER/emotion/UTMOS) + report: reports/vaani-train.json",
-]
-def main(argv=None) -> int:
-    ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--plan", action="store_true")
     ap.add_argument("--launch", action="store_true")
     ap.add_argument("--data", default=DATA)
-    a = ap.parse_args(argv)
     if a.plan:
         print("\n".join(PLAN))
-        return 0
     rep = readiness(a.data)
     if a.check or not a.launch:
         print(json.dumps(rep, ensure_ascii=False, indent=1))
-        return 0
     if not rep["ready"]:
         print("RUKO — taiyari nahi hai:")
-        print(json.dumps(rep, ensure_ascii=False, indent=1))
-        return 2
     recipe = os.path.join(ROOT, "third_party", "tts-finetune-recipes")
     if not os.path.exists(recipe):
         os.makedirs(os.path.dirname(recipe), exist_ok=True)
         r = subprocess.run(["git", "clone", "--depth", "1",
                             "https://github.com/Jeevav62/tts-finetune-recipes", recipe])
-        if r.returncode != 0:
             print("recipe clone fail")
             return 3
     print("recipe:", recipe)
     print("ab recipe ka kokoro train script chalao (config: stage2.batch_size=1, max_len=180)")
-    return 0
-if __name__ == "__main__":
-    raise SystemExit(main())
 ## CODE: scripts/vaani_voices.py
-#!/usr/bin/env python3
 """vaani_voices.py — VAANI ke character voices (kam se kam 30).
     python3 scripts/vaani_voices.py            # list
     python3 scripts/vaani_voices.py --check    # validation (>=30, unique, ranges)
     python3 scripts/vaani_voices.py sita       # ek character ki detail
 Voice = teacher base + pitch_st (semitones) + rate + default bhav.
-"""
-from __future__ import annotations
-import json
-import os
-import sys
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PATH = os.path.join(ROOT, "data", "vaani-voices.json")
 MIN_VOICES = 30
 TEACHERS = {"kokoro", "piper", "prakriti", "tinyvoca"}
@@ -154852,9 +153943,6 @@ def find(vid: str, data: dict | None = None):
     for v in data["voices"]:
         if v["id"] == vid:
             return v
-    return None
-def main(argv=None) -> int:
-    a = list(sys.argv[1:] if argv is None else argv)
     data = load()
     if a and a[0] == "--check":
         probs = validate(data)
@@ -154864,37 +153952,21 @@ def main(argv=None) -> int:
         return 1 if probs else 0
     if a:
         v = find(a[0], data)
-        if not v:
             print("nahi mila:", a[0])
-            return 1
         print(json.dumps(v, ensure_ascii=False, indent=1))
-        return 0
-    for v in data["voices"]:
         print(f"{v['id']:<14} {v['name']:<10} {v['gender']} {v['age']:<6} {v['teacher']}/{v['base_voice']} pitch {v['pitch_st']:+d} rate {v['rate']} bhav {v['bhav']}")
-    return 0
-if __name__ == "__main__":
-    raise SystemExit(main())
 ## CODE: scripts/verify_abhyas.py
-#!/usr/bin/env python3
 """verify_abhyas.py — abhyas (dohrana) ka invariant jaancho.
     python3 scripts/verify_abhyas.py
-Checks:
   1. ABHYAS_REPEAT >= 150 (Arjun ka niyam)
   2. abhyas lines ka count == ABHYAS_REPEAT + 1 (1 original + 150 abhyas)
   3. koi aur line duplicate nahi (sirf abhyas lines repeated)
   4. 'अभ्यास क्या है' section maujood hai
   5. eval coverage: kitni content lines 'मतलब:' wali hain
   6. file on disk == build_text() (stale nahi)
-"""
-from __future__ import annotations
-import os
-import sys
 from collections import Counter
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import build_bhavna as bb  # noqa: E402
 MIN_REPEAT = 150
-def main():
     fails = []
     text = bb.build_text()
     lines = [l.strip() for l in text.splitlines() if l.strip()]
@@ -154922,13 +153994,11 @@ def main():
         disk = open(bb.OUT, encoding="utf-8").read()
         if disk != text:
             fails.append("file on disk build_text() se alag hai — build_bhavna.py chalao")
-    else:
         fails.append(f"file nahi hai: {bb.OUT}")
     ab_chars = sum(len(l) + 1 for l in content if c[l] > 1)
     print(f"ABHYAS_REPEAT: {bb.ABHYAS_REPEAT}")
     print(f"abhyas lines: {len(ab_unique)} x {want_ab} "
           f"({bb.ABHYAS_REPEAT} abhyas + 1 original)")
-    for l in ab_unique:
         print(f"  {c[l]}x | {l[:70]}")
     print(f"lines: {len(lines)} | unique content: {len(uniq)} | "
           f"eval-covered: {len(covered)} | abhyas share: {100 * ab_chars / len(text):.1f}%")
@@ -154936,35 +154006,19 @@ def main():
     for f in fails:
         print("  -", f)
     return 1 if fails else 0
-if __name__ == "__main__":
-    raise SystemExit(main())
 ## CODE: scripts/voice_health.py
-#!/usr/bin/env python3
 """voice_health.py — SEETAL voice system ka roz ka health check (ek command).
     python3 scripts/voice_health.py
 Exit 0 = sab pass, 1 = koi check fail.
 Report: reports/voice-health.json
-"""
-from __future__ import annotations
-import json
-import os
-import re
-import subprocess
-import sys
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ALL = "अआइईउऊऋएऐओऔकखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसह"
 CONJ = ["क्ष", "त्र", "ज्ञ", "श्र", "द्व", "प्र", "न्त", "न्द", "म्ब", "ङ्ग", "ञ्च", "ट्ट", "ड्ड", "ल्ल", "ह्म"]
 FEATS = ["__normTTS", "vadon", "wakeon", "mouth", "/chat", "bhavrow", "SpeechRecognition", "seetal_hist"]
 def n_lines(p):
-    try:
         return sum(1 for l in open(p, encoding="utf-8") if l.strip())
-    except OSError:
-        return 0
-def main() -> int:
     res, fails = {}, []
     def chk(name, ok, detail=""):
         res[name] = {"ok": bool(ok), "detail": detail}
-        if not ok:
             fails.append(name)
     # 1) data
     lex = n_lines(os.path.join(ROOT, "data", "hindi-emotion-lexicon.jsonl"))
@@ -154994,13 +154048,11 @@ def main() -> int:
     bhav_dir = os.path.join(ROOT, "web", "bhav")
     mp3 = [f for f in os.listdir(bhav_dir) if f.endswith(".mp3")] if os.path.isdir(bhav_dir) else []
     chk("bhav_clips_8", len(mp3) == 8, f"{len(mp3)} mp3")
-    try:
         m = json.load(open(os.path.join(ROOT, "reports", "voice-metrics.json"), encoding="utf-8"))
         wer = sum(v["wer"] for v in m.values()) / len(m)
         mos = sum(v["dnsmos_ovrl"] for v in m.values()) / len(m)
         chk("wer_le_0.25", wer <= 0.25, f"{wer:.3f}")
         chk("dnsmos_ge_2.8", mos >= 2.8, f"{mos:.2f}")
-    except Exception as e:
         chk("metrics_file", False, str(e)[:60])
     # 5) avatar page features
     page = open(os.path.join(ROOT, "web", "avatar.html"), encoding="utf-8").read()
@@ -155017,21 +154069,10 @@ def main() -> int:
     # 7) stress test (2000 sentences)
     r2 = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "voice_stress_test.py"), "--n", "20
 ## CODE: scripts/voice_metrics.py
-#!/usr/bin/env python3
 """voice_metrics.py — bhav clips ke liye WER/CER + DNSMOS (quality MOS).
     python3 scripts/voice_metrics.py
 Output: reports/voice-metrics.json + table print
-"""
-from __future__ import annotations
 import io
-import json
-import os
-import re
-import subprocess
-import sys
-import wave
-import numpy as np
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CLIPS = {
     "prem": "इस बात में दुलार है।",
     "haasya": "इस बात में खिलखिलाहट है।",
@@ -155041,7 +154082,6 @@ CLIPS = {
     "bhay": "इस बात में बेचैनी है।",
     "jugupsa": "घृणा — यही इस बात का भाव है।",
     "vismay": "सच में?!",
-}
 def norm(s: str) -> str:
     s = s.lower()
     s = re.sub(r"[।!?.,—\-–:\"'()]", " ", s)
@@ -155064,9 +154104,6 @@ def wer(ref: str, hyp: str) -> float:
     return round(edit(r, h) / len(r), 3)
 def cer(ref: str, hyp: str) -> float:
     r, h = list(norm(ref).replace(" ", "")), list(norm(hyp).replace(" ", ""))
-    if not r:
-        return 1.0
-    return round(edit(r, h) / len(r), 3)
 def decode_mp3(path: str):
     import imageio_ffmpeg
     ff = imageio_ffmpeg.get_ffmpeg_exe()
@@ -155074,12 +154111,10 @@ def decode_mp3(path: str):
     w = wave.open(io.BytesIO(p.stdout))
     a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
     return a, w.getframerate()
-def main() -> int:
     from faster_whisper import WhisperModel
     from scipy.signal import resample_poly
     from speechmos import dnsmos
     wm = WhisperModel("small", device="cpu", compute_type="int8")
-    out = {}
     for e, ref in CLIPS.items():
         p = os.path.join(ROOT, "web", "bhav", f"{e}.mp3")
         a, sr = decode_mp3(p)
@@ -155093,28 +154128,13 @@ def main() -> int:
                   "bak": round(float(d["bak_mos"]), 2),
                   "p808": round(float(d["p808_mos"]), 2)}
         print(e, "WER", out[e]["wer"], "CER", out[e]["cer"], "OVRL", out[e]["dnsmos_ovrl"])
-    os.makedirs(os.path.join(ROOT, "reports"), exist_ok=True)
     with open(os.path.join(ROOT, "reports", "voice-metrics.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     print("mean WER", round(sum(v["wer"] for v in out.values()) / len(out), 3),
           "| mean OVRL", round(sum(v["dnsmos_ovrl"] for v in out.values()) / len(out), 2))
-    return 0
-if __name__ == "__main__":
-    raise SystemExit(main())
 ## CODE: scripts/voice_stress_test.py
-#!/usr/bin/env python3
 """voice_stress_test.py — SEETAL voice system ka stress test (hazaron checks).
     python3 scripts/voice_stress_test.py --n 5000
-"""
-from __future__ import annotations
-import argparse
-import json
-import os
-import random
-import sys
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "scripts"))
-import hindi_lang as hl  # noqa: E402
 import bhav_vistar as bv  # noqa: E402
 PROS = {"prem": (0.95, 1.05), "haasya": (1.08, 1.12), "shok": (0.85, 0.92), "krodh": (1.05, 1.02),
         "utsaah": (1.1, 1.12), "bhay": (1.08, 1.15), "jugupsa": (0.95, 0.95), "vismay": (1.05, 1.12)}
@@ -155133,12 +154153,7 @@ def check_sentence(s: str, words: list[str], phrases: list[str]) -> list[str]:
         errs.append("no-lex-word")
     if "??" in s or "!!" in s:
         errs.append("punct-repeat")
-    return errs
-def main(argv):
-    ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=5000)
-    a = ap.parse_args(argv)
-    lex = hl.load_lexicon()
     bhavs = list(lex)
     rnd = random.Random(1)
     fails, checked = {}, 0
@@ -155153,12 +154168,10 @@ def main(argv):
     # 2) vistar sentences
     vs = bv.sentences(3)
     for r in vs:
-        checked += 1
         if not r["text"] or r["text"][-1] not in "।!":
             fails.setdefault("vistar-ending", []).append(r)
     # 3) prosody map
     for e, (r, p) in PROS.items():
-        checked += 1
         if not (0.8 <= r <= 1.2 and 0.8 <= p <= 1.2):
             fails.setdefault("prosody-range", []).append((e, r, p))
     # 4) lexicon + vistar data checks
@@ -155169,17 +154182,13 @@ def main(argv):
         if not d["phrases"]:
             fails.setdefault("lex-empty", []).append(e)
     for r in bv.load():
-        checked += 1
         if not (0 <= r["intensity"] <= 1):
             fails.setdefault("intensity-range", []).append(r["upbhav"])
     print("checked", checked, "| fail types", len(fails))
     for k, v in fails.items():
         print(" FAIL", k, len(v), "e.g.", v[:3])
     return 0 if not fails else 1
-if __name__ == "__main__":
-    raise SystemExit(main(sys.argv[1:]))
 ## CODE: scripts/voice_text.py
-#!/usr/bin/env python3
 """voice_text.py — TTS ke liye text taiyaar karo: normalize + IPU chunk.
 Research (27 Dec 2026):
 - Voice-First Nation (Interspeech 2026): numerals, equations, acronyms ko
@@ -155188,10 +154197,6 @@ Research (27 Dec 2026):
   vaakya tukdo (inter-pausal unit) me todo -> prosody better, repetition kam.
 - Prosodic boundary (ACL 2026, Hindi): 42.6% boundaries me punctuation hi nahi hota.
     python3 scripts/voice_text.py "₹1,50,000 ka bill, 12% off, 5:30 par."
-"""
-from __future__ import annotations
-import re
-import sys
 TWO = ["शून्य", "एक", "दो", "तीन", "चार", "पाँच", "छह", "सात", "आठ", "नौ", "दस", "ग्यारह", "बारह", "तेरह", "चौदह", "पंद्रह", "सोलह", "सत्रह", "अठारह", "उन्नीस", "बीस", "इक्कीस", "बाईस", "तेईस", "चौबीस", "पच्चीस", "छब्बीस", "सत्ताईस", "अट्ठाईस", "उनतीस", "तीस", "इकतीस", "बत्तीस", "तैंतीस", "चौंतीस", "पैंतीस", "छत्तीस", "सैंतीस", "अड़तीस", "उनतालीस", "चालीस", "इकतालीस", "बयालीस", "तैंतालीस", "चवालीस", "पैंतालीस", "छियालीस", "सैंतालीस", "अड़तालीस", "उनचास", "पचास", "इक्यावन", "बावन", "तिरेपन", "चौवन", "पचपन", "छप्पन", "सत्तावन", "अट्ठावन", "उनसठ", "साठ", "इकसठ", "बासठ", "तिरेसठ", "चौंसठ", "पैंसठ", "छियासठ", "सड़सठ", "अड़सठ", "उनहत्तर", "सत्तर", "इकहत्तर", "बहत्तर", "तिहत्तर", "चौहत्तर", "पचहत्तर", "छिहत्तर", "सतहत्तर", "अठहत्तर", "उन्यासी", "अस्सी", "इक्यासी", "बयासी", "तिरासी", "चौरासी", "पचासी", "छियासी", "सत्तासी", "अट्ठासी", "नवासी", "नब्बे", "इक्यानवे", "बानवे", "तिरानवे", "चौरानवे", "पंचानवे", "छियानवे", "सत्तानवे", "अट्ठानवे", "निन्यानवे"]
 MONTHS = ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त",
           "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"]
@@ -155248,10 +154253,8 @@ def normalize(text: str) -> str:
     def _acr(m):
         return " ".join(list(m.group(0)))
     s = re.sub(r"\b[A-Z]{2,5}\b", _acr, s)
-    return re.sub(r"\s+", " ", s).strip()
 def chunk(text: str, max_len: int = 90) -> list[s
 ## CODE: agent.py
-#!/usr/bin/env python3
 """agent.py — SEETAL ka EK agent (night training + Kaggle, dono ek jagah).
 Commands:
   python3 agent.py night-step            agla dataset chuno, train karo, log likho
@@ -155261,12 +154264,7 @@ Commands:
   python3 agent.py status                dono ka haal ek jagah
 Purane modules wahin hain (scripts/night_step.py, scripts/night_collect.py,
 kaggle/agent.py) — ye unko load karke ek entry point deta hai.
-"""
-from __future__ import annotations
 import importlib.util
-import json
-import os
-import sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
 def _load(rel: str):
     path = os.path.join(ROOT, rel)
@@ -155289,7 +154287,6 @@ def cmd_kaggle(task: str) -> int:
     return _load("kaggle/agent.py").main(task)
 def cmd_status() -> int:
     """Dono agents ka haal ek jagah."""
-    out = {}
     # night
     st = os.path.join(ROOT, "reports", "night-state.json")
     lg = os.path.join(ROOT, "reports", "night-log.json")
@@ -155307,17 +154304,13 @@ def cmd_status() -> int:
         if klog:
             out["kaggle_last"] = klog[-1]
     print(json.dumps(out, indent=1))
-    return 0
-def main(argv=None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     if not argv or argv[0] in ("-h", "--help", "help"):
         print(__doc__)
-        return 0
     cmd, rest = argv[0], argv[1:]
     if cmd == "night-step":
         return cmd_night_step()
     if cmd == "night-collect":
-        return cmd_night_collect()
     if cmd == "night":
         return cmd_night()
     if cmd == "kaggle":
@@ -155325,12 +154318,7 @@ def main(argv=None) -> int:
     if cmd == "status":
         return cmd_status()
     print(f"unknown command: {cmd}")
-    print(__doc__)
-    return 2
-if __name__ == "__main__":
-    raise SystemExit(main())
 ## CODE: agent_runtime.py
-#!/usr/bin/env python3
 """agent_runtime.py — SEETAL Agent Runtime (Phase D): DAG + checkpoints + resume.
 Plan = list of nodes:  {"id": "a", "fn": "name", "deps": ["b"], "params": {...}}
 Registry = {"name": callable(params, deps_results) -> JSON-serialisable result}
@@ -155339,15 +154327,8 @@ State = JSON checkpoint file (reports/runtime-state.json) — har node ke baad s
   python3 agent_runtime.py state      # saved state dikhao
 Features: topological order (Kahn), cycle detection, done-node skip (resume),
 failure -> state me 'failed' + error, dobara run karne par failed node retry hota hai.
-"""
-from __future__ import annotations
-import json
-import os
-import time
-ROOT = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_STATE = os.path.join(ROOT, "reports", "runtime-state.json")
 class PlanError(ValueError):
-    pass
 def topo_order(plan):
     """Kahn's algorithm. Missing dep ya cycle -> PlanError."""
     ids = [n["id"] for n in plan]
@@ -155376,11 +154357,7 @@ class AgentRuntime:
         self.state = self._load()
     def _load(self):
         if self.state_path and os.path.exists(self.state_path):
-            try:
                 return json.load(open(self.state_path, encoding="utf-8"))
-            except Exception:
-                return {}
-        return {}
     def _save(self):
         if not self.state_path:
             return
@@ -155399,32 +154376,23 @@ class AgentRuntime:
         for nid in order:
             prev = self.state.get(nid, {})
             if resume and prev.get("status") == "done":
-                continue
             node = by_id[nid]
             fn = self.registry.get(node.get("fn"))
             if fn is None:
                 self.state[nid] = {"status": "failed",
                                    "error": f"unknown fn: {node.get('fn')}",
                                    "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
-                self._save()
                 raise PlanError(f"unknown fn: {node.get('fn')}")
             deps_results = {d: self.state.get(d, {}).get("result") for d in node.get("deps", [])}
-            try:
                 res = fn(node.get("params", {}), deps_results)
                 self.state[nid] = {
                     "status": "done", "result": res,
-                    "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
-            except Exception as e:
                 self.state[nid] = {"status": "failed", "error": str(e),
-                                   "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
-                self._save()
                 raise
-            self._save()
         return self.state
 # ---------- demo ----------
 def _demo_reg
 ## CODE: contracts.py
-#!/usr/bin/env python3
 """contracts.py — Rattle ka contract idea SEETAL me (requires / ensures).
 Rattle: fn ke saath `requires` (call se pehle sach) aur `ensures` (baad me sach).
 Yahan Python me wahi — decorator ke roop me, runtime check ke saath.
@@ -155432,11 +154400,8 @@ Yahan Python me wahi — decorator ke roop me, runtime check ke saath.
     @requires(lambda x: x >= 0, "x >= 0")
     @ensures(lambda r, x: r >= 0, "result >= 0")
     def sqrt_int(x): ...
-"""
-from __future__ import annotations
 import functools
 class ContractError(AssertionError):
-    pass
 def requires(pred, msg: str = ""):
     """Call se pehle pred(*args, **kwargs) sach hona chahiye."""
     def deco(fn):
@@ -155449,31 +154414,18 @@ def requires(pred, msg: str = ""):
     return deco
 def ensures(pred, msg: str = ""):
     """Call ke baad pred(result, *args, **kwargs) sach hona chahiye."""
-    def deco(fn):
-        @functools.wraps(fn)
-        def w(*a, **kw):
             r = fn(*a, **kw)
             if not pred(r, *a, **kw):
                 raise ContractError(f"{fn.__name__}: ensures fail — {msg or pred.__doc__ or 'condition'}")
             return r
-        return w
-    return deco
 ## CODE: knowledge.py
-#!/usr/bin/env python3
 """knowledge.py — SEETAL Knowledge & Research (Phase E): hybrid retrieval.
 BM25 (lexical) + char-trigram Jaccard (fuzzy) — 0.7/0.3 blend.
 Index = docs list [{"source", "text"}], JSON me save hota hai.
 CLI:
   python3 knowledge.py build [--path docs]     # docs/*.md se index banao
   python3 knowledge.py search "query" [--k 5]
-"""
-from __future__ import annotations
-import json
 import math
-import os
-import re
-from collections import Counter
-ROOT = os.path.dirname(os.path.abspath(__file__))
 INDEX = os.path.join(ROOT, "reports", "knowledge-index.json")
 TOKEN_RE = re.compile(r"[A-Za-z0-9\u0900-\u097f]+")
 def tokenize(text: str):
@@ -155505,7 +154457,6 @@ class KnowledgeIndex:
             s = 0.0
             for t in qs:
                 if t not in c:
-                    continue
                 idf = math.log(1 + (self.N - self.df[t] + 0.5) / (self.df[t] + 0.5))
                 f = c[t]
                 dl = self.dl[i]
@@ -155515,11 +154466,9 @@ class KnowledgeIndex:
     def search(self, query: str, k: int = 5):
         """Hybrid: 0.7 * BM25(normalised) + 0.3 * trigram Jaccard."""
         if not self.docs:
-            return []
         bm = self.bm25(query)
         mx = max(bm) or 1.0
         q3 = trigrams(query)
-        out = []
         for i, d in enumerate(self.docs):
             d3 = self._tri[i]
             tri = (len(q3 & d3) / len(q3 | d3)) if (q3 and d3) else 0.0
@@ -155530,7 +154479,6 @@ class KnowledgeIndex:
         out.sort(key=lambda r: (-r["score"], r["source"]))
         return out[:k]
     def save(self, path: str = INDEX):
-        os.makedirs(os.path.dirname(path), exist_ok=True)
         json.dump({"docs": self.docs}, open(path, "w", encoding="utf-8"), ensure_ascii=False)
     @classmethod
     def load(cls, path: str = INDEX):
@@ -155538,15 +154486,12 @@ class KnowledgeIndex:
             return cls([])
         return cls(json.load(open(path, encoding="utf-8")).get("docs", []))
 def build_from_dir(path: str) -> KnowledgeIndex:
-    docs = []
     for f in sorted(os.listdir(path)):
         if f.endswith((".md", ".txt")):
             p = os.path.join(path, f)
             docs.append({"source": f"{os.path.basename(path)}/{f}",
                          "text": open(p, encoding="utf-8", errors="ignore").read()})
     return KnowledgeIndex(docs)
-def main(argv=None) -> int:
-    import argparse
     ap = argparse.ArgumentParser(description="SEETAL knowledge retrieval")
     sub = ap.add_subparsers(dest="cmd")
     b = sub.add_parser("build")
@@ -155554,13 +154499,11 @@ def main(argv=None) -> int:
     s = sub.add_parser("search")
     s.add_argument("query")
     s.add_argument("--k", type=int, default=5)
-    a = ap.parse_args(argv)
     if a.cmd == "build":
         idx = build_from_dir(a.path)
         idx.save()
         print(f"index built: {len(idx.docs)} docs -> {INDEX}")
 ## CODE: model_gateway.py
-#!/usr/bin/env python3
 """model_gateway.py — SEETAL Model Gateway (Phase C: provider-neutral, local-first).
   Provider        : name, capabilities, available(), complete(prompt, **kw) -> {"text", "usage"}
   LocalProvider   : seetal_llm_v3 checkpoint (agar checkpoint + tokenizer hain)
@@ -155571,24 +154514,14 @@ def main(argv=None) -> int:
   ModelGateway    : capability routing, retries, fallback, local-first order
 Key env se aati hai (OPENAI_API_KEY, GROQ_API_KEY, ANTHROPIC_API_KEY, GEMINI_API_KEY).
 Key na ho to provider available() False — gateway agle provider par jaata hai.
-CLI:
   python3 model_gateway.py list
   python3 model_gateway.py ask "sawal"
-"""
-from __future__ import annotations
-import json
-import os
-import time
 import urllib.error
-import urllib.request
-ROOT = os.path.dirname(os.path.abspath(__file__))
 class ProviderError(RuntimeError):
-    pass
 class Provider:
     name = "base"
     capabilities = ("chat",)
     def available(self) -> bool:
-        return True
     def complete(self, prompt: str, **kw) -> dict:
         raise NotImplementedError
 def _post_json(url: str, payload: dict, headers: dict, timeout: int = 30) -> dict:
@@ -155596,9 +154529,6 @@ def _post_json(url: str, payload: dict, headers: dict, timeout: int = 30) -> dic
     h = {"Content-Type": "application/json"}
     h.update(headers)
     req = urllib.request.Request(url, data=data, headers=h, method="POST")
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            return json.loads(r.read().decode("utf-8"))
     except urllib.error.HTTPError as e:
         body = e.read()[:200] if hasattr(e, "read") else b""
         raise ProviderError(f"HTTP {e.code}: {body!r}") from e
@@ -155613,7 +154543,6 @@ class OpenAICompatProvider(Provider):
         self.key_env = key_env
         self.model = model
         self.capabilities = tuple(capabilities)
-    def available(self) -> bool:
         return bool(os.environ.get(self.key_env))
     def complete(self, prompt: str, *, max_tokens: int = 256,
                  temperature: float = 0.0, **kw) -> dict:
@@ -155622,10 +154551,8 @@ class OpenAICompatProvider(Provider):
             "messages": [{"role": "user", "content": prompt}],
             "max_tokens": max_tokens,
             "temperature": temperature,
-        }
         data = _post_json(self.url, payload,
                           {"Authorization": f"Bearer {os.environ[self.key_env]}"})
-        try:
             text = data["choices"][0]["message"]["content"]
         except (KeyError, IndexError, TypeError) as e:
             raise ProviderError(f"bad response: {str(data)[:200]}") from e
@@ -155635,45 +154562,27 @@ class AnthropicProvider(Provider):
     url = "https://api.anthropic.com/v1/messages"
     def __init__(self, key_env: str = "ANTHROPIC_API_KEY",
                  model: str | None = None):
-        self.key_env = key_env
         self.model = model or os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-4-5")
-    def available(self) -> bool:
-        return bool(os.environ.get(self.key_env))
-    def complete(self, prompt: str, *, max_tokens: int = 256,
-                 temperature: float = 0.0, **kw) -> dict:
         payload = {"model": self.model, "max_tokens": max_tokens,
                    "messages": [{"role": "user", "content": prompt}]}
-        data = _post_json(self.url, payload,
                           {"x-api-key": os.environ[self.key_env],
                            "anthropic-version": "2023-06-01"})
         parts = data.get("content") or []
         text = "".join(p.get("text", "") fo
 ## CODE: multimodal.py
-#!/usr/bin/env python3
 """multimodal.py — SEETAL Multimodal Engine (Phase F): audio / video / image.
   image_stats(path)        -> {"width","height","mode","mean_rgb"}   (PIL)
   audio_to_text(path)      -> {"text","language","segments"}         (faster-whisper)
   video_probe(path)        -> {"duration_s","width","height","fps"}  (imageio_ffmpeg)
   video_frames(path, n)    -> [png paths]                            (imageio_ffmpeg)
 Deps optional hain — na ho to clear error (RuntimeError).
-CLI:
   python3 multimodal.py info <file>
   python3 multimodal.py transcribe <audio|video>
-"""
-from __future__ import annotations
-import os
-import re
-import subprocess
 def _ffmpeg() -> str:
-    try:
-        import imageio_ffmpeg
         return imageio_ffmpeg.get_ffmpeg_exe()
-    except Exception as e:
         raise RuntimeError("ffmpeg nahi mila (pip install imageio-ffmpeg)") from e
 def image_stats(path: str) -> dict:
-    try:
         from PIL import Image
-    except Exception as e:
         raise RuntimeError("Pillow nahi mila") from e
     im = Image.open(path).convert("RGB")
     w, h = im.size
@@ -155695,7 +154604,6 @@ def video_probe(path: str) -> dict:
             "width": int(vid.group(1)), "height": int(vid.group(2)),
             "fps": float(fps.group(1)) if fps else None}
 def video_frames(path: str, n: int = 4, out_dir: str | None = None) -> list:
-    ff = _ffmpeg()
     info = video_probe(path)
     out_dir = out_dir or os.path.dirname(os.path.abspath(path))
     os.makedirs(out_dir, exist_ok=True)
@@ -155709,42 +154617,27 @@ def video_frames(path: str, n: int = 4, out_dir: str | None = None) -> list:
     return paths
 def audio_to_text(path: str, model: str = "base") -> dict:
     """faster-whisper se transcribe (audio ya video file)."""
-    try:
-        import wave
-        import numpy as np
-        from faster_whisper import WhisperModel
-    except Exception as e:
         raise RuntimeError("faster-whisper / numpy nahi mila") from e
     wav = path
     if not path.lower().endswith(".wav"):
-        ff = _ffmpeg()
         wav = os.path.splitext(path)[0] + ".16k.wav"
         subprocess.run([ff, "-y", "-loglevel", "error", "-i", path, "-vn",
                         "-ac", "1", "-ar", "16000", wav], check=True)
     w = wave.open(wav, "rb")
-    a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
     m = WhisperModel(model, device="cpu", compute_type="int8")
     segs, info = m.transcribe(a, beam_size=3)
     segs = list(segs)
     return {"text": " ".join(s.text.strip() for s in segs),
             "language": info.language,
             "segments": [{"start": round(s.start, 1), "text": s.text.strip()} for s in segs]}
-def main(argv=None) -> int:
-    import json
-    import sys
-    argv = list(sys.argv[1:] if argv is None else argv)
     if len(argv) < 2:
-        print(__doc__)
-        return 0
     cmd, path = argv[0], argv[1]
     if cmd == "info":
         ext = os.path.splitext(path)[1].lower()
         if ext in (".png", ".jpg", ".jpeg", ".webp"):
             print(json.dumps(image_stats(path), indent=1))
-        else:
             print(j
 ## CODE: order_contract.py
-#!/usr/bin/env python3
 """order_contract.py — OrderContract + route_with_vigilance (hardened).
 User ka diya code tha; ismein 6 gaps mile the:
   1. NaN confidence: `nan < min_conf` False hai -> gate se nikal jata tha -> EXECUTE.
@@ -155759,9 +154652,6 @@ Niyam: FAIL CLOSED — shak ho to CLARIFY (kabhi chup-chaap execute nahi).
     c = OrderContract(intent="train", domain="kaggle", targets=["seetal-gpu-v2"],
                       confidence=0.9, risk_level="HIGH", missing_info=[], raw_order="...")
     route_with_vigilance(c)   # -> {"action": "CONFIRM_REQUIRED", ...}
-"""
-from __future__ import annotations
-import math
 from dataclasses import dataclass
 from typing import Any, Dict, List
 RISK_LEVELS = ("LOW", "MEDIUM", "HIGH")
@@ -155809,16 +154699,13 @@ def route_with_vigilance(contract: OrderContract, min_conf: float = 0.78) -> Dic
                 "questions": list(contract.missing_info)}
     conf = float(contract.confidence)
     if math.isnan(conf) or conf < min_conf:
-        return {"action": "CLARIFY",
                 "reason": f"Low routing confidence ({conf:.2f} < {min_conf}).",
                 "questions": [f"Kya aap '{contract.intent}' ({contract.domain}) hi chalana chahte hain?"]}
     # 2. targets khaali -> CLARIFY (kuch execute karne ko hi nahi hai)
     if not contract.targets:
-        return {"action": "CLARIFY",
                 "reason": "Targets khaali hain — kis cheez par kaam karna hai?",
                 "questions": ["Kis target par kaam karna hai (file
 ## CODE: plugin_registry.py
-#!/usr/bin/env python3
 """plugin_registry.py — SEETAL plugin registry ("everything is a plugin").
 DeepSeek Harness (dsh) se idea: har tool / provider / skill / hook ek plugin hai.
   from plugin_registry import registry, plugin
@@ -155828,24 +154715,14 @@ DeepSeek Harness (dsh) se idea: har tool / provider / skill / hook ek plugin hai
   registry().call("echo", text="hi")     # -> {"text": "hi"}
 Kinds: tool | provider | skill | hook
 Directory load: plugins/*.py me `PLUGIN = {"name": ..., "kind": ..., "fn": ..., ...}` rakho.
-CLI:
   python3 plugin_registry.py list
   python3 plugin_registry.py load plugins
   python3 plugin_registry.py call echo '{"text": "hi"}'
-"""
-from __future__ import annotations
-import importlib.util
-import json
-import os
-import time
 from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Optional
-ROOT = os.path.dirname(os.path.abspath(__file__))
 REGISTRY_PATH = os.path.join(ROOT, "reports", "plugins.json")
 KNOWN_KINDS = ("tool", "provider", "skill", "hook")   # sirf default naam — koi limit nahi
 class PluginError(ValueError):
-    pass
-@dataclass
 class Plugin:
     name: str
     fn: Callable[..., Any]
@@ -155898,7 +154775,6 @@ class Registry:
     def to_dict(self) -> dict:
         return {"plugins": [p.meta() for p in self._plugins.values()]}
     def save(self, path: str = REGISTRY_PATH) -> None:
-        os.makedirs(os.path.dirname(path), exist_ok=True)
         tmp = path + ".tmp"
         json.dump(self.to_dict(), open(tmp, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
         os.replace(tmp, path)      # atomic
@@ -155908,26 +154784,18 @@ class Registry:
     def emit(self, event: str, payload: Any = None) -> List[Any]:
         return [fn(payload) for fn in self._hooks.get(event, [])]
 ## CODE: prompts.py
-#!/usr/bin/env python3
 """prompts.py — prompt files (prompts/*.md) loader.
 Format: frontmatter (name, version, changelog) + body with {{placeholders}}.
     from prompts import load, render, list_prompts
     load("system") -> {"name","version","text"}
     render("planner", goal="x", last_step="y", state="z")
 CLI: python3 prompts.py list | show system
-"""
-from __future__ import annotations
-import os
-import re
-ROOT = os.path.dirname(os.path.abspath(__file__))
 DIR = os.path.join(ROOT, "prompts")
 _FM = re.compile(r"^---\n(.*?)\n---\n?", re.S)
 _PH = re.compile(r"\{\{\s*(\w+)\s*\}\}")
 class PromptError(ValueError):
-    pass
 def list_prompts() -> list:
     if not os.path.isdir(DIR):
-        return []
     return sorted(f[:-3] for f in os.listdir(DIR) if f.endswith(".md"))
 def load(name: str) -> dict:
     p = os.path.join(DIR, name + ".md")
@@ -155937,7 +154805,6 @@ def load(name: str) -> dict:
     m = _FM.match(raw)
     meta = {}
     text = raw
-    if m:
         for line in m.group(1).splitlines():
             if ":" in line:
                 k, v = line.split(":", 1)
@@ -155958,34 +154825,23 @@ _EFFORT_TEXT = {
     "medium": "Thoda socho — 1-2 step verify karke jawab do.",
     "high": "Dhyan se socho — plan, phir step-by-step, phir verify.",
     "xhigh": "Sabse gehri soch — assumptions likho, alternative dekho, evidence ke saath jawab do.",
-}
 def effort_block(level: str = "high") -> str:
     """Muse Glimmer 1.5 se liya pattern: reasoning effort levels (low/medium/high/xhigh)."""
     if level not in EFFORTS:
         raise PromptError(f"effort galat: {level} — {EFFORTS} me se ek")
     return f"[reasoning_effort={level}] {_EFFORT_TEXT[level]}"
-def main(argv=None) -> int:
-    import sys
-    a = list(sys.argv[1:] if argv is None else argv)
     if a and a[0] == "show" and len(a) > 1:
         d = load(a[1])
         print(f"[{d['name']} v{d['version']}] {d['changelog']}")
         print(d["text"])
-        return 0
     for n in list_prompts():
         d = load(n)
         print(f"{n:12s} v{d['version']}  {len(d['text'])} chars")
-    return 0
-if __name__ == "__main__":
-    raise SystemExit(main())
 ## CODE: seetal_llm_shared.py
 """seetal_llm_shared — v2 (seetal_llm_2) aur v3 (seetal_llm_v3) ka common nn.
 24 Dec 2026: v2 aur v3 ab ek hi LLM hain — RMSNorm/SwiGLU do jagah likhe
 the (duplicate). Ab ek hi jagah: yahan. `scripts/check_duplicates.py`
 isse pakadta hai.
-"""
-from __future__ import annotations
-import torch
 import torch.nn as nn
 import torch.nn.functional as F
 class RMSNorm(nn.Module):
@@ -156002,16 +154858,13 @@ class RMSNorm(nn.Module):
 class SwiGLU(nn.Module):
     """SwiGLU MLP — gate/up/down (naam v2 aur v3 me same)."""
     def __init__(self, dim: int, hidden: int, dropout: float = 0.0) -> None:
-        super().__init__()
         self.gate = nn.Linear(dim, hidden, bias=False)
         self.up = nn.Linear(dim, hidden, bias=False)
         self.down = nn.Linear(hidden, dim, bias=False)
         self.drop = nn.Dropout(dropout) if dropout > 0 else nn.Identity()
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
         return self.down(self.drop(F.silu(self.gate(x)) * self.up(x)))
 __all__ = ["RMSNorm", "SwiGLU"]
 ## CODE: skill_promotion.py
-#!/usr/bin/env python3
 """skill_promotion.py — SkillCandidate + evaluate_promotion (hardened).
 User ne diya code (doosre AI se) review kiya. 6 gaps mile:
   1. `risk_level` validate nahi hota — "high" (lowercase) ya typo "HIGH " HIGH gate se
@@ -156022,19 +154875,11 @@ User ne diya code (doosre AI se) review kiya. 6 gaps mile:
   5. LOW/MEDIUM risk ke liye koi minimum eval threshold nahi — 0.0 pass rate bhi READY.
   6. domain / name khaali ya galat ho to bhi READY; tests=[""] (khaali string) bhi pass.
 Niyam: FAIL CLOSED — shak ho to QUARANTINE.
-"""
-from __future__ import annotations
-import math
-from dataclasses import dataclass, field
-from typing import Any, Dict, List
-RISK_LEVELS = ("LOW", "MEDIUM", "HIGH")
 DOMAINS = ("CORE", "BUILD", "DATA", "VOICE", "MEDIA", "OPS")
 MIN_EVAL_ANY = 0.80          # koi bhi skill: itna eval pass chahiye
 MIN_EVAL_HIGH = 0.95         # HIGH risk: itna
 REGRESSION_LIMIT = -0.02     # isse zyada giravat = blocker
-@dataclass
 class SkillCandidate:
-    name: str
     source: str          # e.g. "HF/repo", "eval-failure", "manual-spec"
     domain: str          # CORE | BUILD | DATA | VOICE | MEDIA | OPS
     risk_level: str      # LOW | MEDIUM | HIGH
@@ -156042,11 +154887,6 @@ class SkillCandidate:
     regression_delta: float  # negative = worse than baseline
     has_rollback: bool
     tests: List[str] = field(default_factory=list)
-    def __post_init__(self) -> None:
-        if not isinstance(self.risk_level, str):
-            raise ValueError("risk_level str hona chahiye")
-        self.risk_level = self.risk_level.strip().upper()
-        if self.risk_level not in RISK_LEVELS:
             raise ValueError(f"risk_level galat: {self.risk_level!r} — {RISK_LEVELS}")
         if not isinstance(self.domain, str):
             raise ValueError("domain str hona chahiye")
@@ -156086,30 +154926,18 @@ def evaluate_promotion(candidate: SkillCandidate) -> Dict[str, Any]:
         "skill": candidate.name,
         "domain": candidate.domain,
         "requires_human_signoff": candidate.risk_level == "HIGH",
-    }
-if __name__ == "__main__":
     c
 ## CODE: smartness.py
-#!/usr/bin/env python3
 """smartness.py — SEETAL SMARTNESS INTELLIGENCE CORE (SSIC).
 9 capabilities: S M A R T N E S S
 Loop: UNDERSTAND -> ANALYZE -> REASON -> PLAN -> OPTIMIZE -> EXECUTE -> VERIFY -> LEARN -> IMPROVE
-CLI:
   python3 smartness.py check                 # 9 capabilities + loop + rules
   python3 smartness.py record --task "..." --decision "..." --evidence "..." \
         --confidence 0.9 --result ok|fail
   python3 smartness.py metrics               # reports/smartness-log.jsonl se metrics
 Rules (safety): kabhi bina verification "complete" na bolo; backup ke bina
 overwrite na karo; failure chhupao mat; untrusted info ko verified gyaan mat maano.
-"""
-from __future__ import annotations
-import argparse
-import json
-import os
-import time
-ROOT = os.path.dirname(os.path.abspath(__file__))
 LOG = os.path.join(ROOT, "reports", "smartness-log.jsonl")
-CAPS = [
     ("S", "Situational Understanding", "uddeshya aur paristhiti samajhna — bina samjhe kaam shuru nahi"),
     ("M", "Multi-Dimensional Analysis", "ek samasya ko kai drishtikon se dekhna (technical, logical, resource, risk)"),
     ("A", "Adaptive Intelligence", "paristhiti badle to rasta badalna — rukna nahi"),
@@ -156119,7 +154947,6 @@ CAPS = [
     ("E", "Error Detection & Elimination", "root cause -> fix -> regression test -> evidence"),
     ("S", "Self-Improvement", "baseline se tulna; sudhaar test se verify"),
     ("S", "Strategic Self-Management", "kaun sa kaam chalu, bacha, kiska agent, kahan rukna hai"),
-]
 LOOP = ["UNDERSTAND", "ANALYZE", "REASON", "PLAN", "OPTIMIZE",
         "EXECUTE", "VERIFY", "LEARN", "IMPROVE"]
 RULES = [
@@ -156129,18 +154956,14 @@ RULES = [
     "failure ya adhura kaam chhupana nahi",
     "protected config bina ijazat nahi badalna",
     "untrusted info ko verified gyaan nahi maanna",
-]
 def record(task, decision, evidence, confidence, result):
     """Ek decision record — append-only JSONL."""
     os.makedirs(os.path.dirname(LOG), exist_ok=True)
     e = {
         "when": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "task": task,
         "decision": decision,
-        "evidence": evidence,
         "confidence": float(confidence),
         "result": result,
-    }
     with open(LOG, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(e, ensure_ascii=False) + "\n")
     return e
@@ -156150,12 +154973,6 @@ def load(return_errors=False):
         return ([], 0) if return_errors else []
     out, corrupt = [], 0
     for line in open(LOG, encoding="utf-8"):
-        line = line.strip()
-        if not line:
-            continue
-        try:
-            out.append(json.loads(line))
-        except Exception:
             corrupt += 1
     return (out, corrupt) if return_errors else out
 def metrics():
@@ -156170,91 +154987,63 @@ def metrics():
         seen[r.get("task")] = seen.get(r.get("task"), 0) + 1
     recur = {k: v for k, v in seen.items() if v > 1}
     conf = sum(float(r.get("confidence", 0)) for r in rows) / n if n else 0.0
-    return {
         "total": n,
         "success_rate": round(ok / n, 3) if n else None,
         "avg_confidence": round(conf, 3),
         "failures": len(fails),
         "error_recurrence": recur,
         "corrupt_lines": corrupt,
-    }
 ## CODE: status.py
-#!/usr/bin/env python3
 """status.py — SEETAL ka POORA STATUS ek jagah (physical form ke liye).
 Sections: TRAINING · DATA · AGENTS · SMARTNESS · TESTS · SYSTEM
     python3 status.py            # screen par
     python3 status.py --write    # docs/STATUS.md bhi likho
-"""
-from __future__ import annotations
 import collections
-import datetime
-import importlib.util
-import json
-import os
-import subprocess
-import sys
-ROOT = os.path.dirname(os.path.abspath(__file__))
 def _load(rel):
     name = os.path.basename(rel)[:-3]
     spec = importlib.util.spec_from_file_location(name, os.path.join(ROOT, rel))
     m = importlib.util.module_from_spec(spec)
     sys.modules[name] = m      # dataclass + __future__ annotations ke liye zaroori (warna NoneType.__dict__)
     spec.loader.exec_module(m)
-    return m
 def _j(rel, default=None):
     p = os.path.join(ROOT, rel)
-    if not os.path.exists(p):
-        return default
-    try:
-        return json.load(open(p, encoding="utf-8"))
-    except Exception:
         return default
 def _dir_size(rel):
-    p = os.path.join(ROOT, rel)
     if not os.path.isdir(p):
         return 0, 0
     n = sz = 0
     for f in os.listdir(p):
         fp = os.path.join(p, f)
         if os.path.isfile(fp):
-            n += 1
             sz += os.path.getsize(fp)
     return n, sz
 def training_section():
     log = _j("reports/night-log.json", []) or []
     state = _j("reports/night-state.json", {"index": 0}) or {"index": 0}
-    try:
         ns = _load("scripts/night_step.py")
         names = [d[0] for d in ns.DATASETS]
-    except Exception:
         names = []
     idx = int(state.get("index", 0))
     nxt = names[idx % len(names)] if names else "?"
     counts = collections.Counter(e.get("dataset") for e in log)
     last = log[-1] if log else {}
-    return {
         "rounds": len(log),
         "last": {k: last.get(k) for k in ("when", "dataset", "val_ce", "exit")},
         "state_index": idx,
         "next_dataset": nxt,
         "datasets": len(names),
         "per_dataset": dict(counts),
-    }
 def data_section():
-    out = {}
     for d in ("data", "data-collected"):
         n, sz = _dir_size(d)
         out[d] = {"files": n, "mb": round(sz / 1e6, 2)}
-    return out
 def agents_section():
     kl = _j("reports/kaggle-agent-log.json", []) or []
     k = kl[-1] if kl else {}
     return {"kaggle_last": k}
 def smartness_section():
-    try:
         sm = _load("smartness.py")
         return sm.metrics()
-    except Exception as e:
         return {"error": str(e)}
 def tests_section(run=False):
     if not run:
@@ -156267,30 +155056,19 @@ PLATFORM_MODULES = ["model_gateway", "agent_runtime", "knowledge", "multimodal",
                     "plugin_registry", "vision", "prompts", "smartness", "agent"]
 def platform_section():
     """Har platform module: file hai? import hota hai? kitne public functions."""
-    out = {}
     for name in PLATFORM_MODULES:
         p = os.path.join(ROOT, name + ".py")
-        if not os.path.exists(p):
             out[name] = {"ok": False, "why": "file nahi"}
-            continue
-        try:
             m = _load(name + ".py")
             api = [k for k, v in vars(m).items() if callable(v) and not k.startswith("_")]
             out[name] = {"ok": True, "api": len(api)}
-        except Exception as e:
             out[name] = {"ok": False, "why": str(e)[:80]}
-    return out
 def system_section():
     out = {"python": sys.version.split()[0], "when": datetime.datetime.now(datetime.timezone.utc)
            .strftime("%Y-%m-%dT%H:%M:%SZ")}
-    try:
-        import torch
         out["torch"] = torch.__version__
         out["cuda"] = bool(torch.cuda.is_available())
-    except Exception:
-        p
 ## CODE: vision.py
-#!/usr/bin/env python3
 """vision.py — SEETAL Visual Perception Engine v0 (motion -> blobs -> tracks -> events).
 Pure numpy + ffmpeg (koi model download nahi). Ye spec (paste-1-34) ka pehla real slice hai:
   - frames padho (video file -> grayscale numpy)
@@ -156299,23 +155077,13 @@ Pure numpy + ffmpeg (koi model download nahi). Ye spec (paste-1-34) ka pehla rea
   - persistent tracks (nearest-centroid + missing-frame tolerance)
   - events: enter / leave / direction / stationary
   - scene summary + simple grounded Q&A
-CLI:
   python3 vision.py analyze <video> [--fps 2]
   python3 vision.py ask <video> "kitne objects" [--fps 2]
-"""
-from __future__ import annotations
-import argparse
-import json
-import os
-import subprocess
-from dataclasses import dataclass, field
 from typing import List, Optional
-import numpy as np
 W, H = 160, 90          # chhota frame (CPU friendly)
 THRESH = 18             # pixel diff threshold
 MIN_AREA = 12           # blob min area
 MAX_DIST = 45.0         # tracker match distance (pixels)
-@dataclass
 class Blob:
     x0: int
     y0: int
@@ -156325,10 +155093,8 @@ class Blob:
     @property
     def cx(self) -> float:
         return (self.x0 + self.x1) / 2
-    @property
     def cy(self) -> float:
         return (self.y0 + self.y1) / 2
-@dataclass
 class Track:
     id: int
     cx: float
@@ -156363,8 +155129,6 @@ class Track:
         return "down" if self.vy > 0 else "up"
 def read_frames(path: str, fps: float = 2.0, w: int = W, h: int = H):
     """Video -> list of grayscale uint8 frames (w x h) via ffmpeg pipe."""
-    import imageio_ffmpeg
-    ff = imageio_ffmpeg.get_ffmpeg_exe()
     cmd = [ff, "-loglevel", "error", "-i", path, "-vf", f"fps={fps},scale={w}:{h}",
            "-f", "rawvideo", "-pix_fmt", "gray", "-"]
     p = subprocess.run(cmd, capture_output=True)
@@ -156388,7 +155152,6 @@ def stayed_objects(frames, thresh: int = THRESH, min_area: int = MIN_AREA) -> Li
     bg = background(frames)
     first = frames[0]
     diff = (np.abs(bg.astype(np.int16) - first.astype(np.int16)) > thresh).astype(bool)
-    out = []
     for b in find_blobs(diff, min_area
 {"vatavaran": "baarish", "vatavaran_hi": "बारिश", "bhav": "shok,prem", "shabd": "भीगी सड़क, छत की टप-टप", "awaaz": "धीमी, भीगी आवाज़", "chehra_haath": "आँखें नीची, साँस लंबी"}
 {"vatavaran": "dhoop", "vatavaran_hi": "धूप", "bhav": "khushi,utsaah", "shabd": "गरम हवा, चमकती धूल", "awaaz": "हल्की, खुली", "chehra_haath": "आँखें सिकुड़ीं, मुस्कान"}
