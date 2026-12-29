@@ -158,7 +158,10 @@ class TestSkillPromotion(unittest.TestCase):
 
 class TestMultimodal(unittest.TestCase):
     def test_image_stats(self):
-        from PIL import Image
+        try:
+            from PIL import Image
+        except Exception:
+            self.skipTest("PIL nahi hai (CI)")
         import multimodal
         p = os.path.join(tempfile.mkdtemp(), "t.png")
         Image.new("RGB", (20, 10), (255, 0, 0)).save(p)
