@@ -87,6 +87,9 @@ jobs:
           git config user.name "bhupendarsingh785"
           git add reports/kaggle-status.json
           git diff --cached --quiet || (git commit -m "kaggle status: $(date -u +%FT%TZ)" && git pull --rebase -q && git push)
+          python3 scripts/update_agla_kadam.py || true
+          git add docs/AGLA-KADAM.md 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "agla-kadam: auto $(date -u +%FT%TZ)" && git pull --rebase --autostash -q && git push)
       - name: download kaggle output (text kernel)
         if: always()
         env:

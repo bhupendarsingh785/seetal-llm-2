@@ -2,21 +2,21 @@
 
 **Nayi session me sabse pehle yahi padho.** (Bhoolna nahi — yeh file hi yaad hai.)
 
-## Abhi ka state (29 Dec 14:37 UTC)
-- `seetal-vaani-train` (VAANI audio, Kokoro v6) → **RUNNING**
-- `seetal-gpu-v2` (text big 13.75M + block 256 + SFT 1,241 pairs) → **QUEUED**
-- `seetal-gpu-probe` → COMPLETE
-- CI → **success** (368 tests, ledger 110+ rows 0 issues)
-- kaggle-check workflow har 30 min: status, output copy, heal (max 2/din), vaani audit, auto-dispatch (bundle sha1 guard)
-- Status file: `reports/kaggle-status.json` · kernels: `seetal-gpu-v2`, `seetal-vaani-train` (bhupendra785)
+<!-- STATE -->
+## Abhi ka state (auto — `scripts/update_agla_kadam.py`, 2026-12-29 16:16 UTC)
 
-## Numbers (29 Dec 14:37)
-- bundle: 207,933 lines · ~7.5M tokens · 0 dups
-- shabdawali: 46,480 · SFT: 1,241 pairs · video-sft: 180 pairs (36 video)
-- trained text model: `reports/kaggle-mid-model.pt` (mid 4.64M, val_ce 2.5345) → LocalProvider default
-- val_ce target ≤2.0 · Chinchilla big = 275M tokens (abhi ~39x kam)
-- tests: 368 · ledger: 110 rows · `python3 status.py` → MODELS section
-
+- `seetal-gpu-v2` (text) → **COMPLETE**
+- `seetal-vaani-train` (VAANI) → **QUEUED**
+- kaggle-status checked_at: 2026-12-29T16:06:01.153800Z
+- CI → check `gh run list --workflow=ci.yml --limit 1`
+<!-- /STATE -->
+<!-- NUMBERS -->
+## Numbers (auto)
+- bundle: 207933 lines
+- SFT: 1241 pairs · video-sft: 180
+- shabdawali: 46480
+- tests: 369 · ledger: 118 rows
+<!-- /NUMBERS -->
 ## Agla kaam (order me)
 1. **VAANI COMPLETE hote hi**: `reports/vaani-audit.json` padho; eval FAILED even-epochs issue dekho
 2. **text big+SFT complete** → `python3 scripts/eval_model.py` (val_ce, SFT accuracy; abhi 2.2959 / 0.0)
