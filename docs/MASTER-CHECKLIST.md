@@ -48,3 +48,32 @@
 | 44 | chalna (gait numbers) | `data/hindi-chalna.jsonl` | ✓ |
 | 45 | multi-coding-language (Python/JS/HTML/SQL/bash/Java/C++) | `data/hindi-multicode.txt` | ✓ |
 | 46 | bahubhasha (Tamil, Telugu, Bengali, Marathi, Gujarati, Kannada, Malayalam, Punjabi, Odia, Urdu) | `data/hindi-bahubhasha.txt` | ✓ |
+| 47 | aggregate: train-bundle | `kaggle/data-dataset/train-bundle.txt` | ✓ |
+| 48 | aggregate: corpus-open | `data/corpus-open.txt` | ✓ |
+| 49 | aggregate: hindi-gyan | `data/hindi-gyan.txt` | ✓ |
+| 50 | aggregate: hindi-sab | `data/hindi-sab.txt` | ✓ |
+| 51 | val: night-val-science-notes | `data/night-val-science-notes.txt` | ✓ |
+| 52 | module: agent | `agent.py` | ✓ |
+| 53 | module: agent_runtime | `agent_runtime.py` | ✓ |
+| 54 | module: model_gateway | `model_gateway.py` | ✓ |
+| 55 | module: smartness | `smartness.py` | ✓ |
+| 56 | module: vision | `vision.py` | ✓ |
+| 57 | module: multimodal | `multimodal.py` | ✓ |
+| 58 | module: knowledge | `knowledge.py` | ✓ |
+| 59 | module: plugin_registry | `plugin_registry.py` | ✓ |
+| 60 | module: contracts | `contracts.py` | ✓ |
+| 61 | module: prompts | `prompts.py` | ✓ |
+| 62 | module: skill_promotion | `skill_promotion.py` | ✓ |
+| 63 | module: status | `status.py` | ✓ |
+| 64 | module: seetal_llm_v3 | `seetal_llm_v3/model.py` | ✓ |
+| 65 | module: seetal_llm_2 | `seetal_llm_2/tokenizer.py` | ✓ |
+| 66 | script: eval_golden | `scripts/eval_golden.py` | ✓ |
+| 67 | script: eval_varnmala | `scripts/eval_varnmala.py` | ✓ |
+| 68 | script: evidence_ledger | `scripts/evidence_ledger.py` | ✓ |
+| 69 | script: capability_registry | `scripts/capability_registry.py` | ✓ |
+| 70 | script: test_numbers | `scripts/test_numbers.py` | ✓ |
+| 71 | script: vaani_audit | `scripts/vaani_audit.py` | ✓ |
+| 72 | doc: MASTER-CHECKLIST | `docs/MASTER-CHECKLIST.md` | ✓ |
+| 73 | doc: SEETAL-TTS | `docs/SEETAL-TTS.md` | ✓ |
+| 74 | doc: BADA-MODEL-PLAN | `docs/BADA-MODEL-PLAN.md` | ✓ |
+| 75 | doc: TEST-NUMBERS | `docs/TEST-NUMBERS.md` | ✓ |

@@ -60,3 +60,8 @@ prosody ke liye zaroori; GAN on (joint_epoch 1) naturalness deta hai; save every
 - Dataset: `--min-dur 1.5` -> 640 -> **1,120 clips** (2,845 s)
 - config: stage2 max_len 180 -> **400**; batch 2; joint_epoch 99 -> **1** (GAN on);
   save_freq 1; lambda_slm 0.2; lambda_diff 1.0; lambda_sty 1.0; stage1 max_len 400
+
+## Probe (29 Dec) — kya abhi sahi nahi
+- SFT probe: 12 sawal → **0/12 sahi** (model SFT se pehle jawab nahi deta) — SFT run ke baad dobara naapna hai
+- System modules: 17/17 import OK · scripts compile OK · tests 319 passed · ledger 84 rows 0 issues
+- Checklist: 75 items (46 content + 29 system: modules, scripts, docs, aggregates) — 0 missing
