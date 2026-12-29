@@ -1,0 +1,77 @@
+"""tests/test_seetal_tts.py — apna TTS (seetal_tts): phonemes, audio, model, train smoke."""
+import os
+import sys
+import unittest
+
+import numpy as np
+import torch
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+
+from seetal_tts import audio as A  # noqa: E402
+from seetal_tts import phonemes as P  # noqa: E402
+from seetal_tts.model import SeetalTTS, count_parameters  # noqa: E402
+
+
+class TestPhonemes(unittest.TestCase):
+    def test_vocab_has_pad(self):
+        self.assertEqual(P.VOCAB[0], P.PAD)
+
+    def test_text_to_ids_nonempty(self):
+        ids = P.text_to_ids("नमस्ते")
+        self.assertGreater(len(ids), 0)
+        self.assertTrue(all(isinstance(i, int) for i in ids))
+
+    def test_ids_roundtrip(self):
+        ids = P.text_to_ids("प्रेम")
+        self.assertIn("p", P.ids_to_text(ids))
+
+
+class TestAudio(unittest.TestCase):
+    def test_stft_shape(self):
+        x = np.zeros(24000, dtype=np.float32)
+        m = A.stft(x)
+        self.assertEqual(m.shape[0], A.N_FFT // 2 + 1)
+
+    def test_mel_filterbank_shape(self):
+        fb = A.mel_filterbank()
+        self.assertEqual(fb.shape, (A.N_MELS, A.N_FFT // 2 + 1))
+
+    def test_log_mel_shape(self):
+        t = np.arange(24000) / 24000.0
+        x = (0.3 * np.sin(2 * np.pi * 220 * t)).astype(np.float32)
+        m = A.log_mel(x)
+        self.assertEqual(m.shape[0], A.N_MELS)
+
+    def test_griffin_lim_returns_wave(self):
+        t = np.arange(12000) / 24000.0
+        x = (0.3 * np.sin(2 * np.pi * 220 * t)).astype(np.float32)
+        m = A.log_mel(x)
+        w = A.griffin_lim(m, iters=2)
+        self.assertGreater(len(w), 0)
+        self.assertLessEqual(float(np.max(np.abs(w))), 1.0)
+
+
+class TestModel(unittest.TestCase):
+    def test_forward_shapes(self):
+        model = SeetalTTS()
+        ids = torch.tensor([[1, 5, 7, 9, 0], [2, 4, 6, 0, 0]])
+        dur = torch.ones_like(ids)
+        mel, dur_pred = model(ids, dur_target=dur)
+        self.assertEqual(mel.shape[0], 2)
+        self.assertEqual(mel.shape[2], A.N_MELS)
+        self.assertEqual(dur_pred.shape, ids.shape)
+
+    def test_params_positive(self):
+        self.assertGreater(count_parameters(SeetalTTS()), 10000)
+
+    def test_infer_without_dur(self):
+        model = SeetalTTS()
+        ids = torch.tensor([[3, 4, 5, 6]])
+        mel, dur = model(ids)
+        self.assertGreater(mel.shape[1], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
