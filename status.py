@@ -157,13 +157,45 @@ def text_report(s: dict) -> str:
     L.append("PLATFORM  " + " ".join(
         f"{k}={'ok' if v.get('ok') else 'FAIL'}" for k, v in s["platform"].items()))
     L.append(f"TESTS     {s['tests']}")
+    m = s.get("models", {})
+    t = m.get("text", {})
+    if t:
+        L.append(f"MODELS    text={t.get('size')} {t.get('params'):,} params val_ce={t.get('val_ce')} "
+                 f"ppl={t.get('val_ppl')} steps={t.get('steps')} when={t.get('when')}")
+    L.append(f"          local_provider={m.get('local_provider')} kernels={m.get('kernels')} "
+             f"vaani_issues={m.get('vaani_audit_issues')}")
     L.append(f"SYSTEM    python={s['system'].get('python')} torch={s['system'].get('torch')} "
              f"cuda={s['system'].get('cuda')} docs={s['system'].get('docs')}")
     return "\n".join(L)
 
 
+
+
+def models_section():
+    """Trained model(s) — kya juda hai system se."""
+    rep = _j("reports/kaggle-mid-kaggle_report.json", {}) or {}
+    st = _j("reports/kaggle-status.json", {}) or {}
+    va = _j("reports/vaani-audit.json", {}) or {}
+    out = {}
+    if rep:
+        out["text"] = {"ckpt": "reports/kaggle-mid-model.pt", "size": rep.get("size"),
+                       "params": rep.get("params"), "val_ce": rep.get("val_ce"),
+                       "val_ppl": rep.get("val_ppl"), "steps": rep.get("steps"),
+                       "when": rep.get("when")}
+    try:
+        import model_gateway
+        lp = model_gateway.LocalProvider()
+        out["local_provider"] = {"ckpt": os.path.basename(lp.ckpt), "available": lp.available()}
+    except Exception as e:  # pragma: no cover
+        out["local_provider"] = {"error": str(e)[:80]}
+    out["kernels"] = {"text": st.get("seetal-gpu-v2"), "vaani": st.get("seetal-vaani-train")}
+    out["vaani_audit_issues"] = va.get("issue_count")
+    return out
+
+
 def build(run_tests=False):
     return {
+        "models": models_section(),
         "training": training_section(),
         "data": data_section(),
         "agents": agents_section(),

@@ -34,3 +34,12 @@ class TestTrainedModelConnected(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestStatusShowsModel(unittest.TestCase):
+    def test_status_models_section(self):
+        import status as S
+        m = S.models_section()
+        self.assertIn("text", m)
+        self.assertTrue(m["local_provider"]["available"])
+        self.assertEqual(m["local_provider"]["ckpt"], "kaggle-mid-model.pt")
