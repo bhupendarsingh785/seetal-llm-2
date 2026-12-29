@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   check:
@@ -106,6 +107,29 @@ jobs:
           python3 scripts/kaggle_heal.py || true
           git add reports/kaggle-heal.json 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "kaggle heal: $(date -u +%FT%TZ)" && git pull --rebase --autostash -q && git push)
+      - name: auto-dispatch training (jab slot khali ho)
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          v=$(kaggle kernels status bhupendra785/seetal-vaani-train 2>&1 | tail -1)
+          t=$(kaggle kernels status bhupendra785/seetal-gpu-v2 2>&1 | tail -1)
+          echo "vaani: $v"; echo "text: $t"
+          if echo "$v $t" | grep -qE "RUNNING|QUEUED"; then
+            echo "slot busy - skip auto-dispatch"
+            exit 0
+          fi
+          echo "slot free -> dispatch kaggle-train + vaani-train"
+          curl -s -X POST -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/kaggle-train.yml/dispatches" \
+            -d '{"ref":"main"}' | head -3
+          sleep 20
+          curl -s -X POST -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/vaani-train.yml/dispatches" \
+            -d '{"ref":"main"}' | head -3
 # status check 05:14
 # v4 check 05:16
 # v4b 05:19
