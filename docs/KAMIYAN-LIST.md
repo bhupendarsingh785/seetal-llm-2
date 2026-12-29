@@ -55,4 +55,4 @@
 | T16 | frameworks (React, FastAPI, PyTorch, TensorFlow) — data nahi | **fixed** | data/hindi-frameworks.txt |
 | T17 | Rattle ka poora syntax nahi (sirf 1 example) | **fixed** | data/hindi-rattle.txt (README se: contracts, unsafe verified, backend, bootstrap, limits) |
 | T18 | tool-use data 8 entries (kam) | **fixed** | 52 tools (hindi-tool-use.jsonl) |
-| T19 | model families data 27 lines (kam) | open | har family ka detail (abhi 27 lines) |
+| T19 | model families data 27 lines (kam) | **fixed** | 60 lines: har family detail (tiers, MoE, MLA, YaRN, RLVR) |

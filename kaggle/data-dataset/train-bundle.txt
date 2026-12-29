@@ -157823,3 +157823,28 @@ Hinglish: Sequential = layers ka line.
 {"kaam": "bench", "kab": "speed naapo", "args": {}, "jawab": "result"}
 {"kaam": "sandbox", "kab": "sandbox me chalao", "args": {}, "jawab": "result"}
 {"kaam": "browser", "kab": "browser me dekho", "args": {}, "jawab": "result"}
+## Har family ka detail (2026)
+### GPT-6 (OpenAI, Sep 2026)
+- Astra (top, $10/$50 per 1M), Sol (workhorse, $2/$10), Luna (cheap, $0.10/$0.50)
+- context ~1.05M tokens, output 128K max, text + image
+- GPT-6.1 Sol (Sep 29), 6.2 (Nov 17), 6.3 Astra (Dec 11, text+vision+audio input)
+### Gemini 4 Argon (Google, Oct 13 2026)
+- 1M context, 1M output, text+image+audio+video+PDF
+- Flash line: 3.5 Flash (May), 3.6 Flash, 3.5 Flash-Lite, 3.5 Flash Cyber (Jul 21)
+### Claude 5.x (Anthropic)
+- Fable 5.1, Opus 5.5, Sonnet 5.5, Haiku 5.5 — 1M context, text+image
+### Kimi (Moonshot)
+- K2 -> K2.5 (Jan 2026, multimodal) -> K2.6 (Apr) -> K3 (Jul 16: 2.8T MoE, 104B active, 1M, text+image+video, open weights) -> K3.1 Pro (Oct 24)
+### DeepSeek
+- V4 Pro (1.6T total, 49B active) / V4 Flash (284B, 13B active), preview Apr 24 2026, 1M context, MIT
+- V4.1 Flash (Sep), V4.1 Flash 1017 (Oct 17)
+### Qwen (Alibaba)
+- Qwen3.5-397B-A17B (Feb 2026, 262K, text+image+video, Apache 2.0) -> 122B-A10B / 35B-A3B / 27B -> 3.6-Plus (Apr) -> 3.7-Max (May) -> 3.8-Max
+### Sarvam
+- 2B (28L, hidden 2048, 16 heads, 8 kv, 8192 ctx, 4T tokens) -> 30B MoE (2.4B active, 65K) -> 105B MoE (10.3B active, 128K, 12T tokens, MLA, 128 experts)
+## Kya seekhna (hamare liye)
+- Tier system: top / workhorse / cheap (GPT-6 ka Astra/Sol/Luna)
+- MoE: 128 experts, top-8 routing, shared expert
+- MLA (Multi-head Latent Attention) — KV cache chhota
+- YaRN scaling (40x) — 128K context
+- RLVR/GRPO reasoning post-training
