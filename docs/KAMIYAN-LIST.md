@@ -20,7 +20,7 @@
 | A6 | WER/UTMOS eval nahi | open | vaani_eval.py hai, UTMOS/WER libs nahi |
 | V1 | VAANI kernel RUNNING (complete nahi) | **fixed** | v5 COMPLETE: valid 640, stage1 val loss 0.598, eval FAILED even epochs (1 issue) |
 | V2 | VAANI dataset 640 clips (target 1000+) | open | min-dur 1.5 -> 1,120 clips push me |
-| D1 | bundle 156,343 lines (kam) | open | target 1M+ lines |
+| D1 | bundle 156,343 lines (kam) | partial | **203,295 lines** (shabdawali 46,480 se); target 1M+ |
 | D2 | shabdawali 1,035 shabd (kam) | **fixed** | 46,480 shabd (saare data se Devanagari shabd + g2p) |
 | D3 | bhav/uchcharan files 10-30 entries | open | aur entries chahiye |
 | S1 | system modules 17/17 import OK | ok | - |
