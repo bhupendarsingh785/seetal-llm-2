@@ -20,7 +20,10 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATUS = os.path.join(ROOT, "reports", "kaggle-status.json")
 HEAL = os.path.join(ROOT, "reports", "kaggle-heal.json")
-KERNEL_DIR = os.path.join(ROOT, "kaggle", "kernel2")
+KERNELS = {
+    "seetal-gpu-v2": os.path.join(ROOT, "kaggle", "kernel2"),
+    "seetal-vaani-train": os.path.join(ROOT, "kaggle", "vaani-kernel"),
+}
 MAX_PER_DAY = 2
 BAD = ("ERROR", "CANCEL")
 
@@ -43,29 +46,34 @@ def main(argv=None) -> int:
             state = {}
     attempts = int(state.get(today, 0))
 
-    status = "UNKNOWN"
+    st_all = {}
     if os.path.exists(STATUS):
         try:
-            status = json.load(open(STATUS, encoding="utf-8")).get("seetal-gpu-v2", "UNKNOWN")
+            st_all = json.load(open(STATUS, encoding="utf-8"))
         except Exception:
-            status = "UNKNOWN"
+            st_all = {}
 
-    print(f"status={status} attempts_today={attempts}/{MAX_PER_DAY}")
-    if not should_heal(status, attempts):
+    healed = 0
+    for name, kdir in KERNELS.items():
+        status = st_all.get(name, "UNKNOWN")
+        att = int(state.get(f"{today}:{name}", state.get(today, 0) if name == "seetal-gpu-v2" else 0))
+        print(f"{name}: status={status} attempts_today={att}/{MAX_PER_DAY}")
+        if not should_heal(status, att):
+            continue
+        if dry:
+            print("DRY: push karta", kdir)
+            continue
+        r = subprocess.run(["kaggle", "kernels", "push", "-p", kdir],
+                           capture_output=True, text=True)
+        print((r.stdout or "")[-300:])
+        print((r.stderr or "")[-200:])
+        state[f"{today}:{name}"] = att + 1
+        os.makedirs(os.path.dirname(HEAL), exist_ok=True)
+        json.dump(state, open(HEAL, "w", encoding="utf-8"))
+        print("heal attempt:", att + 1, name)
+        healed += 1
+    if not healed:
         print("heal nahi chahiye")
-        return 0
-    if dry:
-        print("DRY: push karta")
-        return 0
-
-    r = subprocess.run(["kaggle", "kernels", "push", "-p", KERNEL_DIR],
-                       capture_output=True, text=True)
-    print((r.stdout or "")[-300:])
-    print((r.stderr or "")[-200:])
-    state[today] = attempts + 1
-    os.makedirs(os.path.dirname(HEAL), exist_ok=True)
-    json.dump(state, open(HEAL, "w", encoding="utf-8"))
-    print("heal attempt:", attempts + 1)
     return 0
 
 

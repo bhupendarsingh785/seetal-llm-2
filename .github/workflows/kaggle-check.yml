@@ -78,6 +78,7 @@ jobs:
               return m.group(1) if m else "UNKNOWN"
           d = {"checked_at": datetime.datetime.utcnow().isoformat() + "Z",
                "seetal-gpu-v2": st("bhupendra785/seetal-gpu-v2"),
+               "seetal-vaani-train": st("bhupendra785/seetal-vaani-train"),
                "seetal-gpu-probe": st("bhupendra785/seetal-gpu-probe")}
           open("reports/kaggle-status.json", "w").write(json.dumps(d))
           print(d)
