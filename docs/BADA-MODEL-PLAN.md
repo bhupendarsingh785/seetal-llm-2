@@ -16,7 +16,7 @@
 | big-moe | 79.8M | 384 / 8 MoE 8 experts | halka batch |
 | large | 35.2M | 512 / 12 | haan (slow) |
 | xl | 102.2M | 768 / 16 | mushkil (batch 4-8) |
-| xxl | ~380M | 1024 / 24 | nahi — H100/A100 chahiye |
+| xxl | 285.2M | 1024 / 24 | nahi — H100/A100 chahiye |
 
 ## Farq (sach)
 - Sarvam-2B = 2,000M params; hamara big = 13.75M → **145x chhota**.
