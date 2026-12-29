@@ -107,6 +107,20 @@ jobs:
           python3 scripts/kaggle_heal.py || true
           git add reports/kaggle-heal.json 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "kaggle heal: $(date -u +%FT%TZ)" && git pull --rebase --autostash -q && git push)
+      - name: vaani audit (COMPLETE hone par log se kamiyan)
+        if: always()
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          st=$(kaggle kernels status bhupendra785/seetal-vaani-train 2>&1 | tail -1)
+          if echo "$st" | grep -q "COMPLETE"; then
+            kaggle kernels logs bhupendra785/seetal-vaani-train > /tmp/vaani.log 2>&1 || true
+            python3 scripts/vaani_audit.py /tmp/vaani.log | tail -20
+            git add reports/vaani-audit.json 2>/dev/null || true
+            git diff --cached --quiet || (git commit -m "vaani audit: $(date -u +%FT%TZ)" && git pull --rebase --autostash -q && git push)
+          else
+            echo "vaani not COMPLETE ($st) - skip audit"
+          fi
       - name: auto-dispatch training (jab slot khali ho)
         if: always()
         env:
