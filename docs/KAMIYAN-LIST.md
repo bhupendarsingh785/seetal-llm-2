@@ -65,3 +65,11 @@
 | W3 | vision.py classical CV hai (trained neural video understanding nahi) | open | neural video encoder chahiye |
 | W4 | video capabilities (frame continuity, tracking, scene/character consistency, lip-sync, action recognition) | partial | scripts/video_audit.py: continuity + frozen + motion naap (2 real video test: 45 frames, motion 5.75; 8 frames, 21.06) |
 | W5 | training-index: video 30 train / 6 val / 0 test (2,325 s) — audio 674 (6,127 s) | verified | — |
+
+## CI majbut (29 Dec)
+| # | Kami | Status | Ilaaj |
+|---|---|---|---|
+| C1 | tests data files gitignore me chhup jaati thi (video-models.json, video-sft, hindi-sft) | **fixed** | .gitignore me negation + `scripts/ci_preflight.py` (git ls-files check) |
+| C2 | CI me Pillow nahi → test_image_stats ERROR | **fixed** | install pinned pillow + test skip if missing |
+| C3 | dataset download step hatane se integration_check fail | **fixed** | optional download step wapas (continue-on-error) |
+| C4 | CI me timeout/concurrency/cache nahi, deps floating | **fixed** | timeout-minutes 20, concurrency cancel, ubuntu-24.04, pip cache, pinned deps (torch 2.5.1+cpu, tokenizers 0.20.3, numpy 2.1.3, pillow 11.0.0) |
