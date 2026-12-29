@@ -53,7 +53,7 @@
  },
  "pytest_voice": {
   "ok": true,
-  "detail": "16 passed in 0.04s"
+  "detail": "16 passed in 0.06s"
  },
  "stress_2000": {
   "ok": true,
@@ -61,11 +61,11 @@
  },
  "knowledge_graph": {
   "ok": true,
-  "detail": "nodes 169 | edges 224"
+  "detail": "nodes 171 | edges 226"
  },
  "evidence_ledger": {
   "ok": true,
-  "detail": "75 rows"
+  "detail": "81 rows"
  },
  "platform_verified_fresh": {
   "ok": true,
@@ -76,8 +76,8 @@
   "detail": "capabilities: 26"
  },
  "ledger_verify": {
-  "ok": true,
-  "detail": "ledger verify: 75 rows, 0 issues"
+  "ok": false,
+  "detail": "ledger verify: 81 rows, 1 issues"
  },
  "notebook_exists": {
   "ok": true,
