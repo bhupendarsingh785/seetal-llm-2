@@ -156263,3 +156263,81 @@ def stayed_objects(frames, thresh: int = THRESH, min_area: int = MIN_AREA) -> Li
 {"naam": "dar", "kya": "kaanpti aawaz", "kaise": "tez saans, ruk-ruk", "udaharan": "वो… वो कौन है?"}
 {"naam": "khushi", "kya": "halki, upar", "kaise": "aawaz me jaan", "udaharan": "वाह! ये तो कमाल है!"}
 {"naam": "udaasi", "kya": "dhimi, bhaari", "kaise": "lamba pause", "udaharan": "कुछ नहीं… रहने दो।"}
+{"naam":"chalne ki raftaar","number":"1.37 m/s (aam insan)","kaise":"dheema 1.0, aam 1.37, tez 1.8 m/s"}
+{"naam":"kadmi (stride)","number":"1.41 m (do kadam)","kaise":"ek kadam ~0.7 m"}
+{"naam":"cadence","number":"113 kadam/min","kaise":"tez chalne par 130+"}
+{"naam":"haath ka jhoolna","number":"32° aage, 39° peeche","kaise":"chalte waqt ulta haath aage"}
+{"naam":"sar ka hilna","number":"bolte waqt 75.7%, sunte waqt 12.8%","kaise":"baat karte hue zyada"}
+{"naam":"aankh jhapakna","number":"17/min aaram, 26 baat karte hue, 4.5 padhte hue","kaise":""}
+{"naam":"jism ka jhoolna","number":"~4 cm","kaise":"khade rehne par"}
+{"naam":"hath ka ishara","number":"2.1-10/min","kaise":"bolte waqt"}
+{"naam":"bolne ki raftaar","number":"3-5 shabd/syllable per second","kaise":"tez 6+, dheema 2.5"}
+{"naam":"baat ki baari","number":"~200 ms gap","kaise":"CANDOR 2023: turn gap 200ms, backchannel 33.7%, nods 6.9/min"}
+{"naam":"duri (proxemics)","number":"0-45cm ghanisht, 45cm-1.2m dost, 1.2-3.6m sामाजिक, 3.6m+ dur","kaise":"Hall 1966"}
+{"naam":"bhaav se chalna","number":"khushi me tez, udaasi me dheema","kaise":"kandhe jhuke = thakawat"}
+# Multi-coding-language — ek hi model me Python, JS, HTML, SQL, bash, Java, C++
+## Python
+def namaste(naam: str) -> str:
+    return f"नमस्ते {naam}!"
+Hinglish: function banao jo naam le aur "नमस्ते <naam>" return kare.
+## JavaScript
+```js
+const namaste = (naam) => `नमस्ते ${naam}!`;
+console.log(namaste("Swag"));
+Hinglish: arrow function, template string.
+## HTML + CSS
+```html
+<h1 style="color: #ff6b00">नमस्ते</h1>
+Hinglish: HTML me heading, CSS se rang.
+## SQL
+```sql
+SELECT naam, umar FROM log WHERE umar > 18 ORDER BY naam;
+Hinglish: SELECT columns FROM table WHERE condition ORDER BY.
+## Bash
+for f in *.wav; do echo "$f"; done
+Hinglish: loop har wav file par.
+## Java
+```java
+class Namaste { public static void main(String[] a) { System.out.println("नमस्ते"); } }
+## C++
+```cpp
+#include <iostream>
+int main() { std::cout << "नमस्ते\n"; return 0; }
+## Kya seekhna hai
+- Har bhasha ka basic: variable, loop, function, class, error.
+- Naam badlo to structure same: Python def / JS const / Java class.
+- Code padhna bhi: "ye line kya karti hai" ka jawab.
+# Bahubhasha (multi-language) — Indian bhashaon me basic baat (Hindi matlab ke saath)
+## Tamil
+- वणक्कम (vanakkam) = नमस्ते
+- एप्पड़ी इरुक्कीरिंगा? = कैसे हो?
+- नन्द्रि (nandri) = धन्यवाद
+## Telugu
+- नमस्कारम् = नमस्ते
+- एला उन्नारु? = कैसे हो?
+- धन्यवादालु = धन्यवाद
+## Bengali
+- नमस्कार = नमस्ते
+- कেমন आछेन? = कैसे हो?
+- धन्यवाद = धन्यवाद
+## Marathi
+- कसे आहात? = कैसे हो?
+## Gujarati
+- नमस्ते = नमस्ते
+- केम छो? = कैसे हो?
+- आभार = धन्यवाद
+## Kannada
+- हेगिद्दीरा? = कैसे हो?
+## Malayalam
+- सुखमानो? = कैसे हो?
+- नन्दि = धन्यवाद
+## Punjabi
+- सत स्री अकाल = नमस्ते
+- किदाँ? = कैसे हो?
+- धनवाद = धन्यवाद
+## Odia
+- केमिटि आछन्ति? = कैसे हो?
+## Urdu
+- अस्सलामु अलैकुम = नमस्ते
+- कैसे हैं? = कैसे हो?
+- शुक्रिया = धन्यवाद
