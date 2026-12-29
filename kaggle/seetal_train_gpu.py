@@ -70,6 +70,9 @@ def find_tokenizer(data_dir: str) -> str:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--size", choices=list(SIZES), default="mid")
+    ap.add_argument("--sft", action="store_true", help="SFT stage (hindi-sft.jsonl)")
+    ap.add_argument("--sft-steps", type=int, default=1500)
+    ap.add_argument("--sft-lr", type=float, default=1e-4)
     ap.add_argument("--steps", type=int, default=20000)
     ap.add_argument("--block", type=int, default=128)
     ap.add_argument("--batch", type=int, default=32)
@@ -148,12 +151,46 @@ def main():
     fin = summary["final"]
     print(f"final: {json.dumps(fin, indent=1)}")
 
+    sft_info = None
+    if a.sft:
+        sp = os.path.join(data_dir, "hindi-sft.jsonl")
+        if not os.path.exists(sp):
+            sp = os.path.join(ROOT, "data", "hindi-sft.jsonl")
+        if os.path.exists(sp):
+            lines = []
+            for l in open(sp, encoding="utf-8"):
+                if l.strip():
+                    r = json.loads(l)
+                    lines.append("प्रश्न: " + r["prompt"] + "\nउत्तर: " + r["response"] + "\n\n")
+            sft_text = "".join(lines)
+            sft_tok = torch.tensor(encode_chunks(tok, sft_text), dtype=torch.long)
+            print(f"SFT: {len(lines)} pairs, {len(sft_tok):,} tok")
+
+            def get_sft_batch(split):
+                ix = torch.randint(0, max(1, len(sft_tok) - a.block - 1), (a.batch,), generator=gen)
+                return (torch.stack([sft_tok[i:i + a.block] for i in ix]),
+                        torch.stack([sft_tok[i + 1:i + a.block + 1] for i in ix]))
+
+            tcfg2 = TrainConfig(max_steps=a.sft_steps, batch_size=a.batch, seq_len=a.block,
+                                lr=a.sft_lr, min_lr=a.sft_lr / 10, schedule="cosine",
+                                weight_decay=0.01, beta2=0.999, out_dir=a.out, seed=a.seed,
+                                eval_every=max(1, a.sft_steps // 5),
+                                save_every=max(1, a.sft_steps // 2), device=str(device))
+            s2 = train_loop(model, tcfg2, get_sft_batch)
+            sft_info = {"pairs": len(lines), "steps": a.sft_steps, "lr": a.sft_lr,
+                        "loss": s2["final"].get("val_ce")}
+            print("SFT done:", json.dumps(sft_info))
+        else:
+            print("SFT: hindi-sft.jsonl nahi mila — SFT skip")
+
     os.makedirs(a.out, exist_ok=True)
     rep = {"when": time.strftime("%Y-%m-%dT%H:%M:%S"), "device": str(device),
            "size": a.size, "params": int(model.count_parameters()),
            "steps": a.steps, "block": a.block, "batch": a.batch, "lr": a.lr,
            "val_ce": fin["val_ce"], "val_ppl": fin["val_ppl"],
            "seconds": round(time.time() - t0, 1)}
+    if sft_info:
+        rep["sft"] = sft_info
     # checkpoint integrity: model.pt ka sha256 + size report me
     _mp = os.path.join(a.out, "model.pt")
     if os.path.exists(_mp):

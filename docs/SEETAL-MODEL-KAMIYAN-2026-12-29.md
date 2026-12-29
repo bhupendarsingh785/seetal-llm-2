@@ -46,3 +46,10 @@
 5. **Asli insan ki recordings** — apni awaaz, 10-30 min
 6. **Eval harness** — perplexity + WER + UTMOS + bhav accuracy
 7. **Data scale** — bundle 1M+ lines, shabdawali 50k+ shabd
+
+## Upgrade (29 Dec 2026)
+- **SFT data**: `data/hindi-sft.jsonl` — 401 sawal-jawab pairs (bhav-gehrai, ras-bhav,
+  bhav-ichchha, vatavaran, swar, matra, niyam, shabdawali) → `kaggle/data-dataset/hindi-sft.jsonl`
+- **SFT stage** in `kaggle/seetal_train_gpu.py`: `--sft --sft-steps 1500 --sft-lr 1e-4`
+  (format: "प्रश्न: …\nउत्तर: …\n\n")
+- **Bada model**: `--size big` (dim 384, 8 layers, ~13.8M params) + `--block 256` (seq 256)

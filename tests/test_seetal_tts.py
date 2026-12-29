@@ -149,3 +149,12 @@ class TestUchcharan(unittest.TestCase):
         from seetal_tts import uchcharan as U
         self.assertGreaterEqual(len(U.rules()), 10)
         self.assertGreater(len(U.ipa("प्रेम")), 2)
+
+
+class TestSftData(unittest.TestCase):
+    def test_sft_jsonl_valid(self):
+        import json as _j
+        p = os.path.join(ROOT, "data", "hindi-sft.jsonl")
+        rows = [_j.loads(l) for l in open(p, encoding="utf-8") if l.strip()]
+        self.assertGreater(len(rows), 300)
+        self.assertTrue(all(r.get("prompt") and r.get("response") for r in rows))
