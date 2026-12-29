@@ -205,5 +205,19 @@
   "ok": true,
   "at": 1798430340,
   "when": "2026-12-28T03:59:00Z"
+ },
+ {
+  "action": "status",
+  "api_ok": true,
+  "kernels": {
+   "bhupendra785/seetal-gpu-probe": "COMPLETE",
+   "bhupendra785/seetal-gpu-v2": "COMPLETE"
+  },
+  "active_kernel": "bhupendra785/seetal-gpu-v2",
+  "kernels_ok": true,
+  "note": "COMPLETE = kernel khatam; training success ke liye push ka gpu field dekho",
+  "ok": true,
+  "at": 1798533577,
+  "when": "2026-12-29T08:39:37Z"
  }
 ]
