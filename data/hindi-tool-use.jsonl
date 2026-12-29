@@ -1,0 +1,8 @@
+{"kaam":"search","kab":"jab jawab internet par hai","args":{"q":"sawal"},"jawab":"results[]"}
+{"kaam":"calc","kab":"jab hisaab chahiye","args":{"expr":"2+2"},"jawab":"4"}
+{"kaam":"read_file","kab":"jab file padhni hai","args":{"path":"x.txt"},"jawab":"text"}
+{"kaam":"write_file","kab":"jab file likhni hai","args":{"path":"x.txt","content":"..."},"jawab":"ok"}
+{"kaam":"run_code","kab":"jab test karna hai","args":{"lang":"python","code":"..."},"jawab":"stdout"}
+{"kaam":"memory","kab":"jab yaad rakhna hai","args":{"text":"..."},"jawab":"saved"}
+{"kaam":"kaggle_status","kab":"jab training dekhni hai","args":{"kernel":"seetal-gpu-v2"},"jawab":"RUNNING/QUEUED/COMPLETE"}
+{"kaam":"send_message","kab":"jab user ko batana hai","args":{"text":"..."},"jawab":"sent"}

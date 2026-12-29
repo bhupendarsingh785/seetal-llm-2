@@ -157611,3 +157611,30 @@ Qwen3.5-397B-A17B (Feb 2026, 262K context, text+image+video) -> 3.5-122B/35B/27B
 Sarvam-2B (28 layers, hidden 2048) -> Sarvam-30B MoE (2.4B active, 65K) -> Sarvam-105B MoE (10.3B active, 128K, 12T tokens)
 ## Rattle (Anthropic, Dec 17 2026)
 Rust-like, dependently-typed; requires/ensures contracts; AnTT proof assistant; verified compiler to x86-64 Linux; Apache 2.0 research preview.
+## Rust
+```rust
+fn namaste(naam: &str) -> String { format!("नमस्ते {}", naam) }
+Hinglish: Rust me ownership — `&str` borrow, `String` naya.
+## Go
+```go
+package main
+import "fmt"
+func main() { fmt.Println("नमस्ते") }
+## TypeScript
+```ts
+const namaste = (naam: string): string => `नमस्ते ${naam}`;
+## SQL join
+SELECT a.naam, b.sheher FROM log a JOIN gaon b ON a.gaon_id = b.id;
+## Tool use (MCP / function calling)
+```json
+{"tool": "search", "args": {"q": "मौसम आज"}, "id": "call_1"}
+Hinglish: model tool maangta hai -> tool chalta hai -> result model ko wapas.
+MCP = Model Context Protocol — tool ko model se jodne ka cable.
+{"kaam":"search","kab":"jab jawab internet par hai","args":{"q":"sawal"},"jawab":"results[]"}
+{"kaam":"calc","kab":"jab hisaab chahiye","args":{"expr":"2+2"},"jawab":"4"}
+{"kaam":"read_file","kab":"jab file padhni hai","args":{"path":"x.txt"},"jawab":"text"}
+{"kaam":"write_file","kab":"jab file likhni hai","args":{"path":"x.txt","content":"..."},"jawab":"ok"}
+{"kaam":"run_code","kab":"jab test karna hai","args":{"lang":"python","code":"..."},"jawab":"stdout"}
+{"kaam":"memory","kab":"jab yaad rakhna hai","args":{"text":"..."},"jawab":"saved"}
+{"kaam":"kaggle_status","kab":"jab training dekhni hai","args":{"kernel":"seetal-gpu-v2"},"jawab":"RUNNING/QUEUED/COMPLETE"}
+{"kaam":"send_message","kab":"jab user ko batana hai","args":{"text":"..."},"jawab":"sent"}
