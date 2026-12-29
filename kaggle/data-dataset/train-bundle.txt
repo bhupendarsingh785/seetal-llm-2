@@ -156243,3 +156243,23 @@ def stayed_objects(frames, thresh: int = THRESH, min_area: int = MIN_AREA) -> Li
 {"niyam": "व → व/व़", "kya": "व = v/ʋ; 'व' होंठ-दाँत से", "udaharan": "वायु"}
 {"niyam": "य → y/j", "kya": "य = j (या)", "udaharan": "या"}
 {"niyam": "श/ष/स", "kya": "श = ʃ (शान), ष = ʂ (मोटा स), स = s", "udaharan": "शान, राष्ट्र, सूरज"}
+{"naam": "sochne ka rukna", "kya": "bolne se pehle chhota 'उम्म…' ya 'हाँ…'", "kaise": "0.3-0.8 s pause, dheemi saans", "udaharan": "उम्म… मुझे लगता है… ठीक है"}
+{"naam": "saans", "kya": "lamba vakya ke beech saans", "kaise": "0.2-0.4 s, halki", "udaharan": "मैंने सोचा था कि… (साँस) …चलो ठीक है"}
+{"naam": "hichkichahat", "kya": "shabd dohraana: 'वो… वो क्या है'", "kaise": "pehla shabd adhoora", "udaharan": "वो… वो मेरी बात सुनो"}
+{"naam": "halki hansi", "kya": "vakya ke beech 'हह'", "kaise": "naak se, chhoti", "udaharan": "हह, ये तो मज़ेदार है"}
+{"naam": "aansu bhara", "kya": "gala bhaari, aawaz kaanpti", "kaise": "dhima, beech me rukna", "udaharan": "मुझे… मुझे नहीं पता था"}
+{"naam": "gussa kadak", "kya": "shabd tez, saans bhaari", "kaise": "chhote vaakya, zor", "udaharan": "बस! अब बहुत हुआ।"}
+{"naam": "pyaar bhara", "kya": "aawaz narm, dhimi", "kaise": "halki muskaan ke saath", "udaharan": "आ जाओ, बैठो।"}
+{"naam": "fisalti aawaz", "kya": "shabd ka aakhri hissa dhima", "kaise": "vakya ke ant me neeche", "udaharan": "चलो… ठीक है…"}
+{"naam": "jaldi bolna", "kya": "uttar me tez, kam pause", "kaise": "1.1x raftaar", "udaharan": "हाँ हाँ ठीक है चलो"}
+{"naam": "dheere bolna", "kya": "thake hue, 0.85x", "kaise": "lamba pause", "udaharan": "अ… आज… बहुत थक गया हूँ"}
+{"naam": "sawal ka utar", "kya": "sawal ke baad 0.2-0.5 s", "kaise": "jawab se pehle chhota gap", "udaharan": "क्या हुआ? … कुछ नहीं।"}
+{"naam": "dohraana", "kya": "zaroori shabd do baar", "kaise": "dusri baar zor se", "udaharan": "नहीं, नहीं, ऐसा नहीं है"}
+{"naam": "whisper", "kya": "dheemi phusphusahat", "kaise": "sirf hawa, kam aawaz", "udaharan": "(फुसफुसाते हुए) यहाँ कोई है"}
+{"naam": "muskaan ke saath", "kya": "bolte hue muskurana", "kaise": "aawaz me halki chamak", "udaharan": "अरे वाह! बहुत अच्छा!"}
+{"naam": "josh", "kya": "utsaah se bolna", "kaise": "raftaar tez, pitch upar", "udaharan": "चलो! शुरू करते हैं!"}
+{"naam": "thakawat", "kya": "aakhri shabd ghutna", "kaise": "vakya ka ant dhima", "udaharan": "बस… अब और नहीं…"}
+{"naam": "sharm", "kya": "dheemi, jhijhakti", "kaise": "aawaz halki, neeche", "udaharan": "…आप… ठीक हैं?"}
+{"naam": "dar", "kya": "kaanpti aawaz", "kaise": "tez saans, ruk-ruk", "udaharan": "वो… वो कौन है?"}
+{"naam": "khushi", "kya": "halki, upar", "kaise": "aawaz me jaan", "udaharan": "वाह! ये तो कमाल है!"}
+{"naam": "udaasi", "kya": "dhimi, bhaari", "kaise": "lamba pause", "udaharan": "कुछ नहीं… रहने दो।"}
