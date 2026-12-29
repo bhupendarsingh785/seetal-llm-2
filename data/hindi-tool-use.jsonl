@@ -1,8 +1,52 @@
-{"kaam":"search","kab":"jab jawab internet par hai","args":{"q":"sawal"},"jawab":"results[]"}
-{"kaam":"calc","kab":"jab hisaab chahiye","args":{"expr":"2+2"},"jawab":"4"}
-{"kaam":"read_file","kab":"jab file padhni hai","args":{"path":"x.txt"},"jawab":"text"}
-{"kaam":"write_file","kab":"jab file likhni hai","args":{"path":"x.txt","content":"..."},"jawab":"ok"}
-{"kaam":"run_code","kab":"jab test karna hai","args":{"lang":"python","code":"..."},"jawab":"stdout"}
-{"kaam":"memory","kab":"jab yaad rakhna hai","args":{"text":"..."},"jawab":"saved"}
-{"kaam":"kaggle_status","kab":"jab training dekhni hai","args":{"kernel":"seetal-gpu-v2"},"jawab":"RUNNING/QUEUED/COMPLETE"}
-{"kaam":"send_message","kab":"jab user ko batana hai","args":{"text":"..."},"jawab":"sent"}
+{"kaam": "search", "kab": "internet par jawab", "args": {}, "jawab": "result"}
+{"kaam": "calc", "kab": "hisaab", "args": {}, "jawab": "result"}
+{"kaam": "read_file", "kab": "file padho", "args": {}, "jawab": "result"}
+{"kaam": "write_file", "kab": "file likho", "args": {}, "jawab": "result"}
+{"kaam": "run_code", "kab": "code chalao", "args": {}, "jawab": "result"}
+{"kaam": "memory", "kab": "yaad rakho", "args": {}, "jawab": "result"}
+{"kaam": "kaggle_status", "kab": "training dekho", "args": {}, "jawab": "result"}
+{"kaam": "send_message", "kab": "user ko bhejo", "args": {}, "jawab": "result"}
+{"kaam": "fetch_url", "kab": "page padho", "args": {}, "jawab": "result"}
+{"kaam": "grep", "kab": "file me dhoondho", "args": {}, "jawab": "result"}
+{"kaam": "ls", "kab": "folder dekho", "args": {}, "jawab": "result"}
+{"kaam": "edit", "kab": "file badlo", "args": {}, "jawab": "result"}
+{"kaam": "run_tests", "kab": "test chalao", "args": {}, "jawab": "result"}
+{"kaam": "git_status", "kab": "git dekho", "args": {}, "jawab": "result"}
+{"kaam": "git_commit", "kab": "commit karo", "args": {}, "jawab": "result"}
+{"kaam": "git_push", "kab": "push karo", "args": {}, "jawab": "result"}
+{"kaam": "image_view", "kab": "tasveer dekho", "args": {}, "jawab": "result"}
+{"kaam": "audio_transcribe", "kab": "audio suno", "args": {}, "jawab": "result"}
+{"kaam": "tts", "kab": "awaaz banao", "args": {}, "jawab": "result"}
+{"kaam": "video_make", "kab": "video banao", "args": {}, "jawab": "result"}
+{"kaam": "translate", "kab": "anuvad karo", "args": {}, "jawab": "result"}
+{"kaam": "summarise", "kab": "saransh", "args": {}, "jawab": "result"}
+{"kaam": "plan", "kab": "plan banao", "args": {}, "jawab": "result"}
+{"kaam": "remind", "kab": "yaad dilaao", "args": {}, "jawab": "result"}
+{"kaam": "calendar", "kab": "calendar dekho", "args": {}, "jawab": "result"}
+{"kaam": "email_draft", "kab": "email draft", "args": {}, "jawab": "result"}
+{"kaam": "whatsapp", "kab": "whatsapp draft", "args": {}, "jawab": "result"}
+{"kaam": "search_files", "kab": "file me text", "args": {}, "jawab": "result"}
+{"kaam": "train_status", "kab": "train status", "args": {}, "jawab": "result"}
+{"kaam": "deploy", "kab": "deploy karo", "args": {}, "jawab": "result"}
+{"kaam": "db_query", "kab": "database", "args": {}, "jawab": "result"}
+{"kaam": "http_request", "kab": "HTTP call", "args": {}, "jawab": "result"}
+{"kaam": "shell", "kab": "shell command", "args": {}, "jawab": "result"}
+{"kaam": "python_eval", "kab": "python chalao", "args": {}, "jawab": "result"}
+{"kaam": "json_parse", "kab": "JSON padho", "args": {}, "jawab": "result"}
+{"kaam": "diff", "kab": "file diff", "args": {}, "jawab": "result"}
+{"kaam": "log_tail", "kab": "log padho", "args": {}, "jawab": "result"}
+{"kaam": "config_get", "kab": "config padho", "args": {}, "jawab": "result"}
+{"kaam": "config_set", "kab": "config likho", "args": {}, "jawab": "result"}
+{"kaam": "measure", "kab": "naapo", "args": {}, "jawab": "result"}
+{"kaam": "draw_chart", "kab": "chart banao", "args": {}, "jawab": "result"}
+{"kaam": "make_table", "kab": "table banao", "args": {}, "jawab": "result"}
+{"kaam": "make_pdf", "kab": "PDF banao", "args": {}, "jawab": "result"}
+{"kaam": "make_docx", "kab": "Word banao", "args": {}, "jawab": "result"}
+{"kaam": "make_xlsx", "kab": "Excel banao", "args": {}, "jawab": "result"}
+{"kaam": "make_pptx", "kab": "slides banao", "args": {}, "jawab": "result"}
+{"kaam": "ocr", "kab": "padho image se", "args": {}, "jawab": "result"}
+{"kaam": "embed", "kab": "embedding banao", "args": {}, "jawab": "result"}
+{"kaam": "vector_search", "kab": "yaad me dhoondho", "args": {}, "jawab": "result"}
+{"kaam": "bench", "kab": "speed naapo", "args": {}, "jawab": "result"}
+{"kaam": "sandbox", "kab": "sandbox me chalao", "args": {}, "jawab": "result"}
+{"kaam": "browser", "kab": "browser me dekho", "args": {}, "jawab": "result"}

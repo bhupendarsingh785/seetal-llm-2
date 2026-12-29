@@ -51,8 +51,8 @@
 | # | Kami | Status | Ilaaj |
 |---|---|---|---|
 | T14 | multicode data patla tha (92 lines, 14 bhasha) | **fixed** | 190 lines: har bhasha ka core (loop/function/class/error) + common bugs |
-| T15 | Zig, Kotlin, Swift, Dart, Lua, Solidity — data nahi | open | aur bhasha chahiye |
-| T16 | frameworks (React, FastAPI, PyTorch, TensorFlow) — data nahi | open | framework data chahiye |
-| T17 | Rattle ka poora syntax nahi (sirf 1 example) | open | Rattle docs padh kar aur examples |
-| T18 | tool-use data 8 entries (kam) | open | 50+ tools/patterns |
-| T19 | model families data 27 lines (kam) | open | har family ka detail |
+| T15 | Zig, Kotlin, Swift, Dart, Lua, Solidity — data nahi | **fixed** | data/hindi-bhasha-aur.txt (6 bhasha core) |
+| T16 | frameworks (React, FastAPI, PyTorch, TensorFlow) — data nahi | **fixed** | data/hindi-frameworks.txt |
+| T17 | Rattle ka poora syntax nahi (sirf 1 example) | **fixed** | data/hindi-rattle.txt (README se: contracts, unsafe verified, backend, bootstrap, limits) |
+| T18 | tool-use data 8 entries (kam) | **fixed** | 52 tools (hindi-tool-use.jsonl) |
+| T19 | model families data 27 lines (kam) | open | har family ka detail (abhi 27 lines) |

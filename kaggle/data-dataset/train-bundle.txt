@@ -157702,3 +157702,124 @@ if [ -f x.txt ]; then cat x.txt; else echo "nahi hai"; fi
 - Rattle (contracts + proofs) — abhi sirf ek example hai, poora syntax nahi aaya
 - Zig, Kotlin, Swift, Dart, Lua, Solidity — abhi data nahi
 - Framework: React, FastAPI, PyTorch, TensorFlow — abhi data nahi
+# Aur coding bhasha — Zig, Kotlin, Swift, Dart, Lua, Solidity (core)
+## Zig
+```zig
+const std = @import("std");
+pub fn main() void {
+    std.debug.print("नमस्ते {s}\n", .{"Swag"});
+Hinglish: Zig me C jaisa control, par memory safety; `defer` se cleanup.
+## Kotlin
+```kotlin
+fun jodo(a: Int, b: Int): Int = a + b
+fun main() { println("नमस्ते") }
+Hinglish: JVM par chalti hai (Android ki bhasha), null safety `?`.
+## Swift
+```swift
+func jodo(_ a: Int, _ b: Int) -> Int { a + b }
+print("नमस्ते")
+Hinglish: Apple (iOS/macOS) ki bhasha, ARC memory.
+## Dart
+```dart
+void main() { print('नमस्ते'); }
+Hinglish: Flutter apps ki bhasha.
+## Lua
+```lua
+local function jodo(a, b) return a + b end
+Hinglish: chhoti scripting bhasha (games me use hoti hai).
+## Solidity
+```solidity
+contract Namaste {
+    string public msg = "नमस्ते";
+Hinglish: Ethereum smart contract ki bhasha.
+# Frameworks — React, FastAPI, PyTorch, TensorFlow (core)
+## React (UI)
+```jsx
+function Namaste({ naam }) { return <h1>नमस्ते {naam}</h1>; }
+Hinglish: component = function jo JSX return kare; props = input.
+## FastAPI (Python API)
+from fastapi import FastAPI
+app = FastAPI()
+@app.get("/naam")
+def naam(): return {"naam": "Swag"}
+Hinglish: decorator se route banta hai; JSON khud return hota hai.
+## PyTorch (deep learning)
+import torch, torch.nn as nn
+m = nn.Linear(10, 2)
+y = m(torch.randn(1, 10))
+loss = nn.functional.cross_entropy(y, torch.tensor([1]))
+loss.backward()
+Hinglish: tensor -> model -> loss -> backward -> optimizer.step().
+## TensorFlow / Keras
+import tensorflow as tf
+m = tf.keras.Sequential([tf.keras.layers.Dense(2)])
+y = m(tf.random.normal((1, 10)))
+Hinglish: Sequential = layers ka line.
+# Rattle (Anthropic, Dec 2026) — detail (README se)
+- Rust dialect (editions jaisa) — normal Rust se shuru karke memory safety proofs mil jaate hain
+- Functions par `requires` / `ensures` contracts — AnTT proof assistant me likhe
+- Compiler har function ko proof obligations me badalta hai; routine wale borrow checker
+  discharge karta hai, baaki tactic ya handwritten proof se
+- `unsafe` blocks bhi verify hote hain — bina foreign code ke verified program me UB nahi
+- Verified backend: proofs MIR (compiler ka intermediate) par, backend theorem executable tak le jaata hai
+- Self-hosting: compiler khud Rattle me likha hai, AnTT se bootstrap hota hai
+## Limitations (README)
+- Sirf x86-64 Linux; language aur stdlib incomplete
+- Verified program stack/heap khatam hone se abort kar sakta hai
+- Threat model me trusted base aur known holes listed hain
+- `rattle build --unproved` proofs skip karta hai (koi guarantee nahi)
+## Build
+- x86-64 Linux + AVX2, 16 GiB RAM, ~10 GB disk, gcc, Bazelisk
+- bootstrap 4-6 ghante (12 cores, 32 GiB RAM)
+{"kaam": "search", "kab": "internet par jawab", "args": {}, "jawab": "result"}
+{"kaam": "calc", "kab": "hisaab", "args": {}, "jawab": "result"}
+{"kaam": "read_file", "kab": "file padho", "args": {}, "jawab": "result"}
+{"kaam": "write_file", "kab": "file likho", "args": {}, "jawab": "result"}
+{"kaam": "run_code", "kab": "code chalao", "args": {}, "jawab": "result"}
+{"kaam": "memory", "kab": "yaad rakho", "args": {}, "jawab": "result"}
+{"kaam": "kaggle_status", "kab": "training dekho", "args": {}, "jawab": "result"}
+{"kaam": "send_message", "kab": "user ko bhejo", "args": {}, "jawab": "result"}
+{"kaam": "fetch_url", "kab": "page padho", "args": {}, "jawab": "result"}
+{"kaam": "grep", "kab": "file me dhoondho", "args": {}, "jawab": "result"}
+{"kaam": "ls", "kab": "folder dekho", "args": {}, "jawab": "result"}
+{"kaam": "edit", "kab": "file badlo", "args": {}, "jawab": "result"}
+{"kaam": "run_tests", "kab": "test chalao", "args": {}, "jawab": "result"}
+{"kaam": "git_status", "kab": "git dekho", "args": {}, "jawab": "result"}
+{"kaam": "git_commit", "kab": "commit karo", "args": {}, "jawab": "result"}
+{"kaam": "git_push", "kab": "push karo", "args": {}, "jawab": "result"}
+{"kaam": "image_view", "kab": "tasveer dekho", "args": {}, "jawab": "result"}
+{"kaam": "audio_transcribe", "kab": "audio suno", "args": {}, "jawab": "result"}
+{"kaam": "tts", "kab": "awaaz banao", "args": {}, "jawab": "result"}
+{"kaam": "video_make", "kab": "video banao", "args": {}, "jawab": "result"}
+{"kaam": "translate", "kab": "anuvad karo", "args": {}, "jawab": "result"}
+{"kaam": "summarise", "kab": "saransh", "args": {}, "jawab": "result"}
+{"kaam": "plan", "kab": "plan banao", "args": {}, "jawab": "result"}
+{"kaam": "remind", "kab": "yaad dilaao", "args": {}, "jawab": "result"}
+{"kaam": "calendar", "kab": "calendar dekho", "args": {}, "jawab": "result"}
+{"kaam": "email_draft", "kab": "email draft", "args": {}, "jawab": "result"}
+{"kaam": "whatsapp", "kab": "whatsapp draft", "args": {}, "jawab": "result"}
+{"kaam": "search_files", "kab": "file me text", "args": {}, "jawab": "result"}
+{"kaam": "train_status", "kab": "train status", "args": {}, "jawab": "result"}
+{"kaam": "deploy", "kab": "deploy karo", "args": {}, "jawab": "result"}
+{"kaam": "db_query", "kab": "database", "args": {}, "jawab": "result"}
+{"kaam": "http_request", "kab": "HTTP call", "args": {}, "jawab": "result"}
+{"kaam": "shell", "kab": "shell command", "args": {}, "jawab": "result"}
+{"kaam": "python_eval", "kab": "python chalao", "args": {}, "jawab": "result"}
+{"kaam": "json_parse", "kab": "JSON padho", "args": {}, "jawab": "result"}
+{"kaam": "diff", "kab": "file diff", "args": {}, "jawab": "result"}
+{"kaam": "log_tail", "kab": "log padho", "args": {}, "jawab": "result"}
+{"kaam": "config_get", "kab": "config padho", "args": {}, "jawab": "result"}
+{"kaam": "config_set", "kab": "config likho", "args": {}, "jawab": "result"}
+{"kaam": "measure", "kab": "naapo", "args": {}, "jawab": "result"}
+{"kaam": "draw_chart", "kab": "chart banao", "args": {}, "jawab": "result"}
+{"kaam": "make_table", "kab": "table banao", "args": {}, "jawab": "result"}
+{"kaam": "make_pdf", "kab": "PDF banao", "args": {}, "jawab": "result"}
+{"kaam": "make_docx", "kab": "Word banao", "args": {}, "jawab": "result"}
+{"kaam": "make_xlsx", "kab": "Excel banao", "args": {}, "jawab": "result"}
+{"kaam": "make_pptx", "kab": "slides banao", "args": {}, "jawab": "result"}
+{"kaam": "ocr", "kab": "padho image se", "args": {}, "jawab": "result"}
+{"kaam": "embed", "kab": "embedding banao", "args": {}, "jawab": "result"}
+{"kaam": "vector_search", "kab": "yaad me dhoondho", "args": {}, "jawab": "result"}
+{"kaam": "bench", "kab": "speed naapo", "args": {}, "jawab": "result"}
+{"kaam": "sandbox", "kab": "sandbox me chalao", "args": {}, "jawab": "result"}
+{"kaam": "browser", "kab": "browser me dekho", "args": {}, "jawab": "result"}
