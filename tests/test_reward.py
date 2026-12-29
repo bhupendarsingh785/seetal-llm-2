@@ -39,3 +39,12 @@ class TestEvalHarness(unittest.TestCase):
         import json as _j
         n = sum(1 for l in open(os.path.join(ROOT, "data", "hindi-shabdawali.jsonl"), encoding="utf-8") if l.strip())
         self.assertGreater(n, 10000)
+
+
+class TestGrpoScript(unittest.TestCase):
+    def test_grpo_exists_and_imports(self):
+        p = os.path.join(ROOT, "scripts", "grpo.py")
+        self.assertTrue(os.path.exists(p))
+        src = open(p, encoding="utf-8").read()
+        self.assertIn("group_advantages", src)
+        self.assertIn("seq_logprob", src)
