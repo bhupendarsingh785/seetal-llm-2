@@ -20,7 +20,7 @@
 ## Agla kaam (order me)
 1. **VAANI COMPLETE hote hi**: `reports/vaani-audit.json` padho; eval FAILED even-epochs issue dekho
 2. **text big+SFT complete** → `python3 scripts/eval_model.py` (val_ce, SFT accuracy; abhi 2.2959 / 0.0)
-3. **RLVR (GRPO)**: `scripts/reward.py` verifier se, SFT ke baad (plan: `docs/ASALI-TRAINING-PLAN.md`)
+3. **RLVR (GRPO)**: `scripts/grpo.py` BAN GAYA (group sampling + reward verifier + group advantage, CPU smoke chala). SFT ke baad isi se RLVR chalana
 4. **Video training**: 36 videos → Kaggle dataset `seetal-video-data` upload → `kaggle/video-kernel` (WeMM-Video-2B/4B 4-bit + LoRA). Setup: `docs/VIDEO-TRAIN-SETUP.md`
 5. **Data**: 7.5M → 275M tokens (Hindi wiki + corpora)
 6. **Baaki open**: `docs/KAMIYAN-LIST.md` (seetal_tts 273k → 2M+, multimodal, bhav data)
