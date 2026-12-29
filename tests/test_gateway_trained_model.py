@@ -43,3 +43,19 @@ class TestStatusShowsModel(unittest.TestCase):
         self.assertIn("text", m)
         self.assertTrue(m["local_provider"]["available"])
         self.assertEqual(m["local_provider"]["ckpt"], "kaggle-mid-model.pt")
+
+
+class TestAuditFixes(unittest.TestCase):
+    def test_agent_has_ask(self):
+        s = open(os.path.join(ROOT, "agent.py"), encoding="utf-8").read()
+        self.assertIn("def cmd_ask", s)
+        self.assertIn('cmd == "ask"', s)
+
+    def test_gateway_auto_device(self):
+        s = open(os.path.join(ROOT, "model_gateway.py"), encoding="utf-8").read()
+        self.assertIn("torch.cuda.is_available()", s)
+        self.assertIn("_device", s)
+
+    def test_verify_sh_pipefail(self):
+        s = open(os.path.join(ROOT, "verify.sh"), encoding="utf-8").read()
+        self.assertIn("set -o pipefail", s)

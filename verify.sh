@@ -1,6 +1,7 @@
 #!/bin/bash
 # verify.sh — harness verification: tests + smoke + dup + abhyas
 set -e
+set -o pipefail
 cd "$(dirname "$0")"
 echo "== tests"; python3 -m unittest discover -s tests 2>&1 | tail -3
 echo "== v3 smoke"; python3 -m seetal_llm_v3.smoke_test 2>&1 | tail -1

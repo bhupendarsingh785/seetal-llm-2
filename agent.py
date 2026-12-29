@@ -73,6 +73,33 @@ def cmd_status() -> int:
     return 0
 
 
+def cmd_ask(question: str) -> int:
+    """Ek jagah se jawab: knowledge search + ModelGateway (local-first)."""
+    if not question:
+        print('sawal do: python3 agent.py ask "..."')
+        return 2
+    ctx = ""
+    try:
+        from knowledge import KnowledgeIndex
+        idx = KnowledgeIndex.load()
+        hits = idx.search(question, k=3)
+        if hits:
+            ctx = "\n".join(h.get("text", "") for h in hits)[:800]
+    except Exception:
+        pass
+    prompt = question if not ctx else f"सन्दर्भ:\n{ctx}\n\nप्रश्न: {question}\nउत्तर:"
+    from model_gateway import ModelGateway
+    gw = ModelGateway()
+    try:
+        out = gw.complete(prompt, max_tokens=128)
+    except Exception as e:
+        print("jawab nahi mila:", e)
+        return 1
+    print(out.get("text", ""))
+    print(f"\n[provider: {out.get('provider')}]")
+    return 0
+
+
 def main(argv=None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     if not argv or argv[0] in ("-h", "--help", "help"):
@@ -89,6 +116,8 @@ def main(argv=None) -> int:
         return cmd_kaggle(rest[0] if rest else None)
     if cmd == "status":
         return cmd_status()
+    if cmd == "ask":
+        return cmd_ask(" ".join(rest))
     print(f"unknown command: {cmd}")
     print(__doc__)
     return 2

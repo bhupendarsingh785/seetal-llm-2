@@ -157,20 +157,30 @@ class LocalProvider(Provider):
     def available(self) -> bool:
         return os.path.exists(self.ckpt) and os.path.exists(self.tok)
 
+    def _device(self):
+        import torch
+        if os.environ.get("SEETAL_FORCE_CPU") == "1":
+            return torch.device("cpu")
+        return torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
     def complete(self, prompt: str, *, max_tokens: int = 64,
                  temperature: float = 0.0, **kw) -> dict:
         if self._model is None:
             import torch
             from seetal_llm_2.tokenizer import BPE
             from seetal_llm_v3 import SeetalConfig, SeetalLLM
-            ck = torch.load(self.ckpt, map_location="cpu", weights_only=False)
+            dev = self._device()
+            ck = torch.load(self.ckpt, map_location=dev, weights_only=False)
             m = SeetalLLM(SeetalConfig(**ck["model_config"]))
             m.load_state_dict(ck["model_state"])
+            m.to(dev)
             m.eval()
             self._model = m
             self._tok = BPE.load(self.tok)
+            self._dev = dev
         import torch
-        ids = torch.tensor([self._tok.encode(prompt)], dtype=torch.long)
+        ids = torch.tensor([self._tok.encode(prompt)], dtype=torch.long,
+                           device=getattr(self, "_dev", None))
         out = self._model.generate(ids, max_new_tokens=max_tokens,
                                    temperature=max(temperature, 0.01), top_k=50)
         seq = out[0] if isinstance(out, tuple) else out
