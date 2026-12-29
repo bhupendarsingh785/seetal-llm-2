@@ -27,8 +27,8 @@
 | Context | 1M tokens | 256 | 4000x |
 | Params | 30B-3T MoE | 13.75M | 2000x+ |
 | Multimodal | text+image+video+audio | text only | poora |
-| Tools/agent | MCP, computer use | nahi sikhaya | poora |
+| Tools/agent | MCP, computer use | **tool-use data ab** (`hindi-tool-use.jsonl` 8 tools) | training + computer use |
 | Reasoning | RLVR/GRPO, thinking | SFT baaki | poora |
-| Coding languages | Python/JS/TS/Rust/Go/C++/Rattle | Python/JS/HTML/SQL/bash/Java/C++ (basic) | Rust/Go/TS/Rattle |
+| Coding languages | Python/JS/TS/Rust/Go/C++/Rattle | Python/JS/HTML/SQL/bash/Java/C++ + Rust/Go/TS/MCP (ab) | Rattle (proofs) |
 | Verification | contracts/proofs (Rattle) | reward.py (answer check) | code verifier |
 | Data | 4T-12T tokens | 4.7M | 1000000x |
