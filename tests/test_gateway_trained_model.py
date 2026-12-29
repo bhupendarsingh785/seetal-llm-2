@@ -79,3 +79,13 @@ class TestAudit2Fixes(unittest.TestCase):
 
     def test_serve_script_exists(self):
         self.assertTrue(os.path.exists(os.path.join(ROOT, "scripts", "serve.py")))
+
+
+class TestSystemPrompt(unittest.TestCase):
+    def test_prompt_v3_has_identity(self):
+        p = os.path.join(ROOT, "prompts", "system.md")
+        s = open(p, encoding="utf-8").read()
+        self.assertIn("Tum SEETAL ho", s)
+        self.assertIn("version: 3", s)
+        self.assertIn("model_gateway", s)
+        self.assertIn("verify nahi hua", s)
