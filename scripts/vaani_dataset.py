@@ -116,7 +116,8 @@ def build(manifest: str = MANIFEST, out: str = OUT, min_dur: float = 3.0,
             name = f"{n:04d}.wav"
             if not dry:
                 write_wav(os.path.join(wav_dir, name), samples)
-            csv_rows.append({"id": f"{n:04d}", "target_audio": f"wavs/{name}", "text": text})
+            csv_rows.append({"id": f"{n:04d}", "target_audio": f"wavs/{name}", "text": text,
+                             "emotion": key[1]})
 
     meta = {"clips": n, "seconds": round(total_s, 1), "sr": SR,
             "min_dur": min_dur, "groups": len(groups),
@@ -125,7 +126,7 @@ def build(manifest: str = MANIFEST, out: str = OUT, min_dur: float = 3.0,
     if not dry:
         os.makedirs(out, exist_ok=True)
         with open(os.path.join(out, "train.csv"), "w", newline="", encoding="utf-8") as f:
-            w = csv.DictWriter(f, fieldnames=["id", "target_audio", "text"])
+            w = csv.DictWriter(f, fieldnames=["id", "target_audio", "text", "emotion"])
             w.writeheader()
             w.writerows(csv_rows)
         json.dump(meta, open(os.path.join(out, "meta.json"), "w", encoding="utf-8"),

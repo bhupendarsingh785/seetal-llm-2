@@ -28,3 +28,11 @@ python3 -m seetal_tts.train --steps 2000 --batch 8           # asli training (GP
 - Data: data/vaani-dataset (640 clips, 24 kHz) — teacher clips (piper/tinyvoca/kokoro)
 - Aage: asli GPU training (2-8k steps), quality eval (WER/UTMOS/band deviation),
   asli insan ki recordings se data badhana
+
+## Bhav conditioning + jugaad (29 Dec 2026)
+- `seetal_tts/bhav.py` — 11 bhav (neutral, prem, haasya, shok, krodh, utsaah, bhay, jugupsa,
+  vismay, chinta, lajja) · `PROSODY` (rate, pitch_st) · `EXPRESSION` (brow, eye, mouth, hand)
+- Model me **bhav embedding** (273,681 params) — phoneme embedding ke saath jodta hai
+- Dataset me `emotion` column (640 rows) — `vaani_dataset.py` se
+- `seetal_tts/visemes.py` — phoneme → viseme (lip-sync ke liye: A, E, I, O, U, M, F, T, K, S, R, N, H, rest)
+- Tests: 15 (seetal_tts) → total 304

@@ -19,6 +19,7 @@ import torch.nn as nn
 from .audio import HOP, SR, log_mel, load_wav
 from .model import SeetalTTS, count_parameters
 from .phonemes import text_to_ids
+from .bhav import bhav_id
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data", "vaani-dataset")
@@ -38,7 +39,8 @@ def make_example(row, data_dir: str = DATA):
         return None
     sr, x = load_wav(os.path.join(data_dir, row["target_audio"]))
     mel = log_mel(x, sr).T  # (T, 80)
-    return torch.tensor(ids, dtype=torch.long), torch.tensor(mel, dtype=torch.float32)
+    bh = bhav_id(row.get("emotion", "neutral"))
+    return (torch.tensor(ids, dtype=torch.long), torch.tensor(mel, dtype=torch.float32), bh)
 
 
 def collate(batch):
@@ -47,11 +49,13 @@ def collate(batch):
     ids = torch.zeros(len(batch), max_n, dtype=torch.long)
     mel = torch.zeros(len(batch), max_t, 80)
     mask = torch.zeros(len(batch), max_t)
-    for i, (ii, mm) in enumerate(batch):
+    bhav = torch.zeros(len(batch), dtype=torch.long)
+    for i, (ii, mm, bh) in enumerate(batch):
         ids[i, :ii.shape[0]] = ii
         mel[i, :mm.shape[0]] = mm
         mask[i, :mm.shape[0]] = 1.0
-    return ids, mel, mask
+        bhav[i] = bh
+    return ids, mel, mask, bhav
 
 
 def main(argv=None) -> int:
@@ -85,11 +89,11 @@ def main(argv=None) -> int:
                 batch.append(ex)
         if not batch:
             break
-        ids, mel, mask = collate(batch)
+        ids, mel, mask, bhav = collate(batch)
         # target duration per phoneme = frames / n_phonemes (approx)
         n_ph = (ids != 0).sum(1).clamp(min=1)
         dur_t = (mask.sum(1) / n_ph).unsqueeze(1).expand(-1, ids.shape[1]).long().clamp(min=1)
-        out, dur_pred = model(ids, dur_target=dur_t)
+        out, dur_pred = model(ids, dur_target=dur_t, bhav=bhav)
         T = min(out.shape[1], mel.shape[1])
         loss = loss_fn(out[:, :T] * mask[:, :T, None], mel[:, :T] * mask[:, :T, None])
         opt.zero_grad()

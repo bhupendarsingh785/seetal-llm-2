@@ -9,6 +9,7 @@ import torch.nn as nn
 
 from .phonemes import VOCAB
 from .audio import N_MELS
+from .bhav import N_BHAV
 
 
 class SeetalTTS(nn.Module):
@@ -18,6 +19,7 @@ class SeetalTTS(nn.Module):
         self.dim = dim
         self.max_frames = max_frames
         self.emb = nn.Embedding(vocab_size, dim, padding_idx=0)
+        self.bhav_emb = nn.Embedding(N_BHAV, dim)
         enc_layer = nn.TransformerEncoderLayer(dim, heads, dim * 2, batch_first=True,
                                                activation="gelu", norm_first=True)
         self.encoder = nn.TransformerEncoder(enc_layer, layers)
@@ -28,10 +30,14 @@ class SeetalTTS(nn.Module):
         self.decoder = nn.TransformerEncoder(dec_layer, layers)
         self.mel_head = nn.Linear(dim, n_mels)
 
-    def forward(self, ids: torch.Tensor, dur_target: torch.Tensor | None = None):
-        """ids (B,N) -> (mel (B,T,80), dur_pred (B,N))"""
+    def forward(self, ids: torch.Tensor, dur_target: torch.Tensor | None = None,
+                bhav: torch.Tensor | None = None):
+        """ids (B,N) + bhav (B,) -> (mel (B,T,80), dur_pred (B,N))"""
         B, N = ids.shape
-        x = self.encoder(self.emb(ids))
+        x = self.emb(ids)
+        if bhav is not None:
+            x = x + self.bhav_emb(bhav).unsqueeze(1)
+        x = self.encoder(x)
         dur_pred = nn.functional.softplus(self.dur_head(x)).squeeze(-1)  # (B,N) frames
         if dur_target is None:
             dur = dur_pred.round().clamp(min=1).long()

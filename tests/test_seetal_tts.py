@@ -75,3 +75,32 @@ class TestModel(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestBhavAndVisemes(unittest.TestCase):
+    def test_bhav_ids(self):
+        from seetal_tts import bhav as B
+        self.assertEqual(B.bhav_id("krodh"), B.BHAV2ID["krodh"])
+        self.assertEqual(B.bhav_id("unknown_xyz"), 0)
+
+    def test_prosody_has_all_bhavs(self):
+        from seetal_tts import bhav as B
+        for b in B.BHAVS:
+            self.assertIn(b, B.PROSODY)
+
+    def test_expression_has_all_bhavs(self):
+        from seetal_tts import bhav as B
+        for b in B.BHAVS:
+            self.assertIn(b, B.EXPRESSION)
+
+    def test_visemes(self):
+        from seetal_tts import visemes as V
+        v = V.text_to_visemes("nəməst̪eː")
+        self.assertGreater(len(v), 0)
+        self.assertTrue(all(x in V.VISEMES for x in v))
+
+    def test_model_bhav_conditioning(self):
+        model = SeetalTTS()
+        ids = torch.tensor([[1, 5, 7, 9, 0]])
+        mel, dur = model(ids, dur_target=torch.ones_like(ids), bhav=torch.tensor([4]))
+        self.assertEqual(mel.shape[2], A.N_MELS)
