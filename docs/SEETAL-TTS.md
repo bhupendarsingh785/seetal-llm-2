@@ -36,3 +36,9 @@ python3 -m seetal_tts.train --steps 2000 --batch 8           # asli training (GP
 - Dataset me `emotion` column (640 rows) — `vaani_dataset.py` se
 - `seetal_tts/visemes.py` — phoneme → viseme (lip-sync ke liye: A, E, I, O, U, M, F, T, K, S, R, N, H, rest)
 - Tests: 15 (seetal_tts) → total 304
+
+## Hindi shabdawali (29 Dec 2026)
+- `data/hindi-shabdawali.jsonl` — **1,035 shabd** (word -> phoneme), hamare emotion lexicon,
+  bhav-vistar, vaani sentences, bhav-gehrai, vatavaran se
+- `seetal_tts/shabdawali.py` — word-level lookup (`load`, `lookup`)
+- `phonemes.text_to_phonemes` ab **pehle shabdawali** dekhta hai, phir g2p fallback

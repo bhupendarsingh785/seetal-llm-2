@@ -104,3 +104,24 @@ class TestBhavAndVisemes(unittest.TestCase):
         ids = torch.tensor([[1, 5, 7, 9, 0]])
         mel, dur = model(ids, dur_target=torch.ones_like(ids), bhav=torch.tensor([4]))
         self.assertEqual(mel.shape[2], A.N_MELS)
+
+
+class TestShabdawali(unittest.TestCase):
+    def test_lexicon_loads(self):
+        from seetal_tts import shabdawali as S
+        lex = S.load()
+        self.assertGreater(len(lex), 500)
+
+    def test_word_lookup(self):
+        from seetal_tts import shabdawali as S
+        self.assertIsNotNone(S.lookup("प्रेम"))
+
+    def test_word_level_phonemes(self):
+        from seetal_tts import phonemes as P
+        from seetal_tts import shabdawali as S
+        ph = P.text_to_phonemes("प्रेम")
+        self.assertEqual(ph, S.lookup("प्रेम"))
+
+    def test_fallback_unknown_word(self):
+        from seetal_tts import phonemes as P
+        self.assertGreater(len(P.text_to_ids("ज़ज़्ज़क")), 0)

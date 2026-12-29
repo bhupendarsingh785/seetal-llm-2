@@ -21,8 +21,25 @@ ID2CHAR = {i: c for c, i in CHAR2ID.items()}
 PAD_ID = 0
 
 
+from . import shabdawali as _sh  # noqa: E402
+
+
 def text_to_phonemes(text: str) -> str:
-    return g2p.sentence_to_phonemes(text)
+    """shabdawali (word lexicon) pehle, phir g2p fallback."""
+    lex = _sh.load()
+    parts = []
+    for w in text.split():
+        key = w.strip("।,.-—!?\"'()[]")
+        if not key:
+            continue
+        ph = lex.get(key)
+        if ph is None:
+            ph = g2p.word_to_phonemes(key) if hasattr(g2p, "word_to_phonemes") else ""
+        if ph:
+            parts.append(ph)
+    if not parts:
+        return g2p.sentence_to_phonemes(text)
+    return " ".join(parts)
 
 
 def text_to_ids(text: str) -> list[int]:
