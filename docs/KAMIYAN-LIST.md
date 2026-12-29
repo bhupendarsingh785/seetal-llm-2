@@ -18,7 +18,7 @@
 | A4 | mel loss L1 only (GAN nahi) | open | adversarial loss baaki |
 | A5 | data synthetic (640 teacher clips) | open | asli insan ki recording chahiye |
 | A6 | WER/UTMOS eval nahi | open | vaani_eval.py hai, UTMOS/WER libs nahi |
-| V1 | VAANI kernel RUNNING (complete nahi) | open | auto-dispatch + audit laga hai |
+| V1 | VAANI kernel RUNNING (complete nahi) | **fixed** | v5 COMPLETE: valid 640, stage1 val loss 0.598, eval FAILED even epochs (1 issue) |
 | V2 | VAANI dataset 640 clips (target 1000+) | open | min-dur 1.5 -> 1,120 clips push me |
 | D1 | bundle 156,343 lines (kam) | open | target 1M+ lines |
 | D2 | shabdawali 1,035 shabd (kam) | open | target 50k+ shabd |

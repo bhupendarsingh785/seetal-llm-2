@@ -1,0 +1,15 @@
+{
+ "issues": ["eval FAILED epochs: ['epoch00', 'epoch02', 'epoch04', 'epoch06', 'epoch08']"],
+ "checks": {
+  "valid_entries": 640,
+  "split": [608, 32],
+  "stage1_max_epoch": "10/10",
+  "stage1_val_loss": 0.598,
+  "eval_failed": "['epoch00', 'epoch02', 'epoch04', 'epoch06', 'epoch08']",
+  "eval_done": true,
+  "first_stage_missing": false,
+  "no_valid_entries": false,
+  "g2p_fail": false
+ },
+ "issue_count": 1
+}
