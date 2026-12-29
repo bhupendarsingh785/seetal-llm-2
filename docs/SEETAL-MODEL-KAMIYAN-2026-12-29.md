@@ -53,3 +53,10 @@
 - **SFT stage** in `kaggle/seetal_train_gpu.py`: `--sft --sft-steps 1500 --sft-lr 1e-4`
   (format: "प्रश्न: …\nउत्तर: …\n\n")
 - **Bada model**: `--size big` (dim 384, 8 layers, ~13.8M params) + `--block 256` (seq 256)
+
+## VAANI upgrade (research ke saath, 29 Dec 2026)
+Research: more data > more epochs (3x corpus -> +0.07 similarity, 12k clips); max_len 400 (5s)
+prosody ke liye zaroori; GAN on (joint_epoch 1) naturalness deta hai; save every epoch.
+- Dataset: `--min-dur 1.5` -> 640 -> **1,120 clips** (2,845 s)
+- config: stage2 max_len 180 -> **400**; batch 2; joint_epoch 99 -> **1** (GAN on);
+  save_freq 1; lambda_slm 0.2; lambda_diff 1.0; lambda_sty 1.0; stage1 max_len 400

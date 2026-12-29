@@ -22,7 +22,7 @@ jobs:
       - name: install
         run: pip install -q kaggle numpy
       - name: build vaani dataset (640 clips, 24 kHz)
-        run: python3 scripts/vaani_dataset.py
+        run: python3 scripts/vaani_dataset.py --min-dur 1.5
       - name: upload dataset + push kernel
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
