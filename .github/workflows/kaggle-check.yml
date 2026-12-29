@@ -53,7 +53,7 @@ jobs:
           echo "--- vaani log tail ---"
           kaggle kernels logs bhupendra785/seetal-vaani-train 2>&1 | tail -25
           echo "--- vaani log data ---"
-          kaggle kernels logs bhupendra785/seetal-vaani-train 2>&1 | grep -iE "monotonic_align|Successfully installed|ERROR:|Could not find|No matching distribution|misaki" | head -20
+          kaggle kernels logs bhupendra785/seetal-vaani-train 2>&1 | grep -iE "Valid entries|Split:|Wrote|G2P failures|Traceback|Error|error|stage1.log|File \"" | head -30
           echo "--- probe kernel ---"
           kaggle kernels status bhupendra785/seetal-gpu-probe 2>&1 | tail -2
           mkdir -p /tmp/pr && kaggle kernels output bhupendra785/seetal-gpu-probe -p /tmp/pr 2>&1 | tail -2
@@ -179,3 +179,4 @@ jobs:
 # check 18:04
 # check 18:21
 # check 01:23
+# vaani stage1 grep 01:24
