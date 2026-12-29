@@ -56,3 +56,12 @@
 | T17 | Rattle ka poora syntax nahi (sirf 1 example) | **fixed** | data/hindi-rattle.txt (README se: contracts, unsafe verified, backend, bootstrap, limits) |
 | T18 | tool-use data 8 entries (kam) | **fixed** | 52 tools (hindi-tool-use.jsonl) |
 | T19 | model families data 27 lines (kam) | **fixed** | 60 lines: har family detail (tiers, MoE, MLA, YaRN, RLVR) |
+
+## Video system (audit 29 Dec, paste-1-44)
+| # | Kami | Status | Ilaaj |
+|---|---|---|---|
+| W1 | video model checkpoint nahi (koi neural video model trained nahi) | open | video training kabhi chali hi nahi |
+| W2 | repo me MP4 nahi (manifest paths /scratch/input ke) | open | videos upload-only; manifest 36 video / 674 audio verified |
+| W3 | vision.py classical CV hai (trained neural video understanding nahi) | open | neural video encoder chahiye |
+| W4 | video capabilities (frame continuity, tracking, scene/character consistency, lip-sync, action recognition) | partial | scripts/video_audit.py: continuity + frozen + motion naap (2 real video test: 45 frames, motion 5.75; 8 frames, 21.06) |
+| W5 | training-index: video 30 train / 6 val / 0 test (2,325 s) — audio 674 (6,127 s) | verified | — |

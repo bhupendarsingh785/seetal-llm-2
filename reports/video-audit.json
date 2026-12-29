@@ -1,0 +1,20 @@
+[
+ {
+  "video": "Ai_engineer_banna_hai_Then_master_these_8_things._LLM_RAG_Al_Agents_Evals_Al_System_Design_A_Security_Deployment_Backend_MP4.mp4",
+  "frames": 45,
+  "fps": 2.0,
+  "motion_mean": 5.75,
+  "frozen_frames": 2,
+  "frozen_ratio": 0.045,
+  "issues": []
+ },
+ {
+  "video": "super_power.mp4",
+  "frames": 8,
+  "fps": 2.0,
+  "motion_mean": 21.06,
+  "frozen_frames": 0,
+  "frozen_ratio": 0.0,
+  "issues": []
+ }
+]
