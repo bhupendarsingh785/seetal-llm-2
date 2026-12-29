@@ -61,11 +61,11 @@
  },
  "knowledge_graph": {
   "ok": true,
-  "detail": "nodes 185 | edges 270"
+  "detail": "nodes 197 | edges 294"
  },
  "evidence_ledger": {
   "ok": true,
-  "detail": "101 rows"
+  "detail": "113 rows"
  },
  "platform_verified_fresh": {
   "ok": true,
@@ -77,7 +77,7 @@
  },
  "ledger_verify": {
   "ok": false,
-  "detail": "ledger verify: 101 rows, 3 issues"
+  "detail": "ledger verify: 113 rows, 1 issues"
  },
  "notebook_exists": {
   "ok": true,
