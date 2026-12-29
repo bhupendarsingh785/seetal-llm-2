@@ -26,3 +26,23 @@
 | S1 | system modules 17/17 import OK | ok | - |
 | S2 | tests 319 passed | ok | - |
 | S3 | ledger 84 rows 0 issues | ok | - |
+
+## Naye mile (29 Dec, dobara check ke baad)
+
+| # | Kami | Status | Ilaaj |
+|---|---|---|---|
+| F1 | data/train-bundle.txt stale (149,844 vs 156,343) | fixed | sync kiya |
+| F2 | auto-dispatch loop (dono COMPLETE par phir dispatch) | fixed | bundle sha1 guard |
+| F3 | heal sirf text kernel cover karta tha | fixed | dono kernels (max 2/din per kernel) |
+| F4 | SFT file na mile to chup-chaap skip | fixed | hard fail (SystemExit) |
+| F5 | NaN guard nahi tha training loop me | fixed | non-finite -> step skip; 10 lagataar -> ruk |
+| F6 | text kernel purane mid config se queue me tha | fixed | fresh push big+SFT |
+| F7 | VAANI ka log audit nahi tha | fixed | scripts/vaani_audit.py + workflow step |
+| F8 | kaggle-status.json me vaani nahi tha | fixed | vaani bhi add |
+| T11 | SFT pairs 401 (kam) | open | 1000+ chahiye |
+| T12 | tokenizer vocab 2000, fertility 3.68 (Sarvam 1.4-2.1) | open | naya tokenizer 8000+ vocab |
+| T13 | koi benchmark score nahi (perplexity ke alawa) | open | MMLU-type Hindi eval chahiye |
+| V3 | VAANI = Kokoro (doosre ke weights) | open | seetal_tts apna model (A1-A4) |
+| A7 | seetal_tts bhav conditioning untrained | open | GPU training ke baad |
+| D4 | multicode/bahubhasha/chalna data chhota (78 lines) | open | aur entries |
+| S4 | tests 323 passed | ok | - |
