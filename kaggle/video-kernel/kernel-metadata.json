@@ -1,0 +1,12 @@
+{
+  "id": "bhupendra785/seetal-video-train",
+  "title": "seetal-video-train",
+  "code_file": "video_train.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": ["bhupendra785/seetal-data", "bhupendra785/seetal-video-data"],
+  "kernel_sources": []
+}
