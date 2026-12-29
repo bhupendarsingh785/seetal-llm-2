@@ -144,7 +144,12 @@ class LocalProvider(Provider):
     capabilities = ("chat", "local")
 
     def __init__(self, ckpt: str | None = None, tok: str | None = None):
-        self.ckpt = ckpt or os.path.join(ROOT, "checkpoints-v3-night", "model.pt")
+        # trained model pehle (Kaggle se), phir night checkpoint
+        cands = [os.environ.get("SEETAL_CKPT", ""),
+                 os.path.join(ROOT, "reports", "kaggle-mid-model.pt"),
+                 os.path.join(ROOT, "checkpoints-v3-night", "model.pt"),
+                 os.path.join(ROOT, "checkpoints-v3", "model.pt")]
+        self.ckpt = ckpt or next((c for c in cands if c and os.path.exists(c)), cands[1])
         self.tok = tok or os.path.join(ROOT, "checkpoints", "tokenizer.json")
         self._model = None
         self._tok = None

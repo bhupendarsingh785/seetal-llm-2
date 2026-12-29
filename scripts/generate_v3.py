@@ -29,7 +29,9 @@ def load_v3(path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--ckpt", default=os.path.join(ROOT, "checkpoints-v3", "model.pt"))
+    _trained = os.path.join(ROOT, "reports", "kaggle-mid-model.pt")
+    _default = _trained if os.path.exists(_trained) else os.path.join(ROOT, "checkpoints-v3", "model.pt")
+    ap.add_argument("--ckpt", default=_default)
     ap.add_argument("--tok", default=os.path.join(ROOT, "checkpoints", "tokenizer.json"))
     ap.add_argument("--prompt", default="नमस्ते")
     ap.add_argument("--tokens", type=int, default=40)
