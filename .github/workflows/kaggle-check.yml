@@ -53,7 +53,7 @@ jobs:
           echo "--- vaani log tail ---"
           kaggle kernels logs bhupendra785/seetal-vaani-train 2>&1 | tail -25
           echo "--- vaani log data ---"
-          kaggle kernels logs bhupendra785/seetal-vaani-train 2>&1 | grep -iE "Valid entries|Split:|Wrote|G2P failures|Traceback|Error|error|stage1.log|File \"" | head -30
+          kaggle kernels logs bhupendra785/seetal-vaani-train 2>&1 | grep -iE "Epoch|epoch|loss|Saved|saved|checkpoint|best|FAILED|first_stage|second_stage" | head -40
           echo "--- probe kernel ---"
           kaggle kernels status bhupendra785/seetal-gpu-probe 2>&1 | tail -2
           mkdir -p /tmp/pr && kaggle kernels output bhupendra785/seetal-gpu-probe -p /tmp/pr 2>&1 | tail -2
@@ -186,3 +186,4 @@ jobs:
 # check 05:22
 # check 06:51
 # check 07:21
+# vaani train lines 07:24
