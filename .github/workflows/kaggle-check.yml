@@ -98,12 +98,17 @@ jobs:
       - name: copy kaggle output (report + model) to reports/
         if: always()
         run: |
-          if [ -f out/kaggle_report.json ]; then
-            cp out/kaggle_report.json reports/kaggle-mid-kaggle_report.json
+          echo "--- log tail ---"
+          tail -20 out/*.log 2>/dev/null || true
+          R=$(find out -name kaggle_report.json | head -1)
+          M=$(find out -name model.pt | head -1)
+          echo "report file: $R | model file: $M"
+          if [ -n "$R" ]; then
+            cp "$R" reports/kaggle-mid-kaggle_report.json
             echo "report copied"
           fi
-          if [ -f out/model.pt ]; then
-            cp out/model.pt reports/kaggle-mid-model.pt
+          if [ -n "$M" ]; then
+            cp "$M" reports/kaggle-mid-model.pt
             echo "model copied: $(stat -c%s reports/kaggle-mid-model.pt) bytes"
           fi
           git add reports/kaggle-mid-kaggle_report.json reports/kaggle-mid-model.pt 2>/dev/null || true
