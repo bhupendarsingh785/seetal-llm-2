@@ -157638,3 +157638,67 @@ MCP = Model Context Protocol — tool ko model se jodne ka cable.
 {"kaam":"memory","kab":"jab yaad rakhna hai","args":{"text":"..."},"jawab":"saved"}
 {"kaam":"kaggle_status","kab":"jab training dekhni hai","args":{"kernel":"seetal-gpu-v2"},"jawab":"RUNNING/QUEUED/COMPLETE"}
 {"kaam":"send_message","kab":"jab user ko batana hai","args":{"text":"..."},"jawab":"sent"}
+## Har bhasha ka core — ek jagah (chhota se bada)
+### Python core
+# variable, loop, function, class, error
+naam = "Swag"
+for i in range(3):
+    print(i, naam)
+def jodo(a, b): return a + b
+class Vyakti:
+    def __init__(self, naam): self.naam = naam
+    x = int("abc")
+except ValueError as e:
+    print("galat number:", e)
+### JavaScript core
+let naam = "Swag";
+for (let i = 0; i < 3; i++) console.log(i, naam);
+const jodo = (a, b) => a + b;
+class Vyakti { constructor(naam) { this.naam = naam; } }
+try { JSON.parse("{"); } catch (e) { console.log("galat JSON", e.message); }
+### TypeScript core
+type Naam = string;
+function jodo(a: number, b: number): number { return a + b; }
+interface Vyakti { naam: string; umar?: number; }
+### Rust core
+for i in 0..3 { println!("{} {}", i, naam); }
+fn jodo(a: i32, b: i32) -> i32 { a + b }
+struct Vyakti { naam: String }
+let r: Result<i32, String> = Ok(5);  // error = Result, panic nahi
+### Go core
+naam := "Swag"
+for i := 0; i < 3; i++ { fmt.Println(i, naam) }
+func jodo(a, b int) int { return a + b }
+type Vyakti struct { Naam string }
+if err != nil { fmt.Println("galat:", err) }
+### Java core
+String naam = "Swag";
+for (int i = 0; i < 3; i++) System.out.println(i + " " + naam);
+int jodo(int a, int b) { return a + b; }
+class Vyakti { String naam; Vyakti(String n) { naam = n; } }
+try { Integer.parseInt("abc"); } catch (NumberFormatException e) { System.out.println(e); }
+### C++ core
+std::string naam = "Swag";
+for (int i = 0; i < 3; i++) std::cout << i << " " << naam << "\n";
+struct Vyakti { std::string naam; };
+try { throw std::runtime_error("galat"); } catch (std::exception& e) { std::cout << e.what(); }
+### SQL core
+CREATE TABLE log (id INTEGER PRIMARY KEY, naam TEXT, umar INTEGER);
+INSERT INTO log (naam, umar) VALUES ('Swag', 25);
+SELECT * FROM log WHERE umar >= 18 ORDER BY naam;
+UPDATE log SET umar = 26 WHERE naam = 'Swag';
+DELETE FROM log WHERE id = 1;
+### Bash core
+naam="Swag"
+if [ -f x.txt ]; then cat x.txt; else echo "nahi hai"; fi
+## Common bugs (har bhasha me)
+- Python: `None` par indexing · mutable default arg `def f(x=[])`
+- JS: `==` vs `===` · `this` arrow function me
+- Rust: ownership move ke baad use
+- Go: `err != nil` check bhoolna
+- SQL: WHERE bhoolna (saari rows delete/update)
+- Bash: quotes na lagana ("$var" vs $var)
+## Kya seekhna hai (aage)
+- Rattle (contracts + proofs) — abhi sirf ek example hai, poora syntax nahi aaya
+- Zig, Kotlin, Swift, Dart, Lua, Solidity — abhi data nahi
+- Framework: React, FastAPI, PyTorch, TensorFlow — abhi data nahi
