@@ -265,3 +265,4 @@ data/vaani-dataset/
 !data/hindi-uchcharan-niyam.jsonl
 !data/hindi-awaz-realism.jsonl
 !data/hindi-chalna.jsonl
+!checkpoints/tokenizer.json
