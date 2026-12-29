@@ -158,3 +158,26 @@ class TestSftData(unittest.TestCase):
         rows = [_j.loads(l) for l in open(p, encoding="utf-8") if l.strip()]
         self.assertGreater(len(rows), 300)
         self.assertTrue(all(r.get("prompt") and r.get("response") for r in rows))
+
+
+class TestTrainingGuards(unittest.TestCase):
+    def test_sft_in_kaggle_dataset(self):
+        import os as _os
+        self.assertTrue(_os.path.exists(_os.path.join(ROOT, "kaggle", "data-dataset", "hindi-sft.jsonl")))
+
+    def test_train_script_has_sft_hard_fail(self):
+        s = open(os.path.join(ROOT, "kaggle", "seetal_train_gpu.py"), encoding="utf-8").read()
+        self.assertIn("SFT chhoda nahi jayega", s)
+        self.assertIn("bundle bahut chhota", s)
+
+
+class TestTrainingReliability(unittest.TestCase):
+    def test_nan_guard_present(self):
+        s = open(os.path.join(ROOT, "seetal_llm_v3", "train.py"), encoding="utf-8").read()
+        self.assertIn("[nan-guard]", s)
+        self.assertIn("math.isfinite", s)
+        self.assertIn("nan_streak", s)
+
+    def test_bundle_not_empty(self):
+        p = os.path.join(ROOT, "kaggle", "data-dataset", "train-bundle.txt")
+        self.assertGreater(os.path.getsize(p), 5_000_000)

@@ -123,6 +123,8 @@ def main():
             print(f"  + {fn}: {len(t):,} chars")
         text = "\n\n".join(parts)
         print(f"bundle: {len(parts)} files, {len(text):,} chars")
+        if len(text) < 1_000_000:
+            raise SystemExit(f"bundle bahut chhota ({len(text):,} chars) — data check karo")
         vtext = open(os.path.join(data_dir, "corpus-open-val.txt"), encoding="utf-8").read()
         tr = torch.tensor(encode_chunks(tok, text), dtype=torch.long)
         va = torch.tensor(encode_chunks(tok, vtext), dtype=torch.long)
@@ -185,7 +187,7 @@ def main():
                         "loss": s2["final"].get("val_ce")}
             print("SFT done:", json.dumps(sft_info))
         else:
-            print("SFT: hindi-sft.jsonl nahi mila — SFT skip")
+            raise SystemExit("SFT: hindi-sft.jsonl nahi mila — SFT chhoda nahi jayega (fail)")
 
     os.makedirs(a.out, exist_ok=True)
     rep = {"when": time.strftime("%Y-%m-%dT%H:%M:%S"), "device": str(device),

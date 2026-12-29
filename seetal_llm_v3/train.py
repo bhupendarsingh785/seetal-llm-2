@@ -238,6 +238,7 @@ def train_loop(
     out_dir = Path(train_cfg.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     history = []
+    nan_streak = 0
     t0 = time.time()
 
     for step in range(start_step, train_cfg.max_steps):
@@ -271,6 +272,15 @@ def train_loop(
         if use_scaler:
             scaler.unscale_(optimizer)
         grad_norm = float(torch.nn.utils.clip_grad_norm_(model.parameters(), train_cfg.grad_clip).item())
+        # NaN guard: loss ya grad_norm non-finite -> step skip (weights safe); 10 lagataar -> ruk jao
+        if (not math.isfinite(accum_loss)) or (not math.isfinite(grad_norm)):
+            nan_streak += 1
+            optimizer.zero_grad(set_to_none=True)
+            print(f"[nan-guard] step {step + 1}: non-finite (loss={accum_loss}, grad={grad_norm}) — skip ({nan_streak})")
+            if nan_streak >= 10:
+                raise RuntimeError(f"NaN streak {nan_streak} at step {step + 1} — training rok di")
+            continue
+        nan_streak = 0
         if use_scaler:
             scaler.step(optimizer)
             scaler.update()
