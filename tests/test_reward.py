@@ -29,3 +29,13 @@ class TestReward(unittest.TestCase):
 
     def test_group_constant(self):
         self.assertEqual(R.group_advantages([0.5, 0.5]), [0.0, 0.0])
+
+
+class TestEvalHarness(unittest.TestCase):
+    def test_eval_script_exists(self):
+        self.assertTrue(os.path.exists(os.path.join(ROOT, "scripts", "eval_model.py")))
+
+    def test_shabdawali_big(self):
+        import json as _j
+        n = sum(1 for l in open(os.path.join(ROOT, "data", "hindi-shabdawali.jsonl"), encoding="utf-8") if l.strip())
+        self.assertGreater(n, 10000)

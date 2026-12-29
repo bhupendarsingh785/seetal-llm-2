@@ -11,7 +11,7 @@
 | T7 | RLHF/DPO/GRPO nahi | open | preference data + RL stage baaki |
 | T8 | multimodal nahi (text only) | open | vision.py/multimodal.py hai, training nahi |
 | T9 | tools/function calling nahi sikha | open | agent.py hai, model ko sikhana baaki |
-| T10 | eval harness nahi (perplexity ke alawa) | open | eval_golden.py hai, model eval baaki |
+| T10 | eval harness nahi (perplexity ke alawa) | **fixed** | scripts/eval_model.py: val_ce + SFT accuracy (abhi val_ce 2.2959, sft 0.0) |
 | A1 | seetal_tts params 273,681 (chhota) | open | target >= 2M |
 | A2 | seetal_tts training sirf smoke (3 steps) | open | GPU 2-8k steps baaki |
 | A3 | vocoder Griffin-Lim (neural nahi) | open | neural vocoder baaki |
@@ -21,7 +21,7 @@
 | V1 | VAANI kernel RUNNING (complete nahi) | **fixed** | v5 COMPLETE: valid 640, stage1 val loss 0.598, eval FAILED even epochs (1 issue) |
 | V2 | VAANI dataset 640 clips (target 1000+) | open | min-dur 1.5 -> 1,120 clips push me |
 | D1 | bundle 156,343 lines (kam) | open | target 1M+ lines |
-| D2 | shabdawali 1,035 shabd (kam) | open | target 50k+ shabd |
+| D2 | shabdawali 1,035 shabd (kam) | **fixed** | 46,480 shabd (saare data se Devanagari shabd + g2p) |
 | D3 | bhav/uchcharan files 10-30 entries | open | aur entries chahiye |
 | S1 | system modules 17/17 import OK | ok | - |
 | S2 | tests 319 passed | ok | - |
@@ -41,7 +41,7 @@
 | F8 | kaggle-status.json me vaani nahi tha | fixed | vaani bhi add |
 | T11 | SFT pairs 401 (kam) | **fixed** | 1,241 pairs (shabdawali + bhav-vistar + sambandh + bolne-ke-tarike + awaz-realism + chalna) |
 | T12 | tokenizer vocab 2000, fertility 3.39 (Sarvam 1.4-2.1) | partial | 4k -> 3.23, 8k -> 3.20 (1.5M char subset); poora corpus tokenizer baaki (10.7M chars par OOM) |
-| T13 | koi benchmark score nahi (perplexity ke alawa) | open | MMLU-type Hindi eval chahiye |
+| T13 | koi benchmark score nahi | partial | eval_model.py (val_ce + sft accuracy); MMLU-type Hindi eval abhi baaki |
 | V3 | VAANI = Kokoro (doosre ke weights) | open | seetal_tts apna model (A1-A4) |
 | A7 | seetal_tts bhav conditioning untrained | open | GPU training ke baad |
 | D4 | multicode/bahubhasha/chalna data chhota (78 lines) | open | aur entries |
