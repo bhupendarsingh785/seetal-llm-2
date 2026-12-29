@@ -268,3 +268,5 @@ data/vaani-dataset/
 !checkpoints/tokenizer.json
 !data/hindi-tool-use.jsonl
 !data/video-models.json
+!data/video-sft.jsonl
+!data/hindi-sft.jsonl
