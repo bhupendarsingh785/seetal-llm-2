@@ -46,3 +46,13 @@
 | A7 | seetal_tts bhav conditioning untrained | open | GPU training ke baad |
 | D4 | multicode/bahubhasha/chalna data chhota (78 lines) | open | aur entries |
 | S4 | tests 323 passed | ok | - |
+
+## Research ke baad naye gap (29 Dec, shaam 2)
+| # | Kami | Status | Ilaaj |
+|---|---|---|---|
+| T14 | multicode data patla tha (92 lines, 14 bhasha) | **fixed** | 190 lines: har bhasha ka core (loop/function/class/error) + common bugs |
+| T15 | Zig, Kotlin, Swift, Dart, Lua, Solidity — data nahi | open | aur bhasha chahiye |
+| T16 | frameworks (React, FastAPI, PyTorch, TensorFlow) — data nahi | open | framework data chahiye |
+| T17 | Rattle ka poora syntax nahi (sirf 1 example) | open | Rattle docs padh kar aur examples |
+| T18 | tool-use data 8 entries (kam) | open | 50+ tools/patterns |
+| T19 | model families data 27 lines (kam) | open | har family ka detail |
