@@ -7,6 +7,10 @@ on:
       - 'kaggle/kernel2/**'
       - '.github/workflows/kaggle-train.yml'
 
+concurrency:
+  group: seetal-git
+  cancel-in-progress: false
+
 jobs:
   push:
     runs-on: ubuntu-latest

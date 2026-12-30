@@ -11,6 +11,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: seetal-git
+  cancel-in-progress: false
+
 jobs:
   vaani:
     runs-on: ubuntu-latest

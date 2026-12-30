@@ -12,7 +12,7 @@ permissions:
 
 # ek waqt me sirf ek check (do push ek saath aayein to git conflict na ho)
 concurrency:
-  group: kaggle-check
+  group: seetal-git
   cancel-in-progress: false
 
 jobs:
@@ -98,10 +98,10 @@ jobs:
           git config user.email "bhupendarsingh785@gmail.com"
           git config user.name "bhupendarsingh785"
           git add reports/kaggle-status.json
-          git diff --cached --quiet || (git commit -m "kaggle status: $(date -u +%FT%TZ)" && git pull --rebase -q && git push)
+          git diff --cached --quiet || (git commit -m "kaggle status: $(date -u +%FT%TZ)" && for i in 1 2 3; do git pull --rebase --autostash -q && git push && break; sleep 5; done)
           python3 scripts/update_agla_kadam.py || true
           git add docs/AGLA-KADAM.md 2>/dev/null || true
-          git diff --cached --quiet || (git commit -m "agla-kadam: auto $(date -u +%FT%TZ)" && git pull --rebase --autostash -q && git push)
+          git diff --cached --quiet || (git commit -m "agla-kadam: auto $(date -u +%FT%TZ)" && for i in 1 2 3; do git pull --rebase --autostash -q && git push && break; sleep 5; done)
       - name: download kaggle output (text kernel)
         if: always()
         env:
