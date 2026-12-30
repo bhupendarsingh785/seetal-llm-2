@@ -207982,3 +207982,50 @@ STRIX टेलीविजन एक स्वीडिश टेलीवि�
 - 2D animation: चलना (cadence 90-120), कूदना, गिरना, झूलना, उछलना
 - VFX: गेंद/पत्थर का उछाल, धमाके का बिखराव, हवा में पत्ते
 - video: कैमरा motion, projectile, parallax
+# मशीन और औजार — कैसे काम करते हैं (सरल भौतिकी से)
+## सरल मशीनें (simple machines) — 6
+- **लीवर (lever)**: MA = प्रयास भुजा ÷ भार भुजा (effort arm / load arm) · संतुलन: प्रयास × दूरी = भार × दूरी
+  - Class 1: fulcrum बीच में (सी-saw, कैंची, हथौड़ा)
+  - Class 2: भार बीच में (ठेला wheelbarrow, बोतल opener) — हमेशा बल कम
+  - Class 3: प्रयास बीच में (चिमटी, मछली की छड़, हाथ की बांह) — गति और पहुँच
+- **पुली (pulley)**: MA = भार उठाने वाले रस्सी के हिस्सों की संख्या · चरखी (block and tackle): 4 हिस्से → 400 N का बोझ 100 N से
+- **झुकाव तल (inclined plane)**: MA = लंबाई ÷ ऊँचाई (1/sinθ) · wheelchair ramp 1:12 से तेज़ नहीं
+- **पहिया-धुरी (wheel and axle)**: MA = पहिये की त्रिज्या ÷ धुरी की त्रिज्या
+- **वेज (wedge)**: चीरने/फाड़ने के लिए — झुकाव तल का दोहरा रूप
+- **पेंच (screw)**: MA = परिधि ÷ पिच (thread distance)
+## गियर (gear)
+- गियर अनुपात = चालित दाँत ÷ चालक दाँत (driven teeth ÷ driver teeth)
+- बड़ा गियर चलाए छोटा → तेज़ पर बल कम; छोटा चलाए बड़ा → धीमा पर बल ज़्यादा
+- साइकिल: पैडल का chainring 40 दाँत, पीछे 20 दाँत → 2 घुमाव प्रति पैडल घुमाव
+- टॉर्क अनुपात = गियर अनुपात; कोणीय गति अनुपात = उलटा
+## काम और ऊर्जा (हमेशा सच)
+- काम (work) W = F × d (जूल J) · 1 J = 1 N × 1 m
+- मशीन बल घटा सकती है पर काम नहीं — जितना बल बचा उतनी दूरी बढ़ी
+- शक्ति P = W / t (वाट W) · दक्षता = उत्पादन काम / इनपुट काम
+- घर्षण से ऊर्जा ऊष्मा बनती है — असली मशीन में हमेशा थोड़ा नुकसान
+## मोटर और इंजन
+- विद्युत मोटर: बिजली → चुंबकीय बल → घुमाव · P = V I (वाट)
+- 4-स्ट्रोक इंजन: intake → compression → power → exhaust
+- पंप: दबाव से पानी ऊपर · पावर = ρ g Q h
+- बेल्ट/चेन ड्राइव: गति अनुपात = pulley व्यास का उलटा
+- बेयरिंग: घर्षण कम · गियरबॉक्स: टॉर्क बढ़ाना
+- हाइड्रोलिक: पास्कल का नियम — दबाव बराबर, F1/A1 = F2/A2
+## भाषा की मशीनरी (language)
+- ध्वनि: स्वर (vowel) + व्यंजन (consonant) · Devanagari में 11 स्वर + 33 व्यंजन
+- मात्रा: अ(A) आ(AA) इ(I) ई(II) उ(U) ऊ(UU) ए(E) ऐ(AI) ओ(O) औ(AU) ऋ(RI)
+- शब्द → अक्षर → वर्णमाला; उच्चारण = phoneme sequence
+- व्याकरण: संज्ञा, सर्वनाम, क्रिया, विशेषण, क्रिया-विशेषण, संधि, समास
+- वाक्य: कर्ता + कर्म + क्रिया (SOV हिंदी में)
+## AI का सेटअप (हमारा तरीका)
+1. **डेटा**: collect → dedupe → filter → bundle (हमारे पास 207,984 lines, ~7.5M tokens)
+2. **टोकनाइज़र**: BPE (vocab 2000; fertility 3.39 tok/word)
+3. **मॉडल**: transformer — layers, heads, GQA, RoPE, SwiGLU, RMSNorm
+4. **प्रीट्रेन**: next-token prediction, AdamW, cosine/WSD lr, grad clip 1.0, NaN guard
+5. **SFT**: sawal-jawab pairs (1,241) → 1,500 steps, lr 1e-4
+6. **RLVR (GRPO)**: reward verifier (scripts/reward.py) → group advantage → policy gradient
+7. **eval**: val_ce, ppl, SFT accuracy, test_numbers (17 checks)
+8. **serving**: model_gateway (local-first) → agent.py ask → scripts/serve.py (HTTP /ask)
+9. **CI**: tests 370, ledger 127 rows, preflight, concurrency, push trigger
+## नियम
+- हर चीज़ का सूत्र + इकाई (m, s, N, J, W)
+- "लगता है" मना — नाप कर बताओ
