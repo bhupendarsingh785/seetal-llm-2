@@ -208153,3 +208153,34 @@ __global__ void add(float* a, float* b, float* c, int n) {
   particle (रेत/धूल), volumetric lighting, color grading
 - vision.physics_stats se "speed mehsoos" (motion speed px/s) check हो सकता है
 - prompt में ये शब्द = हमारे video-gen plan (Wan 2.2) के prompt template में डालो
+# वर्ल्ड मॉडल (World Model) — 2026 का बड़ा आइडिया
+## 1. वर्ल्ड मॉडल क्या है
+"अगर दुनिया इस हालत में है और यह action हो, तो अगला दृश्य क्या होगा?"
+- **state** (अभी क्या दिख रहा है) + **action** → **next state** की भविष्यवाणी
+- भविष्यवाणी को फिर state बनाकर चलाते रहो → सिम्युलेटर जिसमें plan कर सकते हैं
+- फर्क: यह नियम हाथ से नहीं लिखे, **डेटा से सीखे** होते हैं (गुरुत्व, छिपना, दरवाजा, पैदल चलना)
+## 2. दो कैंप
+- **Generative world model** — असली image/video/3D बनाता है: Genie, World Labs, NVIDIA Cosmos, Odyssey
+- **Predictive (latent) world model** — सिर्फ अमूर्त summary; pixel नहीं बनाता (planning के लिए): JEPA, Dreamer
+## 3. JEPA (LeCun) — pixel नहीं, embedding में predict
+- pixel predict करने में capacity बर्बाद (पत्ती, कालीन का texture = शोर)
+- JEPA: encoder + predictor → **embedding space में दूरी** (representation loss)
+- V-JEPA 2: 10 लाख+ घंटे इंटरनेट वीडियो, self-supervised masked prediction
+- V-JEPA 2-AC: सिर्फ **62 घंटे** robot video (DROID) → zero-shot robot arm पर 65-80% success
+- planning 16 s/step vs Cosmos pixel-baseline 4 min/step → ~30x तेज़
+## 4. World Action Model (WAM)
+- WM: input (o_t, a_t) → output next observation/state
+- WAM: input o_t → output a_t (+ next observation) — यानी policy + prediction साथ
+## 5. NVIDIA Cosmos — synthetic data pyramid
+- नीचे: internet-scale video (दुनिया के dynamics सिखाता है)
+- world model (Cosmos) → robot के नज़रिए से synthetic data बनाता है
+- ऊपर: असली robot data (observation ↔ action का जोड़)
+## 6. हमारे लिए काम की बात
+- हमारा video system = generative; JEPA जैसा **latent predictor** जोड़ा जा सकता है
+  (next-frame embedding predict, planning के लिए)
+- physics2d (हमारा deterministic सिम्युलेटर) + world model = दोनों का मेल
+- हमारा video-sft 210 pairs → latent next-state prediction का छोटा डेटा
+## 7. दूसरी खबर (video 1)
+- Mira Murati (पहले OpenAI CTO) → **Tinker** (Thinking Machines) — custom AI models
+- **Inkling AI model** — DeepSeek foundation model के ऊपर fine-tune + proprietary data
+- मतलब: "custom model = base model + अपना data" — हमारा रास्ता भी यही है
