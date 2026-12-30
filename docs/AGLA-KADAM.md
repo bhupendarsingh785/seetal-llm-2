@@ -3,11 +3,11 @@
 **Nayi session me sabse pehle yahi padho.** (Bhoolna nahi — yeh file hi yaad hai.)
 
 <!-- STATE -->
-## Abhi ka state (auto — `scripts/update_agla_kadam.py`, 2026-12-30 05:21 UTC)
+## Abhi ka state (auto — `scripts/update_agla_kadam.py`, 2026-12-30 05:31 UTC)
 
 - `seetal-gpu-v2` (text) → **COMPLETE**
-- `seetal-vaani-train` (VAANI) → **ERROR**
-- kaggle-status checked_at: 2026-12-30T05:21:40.756596Z
+- `seetal-vaani-train` (VAANI) → **RUNNING**
+- kaggle-status checked_at: 2026-12-30T05:31:51.617274Z
 - CI → check `gh run list --workflow=ci.yml --limit 1`
 <!-- /STATE -->
 <!-- NUMBERS -->
