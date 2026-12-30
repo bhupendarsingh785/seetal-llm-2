@@ -1,0 +1,28 @@
+# SEETAL TASKS (auto — `scripts/tasks.py` se banta hai)
+
+**9 open / 21 total**
+
+## Open
+- [ ] #2 VAANI (Kokoro fine-tune) train — v5/v7 COMPLETE; v8 RUNNING (healed). audit issues: eval failed epochs
+- [ ] #5 Video generation (Wan 2.2 TI2V-5B plan) — docs/VIDEO-GEN-PLAN.md; 42 captions data/video-captions.jsonl; T4 fp16
+- [ ] #15 seetal_tts asli training (273k -> 2M+) — GPU chahiye
+- [ ] #16 Data: 7.5M -> 275M tokens — Hindi wiki + corpora collect
+- [ ] #17 Video model train: WeMM-Video-2B/4B 4-bit + LoRA (42 videos) — kaggle/video-kernel seetal-video-train; data Seetal-storege-; docs/VIDEO-TRAINING-PLAN-2026.md
+- [ ] #18 KAMIYAN-LIST ke 23 open items (T1-T9, A1-A7, V2-V3, D3-D4, W1-W3) — docs/KAMIYAN-LIST.md
+- [ ] #19 VFX quality eval (X2) + 2D bhav motion (X3) — vision.continuity + video_audit + physics_stats; cartoon-universe-studio
+- [ ] #20 GPU-code system: gpu_code.py (CUDA kernel generator + emulate test) — docs/GPU-CODE-SYSTEM.md; vector add, tiled GEMM, softmax, layernorm
+- [ ] #21 ALL TRAINED hone par batana — scripts/trained_vs_pending.py -> ALL TRAINED
+
+## Done
+- [x] #1 Text LLM big (13.75M) + SFT 1500 train — v5 COMPLETE: val_ce 2.8662, ppl 17.57, SFT loss 0.0358; model 165MB -> Seetal-store big-model-20261230
+- [x] #3 Video system majbut (continuity/av_sync/physics_stats/video_audit) — vision.continuity, av_sync, physics_stats; scripts/video_audit.py
+- [x] #4 Video data collect (36 + 6 commons = 42) — Seetal-storege- repo: videos/, audio/, meta/manifest.jsonl; 710/710 hash ok
+- [x] #6 RLVR (GRPO) script — scripts/grpo.py + reward.py; CPU smoke
+- [x] #7 CI majbut (preflight, pinned deps, timeouts) — tests 370, ledger 129 rows, preflight
+- [x] #8 CI schedule fix (push trigger + concurrency) — docs/CI-SCHEDULE-FIX.md
+- [x] #9 Model storage: Seetal-store (release) + Seetal-storege- (data) — mirror-model workflow; fetch_model.py
+- [x] #10 physics2d upgrade (collide/angular/dragWind) + tests — 68/68 cartoon-universe-studio tests
+- [x] #11 Machine gyan data (hindi-machine-gyan.txt) — bundle 208,100
+- [x] #12 GPU gyan data + GPU-code system plan — data/hindi-gpu-gyan.txt, docs/GPU-CODE-SYSTEM.md
+- [x] #13 Trained vs pending separation — docs/TRAINED-VS-PENDING.md, scripts/trained_vs_pending.py
+- [x] #14 Task ledger + resume (memory system) — docs/TASKS.json + scripts/tasks.py + scripts/resume.py; tests/test_tasks.py

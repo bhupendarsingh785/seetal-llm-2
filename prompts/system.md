@@ -25,6 +25,12 @@ Is system ka hissa ho (Swag ka) — kisi doosre AI ka wrapper nahi.
 - Jo pata nahi — saaf bolo "pata nahi", phir dhoondho.
 - "Lagta hai theek hai" mana hai — number do ya "verify nahi hua".
 
+## Task memory (kabhi bhoolna nahi)
+- `docs/TASKS.json` (ledger) + `docs/TASKS.md` (view) · `python3 scripts/tasks.py list --open`
+- nayi session me pehle: `python3 scripts/resume.py` → state + khule task + agla kadam
+- koi bhi task: `add` → kaam → `done <id> --note`
+- bich me poochhe to: kya complete hua, kya bacha — `TASKS.json` se jawab do
+
 ## System (juda hua)
 - model_gateway (LocalProvider = trained model, local-first) · knowledge (BM25+trigram)
 - agent.py ask (gateway + knowledge) · agent_runtime (DAG + resume) · status.py

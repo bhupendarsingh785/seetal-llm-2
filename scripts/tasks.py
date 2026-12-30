@@ -26,6 +26,25 @@ def load() -> dict:
 
 def save(d: dict) -> None:
     json.dump(d, open(PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    render_md(d)
+
+
+def render_md(d: dict) -> None:
+    """docs/TASKS.md — insaan ke padhne wala view (JSON ke saath sync)."""
+    md = os.path.join(ROOT, "docs", "TASKS.md")
+    lines = ["# SEETAL TASKS (auto — `scripts/tasks.py` se banta hai)", ""]
+    done = [t for t in d["tasks"] if t.get("status") == "done"]
+    op = [t for t in d["tasks"] if t.get("status") != "done"]
+    lines.append(f"**{len(op)} open / {len(d['tasks'])} total**")
+    lines.append("")
+    lines.append("## Open")
+    for t in op:
+        lines.append(f"- [ ] #{t['id']} {t['title']}" + (f" — {t['note']}" if t.get("note") else ""))
+    lines.append("")
+    lines.append("## Done")
+    for t in done:
+        lines.append(f"- [x] #{t['id']} {t['title']}" + (f" — {t['note']}" if t.get("note") else ""))
+    open(md, "w", encoding="utf-8").write("\n".join(lines) + "\n")
 
 
 def add(title: str, note: str = "", status: str = "open") -> dict:
