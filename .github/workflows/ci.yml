@@ -9,6 +9,11 @@ on:
 permissions:
   contents: read
 
+# ek hi branch par purane CI run cancel (queue saaf)
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ubuntu-24.04
@@ -36,6 +41,9 @@ jobs:
           pip install -q kaggle
           kaggle datasets download shivanisharma097/seetal-data -p data --unzip \
             || echo "dataset download skip (data-based tests may skip)"
+
+      - name: workflow yaml check (sab .github/workflows valid?)
+        run: python scripts/ci_preflight.py --workflows
 
       - name: preflight (files in git + imports)
         run: python scripts/ci_preflight.py

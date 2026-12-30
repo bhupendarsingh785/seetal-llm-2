@@ -34,7 +34,38 @@ def tracked(path: str) -> bool:
     return r.returncode == 0
 
 
+def check_workflows() -> list:
+    """Sab .github/workflows/*.yml valid YAML + jobs hain?"""
+    import glob
+    fails = []
+    try:
+        import yaml
+    except Exception as e:
+        return [f"pyyaml nahi: {e}"]
+    files = sorted(glob.glob(os.path.join(ROOT, ".github", "workflows", "*.yml")))
+    if not files:
+        return ["koi workflow file nahi mili"]
+    for f in files:
+        name = os.path.basename(f)
+        try:
+            d = yaml.safe_load(open(f, encoding="utf-8"))
+        except Exception as e:
+            fails.append(f"{name}: yaml error: {str(e)[:120]}")
+            continue
+        if not isinstance(d, dict) or "jobs" not in d:
+            fails.append(f"{name}: jobs nahi")
+        elif not isinstance(d.get("jobs"), dict) or not d["jobs"]:
+            fails.append(f"{name}: jobs khali")
+    return fails
+
+
 def main() -> int:
+    if "--workflows" in sys.argv:
+        wf = check_workflows()
+        for f in wf:
+            print("FAIL workflow:", f)
+        print(f"workflows OK ({len(wf) == 0})" if not wf else f"workflows FAIL {len(wf)}")
+        return 1 if wf else 0
     fails = []
     for f in NEEDED_FILES:
         if not os.path.exists(os.path.join(ROOT, f)):
