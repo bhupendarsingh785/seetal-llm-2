@@ -346,3 +346,39 @@ def av_sync(video_path: str, audio_path: str, tol_s: float = 0.5) -> dict:
     diff = abs(vdur - adur)
     return {"video_s": round(vdur, 2), "audio_s": round(adur, 2),
             "diff_s": round(diff, 2), "ok": diff <= tol_s}
+
+def physics_stats(path: str, fps: float = 2.0) -> dict:
+    """Physics-based motion stats: speed (px/s), acceleration (px/s2), smoothness.
+
+    Motion = frame-difference centroid shift (approx). Naap px/s; m/s ke liye scale chahiye.
+    """
+    frames = read_frames(path, fps=fps)
+    n = len(frames)
+    if n < 3:
+        return {"frames": n, "error": "bahut kam frames"}
+    xs, ys = [], []
+    for i in range(1, n):
+        m = motion_mask(frames[i - 1], frames[i])
+        s = int(m.sum())
+        if s == 0:
+            xs.append(None); ys.append(None); continue
+        yy, xx = np.nonzero(m)
+        xs.append(float(xx.mean())); ys.append(float(yy.mean()))
+    dt = 1.0 / fps
+    speeds = []
+    for i in range(1, len(xs)):
+        if None in (xs[i], xs[i - 1], ys[i], ys[i - 1]):
+            continue
+        dx = xs[i] - xs[i - 1]; dy = ys[i] - ys[i - 1]
+        speeds.append(float((dx * dx + dy * dy) ** 0.5) / dt)
+    if len(speeds) < 2:
+        return {"frames": n, "fps": fps, "speed_px_s": None, "error": "motion nahi mila"}
+    acc = [(speeds[i] - speeds[i - 1]) / dt for i in range(1, len(speeds))]
+    mean_speed = float(np.mean(speeds))
+    acc_std = float(np.std(acc))
+    return {"frames": n, "fps": fps,
+            "speed_px_s": round(mean_speed, 2),
+            "accel_px_s2_mean": round(float(np.mean(acc)), 2),
+            "accel_px_s2_std": round(acc_std, 2),
+            "smooth": bool(acc_std < max(1.0, 0.5 * mean_speed)),
+            "m_per_s_if_1m_equals_100px": round(mean_speed / 100.0, 2)}

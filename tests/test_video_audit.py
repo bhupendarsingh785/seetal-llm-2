@@ -22,3 +22,9 @@ class TestVisionStrengthened(unittest.TestCase):
         import vision
         self.assertTrue(callable(getattr(vision, "continuity", None)))
         self.assertTrue(callable(getattr(vision, "av_sync", None)))
+
+
+class TestPhysicsStats(unittest.TestCase):
+    def test_physics_stats_exists(self):
+        import vision
+        self.assertTrue(callable(getattr(vision, "physics_stats", None)))
