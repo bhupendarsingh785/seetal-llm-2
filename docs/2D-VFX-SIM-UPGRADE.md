@@ -25,3 +25,13 @@
 - **T4 = Turing → bf16 nahi** (fp16 only). Wan 2.2 TI2V-5B LoRA ~12GB — T4 ke liye hi recommended [cite:d2c2e0dd]
 - LTX-2.5 (24GB) / HunyuanVideo 1.5 (24-32GB) T4 par nahi
 - matlab: **haan, ho sakta hai — Wan 2.2 TI2V-5B fp16 + LoRA** (slow par chalega)
+
+
+## VFX realism upgrade (30 Dec) — video se seekhe 12 badlaav
+`tools-vfx/astra-vfx/vfx/effects/realism.py` me **9 naye effects** (total 68):
+- procedural_noise (ret ke teele, fbm) · normal_map (height gradient se roshni) · roughness_map (specular noise)
+- ambient_occlusion (neeche/kone chhaon) · soft_shadow (elliptical soft shadow) · hdri_sky (sunset gradient + sooraj)
+- terrain_deform (line_dist se nishaan) · suspension_physics (damped sin bob) · volumetric_light (light shaft)
+
+Test: `python tests/test_vfx.py` → **101/101 pass** (auto harness har effect: shape, finite, same-seed determinism, speed)
+Bugs pakde gaye aur fix: line_dist tuple return, pos pixel coords (normalized nahi), suspension zero-shift (cos→sin, zeta 0.1)
