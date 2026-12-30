@@ -17,6 +17,8 @@
 - shabdawali: 46480
 - tests: ? · ledger: 121 rows
 <!-- /NUMBERS -->
+## Trained vs Pending: `docs/TRAINED-VS-PENDING.md` · `python3 scripts/trained_vs_pending.py` (ALL TRAINED hone par batata hai)
+
 ## Agla kaam (order me)
 1. **VAANI COMPLETE hote hi**: `reports/vaani-audit.json` padho; eval FAILED even-epochs issue dekho
 2. **text big+SFT complete** → `python3 scripts/eval_model.py` (val_ce, SFT accuracy; abhi 2.2959 / 0.0)
