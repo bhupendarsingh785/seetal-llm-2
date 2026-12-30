@@ -207958,3 +207958,27 @@ STRIX टेलीविजन एक स्वीडिश टेलीवि�
 {"prompt": "कितने चलते-फिरते objects दिखे?", "response": "98 moving object/track dikhe (574 frames, 2.0 fps)."}
 {"prompt": "brightness कितना बदला?", "response": "brightness change: 68.6"}
 {"prompt": "कितने scene cuts हैं?", "response": "116 scene cuts; diff mean 9.7"}
+# 2D भौतिकी (physics2d.js) — सूत्र, हिंदी में
+- g = 9.81 m/s² (गुरुत्व)
+- ballistic: x = v0x·t, y = v0y·t − ½g t², vy = v0y − g t
+- drag (हवा का रुकावट k): x(t) = (v0 − a/k)(1−e^{−kt})/k + a t/k
+- drag velocity: v(t) = a/k + (v0 − a/k) e^{−kt}
+- terminal velocity: v∞ = g / k (बारिश ~9 m/s, बर्फ ~1 m/s)
+- bounce (restitution e): उछलने की ऊँचाई हर बार e² गुना
+- spring-damper: x(t) = A e^{−ζωt} cos(ω_d t), ω = 2πf, ω_d = ω√(1−ζ²)
+- pendulum: T = 2π√(L/g), θ(t) = amp e^{−damp t} cos(ω t)
+- topple (गिरता खंभा): θ'' = (3g/2L) sin θ — semi-implicit Euler 1/480 s
+- jump: v0 = √(2gh), hawa me samay = 2v0/g
+- gust (हवा का झोंका): 0.55 + 0.25 sin(0.7t) + 0.15 sin(1.9t) + 0.05 sin(5.3t)
+- windLean: झुकाव = 0.0018 v² / stiffness (max 0.35 rad)
+- collide (1D टकराव): v1' = (m1 v1 + m2 v2 − m2 e (v1−v2)) / (m1+m2)
+  v2' = (m1 v1 + m2 v2 + m1 e (v1−v2)) / (m1+m2)
+  e=1 लोचदार (velocity swap), e=0 पूरी तरह अलोचदार (same velocity)
+- angular (torque τ, inertia I): α = τ/I, ω = ω0 + α t, θ = θ0 + ω0 t + ½α t²
+- dragWind (हवा vw के साथ): v(t) = vw + (v0−vw) e^{−kt} + (a/k)(1−e^{−kt})
+  x(t) = vw t + (v0−vw)(1−e^{−kt})/k + (a/k)(t − (1−e^{−kt})/k)
+- momentum p = m v · kinetic energy KE = ½ m v² · potential PE = m g h
+## कहाँ लगता है
+- 2D animation: चलना (cadence 90-120), कूदना, गिरना, झूलना, उछलना
+- VFX: गेंद/पत्थर का उछाल, धमाके का बिखराव, हवा में पत्ते
+- video: कैमरा motion, projectile, parallax
