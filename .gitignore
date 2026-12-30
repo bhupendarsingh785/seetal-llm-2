@@ -271,3 +271,4 @@ data/vaani-dataset/
 !data/video-sft.jsonl
 !data/hindi-sft.jsonl
 reports/kaggle-big-model.pt
+!data/video-captions.jsonl
