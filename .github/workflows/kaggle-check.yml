@@ -118,13 +118,13 @@ jobs:
             SIZE=$(stat -c%s "$M")
             echo "model size: $SIZE"
             if [ "$SIZE" -gt 90000000 ]; then
-              echo "bada model (>90MB) -> Kaggle dataset seetal-models (git limit 100MB)"
-              mkdir -p /tmp/mdl
-              cp "$M" /tmp/mdl/model.pt
-              printf '{"title":"seetal-models","id":"bhupendra785/seetal-models","licenses":[{"name":"other"}]}' > /tmp/mdl/dataset-metadata.json
-              (kaggle datasets create -p /tmp/mdl 2>&1 | tail -2) || (kaggle datasets version -p /tmp/mdl -m "model $(date -u +%FT%TZ)" 2>&1 | tail -2)
-              echo "seetal-models" > reports/model-store.txt
-              ADD="$ADD reports/model-store.txt"
+              echo "bada model (>90MB) -> GitHub release (staging) -> Seetal-store (mirror)"
+              cp "$M" reports/kaggle-big-model.pt
+              TAG="big-model-$(date -u +%Y%m%d)"
+              gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" -t "SEETAL big model" -n "trained model (13.75M + SFT)"
+              gh release upload "$TAG" reports/kaggle-big-model.pt --clobber
+              echo "$TAG" > reports/model-release-tag.txt
+              ADD="$ADD reports/model-release-tag.txt"
             else
               cp "$M" reports/kaggle-mid-model.pt
               ADD="$ADD reports/kaggle-mid-model.pt"
