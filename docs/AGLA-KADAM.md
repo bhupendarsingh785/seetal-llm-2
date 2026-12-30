@@ -29,6 +29,10 @@
 5. **Data**: 7.5M → 275M tokens (Hindi wiki + corpora)
 6. **Baaki open**: `docs/KAMIYAN-LIST.md` (seetal_tts 273k → 2M+, multimodal, bhav data)
 
+## Swag ka rule: jawab se pehle poori screen padho
+- user ne kya likha tha · maine kya jawab diya tha · kya pending hai
+- bina dekhe mat likho — pehle padho, phir likho
+
 ## Bhool na jao (yaad rakhne wali baatein)
 - List: `docs/KAMIYAN-LIST.md` (W1-W5 video, T1-T19, A1-A7, V1-V3, D1-D4, C1-C4, F1-F8)
 - Plan: `docs/ASALI-TRAINING-PLAN.md`, `docs/VIDEO-TRAINING-PLAN-2026.md`, `docs/VIDEO-WORLD-2026.md`
