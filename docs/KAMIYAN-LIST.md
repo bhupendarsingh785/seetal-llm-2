@@ -81,3 +81,5 @@
 | X2 | VFX (astra-vfx v2, 59 effects) ka quality eval nahi | open | vision.continuity + video_audit + physics_stats |
 | X3 | 2D animation bhav-based motion (krodh/shok) partial | open | physics se speed/cadence |
 | X4 | video generation model nahi (Wan 2.2 TI2V-5B plan) | open | docs/VIDEO-GEN-PLAN.md |
+
+| T20 | big model post-SFT eval: val_ce 3.92 (mid 2.30 pre-SFT), sft_accuracy 0.10 (2/20) — SFT overfit, generalize nahi | open | SFT data mix/lr/epochs tune; eval same protocol |

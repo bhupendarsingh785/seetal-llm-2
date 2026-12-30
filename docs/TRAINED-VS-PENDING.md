@@ -24,3 +24,10 @@
 - **Trained** = ek file + number (val_ce/val_loss) + evidence hai
 - **Pending** = koi checkpoint nahi ya sirf smoke
 - Sab train ho jaane par: `python3 scripts/trained_vs_pending.py` → "ALL TRAINED" batata hai
+
+
+## Eval harness (30 Dec, after fetch from Seetal-store)
+- big model (post-SFT, step 1500): **val_ce 3.9216 · sft_accuracy 0.10 (2/20)**
+- mid model (pre-SFT, step 20000): **val_ce 2.2959 · sft_accuracy 0.00**
+- Note: big ckpt is post-SFT (metrics overwritten at SFT step 1500: val_ce 0.0358 = SFT loss), mid is pre-SFT → direct compare nahi
+- Weakness: SFT loss 0.0358 (overfit) par sft_accuracy sirf 0.10 → SFT generalize nahi kar raha

@@ -2,5 +2,5 @@
  "ckpt": "kaggle-mid-model.pt",
  "val_ce": 2.2958802402019503,
  "sft_accuracy": 0.0,
- "sft_n": 6
+ "sft_n": 20
 }

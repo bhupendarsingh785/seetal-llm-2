@@ -147,7 +147,14 @@
    "status": "open",
    "note": "scripts/trained_vs_pending.py -> ALL TRAINED",
    "added": "2026-12-30 05:38 UTC"
+  },
+  {
+   "id": 22,
+   "title": "Big model SFT overfit: sft_accuracy 0.10, val_ce 3.92 -> SFT tune (data/lr/epochs)",
+   "status": "open",
+   "note": "reports/model-eval.json; eval_model.py --ckpt reports/kaggle-big-model.pt",
+   "added": "2026-12-30 07:12 UTC"
   }
  ],
- "next_id": 22
+ "next_id": 23
 }
