@@ -39,10 +39,10 @@ def main() -> int:
     rc, out = run([sys.executable, "scripts/ci_preflight.py"])
     if rc != 0:
         fails.append("preflight fail: " + out[-100:])
-    # 5. tests
-    rc, out = run([sys.executable, "-m", "pytest", "tests", "-q"])
+    # 5. tests (CI me pytest nahi hota -> unittest)
+    rc, out = run([sys.executable, "-m", "unittest", "discover", "-s", "tests"])
     if rc != 0:
-        fails.append("tests fail")
+        fails.append("tests fail: " + out[-100:])
     for f in fails:
         print("FAIL", f)
     print("NIYAM OK" if not fails else f"NIYAM FAIL {len(fails)}")
