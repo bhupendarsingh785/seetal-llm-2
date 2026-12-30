@@ -208098,3 +208098,31 @@ __global__ void add(float* a, float* b, float* c, int n) {
 - shared memory + __syncthreads() से reuse
 - हर kernel के बाद error check: cudaGetLastError()
 - नापो: time (ms), throughput (GB/s), TFLOPS
+# छोटे LLM को train करने का ज्ञान (2026 research)
+## 1. डेटा साफ (deduplication)
+- Near-duplicate: **MinHash (64 permutation) + LSH** — cross-source bhi
+- Segment-level dedup (वाक्य/पैराग्राफ) — per-source से सख्त
+- Quality filter: बहुत छोटा, दोहराए n-gram, दोहराई line, कम alphabetic ratio, ज़्यादा digit ratio, boilerplate, कम unique words
+## 2. Decontamination (benchmark से)
+- 13-gram overlap + token-level LCS ratio ≥ 0.60 → reject
+- log रखो: कितने reject हुए (counts, not claims)
+## 3. टोकनाइज़र
+- LilMoo (Hindi): vocab **49,152**, fertility **1.46** tok/word (Qwen2.5/Llama-3.2 se behtar)
+- vocab GPU-friendly: **128/256 के multiple** (memory access)
+- metrics: Subword Fertility (tokens/word) + PCW (continued words %)
+- low-resource भाषा: tokenizer training में data proportion बदलो (tokenization equity)
+## 4. Curriculum (आसान → कठिन)
+- difficulty: sentence length · self-loss (model का perplexity) · LM-loss (pretrained model)
+- हर stage पर samples का 5% जोड़ो; eval loss बढ़े तो नया batch
+- result: 20% steps बचे (1500 vs 2000), 20% data बचा
+## 5. Data packing
+- naive chunking vs document packing (documents को साथ रखो, बीच में न काटो)
+## 6. Validation
+- generation-aware: हर N steps पर **P(EOS)** देखो (validation prompt पर)
+- minimum-length curriculum: पहले k positions पर EOS logit mask (k ≥ 32)
+## 7. Proxy-model
+- छोटे proxy model से data recipe decide करो — पर **lr कम** रखो (correlates with full-scale)
+- conclusion hyperparameter पर बदल सकता है → matched control रखो
+## 8. हमारा हाल
+- हमारा tokenizer: vocab 2000, fertility 3.39 → target: 49k vocab, fertility ~1.5
+- हमारा bundle: 208,100 lines (~7.5M tokens), 0 dups
