@@ -1,0 +1,17 @@
+{
+ "_note": "big run (v4) ka report log se — model 157MB GitHub limit se push nahi hua; auto-dispatch ne naya version push kiya to output overwrite ho gaya",
+ "when": "2026-12-30T01:28Z (complete)",
+ "device": "cuda",
+ "size": "big",
+ "params": 13751424,
+ "steps": 20000,
+ "block": 256,
+ "batch": 32,
+ "lr": 3.0000074022026238e-05,
+ "train_loss": 0.4873133599758148,
+ "val_ce": 2.8662230253219603,
+ "val_ppl": 17.57052927124192,
+ "grad_norm": 1.0498707294464111,
+ "elapsed_s": 8880.1,
+ "sft": {"pairs": 1241, "steps": 1500, "lr": 0.0001, "loss": 0.03584684506058693}
+}
