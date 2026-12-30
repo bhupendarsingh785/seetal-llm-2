@@ -1,6 +1,6 @@
 # SEETAL TASKS (auto — `scripts/tasks.py` se banta hai)
 
-**13 open / 27 total**
+**14 open / 28 total**
 
 ## Open
 - [ ] #2 VAANI (Kokoro fine-tune) train — v5/v7 COMPLETE; v8 RUNNING (healed). audit issues: eval failed epochs
@@ -16,6 +16,7 @@
 - [ ] #25 3D training: TripoSR fine-tune (T4) — data chahiye: ABO 500 image↔mesh (CC BY 4.0) + Objaverse-LVIS 2000, 4-view render 512x512, config lr 4e-5 warmup 3000, eval Chamfer/PSNR — docs/3D-TRAINING-DATA.md; abhi 3D data 0
 - [ ] #26 3D data collect: ABO S3 download 500 pair + 4-view render -> dataset (image, mesh, caption) — aws s3 cp --no-sign-request s3://amazon-berkeley-objects/...; blender/trimesh render
 - [ ] #27 3DGS capture: apne 42 video se 20-30 frame + COLMAP poses -> gsplat (MCMC 1M, 2GB) — gsplat v1.6; 15m42s/scene
+- [ ] #28 VAANI re-push quota reset ke baad (~2 Jan 2027): Kaggle weekly 30h GPU quota khatam — heal push fail — disk cleanup fix notebook me hai (cell 0b)
 
 ## Done
 - [x] #1 Text LLM big (13.75M) + SFT 1500 train — v5 COMPLETE: val_ce 2.8662, ppl 17.57, SFT loss 0.0358; model 165MB -> Seetal-store big-model-20261230

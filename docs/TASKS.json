@@ -191,7 +191,14 @@
    "status": "open",
    "note": "gsplat v1.6; 15m42s/scene",
    "added": "2026-12-30 09:21 UTC"
+  },
+  {
+   "id": 28,
+   "title": "VAANI re-push quota reset ke baad (~2 Jan 2027): Kaggle weekly 30h GPU quota khatam — heal push fail",
+   "status": "open",
+   "note": "disk cleanup fix notebook me hai (cell 0b)",
+   "added": "2026-12-30 13:52 UTC"
   }
  ],
- "next_id": 28
+ "next_id": 29
 }
