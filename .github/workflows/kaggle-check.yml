@@ -45,31 +45,31 @@ jobs:
           echo "--- quota ---"
           kaggle quota 2>&1 | head -10 || true
           echo "--- kernel status ---"
-          kaggle kernels status bhupendra785/seetal-gpu-v2 2>&1 | tail -3
+          kaggle kernels status shivanisharma097/seetal-gpu-v2 2>&1 | tail -3
           echo "--- kernel output (tail) ---"
-          kaggle kernels output bhupendra785/seetal-gpu-v2 2>&1 | tail -25 || true
+          kaggle kernels output shivanisharma097/seetal-gpu-v2 2>&1 | tail -25 || true
           echo "--- dataset files (seetal-data) ---"
-          kaggle datasets files bhupendra785/seetal-data 2>&1 | head -20 || true
+          kaggle datasets files shivanisharma097/seetal-data 2>&1 | head -20 || true
           echo "--- seetal-code files ---"
-          kaggle datasets files bhupendra785/seetal-code 2>&1 | head -20 || true
+          kaggle datasets files shivanisharma097/seetal-code 2>&1 | head -20 || true
           echo "--- kernel metadata (kaggle) ---"
-          mkdir -p /tmp/kp && kaggle kernels pull bhupendra785/seetal-gpu-v2 -m -p /tmp/kp 2>&1 | tail -2
+          mkdir -p /tmp/kp && kaggle kernels pull shivanisharma097/seetal-gpu-v2 -m -p /tmp/kp 2>&1 | tail -2
           cat /tmp/kp/kernel-metadata.json 2>/dev/null | head -30
           echo "--- v2 full log head ---"
-          kaggle kernels logs bhupendra785/seetal-gpu-v2 2>&1 | head -60 || true
+          kaggle kernels logs shivanisharma097/seetal-gpu-v2 2>&1 | head -60 || true
           echo "--- notebook grep ---"
-          mkdir -p /tmp/kx && kaggle kernels pull bhupendra785/seetal-gpu-v2 -p /tmp/kx 2>&1 | tail -1
+          mkdir -p /tmp/kx && kaggle kernels pull shivanisharma097/seetal-gpu-v2 -p /tmp/kx 2>&1 | tail -1
           grep -c "seetal_llm_v3" /tmp/kx/*.ipynb 2>/dev/null || echo "no seetal_llm_v3"
           grep -o "input/\*\*" /tmp/kx/*.ipynb 2>/dev/null | head -2 || echo "no recursive glob"
           echo "--- vaani kernel ---"
-          kaggle kernels status bhupendra785/seetal-vaani-train 2>&1 | tail -2
+          kaggle kernels status shivanisharma097/seetal-vaani-train 2>&1 | tail -2
           echo "--- vaani log tail ---"
-          kaggle kernels logs bhupendra785/seetal-vaani-train 2>&1 | tail -25
+          kaggle kernels logs shivanisharma097/seetal-vaani-train 2>&1 | tail -25
           echo "--- vaani log data ---"
-          kaggle kernels logs bhupendra785/seetal-vaani-train 2>&1 | grep -iE "Epoch|epoch|loss|Saved|saved|checkpoint|best|FAILED|first_stage|second_stage" | head -40
+          kaggle kernels logs shivanisharma097/seetal-vaani-train 2>&1 | grep -iE "Epoch|epoch|loss|Saved|saved|checkpoint|best|FAILED|first_stage|second_stage" | head -40
           echo "--- probe kernel ---"
-          kaggle kernels status bhupendra785/seetal-gpu-probe 2>&1 | tail -2
-          mkdir -p /tmp/pr && kaggle kernels output bhupendra785/seetal-gpu-probe -p /tmp/pr 2>&1 | tail -2
+          kaggle kernels status shivanisharma097/seetal-gpu-probe 2>&1 | tail -2
+          mkdir -p /tmp/pr && kaggle kernels output shivanisharma097/seetal-gpu-probe -p /tmp/pr 2>&1 | tail -2
           tail -c 1500 /tmp/pr/*.log 2>/dev/null | tr '}' '}\n' | grep -o '"data":"[^"]*"' | tail -12
           echo "--- report ---"
           RF=$(find . -name kaggle_report.json 2>/dev/null | head -1)
@@ -89,9 +89,9 @@ jobs:
               m = re.search(r"KernelWorkerStatus\.(\w+)", o)
               return m.group(1) if m else "UNKNOWN"
           d = {"checked_at": datetime.datetime.utcnow().isoformat() + "Z",
-               "seetal-gpu-v2": st("bhupendra785/seetal-gpu-v2"),
-               "seetal-vaani-train": st("bhupendra785/seetal-vaani-train"),
-               "seetal-gpu-probe": st("bhupendra785/seetal-gpu-probe")}
+               "seetal-gpu-v2": st("shivanisharma097/seetal-gpu-v2"),
+               "seetal-vaani-train": st("shivanisharma097/seetal-vaani-train"),
+               "seetal-gpu-probe": st("shivanisharma097/seetal-gpu-probe")}
           open("reports/kaggle-status.json", "w").write(json.dumps(d))
           print(d)
           PY
@@ -108,7 +108,7 @@ jobs:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: |
           mkdir -p out
-          kaggle kernels output bhupendra785/seetal-gpu-v2 -p out 2>&1 | tail -3 || true
+          kaggle kernels output shivanisharma097/seetal-gpu-v2 -p out 2>&1 | tail -3 || true
           ls -la out | head -10
       - name: copy kaggle output (report + model) to reports/
         if: always()
@@ -151,11 +151,11 @@ jobs:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          st=$(kaggle kernels status bhupendra785/seetal-vaani-train 2>&1 | tail -1)
+          st=$(kaggle kernels status shivanisharma097/seetal-vaani-train 2>&1 | tail -1)
           echo "vaani: $st"
           if echo "$st" | grep -qE "ERROR|CANCEL|COMPLETE"; then
             mkdir -p out-vaani
-            kaggle kernels output bhupendra785/seetal-vaani-train -p out-vaani 2>&1 | tail -3 || true
+            kaggle kernels output shivanisharma097/seetal-vaani-train -p out-vaani 2>&1 | tail -3 || true
             find out-vaani -maxdepth 4 \( -name "*.pth" -o -name "*.pt" -o -name "*.json" \) | head -12
             CK=$(find out-vaani -name "*.pth" | head -1)
             if [ -n "$CK" ]; then
@@ -196,9 +196,9 @@ jobs:
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: |
-          st=$(kaggle kernels status bhupendra785/seetal-vaani-train 2>&1 | tail -1)
+          st=$(kaggle kernels status shivanisharma097/seetal-vaani-train 2>&1 | tail -1)
           if echo "$st" | grep -q "COMPLETE"; then
-            kaggle kernels logs bhupendra785/seetal-vaani-train > /tmp/vaani.log 2>&1 || true
+            kaggle kernels logs shivanisharma097/seetal-vaani-train > /tmp/vaani.log 2>&1 || true
             python3 scripts/vaani_audit.py /tmp/vaani.log | tail -20
             git add reports/vaani-audit.json 2>/dev/null || true
             git diff --cached --quiet || (git commit -m "vaani audit: $(date -u +%FT%TZ)" && git pull --rebase --autostash -q && git push)
@@ -211,8 +211,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: |
-          v=$(kaggle kernels status bhupendra785/seetal-vaani-train 2>&1 | tail -1)
-          t=$(kaggle kernels status bhupendra785/seetal-gpu-v2 2>&1 | tail -1)
+          v=$(kaggle kernels status shivanisharma097/seetal-vaani-train 2>&1 | tail -1)
+          t=$(kaggle kernels status shivanisharma097/seetal-gpu-v2 2>&1 | tail -1)
           echo "vaani: $v"; echo "text: $t"
           if echo "$v $t" | grep -qE "RUNNING|QUEUED"; then
             echo "slot busy - skip auto-dispatch"

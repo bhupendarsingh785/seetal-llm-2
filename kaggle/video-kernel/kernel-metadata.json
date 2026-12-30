@@ -1,5 +1,5 @@
 {
-  "id": "bhupendra785/seetal-video-train",
+  "id": "shivanisharma097/seetal-video-train",
   "title": "seetal-video-train",
   "code_file": "video_train.ipynb",
   "language": "python",
@@ -7,6 +7,6 @@
   "is_private": true,
   "enable_gpu": true,
   "enable_internet": true,
-  "dataset_sources": ["bhupendra785/seetal-data", "bhupendra785/seetal-video-data"],
+  "dataset_sources": ["shivanisharma097/seetal-data", "shivanisharma097/seetal-video-data"],
   "kernel_sources": []
 }

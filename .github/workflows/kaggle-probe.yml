@@ -22,4 +22,4 @@ jobs:
         run: |
           kaggle kernels push -p kaggle/kernel3 2>&1 | tail -3
           sleep 30
-          kaggle kernels status bhupendra785/seetal-gpu-probe 2>&1 | tail -2
+          kaggle kernels status shivanisharma097/seetal-gpu-probe 2>&1 | tail -2

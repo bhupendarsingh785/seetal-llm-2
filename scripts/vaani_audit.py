@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """vaani_audit.py — VAANI kernel log se kamiyan nikaalo.
 
-    kaggle kernels logs bhupendra785/seetal-vaani-train > /tmp/vaani.log
+    kaggle kernels logs shivanisharma097/seetal-vaani-train > /tmp/vaani.log
     python3 scripts/vaani_audit.py /tmp/vaani.log     -> reports/vaani-audit.json
 """
 from __future__ import annotations

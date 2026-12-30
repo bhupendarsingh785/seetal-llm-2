@@ -25,9 +25,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TASK = os.path.join(ROOT, "kaggle", "task.txt")
 LOG = os.path.join(ROOT, "reports", "kaggle-agent-log.json")
 KERNEL_DIR = os.path.join(ROOT, "kaggle", "kernel2")
-KERNEL = "bhupendra785/seetal-gpu-v2"
-OLD_KERNEL = "bhupendra785/seetal-gpu-probe"
-DATASET = "bhupendra785/seetal-data"
+KERNEL = "shivanisharma097/seetal-gpu-v2"
+OLD_KERNEL = "shivanisharma097/seetal-gpu-probe"
+DATASET = "shivanisharma097/seetal-data"
 PUSH_GAP = 6 * 3600
 
 
