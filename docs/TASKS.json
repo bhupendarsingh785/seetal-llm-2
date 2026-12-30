@@ -166,9 +166,10 @@
   {
    "id": 24,
    "title": "3D studio (toonistaan-studio) tests: 23 fail — engine_bus API mismatch (tests: BUS/registry_path/Capability/split_script; code: BUS_FILE/REGISTRY) + env-dependent",
-   "status": "open",
-   "note": "182 passed, 23 failed, 2 skipped",
-   "added": "2026-12-30 08:13 UTC"
+   "status": "done",
+   "note": "engine_bus v2 API likha (Capability/plan/run/send/inbox/broadcast/heartbeat/sudhaar_report); clean_text fix (English wipe), tts_guard cache key fix, key_guard scan robust; 3D studio tests 231 passed / 1 fail (sandbox /tmp path only)",
+   "added": "2026-12-30 08:13 UTC",
+   "done_at": "2026-12-30 09:13 UTC"
   }
  ],
  "next_id": 25
