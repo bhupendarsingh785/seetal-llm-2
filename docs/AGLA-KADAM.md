@@ -3,19 +3,19 @@
 **Nayi session me sabse pehle yahi padho.** (Bhoolna nahi — yeh file hi yaad hai.)
 
 <!-- STATE -->
-## Abhi ka state (auto — `scripts/update_agla_kadam.py`, 2026-12-30 05:03 UTC)
+## Abhi ka state (auto — `scripts/update_agla_kadam.py`, 2026-12-30 05:21 UTC)
 
-- `seetal-gpu-v2` (text) → **RUNNING**
-- `seetal-vaani-train` (VAANI) → **RUNNING**
-- kaggle-status checked_at: 2026-12-30T05:03:22.451603Z
+- `seetal-gpu-v2` (text) → **COMPLETE**
+- `seetal-vaani-train` (VAANI) → **ERROR**
+- kaggle-status checked_at: 2026-12-30T05:21:40.756596Z
 - CI → check `gh run list --workflow=ci.yml --limit 1`
 <!-- /STATE -->
 <!-- NUMBERS -->
 ## Numbers (auto)
-- bundle: 208031 lines
+- bundle: 208100 lines
 - SFT: 1241 pairs · video-sft: 210
 - shabdawali: 46480
-- tests: ? · ledger: 129 rows
+- tests: ? · ledger: 130 rows
 <!-- /NUMBERS -->
 ## Trained vs Pending: `docs/TRAINED-VS-PENDING.md` · `python3 scripts/trained_vs_pending.py` (ALL TRAINED hone par batata hai)
 
