@@ -162,7 +162,14 @@
    "status": "open",
    "note": "sft-masked.npz ready; VAANI ke baad auto-dispatch; eval_model.py --ckpt",
    "added": "2026-12-30 07:16 UTC"
+  },
+  {
+   "id": 24,
+   "title": "3D studio (toonistaan-studio) tests: 23 fail — engine_bus API mismatch (tests: BUS/registry_path/Capability/split_script; code: BUS_FILE/REGISTRY) + env-dependent",
+   "status": "open",
+   "note": "182 passed, 23 failed, 2 skipped",
+   "added": "2026-12-30 08:13 UTC"
   }
  ],
- "next_id": 24
+ "next_id": 25
 }

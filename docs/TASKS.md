@@ -1,6 +1,6 @@
 # SEETAL TASKS (auto — `scripts/tasks.py` se banta hai)
 
-**10 open / 23 total**
+**11 open / 24 total**
 
 ## Open
 - [ ] #2 VAANI (Kokoro fine-tune) train — v5/v7 COMPLETE; v8 RUNNING (healed). audit issues: eval failed epochs
@@ -13,6 +13,7 @@
 - [ ] #20 GPU-code system: gpu_code.py (CUDA kernel generator + emulate test) — docs/GPU-CODE-SYSTEM.md; vector add, tiled GEMM, softmax, layernorm
 - [ ] #21 ALL TRAINED hone par batana — scripts/trained_vs_pending.py -> ALL TRAINED
 - [ ] #23 Masked SFT ka asli run (agla dispatch) — sft_accuracy dobara naapo — sft-masked.npz ready; VAANI ke baad auto-dispatch; eval_model.py --ckpt
+- [ ] #24 3D studio (toonistaan-studio) tests: 23 fail — engine_bus API mismatch (tests: BUS/registry_path/Capability/split_script; code: BUS_FILE/REGISTRY) + env-dependent — 182 passed, 23 failed, 2 skipped
 
 ## Done
 - [x] #1 Text LLM big (13.75M) + SFT 1500 train — v5 COMPLETE: val_ce 2.8662, ppl 17.57, SFT loss 0.0358; model 165MB -> Seetal-store big-model-20261230
