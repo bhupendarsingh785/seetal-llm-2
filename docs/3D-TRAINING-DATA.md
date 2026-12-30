@@ -1,42 +1,48 @@
-# 3D studio ki training — kya data chahiye, kahan se, kaise (30 Dec 2026)
+# 3D studio training — CONCRETE plan (30 Dec 2026, research ke numbers ke saath)
 
-## 1. Kya seekhana hai (4 model)
-| Model | Input → output | Data chahiye |
+## 0. Target model: TripoSR (MIT) — T4 par chalne wala
+- **TripoSR**: ~420M params · `model.ckpt` 1.68 GB (fp32) · **~6 GB VRAM** (run.py default) · 512×512 in → mesh [cite:add6d323]
+- speed: **<0.5 s** on A100; output `.obj` (vertex colour) → `--bake-texture` se xatlas UV + 2048² bake → `.glb` [cite:add6d323]
+- license: MIT (code + weights) → commercial OK
+
+## 1. Data — kya aur kitna
+| Source | Kitna | Licence |
 |---|---|---|
-| **Image → 3D mesh** | 1 photo → GLB mesh + PBR | (image, mesh) pairs |
-| **3DGS capture** | multi-view photos → splat | multi-view images + camera poses |
-| **Rig + animation** | character → bones + motion | rigged characters + mocap |
-| **Physics** | sim parameters | physics engine sim data (Isaac/Newton) |
+| **ABO** (photo ↔ mesh) | 7,953 GLB, 154 GB | CC BY 4.0 [cite:929fedac] |
+| **Objaverse-LVIS** | 46K verified category | per-object [cite:929fedac] |
+| **TRELLIS-500K** | **500K assets** (Objaverse-XL + ABO + 3D-FUTURE + HSSD + Toys4K, aesthetic filter) [cite:40f58e4e] | mixed |
+| Objaverse 1.0 / XL | 800K / 10.2M | ODC-By [cite:d11053a4] |
+| OmniObject3D / GSO | 6K / 1K real scans | CC BY 4.0 |
 
-## 2. Datasets (research se) — licence + size
-| Dataset | Size | Licence | Kya |
-|---|---|---|---|
-| **ABO** (Amazon Berkeley Objects) | 7,953 GLB + product photo, 154 GB | **CC BY 4.0** (commercial OK) | **photo ↔ mesh pair** — image→3D ke liye best [cite:929fedac] |
-| **Objaverse 1.0** | 800K objects | ODC-By (per-object: CC-BY 4.0 721K, CC-BY-NC 25K, CC-BY-SA 16K, CC0 3.5K) [cite:d11053a4] | bada, par mixed quality — curated subset use karo [cite:929fedac] |
-| **Objaverse-XL** | 10.2M objects, 1.37 GB index | ODC-By | pretraining scale [cite:9fa62697] |
-| **Objaverse-LVIS** | 46K (verified category) | per-object | clean subset [cite:929fedac] |
-| **OmniObject3D** | ~6,000 real scans (mesh, point cloud, turntable video) | CC BY 4.0 | real-scan quality [cite:929fedac] |
-| **Google Scanned Objects (GSO)** | ~1,000 scans | CC BY 4.0 | realistic rendering [cite:d66307e8] |
-| **ShapeNet** | 52K meshes | research only — commercial nahi [cite:d66307e8] | benchmark |
-| **MeshLex-Data-Source** | 158,588 GLB, 281 GB (ABO 7,952 + ShapeNet 52,472 + Objaverse 45,975 + 3D-Front 52,189) | mixed | geometry-only, ready GLB [cite:7ed25f59] |
+**Chhote step ke liye: ABO se 500 pairs + Objaverse-LVIS se 2,000** (500×4 view = 2,000 images)
 
-**Rule:** commercial-safe = ABO, OmniObject3D, GSO (+ Objaverse me CC-BY/CC0 objects). ShapeNet/3D-Front = research only.
+## 2. TripoSR training config (paper se — copy karo)
+- lr **4e-4**, AdamW, cosine, **warmup 2,000 steps**, batch **16/GPU**, weight_decay 0.05, clip_grad_norm 1.0 [cite:afbddfc2],[cite:4f4fb6cb]
+- render **128×128 patches** (512 se random crop, foreground zyada), 128 samples/ray
+- triplane **64×64×40**, NeRF MLP width 64 × 10 layers
+- loss: λ_LPIPS **2.0**, λ_mask **0.05**
+- fine-tune (Real3D recipe): lr **4e-5**, warmup 3,000, **40,000 iters**, equiv batch 80 [cite:8c6e916b]
 
-## 3. Kaggle T4 (16 GB) par kya ho sakta
-- TRELLIS.2 (4B, MIT) — 24 GB VRAM chahiye → **T4 par nahi** (Kaggle P100/L4 ya A100 chahiye)
-- **Stable Fast 3D / TripoSR** — 6-8 GB, <1s draft → **T4 par chalega**
-- 3DGS training (gsplat) — chhote scene par T4 par ho jata hai
-- Plan: T4 par **draft model (TripoSR/SF3D) fine-tune**; bada TRELLIS.2 → GitHub Actions / A100
+## 3. 3DGS (capture) — gsplat (Apache-2.0)
+- gsplat v1.6: **5.7 GB** at 30K iters (original 9.0 GB) · MCMC 1M Gaussians **1.98 GB**, 15m42s/scene [cite:0082a7db]
+- 30K iters ≈ 30-40 min on RTX 4090; 7K ≈ 10 min (preview) [cite:8b682df3]
+- input: COLMAP poses (ns-process-data) → gsplat train → PSNR/SSIM/LPIPS eval
 
-## 4. Hamara data (jo hai)
-- 42 videos + 674 audio (Seetal-storege-) → frames + captions (`video-captions.jsonl`)
-- `video-sft.jsonl` 210 pairs
-- cartoon-universe-studio: 2D assets; toonistaan-studio: blender/make_hero.py
+## 4. Kaggle T4 (16 GB) plan — step by step
+1. `pip install -U torch torchvision` + TripoSR repo (MIT)
+2. ABO se 500 pair: `aws s3 cp --no-sign-request s3://amazon-berkeley-objects/3dmodels/original/...` [cite:929fedac]
+3. blender/trimesh se 4 view render (512×512, gray bg) → (image, mesh) dataset
+4. **LoRA/full fine-tune TripoSR: batch 4-8 (T4), grad_accum 2-4, lr 4e-5, 5k-10k steps** (paper 40k @8×48GB)
+5. eval: Chamfer distance + PSNR/SSIM/LPIPS on 100 held-out
+6. 3DGS: apne 42 video se 20-30 frame + COLMAP → gsplat MCMC cap 1M (2 GB) → T4 par ho jata hai
+7. Bada TRELLIS.2 (24 GB) → L4/A100 ya GitHub Actions par
 
-## 5. Steps (order)
-1. **ABO se 500 image↔mesh pair** download (S3 unsigned: `aws s3 cp --no-sign-request s3://amazon-berkeley-objects/...`) [cite:929fedac]
-2. Render 4 view + caption per mesh → (image, mesh, caption) dataset
-3. TripoSR/SF3D fine-tune (T4, 6-8 GB) → eval: chamfer distance + render compare
-4. 3DGS: apne video ke 20-30 frame + camera pose (COLMAP) → splat
-5. Rig/motion: Mixamo + CMU MoCaps (free) → rig data
-6. Physics: Isaac/Newton sim se synthetic data
+## 5. Eval (numbers, "lagta hai" nahi)
+- Chamfer-L2 (mesh), F-score@0.05, PSNR/SSIM/LPIPS (render)
+- baseline: TripoSR pretrained (official ckpt) — usse compare
+- 3DGS: PSNR ≥ 28.95 (Mip-NeRF360 benchmark, gsplat) [cite:0082a7db]
+
+## 6. Sach (kya nahi hai)
+- hamare paas abhi 3D training data **0** (koi image↔mesh pair nahi)
+- koi 3D model checkpoint nahi; TripoSR/SF3D install + 500 pair download = pehla kaam
+- GPU: T4 16 GB → TripoSR fine-tune ho sakta hai (slow), TRELLIS.2 nahi
