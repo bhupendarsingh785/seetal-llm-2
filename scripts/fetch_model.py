@@ -27,12 +27,17 @@ def main(argv=None) -> int:
         print("tag nahi mila — --tag do")
         return 2
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    r = subprocess.run(["gh", "release", "download", tag, "-n", "kaggle-big-model.pt",
-                        "-D", os.path.dirname(OUT), "--clobber"], cwd=ROOT)
+    tmp = os.path.join(ROOT, "reports", "_mdl")
+    os.makedirs(tmp, exist_ok=True)
+    r = subprocess.run(["kaggle", "datasets", "download", "-d", "bhupendra785/seetal-models",
+                        "-p", tmp, "--unzip"], cwd=ROOT)
     if r.returncode != 0:
         print("download fail")
         return 1
-    print("model:", OUT, os.path.getsize(OUT))
+    src = os.path.join(tmp, "model.pt")
+    if os.path.exists(src):
+        os.replace(src, OUT)
+    print("model:", OUT, os.path.getsize(OUT) if os.path.exists(OUT) else "missing")
     return 0
 
 
