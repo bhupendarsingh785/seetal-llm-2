@@ -208029,3 +208029,72 @@ STRIX टेलीविजन एक स्वीडिश टेलीवि�
 ## नियम
 - हर चीज़ का सूत्र + इकाई (m, s, N, J, W)
 - "लगता है" मना — नाप कर बताओ
+# GPU की भाषा — पूरा ज्ञान (CUDA / PTX / SASS)
+## 1. GPU vs CPU
+- CPU: 8-64 कोर, तेज़ single-thread, branch prediction
+- GPU: हज़ारों threads, SIMT (Single-Instruction Multiple-Thread) — एक instruction, 32 threads
+- GPU में SM (Streaming Multiprocessor) — हर SM सैकड़ों threads एक साथ चलाता है
+## 2. Thread hierarchy (CUDA model)
+- **thread** → **warp** (32 threads) → **block / CTA** → **grid**
+- `threadIdx.x` (block के अंदर), `blockIdx.x` (grid में), `blockDim.x`
+- index = blockIdx.x * blockDim.x + threadIdx.x
+- **warp**: 32 threads एक साथ; branch अलग हो तो दोनों रास्ते चलते हैं (branch divergence)
+- **CTA (block)**: एक SM पर चलता है; shared memory उसका निजी
+- **cluster** (Hopper+): कई CTA जुड़े — एक दूसरे का shared memory पढ़ सकते हैं (DSMEM)
+## 3. Memory hierarchy (तेज़ से धीमा)
+- **register** — per-thread, सबसे तेज़ (32-bit)
+- **shared memory (SMEM)** — per-CTA, ~228 KB/SM तक (B200)
+- **L1/L2 cache**
+- **global memory (GMEM/HBM)** — बड़ा, धीमा (सैकड़ों cycle latency)
+- **TMEM** (Blackwell) — Tensor Core accumulator, 128 rows × 512 cols
+- **local** — thread-private पर device memory में
+## 4. SIMT / warp execution
+- warp scheduler हर cycle एक ready warp चुनता है (zero-cost switch)
+- **coalesced access**: warp के 32 threads अगर लगातार address पढ़ें → एक transaction
+- shared memory **bank conflict** से बचो (32 banks)
+- occupancy = SM पर कितने warps एक साथ (registers + shared memory से तय)
+## 5. Tensor Cores
+- CUDA core: scalar/vector ALU (add, mul, index)
+- **Tensor Core**: छोटे matrix का **D = A·B + C** (MMA) एक instruction में
+- Hopper BF16: 16×16×16 tile; FLOP/s CUDA cores से ~10x+
+- PTX `mma.sync` / Hopper `wgmma.mma_async` / Blackwell `tcgen05`
+- GEMM, convolution, attention — Tensor Core ही peak तक पहुँचाते हैं
+## 6. PTX और SASS
+- **PTX** = Parallel Thread eXecution — virtual ISA (GPU की assembly जैसी), portable
+- **SASS** = असली hardware ISA (हर architecture का अपना)
+- CUDA C → nvcc → PTX → ptxas → SASS
+- inline PTX: `asm("...")`; `cuda::ptx` namespace (libcu++)
+## 7. Kernel example (CUDA C++)
+```cuda
+__global__ void add(float* a, float* b, float* c, int n) {
+  int i = blockIdx.x * blockDim.x + threadIdx.x;
+  if (i < n) c[i] = a[i] + b[i];
+// launch: add<<<(n+255)/256, 256>>>(a, b, c, n);
+- `__global__` = GPU पर चलने वाला function (kernel)
+- `__shared__ float tile[16][16];` — shared memory
+- `__syncthreads();` — block के सारे threads का barrier
+## 8. Tiled matrix multiply (GEMM) — क्यों तेज़
+1. हर block 16×16 tile लोड करता है shared memory में
+2. `__syncthreads()` → सब तैयार
+3. हर thread एक output element का sum करता है (A row × B col)
+4. shared memory से बार-बार पढ़ना → global memory का traffic कम
+## 9. Performance rules
+- memory-bound vs compute-bound (roofline)
+- coalesced access · shared memory reuse · occupancy
+- kernel fusion (कई छोटे kernel एक में)
+- async copy (TMA), streams
+## 10. GPU पर training कैसे होती है
+- forward: y = model(x) → loss
+- backward: gradient = ∂loss/∂w (chain rule)
+- optimizer: w = w − lr · grad (SGD), AdamW (m, v)
+- mixed precision: fp16/bf16 forward, fp32 master weights
+- gradient accumulation: छोटे batch → कई steps → एक update
+- gradient clipping: norm ≤ 1.0
+- data parallel: हर GPU पर batch का हिस्सा, gradient all-reduce
+## 11. GPU code लिखने का नियम
+- पहले सोचो: memory-bound है या compute-bound?
+- index सही: i = blockIdx.x*blockDim.x + threadIdx.x
+- bounds check: if (i < n)
+- shared memory + __syncthreads() से reuse
+- हर kernel के बाद error check: cudaGetLastError()
+- नापो: time (ms), throughput (GB/s), TFLOPS
