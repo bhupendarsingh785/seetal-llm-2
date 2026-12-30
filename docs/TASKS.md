@@ -1,6 +1,6 @@
 # SEETAL TASKS (auto — `scripts/tasks.py` se banta hai)
 
-**20 open / 34 total**
+**19 open / 34 total**
 
 ## Open
 - [ ] #2 VAANI (Kokoro fine-tune) train — v5/v7 COMPLETE; v8 RUNNING (healed). audit issues: eval failed epochs
@@ -10,7 +10,6 @@
 - [ ] #17 Video model train: WeMM-Video-2B/4B 4-bit + LoRA (42 videos) — kaggle/video-kernel seetal-video-train; data Seetal-storege-; docs/VIDEO-TRAINING-PLAN-2026.md
 - [ ] #18 KAMIYAN-LIST ke 23 open items (T1-T9, A1-A7, V2-V3, D3-D4, W1-W3) — docs/KAMIYAN-LIST.md
 - [ ] #19 VFX quality eval (X2) + 2D bhav motion (X3) — vision.continuity + video_audit + physics_stats; cartoon-universe-studio
-- [ ] #20 GPU-code system: gpu_code.py (CUDA kernel generator + emulate test) — docs/GPU-CODE-SYSTEM.md; vector add, tiled GEMM, softmax, layernorm
 - [ ] #21 ALL TRAINED hone par batana — scripts/trained_vs_pending.py -> ALL TRAINED
 - [ ] #23 Masked SFT ka asli run (agla dispatch) — sft_accuracy dobara naapo — sft-masked.npz ready; VAANI ke baad auto-dispatch; eval_model.py --ckpt
 - [ ] #25 3D training: TripoSR fine-tune (T4) — data chahiye: ABO 500 image↔mesh (CC BY 4.0) + Objaverse-LVIS 2000, 4-view render 512x512, config lr 4e-5 warmup 3000, eval Chamfer/PSNR — docs/3D-TRAINING-DATA.md; abhi 3D data 0
@@ -37,5 +36,6 @@
 - [x] #12 GPU gyan data + GPU-code system plan — data/hindi-gpu-gyan.txt, docs/GPU-CODE-SYSTEM.md
 - [x] #13 Trained vs pending separation — docs/TRAINED-VS-PENDING.md, scripts/trained_vs_pending.py
 - [x] #14 Task ledger + resume (memory system) — docs/TASKS.json + scripts/tasks.py + scripts/resume.py; tests/test_tasks.py
+- [x] #20 GPU-code system: gpu_code.py (CUDA kernel generator + emulate test) — scripts/gpu_code.py banaya: 4 CUDA kernels (vector_add, gemm_tiled 16x16 shared mem, softmax, layernorm) + syntax check (__global__, thread index, bounds check) + Python emulator math check; tests/test_gpu_code.py 4 tests; 391 passed
 - [x] #22 Big model SFT overfit: sft_accuracy 0.10, val_ce 3.92 -> SFT tune (data/lr/epochs) — masked SFT dataset (sft-masked.npz: 1241 pairs, 124 val, response-only loss) + train script path + 4 tests; next dispatch me chalega
 - [x] #24 3D studio (toonistaan-studio) tests: 23 fail — engine_bus API mismatch (tests: BUS/registry_path/Capability/split_script; code: BUS_FILE/REGISTRY) + env-dependent — engine_bus v2 API likha (Capability/plan/run/send/inbox/broadcast/heartbeat/sudhaar_report); clean_text fix (English wipe), tts_guard cache key fix, key_guard scan robust; 3D studio tests 231 passed / 1 fail (sandbox /tmp path only)

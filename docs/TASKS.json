@@ -137,9 +137,10 @@
   {
    "id": 20,
    "title": "GPU-code system: gpu_code.py (CUDA kernel generator + emulate test)",
-   "status": "open",
-   "note": "docs/GPU-CODE-SYSTEM.md; vector add, tiled GEMM, softmax, layernorm",
-   "added": "2026-12-30 05:38 UTC"
+   "status": "done",
+   "note": "scripts/gpu_code.py banaya: 4 CUDA kernels (vector_add, gemm_tiled 16x16 shared mem, softmax, layernorm) + syntax check (__global__, thread index, bounds check) + Python emulator math check; tests/test_gpu_code.py 4 tests; 391 passed",
+   "added": "2026-12-30 05:38 UTC",
+   "done_at": "2026-12-30 16:51 UTC"
   },
   {
    "id": 21,
