@@ -30,7 +30,7 @@ def main(argv=None) -> int:
     tmp = os.path.join(ROOT, "reports", "_mdl")
     os.makedirs(tmp, exist_ok=True)
     r = subprocess.run(["gh", "release", "download", tag, "-R", "bhupendarsingh785/Seetal-store",
-                        "-n", "kaggle-big-model.pt", "-D", tmp, "--clobber"], cwd=ROOT)
+                        "-p", "kaggle-big-model.pt", "-D", tmp, "--clobber"], cwd=ROOT)
     if r.returncode != 0:
         print("download fail")
         return 1
