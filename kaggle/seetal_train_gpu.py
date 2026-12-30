@@ -172,10 +172,29 @@ def main():
             sft_tok = torch.tensor(encode_chunks(tok, sft_text), dtype=torch.long)
             print(f"SFT: {len(lines)} pairs, {len(sft_tok):,} tok")
 
-            def get_sft_batch(split):
-                ix = torch.randint(0, max(1, len(sft_tok) - a.block - 1), (a.batch,), generator=gen)
-                return (torch.stack([sft_tok[i:i + a.block] for i in ix]),
-                        torch.stack([sft_tok[i + 1:i + a.block + 1] for i in ix]))
+            # 30 Dec: masked SFT (loss sirf response par) — prompt par -100
+            mp = os.path.join(data_dir, "sft-masked.npz")
+            if not os.path.exists(mp):
+                mp = os.path.join(ROOT, "data", "sft-masked.npz")
+            if os.path.exists(mp):
+                import numpy as np
+                _z = np.load(mp)
+                _X, _Y, _v = _z["X"], _z["Y"], _z["val"]
+                _tr = np.where(_v == 0)[0]
+                _va = np.where(_v == 1)[0]
+                print(f"SFT masked: train {len(_tr)} val {len(_va)} block {_X.shape[1]}")
+
+                def get_sft_batch(split):
+                    ix = _tr if split == "train" else _va
+                    j = ix[np.random.randint(0, len(ix), size=a.batch)]
+                    return (torch.tensor(_X[j], dtype=torch.long), torch.tensor(_Y[j], dtype=torch.long))
+            else:
+                print("SFT masked file nahi mila — purana chunk SFT (kamzor)")
+
+                def get_sft_batch(split):
+                    ix = torch.randint(0, max(1, len(sft_tok) - a.block - 1), (a.batch,), generator=gen)
+                    return (torch.stack([sft_tok[i:i + a.block] for i in ix]),
+                            torch.stack([sft_tok[i + 1:i + a.block + 1] for i in ix]))
 
             tcfg2 = TrainConfig(max_steps=a.sft_steps, batch_size=a.batch, seq_len=a.block,
                                 lr=a.sft_lr, min_lr=a.sft_lr / 10, schedule="cosine",
