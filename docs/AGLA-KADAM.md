@@ -35,3 +35,4 @@
 - Naya kaam se pehle: `git pull`, `python3 status.py`, `python3 scripts/evidence_ledger.py --verify`
 - Har kaam ke baad: tests → ledger row → commit → push
 
+
