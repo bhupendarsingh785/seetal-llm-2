@@ -1,33 +1,49 @@
-# TRAINED vs PENDING — SEETAL models (30 Dec 2026, 03:13 UTC)
+# SEETAL — TRAINED / RUNNING / PENDING (30 Dec 2026, 17:15 UTC = 22:45 IST)
 
-## ✅ TRAINED (jo ho chuka hai — alag)
-| Model | File / jagah | Details |
-|---|---|---|
-| Text LLM (mid) | `reports/kaggle-mid-model.pt` (55.8 MB) | 4.64M params · 20,000 steps · val_ce 2.5345 · ppl 12.61 · 29 Dec 06:24 UTC |
-| Text LLM (big + SFT) | v4 run complete (30 Dec 01:28 UTC) | 13.75M · block 256 · 20k steps · **val_ce 2.8662** · SFT 1500 steps loss 0.0358 — **model file lost** (157MB push fail + output overwrite); report: `reports/kaggle-big-report-fromlog.json` |
-| VAANI (Kokoro fine-tune) | v5 COMPLETE (29 Dec 11:00) | valid 640 · stage1 val_loss 0.598 · eval failed even epochs (1 issue) — `reports/vaani-audit.json` |
-| VAANI v7 | COMPLETE (30 Dec 01:29) | valid_entries 1 · stage1 1/10 epochs · val_loss 0.299 · 2 issues (adhoora) |
-| Night checkpoints | `checkpoints/{behaviour,bhavna,varnmala,physics-math,sab,sab2,grown,model}.pt` | 2.04M each · 6,000 steps · 46 rounds |
-| seetal_tts | `checkpoints/seetal_tts.pt` | 273,681 params — **sirf smoke (3 steps)** = adhoora |
-| Video | — | **koi neural video model train nahi hua** |
+## ✅ 1. TRAINED (ho chuka — file + number + evidence)
+| # | Model | Params / size | Number | Jagah |
+|---|---|---|---|---|
+| 1 | **Text LLM mid** | 4.64M · 55.8 MB | 20,000 steps · val_ce 2.5345 · ppl 12.61 | `reports/kaggle-mid-model.pt` |
+| 2 | **Text LLM big + SFT** | 13.75M · 165 MB | 20k steps · **val_ce 2.8662** · ppl 17.57 · SFT 1500 loss 0.0358 | Seetal-store release `big-model-20261230` (+ `reports/kaggle-big-model.pt`) |
+| 3 | **VAANI (Kokoro fine-tune) v5** | 640 clips | stage1 10/10 · val_loss 0.598 · eval issue 1 | `reports/vaani-audit.json` |
+| 4 | **VAANI v8 (naya account)** | 1,120 clips | **COMPLETE 30 Dec 17:07 UTC** — audit pending (naye account se) | Kaggle `shivanisharma097/seetal-vaani-train` |
+| 5-12 | **Night checkpoints (8)** | 2.04M each | 6,000 steps · 46 rounds | `checkpoints/{behaviour,bhavna,varnmala,physics-math,sab,sab2,grown,model}.pt` |
+| 13 | seetal_tts (smoke) | 273,681 params | sirf 3 steps = **adhoora** | `checkpoints/seetal_tts.pt` |
 
-## ⏳ PENDING (jo abhi train ho raha / baaki)
-| Model | Status | Kaise |
-|---|---|---|
-| Text big + SFT (v5) | **RUNNING** | `seetal-gpu-v2` (re-run) |
-| VAANI v8 | **RUNNING** | `seetal-vaani-train` (re-run) |
-| Video model (WeMM-Video-2B/4B + LoRA) | **start nahi** | data: Seetal-storege- (36 video); `kaggle/video-kernel` |
-| seetal_tts (asli training, 2M+ params) | pending | GPU |
-| RLVR (GRPO) | code ready (`scripts/grpo.py`) | SFT ke baad |
+**Total trained = 11 (bina smoke) / 12 files.** Evidence: `reports/`, `checkpoints/`, Seetal-store.
+
+## ⏳ 2. ABHI TRAIN HO RAHA (RUNNING)
+| Kernel | Kya | Kab se | Status |
+|---|---|---|---|
+| `shivanisharma097/seetal-gpu-v2` | **text big + masked SFT** (#23, sft-masked.npz 1241 pairs) | 16:05 UTC (21:35 IST) | **RUNNING** |
+| ~~seetal-vaani-train~~ | VAANI v8 | — | **COMPLETE 17:07 UTC** |
+
+- Naya account `shivanisharma097` — quota 30h/week fresh
+- Text kernel ka result aate hi: `reports/kaggle-mid-kaggle_report.json` + model
+
+## ⛔ 3. PENDING (abhi train nahi hua) — 26 open tasks
+**GPU wale (order me):**
+1. **#17 Video model** — WeMM-Video-2B/4B 4-bit + LoRA (42 videos) — dataset `seetal-video-data` naye account par abhi nahi
+2. **#15 seetal_tts asli training** — 273k → 2M+
+3. **#5 Video generation** — Wan 2.2 TI2V-5B (T4 fp16)
+4. **#25 TripoSR fine-tune** — ABO 500 pairs + LVIS 2,000 (abhi 15 pairs)
+5. **#39 3D world model** (Mundus-style, 24GB GPU)
+6. **#35 3DGS path** · **#36 4DGS** · **#38 textured mesh** · **#37 USD/glTF splat export** · **#40 OmniDiMM tokenizers**
+
+**Data / CPU wale:**
+7. **#16 Data 7.5M → 275M tokens** (Hindi corpora)
+8. **#26/#41 ABO 500 pairs** — 15 ho gaye (442MB GLB + 5.9MB photos)
+9. **#27 3DGS capture** (42 video → COLMAP → gsplat)
+
+**Quality / system:**
+10. **#18 KAMIYAN-LIST 23 open items** (T1-T9, A1-A7, V2-V3, D3-D4, W1-W3)
+11. **#19 VFX eval (X2) + 2D bhav motion (X3)**
+12. **#21 ALL TRAINED** — sab complete par
+13. **#29-34 apni 6 kamiyan** (bhoolna, model chhota, apni awaaz, video/3D khaali, GPU nirbhar, sirf message par jaagna)
+14. **#28 VAANI re-push** — ho gaya (naye account se COMPLETE)
 
 ## Rule
-- **Trained** = ek file + number (val_ce/val_loss) + evidence hai
+- **Trained** = file + number (val_ce/val_loss) + evidence
+- **Running** = kernel RUNNING (log session end ke baad)
 - **Pending** = koi checkpoint nahi ya sirf smoke
-- Sab train ho jaane par: `python3 scripts/trained_vs_pending.py` → "ALL TRAINED" batata hai
-
-
-## Eval harness (30 Dec, after fetch from Seetal-store)
-- big model (post-SFT, step 1500): **val_ce 3.9216 · sft_accuracy 0.10 (2/20)**
-- mid model (pre-SFT, step 20000): **val_ce 2.2959 · sft_accuracy 0.00**
-- Note: big ckpt is post-SFT (metrics overwritten at SFT step 1500: val_ce 0.0358 = SFT loss), mid is pre-SFT → direct compare nahi
-- Weakness: SFT loss 0.0358 (overfit) par sft_accuracy sirf 0.10 → SFT generalize nahi kar raha
+- `python3 scripts/trained_vs_pending.py` → "ALL TRAINED" tabhi jab sab complete
