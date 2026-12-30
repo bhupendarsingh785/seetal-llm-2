@@ -133,6 +133,18 @@ jobs:
           fi
           git add $ADD 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "kaggle result: kernel output" && git pull --rebase --autostash -q && git push)
+      - name: staging cleanup (Seetal-store me mirror ho gaya to staging release delete)
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAGS=$(gh release list -R "${{ github.repository }}" --limit 50 --json tagName --jq '.[].tagName' | grep '^big-model-' || true)
+          for TAG in $TAGS; do
+            if gh release view "$TAG" -R bhupendarsingh785/Seetal-store >/dev/null 2>&1; then
+              gh release delete "$TAG" -R "${{ github.repository }}" --yes
+              echo "staging deleted: $TAG (Seetal-store me hai)"
+            fi
+          done
       - name: self-heal (ERROR -> re-push, max 2/day)
         if: always()
         env:
