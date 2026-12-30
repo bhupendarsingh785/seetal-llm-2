@@ -1,9 +1,8 @@
 # SEETAL TASKS (auto — `scripts/tasks.py` se banta hai)
 
-**26 open / 41 total**
+**25 open / 41 total**
 
 ## Open
-- [ ] #2 VAANI (Kokoro fine-tune) train — v5/v7 COMPLETE; v8 RUNNING (healed). audit issues: eval failed epochs
 - [ ] #5 Video generation (Wan 2.2 TI2V-5B plan) — docs/VIDEO-GEN-PLAN.md; 42 captions data/video-captions.jsonl; T4 fp16
 - [ ] #15 seetal_tts asli training (273k -> 2M+) — GPU chahiye
 - [ ] #16 Data: 7.5M -> 275M tokens — Hindi wiki + corpora collect
@@ -32,6 +31,7 @@
 
 ## Done
 - [x] #1 Text LLM big (13.75M) + SFT 1500 train — v5 COMPLETE: val_ce 2.8662, ppl 17.57, SFT loss 0.0358; model 165MB -> Seetal-store big-model-20261230
+- [x] #2 VAANI (Kokoro fine-tune) train — VAANI v8 COMPLETE on new account shivanisharma097 (30 Dec 17:07 UTC); v5/v7 pehle COMPLETE; audit: eval failed epochs issue
 - [x] #3 Video system majbut (continuity/av_sync/physics_stats/video_audit) — vision.continuity, av_sync, physics_stats; scripts/video_audit.py
 - [x] #4 Video data collect (36 + 6 commons = 42) — Seetal-storege- repo: videos/, audio/, meta/manifest.jsonl; 710/710 hash ok
 - [x] #6 RLVR (GRPO) script — scripts/grpo.py + reward.py; CPU smoke

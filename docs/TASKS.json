@@ -10,9 +10,10 @@
   {
    "id": 2,
    "title": "VAANI (Kokoro fine-tune) train",
-   "status": "open",
-   "note": "v5/v7 COMPLETE; v8 RUNNING (healed). audit issues: eval failed epochs",
-   "added": "2026-12-30"
+   "status": "done",
+   "note": "VAANI v8 COMPLETE on new account shivanisharma097 (30 Dec 17:07 UTC); v5/v7 pehle COMPLETE; audit: eval failed epochs issue",
+   "added": "2026-12-30",
+   "done_at": "2026-12-30 17:19 UTC"
   },
   {
    "id": 3,
