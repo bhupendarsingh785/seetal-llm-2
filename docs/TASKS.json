@@ -170,7 +170,28 @@
    "note": "engine_bus v2 API likha (Capability/plan/run/send/inbox/broadcast/heartbeat/sudhaar_report); clean_text fix (English wipe), tts_guard cache key fix, key_guard scan robust; 3D studio tests 231 passed / 1 fail (sandbox /tmp path only)",
    "added": "2026-12-30 08:13 UTC",
    "done_at": "2026-12-30 09:13 UTC"
+  },
+  {
+   "id": 25,
+   "title": "3D training: TripoSR fine-tune (T4) — data chahiye: ABO 500 image↔mesh (CC BY 4.0) + Objaverse-LVIS 2000, 4-view render 512x512, config lr 4e-5 warmup 3000, eval Chamfer/PSNR",
+   "status": "open",
+   "note": "docs/3D-TRAINING-DATA.md; abhi 3D data 0",
+   "added": "2026-12-30 09:21 UTC"
+  },
+  {
+   "id": 26,
+   "title": "3D data collect: ABO S3 download 500 pair + 4-view render -> dataset (image, mesh, caption)",
+   "status": "open",
+   "note": "aws s3 cp --no-sign-request s3://amazon-berkeley-objects/...; blender/trimesh render",
+   "added": "2026-12-30 09:21 UTC"
+  },
+  {
+   "id": 27,
+   "title": "3DGS capture: apne 42 video se 20-30 frame + COLMAP poses -> gsplat (MCMC 1M, 2GB)",
+   "status": "open",
+   "note": "gsplat v1.6; 15m42s/scene",
+   "added": "2026-12-30 09:21 UTC"
   }
  ],
- "next_id": 25
+ "next_id": 28
 }
