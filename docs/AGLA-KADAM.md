@@ -34,3 +34,4 @@
 - 20 open items (mostly GPU/data) · test_numbers 10/17 (7 FAIL = GPU-pending)
 - Naya kaam se pehle: `git pull`, `python3 status.py`, `python3 scripts/evidence_ledger.py --verify`
 - Har kaam ke baad: tests → ledger row → commit → push
+
