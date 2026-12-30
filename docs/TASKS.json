@@ -112,7 +112,42 @@
    "status": "open",
    "note": "Hindi wiki + corpora collect",
    "added": "2026-12-30"
+  },
+  {
+   "id": 17,
+   "title": "Video model train: WeMM-Video-2B/4B 4-bit + LoRA (42 videos)",
+   "status": "open",
+   "note": "kaggle/video-kernel seetal-video-train; data Seetal-storege-; docs/VIDEO-TRAINING-PLAN-2026.md",
+   "added": "2026-12-30 05:38 UTC"
+  },
+  {
+   "id": 18,
+   "title": "KAMIYAN-LIST ke 23 open items (T1-T9, A1-A7, V2-V3, D3-D4, W1-W3)",
+   "status": "open",
+   "note": "docs/KAMIYAN-LIST.md",
+   "added": "2026-12-30 05:38 UTC"
+  },
+  {
+   "id": 19,
+   "title": "VFX quality eval (X2) + 2D bhav motion (X3)",
+   "status": "open",
+   "note": "vision.continuity + video_audit + physics_stats; cartoon-universe-studio",
+   "added": "2026-12-30 05:38 UTC"
+  },
+  {
+   "id": 20,
+   "title": "GPU-code system: gpu_code.py (CUDA kernel generator + emulate test)",
+   "status": "open",
+   "note": "docs/GPU-CODE-SYSTEM.md; vector add, tiled GEMM, softmax, layernorm",
+   "added": "2026-12-30 05:38 UTC"
+  },
+  {
+   "id": 21,
+   "title": "ALL TRAINED hone par batana",
+   "status": "open",
+   "note": "scripts/trained_vs_pending.py -> ALL TRAINED",
+   "added": "2026-12-30 05:38 UTC"
   }
  ],
- "next_id": 17
+ "next_id": 22
 }
