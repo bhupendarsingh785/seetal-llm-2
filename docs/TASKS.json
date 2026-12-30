@@ -155,7 +155,14 @@
    "note": "masked SFT dataset (sft-masked.npz: 1241 pairs, 124 val, response-only loss) + train script path + 4 tests; next dispatch me chalega",
    "added": "2026-12-30 07:12 UTC",
    "done_at": "2026-12-30 07:16 UTC"
+  },
+  {
+   "id": 23,
+   "title": "Masked SFT ka asli run (agla dispatch) — sft_accuracy dobara naapo",
+   "status": "open",
+   "note": "sft-masked.npz ready; VAANI ke baad auto-dispatch; eval_model.py --ckpt",
+   "added": "2026-12-30 07:16 UTC"
   }
  ],
- "next_id": 23
+ "next_id": 24
 }
