@@ -145,6 +145,32 @@ jobs:
           fi
           git add $ADD 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "kaggle result: kernel output" && git pull --rebase --autostash -q && git push)
+      - name: vaani output rescue (ERROR/CANCEL par bhi checkpoint bachao)
+        if: always()
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          st=$(kaggle kernels status bhupendra785/seetal-vaani-train 2>&1 | tail -1)
+          echo "vaani: $st"
+          if echo "$st" | grep -qE "ERROR|CANCEL|COMPLETE"; then
+            mkdir -p out-vaani
+            kaggle kernels output bhupendra785/seetal-vaani-train -p out-vaani 2>&1 | tail -3 || true
+            find out-vaani -maxdepth 4 \( -name "*.pth" -o -name "*.pt" -o -name "*.json" \) | head -12
+            CK=$(find out-vaani -name "*.pth" | head -1)
+            if [ -n "$CK" ]; then
+              TAG="vaani-ckpt-$(date -u +%Y%m%d)"
+              cp "$CK" /tmp/vaani-ckpt.pth
+              echo "ckpt: $CK $(stat -c%s /tmp/vaani-ckpt.pth) bytes"
+              gh release view "$TAG" -R "${{ github.repository }}" >/dev/null 2>&1 || gh release create "$TAG" -t "VAANI checkpoint (resume)" -n "ERROR/CANCEL ke baad bhi bachaya"
+              gh release upload "$TAG" /tmp/vaani-ckpt.pth --clobber
+              echo "$TAG" > reports/vaani-ckpt-tag.txt
+              git add reports/vaani-ckpt-tag.txt
+              git diff --cached --quiet || (git commit -m "vaani ckpt: $TAG" && git pull --rebase --autostash -q && git push)
+            else
+              echo "vaani checkpoint nahi mila (out-vaani khali)"
+            fi
+          fi
       - name: staging cleanup (Seetal-store me mirror ho gaya to staging release delete)
         if: always()
         env:
