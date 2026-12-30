@@ -1,7 +1,5 @@
 # Harness Engineering — research note (27 Dec 2026)
-
 Source: user video (59.5s) + walkinglabs/learn-harness-engineering + LangChain blog + arXiv.
-
 ## Video me kya kaha (transcript se)
 - "AI me abhi sabse bada skill hai **Harness Engineering** — aur koi iske baare me baat nahi kar raha."
 - Tum already harness use karte ho: Claude Code = harness, Codex = harness.
@@ -13,7 +11,6 @@ Source: user video (59.5s) + walkinglabs/learn-harness-engineering + LangChain b
   unka coding agent Terminal-Bench me **top 30 ke bahar se top 5** me pahunch gaya.
 - Seekhne ke 3 steps: (1) ek chhota sa agent khud banao (2) GitHub pe free course
   "learn harness engineering" — 8 projects (3) apna ek boring weekly kaam chuno aur uske liye harness banao.
-
 ## Verified
 - **Course:** github.com/walkinglabs/learn-harness-engineering — **14 lectures + 8 projects**.
   Harness ke **5 subsystems**: Instructions (AGENTS.md/CLAUDE.md) · State (progress.md, feature_list,
@@ -32,7 +29,6 @@ Source: user video (59.5s) + walkinglabs/learn-harness-engineering + LangChain b
   RichmondAlake/agent_harness_course, sanjaynandanj/harness-engineering-from-scratch.
 - Papers: arXiv 2612.00693 (harness advantage model-specific?) · 2610.04433 "What Does a Harness Buy? Tokens, Mostly"
   · 2611.33757 TransHarness (harness evolution, weights badle bina).
-
 ## SEETAL ke liye
 Humara harness pehle se adha bana hai: model_gateway.py (tools/providers), agent_runtime.py (state+checkpoint),
 smartness.py (loop + calibration), plugin_registry.py (tools/skills), night rotation (verification: tests).
