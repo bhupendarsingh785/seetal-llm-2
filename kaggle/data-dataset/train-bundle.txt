@@ -208126,3 +208126,30 @@ __global__ void add(float* a, float* b, float* c, int n) {
 ## 8. हमारा हाल
 - हमारा tokenizer: vocab 2000, fertility 3.39 → target: 49k vocab, fertility ~1.5
 - हमारा bundle: 208,100 lines (~7.5M tokens), 0 dups
+# वीडियो को असली जैसा दिखाने के 2 नुस्खे (वीडियो से सीखा, 30 Dec 2026)
+## A. 6 शब्द (Claude जैसी वीडियो skill) — prompt में डालो
+1. **Detailed geometry** — हर चीज़ का पूरा बनावट (पेड़ की टहनी, पत्ते, रास्ते का मोड़)
+2. **PBR textures** — असली material: चमक, खुरदुरापन, धातु, लकड़ी
+3. **Planar reflections** — सतह पर परावर्तन (गीली सड़क, कार का बोनट)
+4. **Emissive bloom** — रोशनी का फैलाव (हेडलाइट, आग, दीपक)
+5. **Volumetric fog** — हवा में धुंध/धूल जो रोशनी में दिखे
+6. **Color grading + rain** — सिनेमैटिक रंग (ठंडा/गरम) + बारिश की परत
+## B. 12 बदलाव (Jaisalmer off-road कार — साधारण से सिनेमैटिक)
+1. **Procedural noise** — सपाट ज़मीन पर रेत के टीले
+2. **Normal maps** — रेत पर बारीक लकीरें
+3. **Roughness map** — गाड़ी चमकी, रेत खुरदुरी
+4. **Ambient occlusion** — गाड़ी और झाड़ियों के नीचे छाँव
+5. **Soft shadows** — टीलों पर लंबी, हल्की परछाइयाँ
+6. **HDRI sky** — जैसलमेर की सुनहरी शाम
+7. **Terrain deformation** — पहियों के पीछे गहरे निशान
+8. **Suspension physics** — ऊबड़-खाबड़ रास्ते पर असली उछाल
+9. **Particle simulation** — हर पहिये के पीछे रेत का गुबार
+10. **Volumetric lighting** — उड़ती धूल में हेडलाइट की रोशनी
+11. **Cinematic color grading** — animation को premium look
+12. (बाकी एक — "speed mehsoos" वाला step: motion/कैमरा speed)
+## हमारे लिए काम की बात
+- हमारा 2D cartoon studio (cartoon-universe-studio) + VFX (astra-vfx v2, 59 effects) —
+  ये 12 चीज़ें उसी में लगानी हैं: soft shadows, AO, HDRI sky, terrain deformation,
+  particle (रेत/धूल), volumetric lighting, color grading
+- vision.physics_stats se "speed mehsoos" (motion speed px/s) check हो सकता है
+- prompt में ये शब्द = हमारे video-gen plan (Wan 2.2) के prompt template में डालो
