@@ -49,6 +49,9 @@ jobs:
           python scripts/resume.py
           python scripts/tasks.py list --open
 
+      - name: niyam check (docs/NIYAM.md enforcement)
+        run: python scripts/niyam_check.py
+
       - name: tests
         timeout-minutes: 12
         run: python -m unittest discover -s tests -v

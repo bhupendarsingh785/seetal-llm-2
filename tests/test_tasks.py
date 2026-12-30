@@ -24,3 +24,13 @@ class TestTasks(unittest.TestCase):
 
     def test_resume_script_exists(self):
         self.assertTrue(os.path.exists(os.path.join(ROOT, "scripts", "resume.py")))
+
+
+class TestNiyam(unittest.TestCase):
+    def test_niyam_file_and_checker(self):
+        self.assertTrue(os.path.exists(os.path.join(ROOT, "docs", "NIYAM.md")))
+        self.assertTrue(os.path.exists(os.path.join(ROOT, "scripts", "niyam_check.py")))
+
+    def test_prompt_links_niyam(self):
+        s = open(os.path.join(ROOT, "prompts", "system.md"), encoding="utf-8").read()
+        self.assertIn("NIYAM.md", s)
