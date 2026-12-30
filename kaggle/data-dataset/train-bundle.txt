@@ -208184,3 +208184,33 @@ __global__ void add(float* a, float* b, float* c, int n) {
 - Mira Murati (पहले OpenAI CTO) → **Tinker** (Thinking Machines) — custom AI models
 - **Inkling AI model** — DeepSeek foundation model के ऊपर fine-tune + proprietary data
 - मतलब: "custom model = base model + अपना data" — हमारा रास्ता भी यही है
+# 3D उद्योग 2026 — क्या-क्या बना है (deep research)
+## 1. दो रास्ते: reconstruction (NeRF / 3DGS) और generation (TRELLIS / Hunyuan3D)
+- **NeRF**: neural radiance field — अच्छी quality, पर rendering धीमा (ray marching) [cite:9fc67f64]
+- **3D Gaussian Splatting (3DGS)**: लाखों 3D Gaussians, real-time rendering, editable
+- 3DGS अब **standard** बन गया: OpenUSD का Particle Fields schema + glTF का
+  **KHR_gaussian_splatting** extension (Feb 2026, ratification Q2 2026) [cite:9c87613a]
+## 2. 3D generation models (2026)
+| Model | ताकत | खास |
+| **TRELLIS.2 (4B, MIT)** | production PBR assets | 1536³ res, 4K texture, 24GB GPU पर <20s [cite:09ad4c03] |
+| **Hunyuan3D 3.5** (Tencent) | सबसे अच्छा texture/PBR | <60s, 8K PBR; license: EU/UK/South Korea बाहर [cite:faabbb2a] |
+| **Hi3DGen** (MIT) | geometry accuracy | shape-focused |
+| **Stable Fast 3D / TripoSR** (MIT) | speed <1s | 6-8GB VRAM, drafts |
+| Tripo 3.0 / Meshy 5-6 / Rodin Gen-2 / Seed3D 2.0 | closed API | speed, film-grade, rig |
+## 3. कीमत और आकार (एक ही knight test, Nov 2026) [cite:ffde52da]
+- Meshy 7.1: ~117k triangles, 2048 texture, $1.20
+- Tripo H3.1: ~1.9M triangles, 4096 texture, $0.60
+- Rodin Gen-2.5: 500k triangles, $0.40
+- TRELLIS.2: 493k triangles, 2048 texture, $0.35 (normal map नहीं)
+- Idol: Gaussian splat PLY, 262,144 Gaussians
+## 4. Pipeline (industry)
+- format: glTF / GLB (game, web), USD / OpenUSD (film, digital twin), FBX, OBJ
+- **PBR**: albedo + normal + roughness + metallic; 2K-4K textures
+- LOD streaming: Cesium 3D Tiles; Unreal plugin (Luma)
+- splat = captured photoreal backdrops; mesh = editable, riggable, printable [cite:faabbb2a]
+## 5. हमारे लिए
+- हमारा 3D (toonistaan-studio) = blender/make_hero.py + studio/ + vfx3d.py (22 effects)
+- अगला: **TRELLIS.2 (MIT)** जैसा open model — image→3D mesh (24GB VRAM; Kaggle T4 16GB
+  पर draft: Stable Fast 3D / TripoSR <1s)
+- 3DGS capture: अपने video से scene → splat (training data के लिए)
+- vfx3d में 3DGS/NeRF जैसी depth-based effects जोड़े जा सकते हैं
