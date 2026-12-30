@@ -1,15 +1,21 @@
 {
- "when": "2026-12-29T06:24:38",
+ "when": "2026-12-30T05:09:11",
  "device": "cuda",
- "size": "mid",
- "params": 4644480,
+ "size": "big",
+ "params": 13751424,
  "steps": 20000,
- "block": 128,
+ "block": 256,
  "batch": 32,
  "lr": 0.0003,
- "val_ce": 2.534524667263031,
- "val_ppl": 12.61043527049115,
- "seconds": 1999.3,
- "model_sha256": "258ce509840647f64e21d1a74712caf3d12f11d55ba864304061ff62d1de5cad",
- "model_bytes": 55825460
+ "val_ce": 2.8662230253219603,
+ "val_ppl": 17.57052927124192,
+ "seconds": 9411.4,
+ "sft": {
+  "pairs": 1241,
+  "steps": 1500,
+  "lr": 0.0001,
+  "loss": 0.03584684506058693
+ },
+ "model_sha256": "4e325d9e6561b6319a6c5e6f516be4f19e4becb066132926ea10ba8c8386aafa",
+ "model_bytes": 165135900
 }
