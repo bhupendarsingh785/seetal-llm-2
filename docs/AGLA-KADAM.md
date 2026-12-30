@@ -1,6 +1,6 @@
 # AGLA KADAM — SEETAL (aakhri update: 29 Dec 2026, 14:37 UTC)
 
-**Nayi session me sabse pehle yahi padho.** (Bhoolna nahi — yeh file hi yaad hai.)
+**Nayi session me sabse pehle: `python3 scripts/resume.py` chalao** (state + khule task + agla kadam). Phir yahi file padho. (Bhoolna nahi — yeh file hi yaad hai.)
 
 <!-- STATE -->
 ## Abhi ka state (auto — `scripts/update_agla_kadam.py`, 2026-12-30 05:31 UTC)
@@ -17,6 +17,8 @@
 - shabdawali: 46480
 - tests: ? · ledger: 130 rows
 <!-- /NUMBERS -->
+## Task ledger: `docs/TASKS.json` — `python3 scripts/tasks.py list --open` / `add` / `done <id>`
+
 ## Trained vs Pending: `docs/TRAINED-VS-PENDING.md` · `python3 scripts/trained_vs_pending.py` (ALL TRAINED hone par batata hai)
 
 ## Agla kaam (order me)

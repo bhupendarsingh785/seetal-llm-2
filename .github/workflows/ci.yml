@@ -44,6 +44,11 @@ jobs:
       - name: preflight (files in git + imports)
         run: python scripts/ci_preflight.py
 
+      - name: resume + tasks check
+        run: |
+          python scripts/resume.py
+          python scripts/tasks.py list --open
+
       - name: tests
         timeout-minutes: 12
         run: python -m unittest discover -s tests -v

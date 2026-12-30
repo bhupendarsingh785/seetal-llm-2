@@ -1,0 +1,118 @@
+{
+ "tasks": [
+  {
+   "id": 1,
+   "title": "Text LLM big (13.75M) + SFT 1500 train",
+   "status": "done",
+   "note": "v5 COMPLETE: val_ce 2.8662, ppl 17.57, SFT loss 0.0358; model 165MB -> Seetal-store big-model-20261230",
+   "added": "2026-12-30"
+  },
+  {
+   "id": 2,
+   "title": "VAANI (Kokoro fine-tune) train",
+   "status": "open",
+   "note": "v5/v7 COMPLETE; v8 RUNNING (healed). audit issues: eval failed epochs",
+   "added": "2026-12-30"
+  },
+  {
+   "id": 3,
+   "title": "Video system majbut (continuity/av_sync/physics_stats/video_audit)",
+   "status": "done",
+   "note": "vision.continuity, av_sync, physics_stats; scripts/video_audit.py",
+   "added": "2026-12-30"
+  },
+  {
+   "id": 4,
+   "title": "Video data collect (36 + 6 commons = 42)",
+   "status": "done",
+   "note": "Seetal-storege- repo: videos/, audio/, meta/manifest.jsonl; 710/710 hash ok",
+   "added": "2026-12-30"
+  },
+  {
+   "id": 5,
+   "title": "Video generation (Wan 2.2 TI2V-5B plan)",
+   "status": "open",
+   "note": "docs/VIDEO-GEN-PLAN.md; 42 captions data/video-captions.jsonl; T4 fp16",
+   "added": "2026-12-30"
+  },
+  {
+   "id": 6,
+   "title": "RLVR (GRPO) script",
+   "status": "done",
+   "note": "scripts/grpo.py + reward.py; CPU smoke",
+   "added": "2026-12-30"
+  },
+  {
+   "id": 7,
+   "title": "CI majbut (preflight, pinned deps, timeouts)",
+   "status": "done",
+   "note": "tests 370, ledger 129 rows, preflight",
+   "added": "2026-12-30"
+  },
+  {
+   "id": 8,
+   "title": "CI schedule fix (push trigger + concurrency)",
+   "status": "done",
+   "note": "docs/CI-SCHEDULE-FIX.md",
+   "added": "2026-12-30"
+  },
+  {
+   "id": 9,
+   "title": "Model storage: Seetal-store (release) + Seetal-storege- (data)",
+   "status": "done",
+   "note": "mirror-model workflow; fetch_model.py",
+   "added": "2026-12-30"
+  },
+  {
+   "id": 10,
+   "title": "physics2d upgrade (collide/angular/dragWind) + tests",
+   "status": "done",
+   "note": "68/68 cartoon-universe-studio tests",
+   "added": "2026-12-30"
+  },
+  {
+   "id": 11,
+   "title": "Machine gyan data (hindi-machine-gyan.txt)",
+   "status": "done",
+   "note": "bundle 208,100",
+   "added": "2026-12-30"
+  },
+  {
+   "id": 12,
+   "title": "GPU gyan data + GPU-code system plan",
+   "status": "done",
+   "note": "data/hindi-gpu-gyan.txt, docs/GPU-CODE-SYSTEM.md",
+   "added": "2026-12-30"
+  },
+  {
+   "id": 13,
+   "title": "Trained vs pending separation",
+   "status": "done",
+   "note": "docs/TRAINED-VS-PENDING.md, scripts/trained_vs_pending.py",
+   "added": "2026-12-30"
+  },
+  {
+   "id": 14,
+   "title": "Task ledger + resume (memory system)",
+   "status": "done",
+   "note": "docs/TASKS.json + scripts/tasks.py + scripts/resume.py; tests/test_tasks.py",
+   "added": "2026-12-30",
+   "done_at": "2026-12-30 05:33 UTC"
+  },
+  {
+   "id": 15,
+   "title": "seetal_tts asli training (273k -> 2M+)",
+   "status": "open",
+   "note": "GPU chahiye",
+   "added": "2026-12-30"
+  },
+  {
+   "id": 16,
+   "title": "Data: 7.5M -> 275M tokens",
+   "status": "open",
+   "note": "Hindi wiki + corpora collect",
+   "added": "2026-12-30"
+  }
+ ],
+ "next_id": 17
+}
