@@ -3,11 +3,11 @@
 **Nayi session me sabse pehle yahi padho.** (Bhoolna nahi — yeh file hi yaad hai.)
 
 <!-- STATE -->
-## Abhi ka state (auto — `scripts/update_agla_kadam.py`, 2026-12-30 02:09 UTC)
+## Abhi ka state (auto — `scripts/update_agla_kadam.py`, 2026-12-30 02:23 UTC)
 
 - `seetal-gpu-v2` (text) → **RUNNING**
 - `seetal-vaani-train` (VAANI) → **RUNNING**
-- kaggle-status checked_at: 2026-12-30T02:09:53.465980Z
+- kaggle-status checked_at: 2026-12-30T02:23:52.334476Z
 - CI → check `gh run list --workflow=ci.yml --limit 1`
 <!-- /STATE -->
 <!-- NUMBERS -->
@@ -15,7 +15,7 @@
 - bundle: 207933 lines
 - SFT: 1241 pairs · video-sft: 180
 - shabdawali: 46480
-- tests: ? · ledger: 118 rows
+- tests: ? · ledger: 120 rows
 <!-- /NUMBERS -->
 ## Agla kaam (order me)
 1. **VAANI COMPLETE hote hi**: `reports/vaani-audit.json` padho; eval FAILED even-epochs issue dekho
