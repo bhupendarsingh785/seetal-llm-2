@@ -14,5 +14,5 @@
 - `encode(frame)` → 256-d embedding (16x16 gray)
 - `LatentWorldModel.fit(frames)` → ridge least-squares: e_{t+1} ≈ e_t @ W + b (action optional)
 - `predict_error(frames)` vs `baseline_error(frames)` (zero-order: agla = abhi wala)
-- demo (periodic motion): train 0.0 · **test 0.0 vs baseline 0.0599** → baseline se behtar
+- demo (periodic motion): train 0.0 · **test 0.0 vs baseline 0.0599** → baseline se behtar (caveat: periodic hai, wahi positions training me bhi aaye the = memorized transition, generalization test nahi)
 - Sach: real video (physics_demo.mp4) par linear model baseline se behtar NAHI (test 0.00848 vs base 0.00093) → agla: nonlinear encoder/predictor (MLP) chahiye
