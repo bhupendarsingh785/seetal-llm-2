@@ -12,10 +12,6 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: seetal-git
-  cancel-in-progress: false
-
 jobs:
   night:
     runs-on: ubuntu-latest

@@ -12,10 +12,6 @@ permissions:
   actions: write
   contents: write
 
-concurrency:
-  group: seetal-git
-  cancel-in-progress: false
-
 jobs:
   keep:
     runs-on: ubuntu-latest

@@ -6,10 +6,6 @@ on:
   pull_request:
   workflow_dispatch:
 
-concurrency:
-  group: seetal-git
-  cancel-in-progress: false
-
 permissions:
   contents: read
 
