@@ -21,3 +21,9 @@
 ## Rule
 - GPU slot: 2 sessions max (VAANI + text abhi) — video tab jab slot free ho
 - license check: HunyuanVideo-1.5 se training nahi (license restrict)
+
+
+## Update (30 Dec): data ab Seetal-storege- repo me hai
+- github.com/bhupendarsingh785/Seetal-storege- : `videos/` (36), `audio/` (674), `meta/manifest.jsonl` — 710/710 hash verified
+- Naam = `sha256_16` (manifest se) — 15MB batches me push (ek saath 360MB -> HTTP 502)
+- Video kernel ab yahan se download kar sakta hai (public repo)
