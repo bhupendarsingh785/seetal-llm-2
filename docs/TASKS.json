@@ -198,7 +198,49 @@
    "status": "open",
    "note": "disk cleanup fix notebook me hai (cell 0b)",
    "added": "2026-12-30 13:52 UTC"
+  },
+  {
+   "id": 29,
+   "title": "Kami #1 Bhoolna: har session me resume.py + TASKS.json padho; auto-check hook (session start par task list dikhao)",
+   "status": "open",
+   "note": "",
+   "added": "2026-12-30 16:16 UTC"
+  },
+  {
+   "id": 30,
+   "title": "Kami #2 Model chhota: 13.75M -> bada scale (35.2M/79.8M MoE) + SFT overfit fix (sft_accuracy 0.10 -> 0.5+)",
+   "status": "open",
+   "note": "",
+   "added": "2026-12-30 16:16 UTC"
+  },
+  {
+   "id": 31,
+   "title": "Kami #3 Apni awaaz: VAANI complete karke 72 character voices se kahani synthesize (piper teachers se hatna)",
+   "status": "open",
+   "note": "",
+   "added": "2026-12-30 16:16 UTC"
+  },
+  {
+   "id": 32,
+   "title": "Kami #4 Video/3D khaali: video model train + 3D data 0 -> ABO 500 pairs collect",
+   "status": "open",
+   "note": "",
+   "added": "2026-12-30 16:16 UTC"
+  },
+  {
+   "id": 33,
+   "title": "Kami #5 GPU nirbhar: Kaggle quota khatam = sab ruk; dusra account + paid GPU (GHive A100 Rs71/hr ~Rs200-250) + khud chalne ka raasta",
+   "status": "open",
+   "note": "",
+   "added": "2026-12-30 16:16 UTC"
+  },
+  {
+   "id": 34,
+   "title": "Kami #6 Sirf message par jaagti hoon: cron/auto loop se khud check chalao (kaggle-check, night rounds)",
+   "status": "open",
+   "note": "",
+   "added": "2026-12-30 16:16 UTC"
   }
  ],
- "next_id": 29
+ "next_id": 35
 }

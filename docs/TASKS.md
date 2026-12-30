@@ -1,6 +1,6 @@
 # SEETAL TASKS (auto — `scripts/tasks.py` se banta hai)
 
-**14 open / 28 total**
+**20 open / 34 total**
 
 ## Open
 - [ ] #2 VAANI (Kokoro fine-tune) train — v5/v7 COMPLETE; v8 RUNNING (healed). audit issues: eval failed epochs
@@ -17,6 +17,12 @@
 - [ ] #26 3D data collect: ABO S3 download 500 pair + 4-view render -> dataset (image, mesh, caption) — aws s3 cp --no-sign-request s3://amazon-berkeley-objects/...; blender/trimesh render
 - [ ] #27 3DGS capture: apne 42 video se 20-30 frame + COLMAP poses -> gsplat (MCMC 1M, 2GB) — gsplat v1.6; 15m42s/scene
 - [ ] #28 VAANI re-push quota reset ke baad (~2 Jan 2027): Kaggle weekly 30h GPU quota khatam — heal push fail — disk cleanup fix notebook me hai (cell 0b)
+- [ ] #29 Kami #1 Bhoolna: har session me resume.py + TASKS.json padho; auto-check hook (session start par task list dikhao)
+- [ ] #30 Kami #2 Model chhota: 13.75M -> bada scale (35.2M/79.8M MoE) + SFT overfit fix (sft_accuracy 0.10 -> 0.5+)
+- [ ] #31 Kami #3 Apni awaaz: VAANI complete karke 72 character voices se kahani synthesize (piper teachers se hatna)
+- [ ] #32 Kami #4 Video/3D khaali: video model train + 3D data 0 -> ABO 500 pairs collect
+- [ ] #33 Kami #5 GPU nirbhar: Kaggle quota khatam = sab ruk; dusra account + paid GPU (GHive A100 Rs71/hr ~Rs200-250) + khud chalne ka raasta
+- [ ] #34 Kami #6 Sirf message par jaagti hoon: cron/auto loop se khud check chalao (kaggle-check, night rounds)
 
 ## Done
 - [x] #1 Text LLM big (13.75M) + SFT 1500 train — v5 COMPLETE: val_ce 2.8662, ppl 17.57, SFT loss 0.0358; model 165MB -> Seetal-store big-model-20261230
