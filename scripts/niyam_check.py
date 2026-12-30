@@ -15,7 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def run(cmd: list[str]) -> tuple[int, str]:
     r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
-    return r.returncode, (r.stdout + r.stderr)[-200:]
+    return r.returncode, (r.stdout + r.stderr)[-2500:]
 
 
 def main() -> int:
@@ -42,7 +42,7 @@ def main() -> int:
     # 5. tests (CI me pytest nahi hota -> unittest)
     rc, out = run([sys.executable, "-m", "unittest", "discover", "-s", "tests"])
     if rc != 0:
-        fails.append("tests fail: " + out[-100:])
+        fails.append("tests fail: " + out[-1500:])
     for f in fails:
         print("FAIL", f)
     print("NIYAM OK" if not fails else f"NIYAM FAIL {len(fails)}")
