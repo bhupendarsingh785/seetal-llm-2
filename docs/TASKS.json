@@ -241,7 +241,56 @@
    "status": "open",
    "note": "",
    "added": "2026-12-30 16:16 UTC"
+  },
+  {
+   "id": 35,
+   "title": "3DGS path (toonistaan-studio): apne 42 video se 20-30 frame + camera poses -> splat train (gsplat MCMC 1M 2GB / LichtFeld 0.5.5 native GPU SLAM bina COLMAP), export .ply/.sog",
+   "status": "open",
+   "note": "docs/3D-2026-STATE.md; LichtFeld 0.5.5: 4DGS .asog, TRiGS .trigsbin, LiDAR profile; 1.5km loop 0.45m err",
+   "added": "2026-12-30 17:13 UTC"
+  },
+  {
+   "id": 36,
+   "title": "4DGS (animated splats): multi-camera capture -> animated splat; .asog / Open4DGS TRiGS import-export, playback, edit",
+   "status": "open",
+   "note": "LichtFeld 0.5.5 (23 Dec 2026)",
+   "added": "2026-12-30 17:13 UTC"
+  },
+  {
+   "id": 37,
+   "title": "USD + glTF splat export: glTF KHR_gaussian_splatting (Feb 2026 RC) + OpenUSD Particle Fields; USD camera export (Sony XYN), RenderMan 28 USD splat",
+   "status": "open",
+   "note": "tools/3d_export.py = glTF 2.0 GLB (mesh) already; splat extension pending",
+   "added": "2026-12-30 17:13 UTC"
+  },
+  {
+   "id": 38,
+   "title": "Textured mesh extraction (AWS Splat Toolbox v1.1.0 style, MIT-0): TSDF fusion + xatlas UV + texture bake -> .mesh.glb; FLUX.2 klein 4B novel-view repaint; SAM 2.1 person masks; sky mask; GPS priors",
+   "status": "open",
+   "note": "radiancefields 18 Dec 2026; PyTorch 2.14.1 CUDA 13.2 COLMAP 4.2.1 SPZ 3.0.0",
+   "added": "2026-12-30 17:13 UTC"
+  },
+  {
+   "id": 39,
+   "title": "3D world model (Mundus-style): text/1-4 photo/panorama -> explorable 3D scene; 24GB consumer GPU (RTX 4090); fast ~1min, dev 11-15min; .sog/.ply -> Unity/Unreal/Blender",
+   "status": "open",
+   "note": "SperidLabs Mundus Dev (29 Dec 2026, custom licence <5M revenue); T4 16GB par nahi -> L4/A100",
+   "added": "2026-12-30 17:13 UTC"
+  },
+  {
+   "id": 40,
+   "title": "OmniDiMM any-to-any 3D tokenizers (EPFL NeurIPS 2026): 20 modalities, 7 naye 3D tokenizers (VQ-VAE dense grids: NeRF triplane, splat, voxel, SDF); 1B ckpt open",
+   "status": "open",
+   "note": "lambda.com/blog/omnidimm; grasping 83.3% vs 54.8%",
+   "added": "2026-12-30 17:13 UTC"
+  },
+  {
+   "id": 41,
+   "title": "ABO 500 image<->mesh pairs (task #26 jari): 15 ho gaye (442MB GLB + 5.9MB photos) -> baaki listing partitions (507 hits/part), 4-view render 512x512 -> TripoSR fine-tune (task #25)",
+   "status": "open",
+   "note": "scripts/abo_collect.py --n --part; data/abo-manifest.json",
+   "added": "2026-12-30 17:13 UTC"
   }
  ],
- "next_id": 35
+ "next_id": 42
 }

@@ -1,6 +1,6 @@
 # SEETAL TASKS (auto — `scripts/tasks.py` se banta hai)
 
-**19 open / 34 total**
+**26 open / 41 total**
 
 ## Open
 - [ ] #2 VAANI (Kokoro fine-tune) train — v5/v7 COMPLETE; v8 RUNNING (healed). audit issues: eval failed epochs
@@ -22,6 +22,13 @@
 - [ ] #32 Kami #4 Video/3D khaali: video model train + 3D data 0 -> ABO 500 pairs collect
 - [ ] #33 Kami #5 GPU nirbhar: Kaggle quota khatam = sab ruk; dusra account + paid GPU (GHive A100 Rs71/hr ~Rs200-250) + khud chalne ka raasta
 - [ ] #34 Kami #6 Sirf message par jaagti hoon: cron/auto loop se khud check chalao (kaggle-check, night rounds)
+- [ ] #35 3DGS path (toonistaan-studio): apne 42 video se 20-30 frame + camera poses -> splat train (gsplat MCMC 1M 2GB / LichtFeld 0.5.5 native GPU SLAM bina COLMAP), export .ply/.sog — docs/3D-2026-STATE.md; LichtFeld 0.5.5: 4DGS .asog, TRiGS .trigsbin, LiDAR profile; 1.5km loop 0.45m err
+- [ ] #36 4DGS (animated splats): multi-camera capture -> animated splat; .asog / Open4DGS TRiGS import-export, playback, edit — LichtFeld 0.5.5 (23 Dec 2026)
+- [ ] #37 USD + glTF splat export: glTF KHR_gaussian_splatting (Feb 2026 RC) + OpenUSD Particle Fields; USD camera export (Sony XYN), RenderMan 28 USD splat — tools/3d_export.py = glTF 2.0 GLB (mesh) already; splat extension pending
+- [ ] #38 Textured mesh extraction (AWS Splat Toolbox v1.1.0 style, MIT-0): TSDF fusion + xatlas UV + texture bake -> .mesh.glb; FLUX.2 klein 4B novel-view repaint; SAM 2.1 person masks; sky mask; GPS priors — radiancefields 18 Dec 2026; PyTorch 2.14.1 CUDA 13.2 COLMAP 4.2.1 SPZ 3.0.0
+- [ ] #39 3D world model (Mundus-style): text/1-4 photo/panorama -> explorable 3D scene; 24GB consumer GPU (RTX 4090); fast ~1min, dev 11-15min; .sog/.ply -> Unity/Unreal/Blender — SperidLabs Mundus Dev (29 Dec 2026, custom licence <5M revenue); T4 16GB par nahi -> L4/A100
+- [ ] #40 OmniDiMM any-to-any 3D tokenizers (EPFL NeurIPS 2026): 20 modalities, 7 naye 3D tokenizers (VQ-VAE dense grids: NeRF triplane, splat, voxel, SDF); 1B ckpt open — lambda.com/blog/omnidimm; grasping 83.3% vs 54.8%
+- [ ] #41 ABO 500 image<->mesh pairs (task #26 jari): 15 ho gaye (442MB GLB + 5.9MB photos) -> baaki listing partitions (507 hits/part), 4-view render 512x512 -> TripoSR fine-tune (task #25) — scripts/abo_collect.py --n --part; data/abo-manifest.json
 
 ## Done
 - [x] #1 Text LLM big (13.75M) + SFT 1500 train — v5 COMPLETE: val_ce 2.8662, ppl 17.57, SFT loss 0.0358; model 165MB -> Seetal-store big-model-20261230
