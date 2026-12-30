@@ -73,3 +73,11 @@
 | C2 | CI me Pillow nahi → test_image_stats ERROR | **fixed** | install pinned pillow + test skip if missing |
 | C3 | dataset download step hatane se integration_check fail | **fixed** | optional download step wapas (continue-on-error) |
 | C4 | CI me timeout/concurrency/cache nahi, deps floating | **fixed** | timeout-minutes 20, concurrency cancel, ubuntu-24.04, pip cache, pinned deps (torch 2.5.1+cpu, tokenizers 0.20.3, numpy 2.1.3, pillow 11.0.0) |
+
+## 2D / VFX / sim (30 Dec)
+| # | Kami | Status | Ilaaj |
+|---|---|---|---|
+| X1 | physics sim (cartoon-universe-studio physics2d.js) — collision/angular/wind nahi | open | add + tests |
+| X2 | VFX (astra-vfx v2, 59 effects) ka quality eval nahi | open | vision.continuity + video_audit + physics_stats |
+| X3 | 2D animation bhav-based motion (krodh/shok) partial | open | physics se speed/cadence |
+| X4 | video generation model nahi (Wan 2.2 TI2V-5B plan) | open | docs/VIDEO-GEN-PLAN.md |
