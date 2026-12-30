@@ -5,8 +5,6 @@ on:
   schedule:
     - cron: '*/30 * * * *'
   push:
-    paths:
-      - '.github/workflows/kaggle-check.yml'
 
 permissions:
   contents: write
@@ -14,6 +12,15 @@ permissions:
 
 jobs:
   check:
+    # har push par chalao, par bot ke apne commits par nahi (loop se bachne ke liye)
+    if: |
+      github.event_name != 'push' ||
+      !(startsWith(github.event.head_commit.message, 'kaggle status') ||
+        startsWith(github.event.head_commit.message, 'agla-kadam') ||
+        startsWith(github.event.head_commit.message, 'vaani audit') ||
+        startsWith(github.event.head_commit.message, 'kaggle heal') ||
+        startsWith(github.event.head_commit.message, 'kaggle result') ||
+        startsWith(github.event.head_commit.message, 'kaggle auto-dispatch'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
