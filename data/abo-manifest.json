@@ -1,0 +1,282 @@
+[
+ {
+  "item_id": "B07S74D9T7",
+  "glb": "glb/B07S74D9T7.glb",
+  "image": "img/B07S74D9T7.jpg",
+  "faces": 21294,
+  "vertices": 12419
+ },
+ {
+  "item_id": "B072ZLCB3M",
+  "glb": "glb/B072ZLCB3M.glb",
+  "image": "img/B072ZLCB3M.jpg",
+  "faces": 912,
+  "vertices": 701
+ },
+ {
+  "item_id": "B07TMH6289",
+  "glb": "glb/B07TMH6289.glb",
+  "image": "img/B07TMH6289.jpg",
+  "faces": 52974,
+  "vertices": 28559
+ },
+ {
+  "item_id": "B075X4QMW7",
+  "glb": "glb/B075X4QMW7.glb",
+  "image": "img/B075X4QMW7.jpg",
+  "faces": 36462,
+  "vertices": 25176
+ },
+ {
+  "item_id": "B07F2X8K62",
+  "glb": "glb/B07F2X8K62.glb",
+  "image": "img/B07F2X8K62.jpg",
+  "faces": 10922,
+  "vertices": 6302
+ },
+ {
+  "item_id": "B075NR8HWJ",
+  "glb": "glb/B075NR8HWJ.glb",
+  "image": "img/B075NR8HWJ.jpg",
+  "faces": 9716,
+  "vertices": 5778
+ },
+ {
+  "item_id": "B073P5QKL4",
+  "glb": "glb/B073P5QKL4.glb",
+  "image": "img/B073P5QKL4.jpg",
+  "faces": 68,
+  "vertices": 120
+ },
+ {
+  "item_id": "B07B4SCB6T",
+  "glb": "glb/B07B4SCB6T.glb",
+  "image": "img/B07B4SCB6T.jpg",
+  "faces": 26122,
+  "vertices": 14500
+ },
+ {
+  "item_id": "B073P5V3BJ",
+  "glb": "glb/B073P5V3BJ.glb",
+  "image": "img/B073P5V3BJ.jpg",
+  "faces": 2052,
+  "vertices": 1340
+ },
+ {
+  "item_id": "B073NZGLK3",
+  "glb": "glb/B073NZGLK3.glb",
+  "image": "img/B073NZGLK3.jpg",
+  "faces": 644,
+  "vertices": 456
+ },
+ {
+  "item_id": "B075X61WKJ",
+  "glb": "glb/B075X61WKJ.glb",
+  "image": "img/B075X61WKJ.jpg",
+  "faces": 32788,
+  "vertices": 17203
+ },
+ {
+  "item_id": "B07M6PHM8C",
+  "glb": "glb/B07M6PHM8C.glb",
+  "image": "img/B07M6PHM8C.jpg",
+  "faces": 23592,
+  "vertices": 16062
+ },
+ {
+  "item_id": "B07DBFT2YG",
+  "glb": "glb/B07DBFT2YG.glb",
+  "image": "img/B07DBFT2YG.jpg",
+  "faces": 14292,
+  "vertices": 9456
+ },
+ {
+  "item_id": "B07B4YVDLQ",
+  "glb": "glb/B07B4YVDLQ.glb",
+  "image": "img/B07B4YVDLQ.jpg",
+  "faces": 7858,
+  "vertices": 4137
+ },
+ {
+  "item_id": "B07G2H3L4L",
+  "glb": "glb/B07G2H3L4L.glb",
+  "image": "img/B07G2H3L4L.jpg",
+  "faces": 37392,
+  "vertices": 21424
+ },
+ {
+  "item_id": "B07HSNFJNG",
+  "glb": "/scratch/work/abo2/glb/B07HSNFJNG.glb",
+  "image": "/scratch/work/abo2/img/B07HSNFJNG.jpg",
+  "faces": 1504,
+  "vertices": 1242
+ },
+ {
+  "item_id": "B07STV5ZY1",
+  "glb": "/scratch/work/abo2/glb/B07STV5ZY1.glb",
+  "image": "/scratch/work/abo2/img/B07STV5ZY1.jpg",
+  "faces": 7108,
+  "vertices": 4196
+ },
+ {
+  "item_id": "B07G341G97",
+  "glb": "/scratch/work/abo2/glb/B07G341G97.glb",
+  "image": "/scratch/work/abo2/img/B07G341G97.jpg",
+  "faces": 495536,
+  "vertices": 257351
+ },
+ {
+  "item_id": "B07JLZC7FK",
+  "glb": "/scratch/work/abo2/glb/B07JLZC7FK.glb",
+  "image": "/scratch/work/abo2/img/B07JLZC7FK.jpg",
+  "faces": 29736,
+  "vertices": 16922
+ },
+ {
+  "item_id": "B07JL5PLPK",
+  "glb": "/scratch/work/abo2/glb/B07JL5PLPK.glb",
+  "image": "/scratch/work/abo2/img/B07JL5PLPK.jpg",
+  "faces": 10464,
+  "vertices": 5348
+ },
+ {
+  "item_id": "B073G6T3HK",
+  "glb": "/scratch/work/abo2/glb/B073G6T3HK.glb",
+  "image": "/scratch/work/abo2/img/B073G6T3HK.jpg",
+  "faces": 6844,
+  "vertices": 3852
+ },
+ {
+  "item_id": "B07H8JRYSB",
+  "glb": "/scratch/work/abo2/glb/B07H8JRYSB.glb",
+  "image": "/scratch/work/abo2/img/B07H8JRYSB.jpg",
+  "faces": 1836,
+  "vertices": 1704
+ },
+ {
+  "item_id": "B07TSTJM5G",
+  "glb": "/scratch/work/abo2/glb/B07TSTJM5G.glb",
+  "image": "/scratch/work/abo2/img/B07TSTJM5G.jpg",
+  "faces": 34032,
+  "vertices": 21420
+ },
+ {
+  "item_id": "B075HWDSC6",
+  "glb": "/scratch/work/abo2/glb/B075HWDSC6.glb",
+  "image": "/scratch/work/abo2/img/B075HWDSC6.jpg",
+  "faces": 7360,
+  "vertices": 3964
+ },
+ {
+  "item_id": "B073P1BVJ8",
+  "glb": "/scratch/work/abo2/glb/B073P1BVJ8.glb",
+  "image": "/scratch/work/abo2/img/B073P1BVJ8.jpg",
+  "faces": 322,
+  "vertices": 248
+ },
+ {
+  "item_id": "B07Q5ZXRDV",
+  "glb": "/scratch/work/abo2/glb/B07Q5ZXRDV.glb",
+  "image": "/scratch/work/abo2/img/B07Q5ZXRDV.jpg",
+  "faces": 30412,
+  "vertices": 15852
+ },
+ {
+  "item_id": "B07K7M4YMV",
+  "glb": "/scratch/work/abo2/glb/B07K7M4YMV.glb",
+  "image": "/scratch/work/abo2/img/B07K7M4YMV.jpg",
+  "faces": 12516,
+  "vertices": 10210
+ },
+ {
+  "item_id": "B07B78M4DN",
+  "glb": "/scratch/work/abo2/glb/B07B78M4DN.glb",
+  "image": "/scratch/work/abo2/img/B07B78M4DN.jpg",
+  "faces": 9322,
+  "vertices": 5008
+ },
+ {
+  "item_id": "B07TTCHR9T",
+  "glb": "/scratch/work/abo2/glb/B07TTCHR9T.glb",
+  "image": "/scratch/work/abo2/img/B07TTCHR9T.jpg",
+  "faces": 17664,
+  "vertices": 9710
+ },
+ {
+  "item_id": "B07BZNXCWX",
+  "glb": "/scratch/work/abo2/glb/B07BZNXCWX.glb",
+  "image": "/scratch/work/abo2/img/B07BZNXCWX.jpg",
+  "faces": 34428,
+  "vertices": 20554
+ },
+ {
+  "item_id": "B073P5Y9TC",
+  "glb": "/scratch/work/abo2/glb/B073P5Y9TC.glb",
+  "image": "/scratch/work/abo2/img/B073P5Y9TC.jpg",
+  "faces": 10080,
+  "vertices": 6210
+ },
+ {
+  "item_id": "B07L1DX1LH",
+  "glb": "/scratch/work/abo2/glb/B07L1DX1LH.glb",
+  "image": "/scratch/work/abo2/img/B07L1DX1LH.jpg",
+  "faces": 2092,
+  "vertices": 1568
+ },
+ {
+  "item_id": "B073WHZKBF",
+  "glb": "/scratch/work/abo2/glb/B073WHZKBF.glb",
+  "image": "/scratch/work/abo2/img/B073WHZKBF.jpg",
+  "faces": 708,
+  "vertices": 512
+ },
+ {
+  "item_id": "B07DBDZ4SG",
+  "glb": "/scratch/work/abo2/glb/B07DBDZ4SG.glb",
+  "image": "/scratch/work/abo2/img/B07DBDZ4SG.jpg",
+  "faces": 17778,
+  "vertices": 10350
+ },
+ {
+  "item_id": "B07B4ZQQPR",
+  "glb": "/scratch/work/abo2/glb/B07B4ZQQPR.glb",
+  "image": "/scratch/work/abo2/img/B07B4ZQQPR.jpg",
+  "faces": 21010,
+  "vertices": 11861
+ },
+ {
+  "item_id": "B0732JLK9B",
+  "glb": "/scratch/work/abo2/glb/B0732JLK9B.glb",
+  "image": "/scratch/work/abo2/img/B0732JLK9B.jpg",
+  "faces": 2832,
+  "vertices": 1602
+ },
+ {
+  "item_id": "B07QHKV56Y",
+  "glb": "/scratch/work/abo2/glb/B07QHKV56Y.glb",
+  "image": "/scratch/work/abo2/img/B07QHKV56Y.jpg",
+  "faces": 2628,
+  "vertices": 1398
+ },
+ {
+  "item_id": "B07B4MHTP5",
+  "glb": "/scratch/work/abo2/glb/B07B4MHTP5.glb",
+  "image": "/scratch/work/abo2/img/B07B4MHTP5.jpg",
+  "faces": 28669,
+  "vertices": 18965
+ },
+ {
+  "item_id": "B07RSSXYGJ",
+  "glb": "/scratch/work/abo2/glb/B07RSSXYGJ.glb",
+  "image": "/scratch/work/abo2/img/B07RSSXYGJ.jpg",
+  "faces": 12880,
+  "vertices": 7740
+ },
+ {
+  "item_id": "B07QVC3SLK",
+  "glb": "/scratch/work/abo2/glb/B07QVC3SLK.glb",
+  "image": "/scratch/work/abo2/img/B07QVC3SLK.jpg",
+  "faces": 49316,
+  "vertices": 27396
+ }
+]
