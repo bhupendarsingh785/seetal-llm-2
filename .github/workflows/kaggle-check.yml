@@ -99,6 +99,7 @@ jobs:
           d = {"checked_at": datetime.datetime.utcnow().isoformat() + "Z",
                "seetal-gpu-v2": st("shivanisharma097/seetal-gpu-v2"),
                "seetal-vaani-train": st("shivanisharma097/seetal-vaani-train"),
+               "seetal-video-train": st("shivanisharma097/seetal-video-train"),
                "seetal-gpu-probe": st("shivanisharma097/seetal-gpu-probe")}
           open("reports/kaggle-status.json", "w").write(json.dumps(d))
           print(d)
