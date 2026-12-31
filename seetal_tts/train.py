@@ -39,6 +39,8 @@ def make_example(row, data_dir: str = DATA):
         return None
     sr, x = load_wav(os.path.join(data_dir, row["target_audio"]))
     mel = log_mel(x, sr).T  # (T, 80)
+    if mel.shape[0] > MAX_FRAMES:      # 31 Dec: lambi clip (Common Voice) -> OOM; kaato
+        mel = mel[:MAX_FRAMES]
     bh = bhav_id(row.get("emotion", "neutral"))
     return (torch.tensor(ids, dtype=torch.long), torch.tensor(mel, dtype=torch.float32), bh)
 
@@ -59,6 +61,8 @@ def collate(batch):
 
 
 # 31 Dec upgrade: 273k smoke model se aage — TTS research (Kokoro 82M, Paradee 8M, TinyVoca 30M)
+MAX_FRAMES = 400        # ~8 s (log_mel hop) — lambi clip memory tod deti hai
+
 SIZES = {
     "small": (64, 2, 4),     # 273k — purana smoke
     "base": (128, 4, 4),     # ~2M  — pehla asli model

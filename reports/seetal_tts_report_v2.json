@@ -1,0 +1,13 @@
+{
+ "when": "2026-12-31T03:31Z",
+ "size": "base",
+ "params": 1339345,
+ "steps": 600,
+ "batch": 2,
+ "rows": 1780,
+ "lr": 0.001,
+ "max_frames": 400,
+ "ckpt": "checkpoints/seetal_tts_base_v2.pt",
+ "bytes": 5394720,
+ "note": "boosted data (640->1780), long clips truncated to 400 frames"
+}
