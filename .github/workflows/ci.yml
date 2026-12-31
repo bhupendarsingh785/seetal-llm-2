@@ -59,6 +59,11 @@ jobs:
       - name: bhoolna guard (task memory + resume + memory-sft)
         run: python scripts/bhoolna_guard.py
 
+      - name: repos health (sab repositories ka hisaab)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/repos_check.py || true
+
       - name: tests
         timeout-minutes: 12
         run: python -m unittest discover -s tests -v
