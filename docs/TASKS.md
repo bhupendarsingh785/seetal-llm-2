@@ -1,10 +1,9 @@
 # SEETAL TASKS (auto — `scripts/tasks.py` se banta hai)
 
-**25 open / 41 total**
+**25 open / 42 total**
 
 ## Open
 - [ ] #5 Video generation (Wan 2.2 TI2V-5B plan) — docs/VIDEO-GEN-PLAN.md; 42 captions data/video-captions.jsonl; T4 fp16
-- [ ] #15 seetal_tts asli training (273k -> 2M+) — GPU chahiye
 - [ ] #16 Data: 7.5M -> 275M tokens — Hindi wiki + corpora collect
 - [ ] #17 Video model train: WeMM-Video-2B/4B 4-bit + LoRA (42 videos) — kaggle/video-kernel seetal-video-train; data Seetal-storege-; docs/VIDEO-TRAINING-PLAN-2026.md
 - [ ] #18 KAMIYAN-LIST ke 23 open items (T1-T9, A1-A7, V2-V3, D3-D4, W1-W3) — docs/KAMIYAN-LIST.md
@@ -28,6 +27,7 @@
 - [ ] #39 3D world model (Mundus-style): text/1-4 photo/panorama -> explorable 3D scene; 24GB consumer GPU (RTX 4090); fast ~1min, dev 11-15min; .sog/.ply -> Unity/Unreal/Blender — SperidLabs Mundus Dev (29 Dec 2026, custom licence <5M revenue); T4 16GB par nahi -> L4/A100
 - [ ] #40 OmniDiMM any-to-any 3D tokenizers (EPFL NeurIPS 2026): 20 modalities, 7 naye 3D tokenizers (VQ-VAE dense grids: NeRF triplane, splat, voxel, SDF); 1B ckpt open — lambda.com/blog/omnidimm; grasping 83.3% vs 54.8%
 - [ ] #41 ABO 500 image<->mesh pairs (task #26 jari): 15 ho gaye (442MB GLB + 5.9MB photos) -> baaki listing partitions (507 hits/part), 4-view render 512x512 -> TripoSR fine-tune (task #25) — scripts/abo_collect.py --n --part; data/abo-manifest.json
+- [ ] #42 seetal_tts data boost: 640 rows -> 3000+ clips (VAANI 1120 + apne 674 audio + aur) phir --size large 2.8M train — 640 rows se base 1.34M overfit risk; research: TTS ko hazaron clips chahiye
 
 ## Done
 - [x] #1 Text LLM big (13.75M) + SFT 1500 train — v5 COMPLETE: val_ce 2.8662, ppl 17.57, SFT loss 0.0358; model 165MB -> Seetal-store big-model-20261230
@@ -43,6 +43,7 @@
 - [x] #12 GPU gyan data + GPU-code system plan — data/hindi-gpu-gyan.txt, docs/GPU-CODE-SYSTEM.md
 - [x] #13 Trained vs pending separation — docs/TRAINED-VS-PENDING.md, scripts/trained_vs_pending.py
 - [x] #14 Task ledger + resume (memory system) — docs/TASKS.json + scripts/tasks.py + scripts/resume.py; tests/test_tasks.py
+- [x] #15 seetal_tts asli training (273k -> 2M+) — seetal_tts base 1.34M trained: 600 steps, 640 VAANI rows, loss 4.16->2.77, 154s CPU; ckpt checkpoints/seetal_tts_base.pt (5.4MB) + reports/seetal_tts_report.json. NOTE: data 640 rows chhota -> overfit risk; agla: data boost + large 2.8M
 - [x] #20 GPU-code system: gpu_code.py (CUDA kernel generator + emulate test) — scripts/gpu_code.py banaya: 4 CUDA kernels (vector_add, gemm_tiled 16x16 shared mem, softmax, layernorm) + syntax check (__global__, thread index, bounds check) + Python emulator math check; tests/test_gpu_code.py 4 tests; 391 passed
 - [x] #22 Big model SFT overfit: sft_accuracy 0.10, val_ce 3.92 -> SFT tune (data/lr/epochs) — masked SFT dataset (sft-masked.npz: 1241 pairs, 124 val, response-only loss) + train script path + 4 tests; next dispatch me chalega
 - [x] #24 3D studio (toonistaan-studio) tests: 23 fail — engine_bus API mismatch (tests: BUS/registry_path/Capability/split_script; code: BUS_FILE/REGISTRY) + env-dependent — engine_bus v2 API likha (Capability/plan/run/send/inbox/broadcast/heartbeat/sudhaar_report); clean_text fix (English wipe), tts_guard cache key fix, key_guard scan robust; 3D studio tests 231 passed / 1 fail (sandbox /tmp path only)

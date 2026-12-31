@@ -103,9 +103,10 @@
   {
    "id": 15,
    "title": "seetal_tts asli training (273k -> 2M+)",
-   "status": "open",
-   "note": "GPU chahiye",
-   "added": "2026-12-30"
+   "status": "done",
+   "note": "seetal_tts base 1.34M trained: 600 steps, 640 VAANI rows, loss 4.16->2.77, 154s CPU; ckpt checkpoints/seetal_tts_base.pt (5.4MB) + reports/seetal_tts_report.json. NOTE: data 640 rows chhota -> overfit risk; agla: data boost + large 2.8M",
+   "added": "2026-12-30",
+   "done_at": "2026-12-31 03:15 UTC"
   },
   {
    "id": 16,
@@ -291,7 +292,14 @@
    "status": "open",
    "note": "scripts/abo_collect.py --n --part; data/abo-manifest.json",
    "added": "2026-12-30 17:13 UTC"
+  },
+  {
+   "id": 42,
+   "title": "seetal_tts data boost: 640 rows -> 3000+ clips (VAANI 1120 + apne 674 audio + aur) phir --size large 2.8M train",
+   "status": "open",
+   "note": "640 rows se base 1.34M overfit risk; research: TTS ko hazaron clips chahiye",
+   "added": "2026-12-31 03:15 UTC"
   }
  ],
- "next_id": 42
+ "next_id": 43
 }
