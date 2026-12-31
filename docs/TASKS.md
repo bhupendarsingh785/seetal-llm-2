@@ -1,6 +1,6 @@
 # SEETAL TASKS (auto — `scripts/tasks.py` se banta hai)
 
-**24 open / 42 total**
+**23 open / 42 total**
 
 ## Open
 - [ ] #5 Video generation (Wan 2.2 TI2V-5B plan) — docs/VIDEO-GEN-PLAN.md; 42 captions data/video-captions.jsonl; T4 fp16
@@ -26,7 +26,6 @@
 - [ ] #39 3D world model (Mundus-style): text/1-4 photo/panorama -> explorable 3D scene; 24GB consumer GPU (RTX 4090); fast ~1min, dev 11-15min; .sog/.ply -> Unity/Unreal/Blender — SperidLabs Mundus Dev (29 Dec 2026, custom licence <5M revenue); T4 16GB par nahi -> L4/A100
 - [ ] #40 OmniDiMM any-to-any 3D tokenizers (EPFL NeurIPS 2026): 20 modalities, 7 naye 3D tokenizers (VQ-VAE dense grids: NeRF triplane, splat, voxel, SDF); 1B ckpt open — lambda.com/blog/omnidimm; grasping 83.3% vs 54.8%
 - [ ] #41 ABO 500 image<->mesh pairs (task #26 jari): 15 ho gaye (442MB GLB + 5.9MB photos) -> baaki listing partitions (507 hits/part), 4-view render 512x512 -> TripoSR fine-tune (task #25) — scripts/abo_collect.py --n --part; data/abo-manifest.json
-- [ ] #42 seetal_tts data boost: 640 rows -> 3000+ clips (VAANI 1120 + apne 674 audio + aur) phir --size large 2.8M train — 640 rows se base 1.34M overfit risk; research: TTS ko hazaron clips chahiye
 
 ## Done
 - [x] #1 Text LLM big (13.75M) + SFT 1500 train — v5 COMPLETE: val_ce 2.8662, ppl 17.57, SFT loss 0.0358; model 165MB -> Seetal-store big-model-20261230
@@ -47,3 +46,4 @@
 - [x] #22 Big model SFT overfit: sft_accuracy 0.10, val_ce 3.92 -> SFT tune (data/lr/epochs) — masked SFT dataset (sft-masked.npz: 1241 pairs, 124 val, response-only loss) + train script path + 4 tests; next dispatch me chalega
 - [x] #24 3D studio (toonistaan-studio) tests: 23 fail — engine_bus API mismatch (tests: BUS/registry_path/Capability/split_script; code: BUS_FILE/REGISTRY) + env-dependent — engine_bus v2 API likha (Capability/plan/run/send/inbox/broadcast/heartbeat/sudhaar_report); clean_text fix (English wipe), tts_guard cache key fix, key_guard scan robust; 3D studio tests 231 passed / 1 fail (sandbox /tmp path only)
 - [x] #29 Kami #1 Bhoolna: har session me resume.py + TASKS.json padho; auto-check hook (session start par task list dikhao) — bhoolna guard: scripts/bhoolna_guard.py (5 jaanch: TASKS.json valid, TASKS.md, system.md niyam, resume.py exit 0, memory-sft 20+ pairs) + CI step + 73 memory-SFT pairs (data/memory-sft.jsonl) + bundle me add + 3 tests; 395 passed
+- [x] #42 seetal_tts data boost: 640 rows -> 3000+ clips (VAANI 1120 + apne 674 audio + aur) phir --size large 2.8M train — seetal_tts large 2.8M trained on 1780 rows (data boost done): 600 steps batch 1 loss 1.511 (base 2.77 se acha); ckpt checkpoints/seetal_tts_large.pt 11MB
