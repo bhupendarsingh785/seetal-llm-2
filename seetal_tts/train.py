@@ -58,6 +58,14 @@ def collate(batch):
     return ids, mel, mask, bhav
 
 
+# 31 Dec upgrade: 273k smoke model se aage — TTS research (Kokoro 82M, Paradee 8M, TinyVoca 30M)
+SIZES = {
+    "small": (64, 2, 4),     # 273k — purana smoke
+    "base": (128, 4, 4),     # ~2M  — pehla asli model
+    "large": (192, 4, 6),    # ~5M
+}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--steps", type=int, default=20)
@@ -66,6 +74,7 @@ def main(argv=None) -> int:
     ap.add_argument("--lr", type=float, default=1e-3)
     ap.add_argument("--out", default=os.path.join(ROOT, "checkpoints", "seetal_tts.pt"))
     ap.add_argument("--seed", type=int, default=7)
+    ap.add_argument("--size", default="small", choices=list(SIZES))
     a = ap.parse_args(argv)
 
     random.seed(a.seed)
@@ -73,7 +82,8 @@ def main(argv=None) -> int:
     rows = load_rows(limit=a.limit)
     print("rows:", len(rows))
 
-    model = SeetalTTS()
+    dim, layers, heads = SIZES[a.size]
+    model = SeetalTTS(dim=dim, layers=layers, heads=heads)
     print("params:", count_parameters(model))
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr)
     loss_fn = nn.L1Loss()
@@ -104,7 +114,7 @@ def main(argv=None) -> int:
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
     torch.save({"model": model.state_dict(), "steps": a.steps}, a.out)
     rep = {"steps": a.steps, "batch": a.batch, "rows": len(rows), "loss": float(loss.item()),
-           "params": count_parameters(model), "seconds": round(time.time() - t0, 1)}
+           "params": count_parameters(model), "size": a.size, "seconds": round(time.time() - t0, 1)}
     print(json.dumps(rep))
     return 0
 
