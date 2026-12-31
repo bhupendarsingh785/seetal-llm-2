@@ -78,6 +78,13 @@ jobs:
           cat "$RF" 2>/dev/null | head -60
           echo "--- log file tail ---"
           tail -60 seetal-gpu-v2.log 2>/dev/null || echo "no log file"
+      - name: kaggle quota (GPU hours balance)
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          kaggle quota 2>&1 | head -20 | tee reports/kaggle-quota.txt || true
+          git add reports/kaggle-quota.txt 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "kaggle quota: $(date -u +%FT%TZ)" && git pull --rebase --autostash -q && git push)
       - name: save status json
         if: always()
         env:
