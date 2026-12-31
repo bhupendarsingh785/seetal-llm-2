@@ -31,7 +31,13 @@ def main() -> int:
         counts = [(x, refs(x)) for x in v]
         wired = [x for x, c in counts if c > 0]
         print("GROUP:", " | ".join(f"{x} (refs {c})" for x, c in counts))
-        print("   -> wired (rakho):", wired or "KOI NAHI — sab copies dead, ek rakho")
+        print("   -> wired (rakho):", wired or "KOI NAHI")
+        for x, c in counts:
+            stem = os.path.splitext(os.path.basename(x))[0]
+            imp = subprocess.run(["grep", "-rln", f"import {stem}", ".", "--include=*.py"],
+                                 cwd=ROOT, capture_output=True, text=True).stdout.strip()
+            verdict = "NOT SAFE (wired)" if (c > 0 or imp) else "candidate — tabhi hatao jab tests+CI pass ho"
+            print(f"      {x}: {verdict}")
     return 0
 
 
