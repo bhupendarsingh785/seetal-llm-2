@@ -635,5 +635,16 @@
   "val_ppl": 57.427293848540096,
   "train_loss": 0.08428265154361725,
   "params": 2045440
+ },
+ {
+  "when": "2026-12-31T22:55:52Z",
+  "dataset": "skill-marketing-campaign",
+  "steps": 6000,
+  "exit": 0,
+  "seconds": 1001.6,
+  "val_ce": 5.555386567115784,
+  "val_ppl": 258.6269218624669,
+  "train_loss": 0.07164871692657471,
+  "params": 2045440
  }
 ]
