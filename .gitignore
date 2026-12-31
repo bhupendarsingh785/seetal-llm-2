@@ -272,3 +272,4 @@ data/vaani-dataset/
 !data/hindi-sft.jsonl
 reports/kaggle-big-model.pt
 !data/video-captions.jsonl
+data/vaani-teacher/commonvoice/
