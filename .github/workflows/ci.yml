@@ -56,6 +56,9 @@ jobs:
       - name: niyam check (docs/NIYAM.md enforcement)
         run: python scripts/niyam_check.py
 
+      - name: bhoolna guard (task memory + resume + memory-sft)
+        run: python scripts/bhoolna_guard.py
+
       - name: tests
         timeout-minutes: 12
         run: python -m unittest discover -s tests -v
