@@ -8,6 +8,13 @@
 
     python3 scripts/dup_scan.py            # report
     python3 scripts/dup_scan.py --fix-list # delete karne layak list (sirf dikhao)
+
+SAFETY (bahut zaroori): ye script **kuch delete nahi karta** — kabhi bhi.
+Sirf report deta hai. Koi bhi duplicate hatane se pehle:
+  1. dono copies ka role check karo (kaun import karta hai, kaun chalata hai)
+  2. ek hi copy rakho — jo system me wired hai (import/test/CI)
+  3. delete ke baad tests + CI chalao; kuch toote to turant wapas
+"original system na cut jaye" — isliye delete ka koi automatic raasta isme nahi hai.
 Exit 1 agar content duplicate mile (CI me pakda jaye).
 """
 from __future__ import annotations
@@ -58,9 +65,10 @@ def main() -> int:
     for n, v in list(dn.items())[:10]:
         print("  name:", n, "->", len(v), "jagah")
     if "--fix-list" in sys.argv:
+        print("SAFE MODE: kuch delete nahi hota — sirf list (role check karke khud hatao)")
         for h, v in dh.items():
             for x in v[1:]:
-                print("delete-candidate:", x)
+                print("delete-candidate (pehle role check karo):", x)
     return 1 if dh else 0
 
 
