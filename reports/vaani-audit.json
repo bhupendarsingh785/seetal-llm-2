@@ -11,7 +11,7 @@
   ],
   "stage1_max_epoch": "2/2",
   "stage2_max": null,
-  "stage1_val_loss": 0.15,
+  "stage1_val_loss": 0.156,
   "eval_failed": null,
   "eval_done": false,
   "first_stage_missing": false,
