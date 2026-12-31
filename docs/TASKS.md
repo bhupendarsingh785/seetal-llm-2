@@ -1,6 +1,6 @@
 # SEETAL TASKS (auto — `scripts/tasks.py` se banta hai)
 
-**25 open / 42 total**
+**24 open / 42 total**
 
 ## Open
 - [ ] #5 Video generation (Wan 2.2 TI2V-5B plan) — docs/VIDEO-GEN-PLAN.md; 42 captions data/video-captions.jsonl; T4 fp16
@@ -14,7 +14,6 @@
 - [ ] #26 3D data collect: ABO S3 download 500 pair + 4-view render -> dataset (image, mesh, caption) — aws s3 cp --no-sign-request s3://amazon-berkeley-objects/...; blender/trimesh render
 - [ ] #27 3DGS capture: apne 42 video se 20-30 frame + COLMAP poses -> gsplat (MCMC 1M, 2GB) — gsplat v1.6; 15m42s/scene
 - [ ] #28 VAANI re-push quota reset ke baad (~2 Jan 2027): Kaggle weekly 30h GPU quota khatam — heal push fail — disk cleanup fix notebook me hai (cell 0b)
-- [ ] #29 Kami #1 Bhoolna: har session me resume.py + TASKS.json padho; auto-check hook (session start par task list dikhao)
 - [ ] #30 Kami #2 Model chhota: 13.75M -> bada scale (35.2M/79.8M MoE) + SFT overfit fix (sft_accuracy 0.10 -> 0.5+)
 - [ ] #31 Kami #3 Apni awaaz: VAANI complete karke 72 character voices se kahani synthesize (piper teachers se hatna)
 - [ ] #32 Kami #4 Video/3D khaali: video model train + 3D data 0 -> ABO 500 pairs collect
@@ -47,3 +46,4 @@
 - [x] #20 GPU-code system: gpu_code.py (CUDA kernel generator + emulate test) — scripts/gpu_code.py banaya: 4 CUDA kernels (vector_add, gemm_tiled 16x16 shared mem, softmax, layernorm) + syntax check (__global__, thread index, bounds check) + Python emulator math check; tests/test_gpu_code.py 4 tests; 391 passed
 - [x] #22 Big model SFT overfit: sft_accuracy 0.10, val_ce 3.92 -> SFT tune (data/lr/epochs) — masked SFT dataset (sft-masked.npz: 1241 pairs, 124 val, response-only loss) + train script path + 4 tests; next dispatch me chalega
 - [x] #24 3D studio (toonistaan-studio) tests: 23 fail — engine_bus API mismatch (tests: BUS/registry_path/Capability/split_script; code: BUS_FILE/REGISTRY) + env-dependent — engine_bus v2 API likha (Capability/plan/run/send/inbox/broadcast/heartbeat/sudhaar_report); clean_text fix (English wipe), tts_guard cache key fix, key_guard scan robust; 3D studio tests 231 passed / 1 fail (sandbox /tmp path only)
+- [x] #29 Kami #1 Bhoolna: har session me resume.py + TASKS.json padho; auto-check hook (session start par task list dikhao) — bhoolna guard: scripts/bhoolna_guard.py (5 jaanch: TASKS.json valid, TASKS.md, system.md niyam, resume.py exit 0, memory-sft 20+ pairs) + CI step + 73 memory-SFT pairs (data/memory-sft.jsonl) + bundle me add + 3 tests; 395 passed

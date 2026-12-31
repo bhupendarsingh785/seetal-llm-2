@@ -208240,3 +208240,76 @@ __global__ void add(float* a, float* b, float* c, int n) {
 3. Mundus-style world model — 24 GB GPU (Kaggle T4 16 GB par nahi; paid A100/L4)
 4. OmniDiMM tokenizers — 3D format ko token me badalne ka raasta
 5. Data: ABO 15 pairs ho gaye (task #26), 500 target
+सवाल: Abhi kya kaam baaki hai? | जवाब: Baaki kaam (25): #5 Video generation (Wan 2.2 TI2V-5B plan); #16 Data: 7.5M -> 275M tokens; #17 Video model train: WeMM-Video-2B/4B 4-bit + LoRA (42 videos); #18 KAMIYAN-LIST ke 23 open items (T1-T9, A1-A7, V2-V3, D3-D4, W; #19 VFX quality eval (X2) + 2D bhav motion (X3); #21 ALL TRAINED hone par batana; #23 Masked SFT ka asli run (agla dispatch) — sft_accuracy dobara; #25 3D training: TripoSR fine-tune (T4) — data chahiye: ABO 500 
+सवाल: Kya complete ho chuka hai? | जवाब: Complete (17): #1 Text LLM big (13.75M) + SFT 1500 train; #2 VAANI (Kokoro fine-tune) train; #3 Video system majbut (continuity/av_sync/physics_st; #4 Video data collect (36 + 6 commons = 42); #6 RLVR (GRPO) script; #7 CI majbut (preflight, pinned deps, timeouts); #8 CI schedule fix (push trigger + concurrency); #9 Model storage: Seetal-store (release) + Seetal-sto
+सवाल: Task #1 kya hai? | जवाब: #1 Text LLM big (13.75M) + SFT 1500 train — status: done. v5 COMPLETE: val_ce 2.8662, ppl 17.57, SFT loss 0.0358; model 165MB -> Seetal-store big-model-20261230
+सवाल: Task #2 kya hai? | जवाब: #2 VAANI (Kokoro fine-tune) train — status: done. VAANI v8 COMPLETE on new account shivanisharma097 (30 Dec 17:07 UTC); v5/v7 pehle COMPLETE; audit: eval failed epochs issue
+सवाल: Task #3 kya hai? | जवाब: #3 Video system majbut (continuity/av_sync/physics_stats/video_audit) — status: done. vision.continuity, av_sync, physics_stats; scripts/video_audit.py
+सवाल: Task #4 kya hai? | जवाब: #4 Video data collect (36 + 6 commons = 42) — status: done. Seetal-storege- repo: videos/, audio/, meta/manifest.jsonl; 710/710 hash ok
+सवाल: Task #5 kya hai? | जवाब: #5 Video generation (Wan 2.2 TI2V-5B plan) — status: open. docs/VIDEO-GEN-PLAN.md; 42 captions data/video-captions.jsonl; T4 fp16
+सवाल: Task #6 kya hai? | जवाब: #6 RLVR (GRPO) script — status: done. scripts/grpo.py + reward.py; CPU smoke
+सवाल: Task #7 kya hai? | जवाब: #7 CI majbut (preflight, pinned deps, timeouts) — status: done. tests 370, ledger 129 rows, preflight
+सवाल: Task #8 kya hai? | जवाब: #8 CI schedule fix (push trigger + concurrency) — status: done. docs/CI-SCHEDULE-FIX.md
+सवाल: Task #9 kya hai? | जवाब: #9 Model storage: Seetal-store (release) + Seetal-storege- (data) — status: done. mirror-model workflow; fetch_model.py
+सवाल: Task #10 kya hai? | जवाब: #10 physics2d upgrade (collide/angular/dragWind) + tests — status: done. 68/68 cartoon-universe-studio tests
+सवाल: Task #11 kya hai? | जवाब: #11 Machine gyan data (hindi-machine-gyan.txt) — status: done. bundle 208,100
+सवाल: Task #12 kya hai? | जवाब: #12 GPU gyan data + GPU-code system plan — status: done. data/hindi-gpu-gyan.txt, docs/GPU-CODE-SYSTEM.md
+सवाल: Task #13 kya hai? | जवाब: #13 Trained vs pending separation — status: done. docs/TRAINED-VS-PENDING.md, scripts/trained_vs_pending.py
+सवाल: Task #14 kya hai? | जवाब: #14 Task ledger + resume (memory system) — status: done. docs/TASKS.json + scripts/tasks.py + scripts/resume.py; tests/test_tasks.py
+सवाल: Task #15 kya hai? | जवाब: #15 seetal_tts asli training (273k -> 2M+) — status: done. seetal_tts base 1.34M trained: 600 steps, 640 VAANI rows, loss 4.16->2.77, 154s CPU; ckpt checkpoints/seetal_tts_base.pt (5.4MB) + reports/seetal_tts_report.json. NOTE: data 640 rows chhota -> overfit
+सवाल: Task #16 kya hai? | जवाब: #16 Data: 7.5M -> 275M tokens — status: open. Hindi wiki + corpora collect
+सवाल: Task #17 kya hai? | जवाब: #17 Video model train: WeMM-Video-2B/4B 4-bit + LoRA (42 videos) — status: open. kaggle/video-kernel seetal-video-train; data Seetal-storege-; docs/VIDEO-TRAINING-PLAN-2026.md
+सवाल: Task #18 kya hai? | जवाब: #18 KAMIYAN-LIST ke 23 open items (T1-T9, A1-A7, V2-V3, D3-D4, W1-W3) — status: open. docs/KAMIYAN-LIST.md
+सवाल: Task #19 kya hai? | जवाब: #19 VFX quality eval (X2) + 2D bhav motion (X3) — status: open. vision.continuity + video_audit + physics_stats; cartoon-universe-studio
+सवाल: Task #20 kya hai? | जवाब: #20 GPU-code system: gpu_code.py (CUDA kernel generator + emulate test) — status: done. scripts/gpu_code.py banaya: 4 CUDA kernels (vector_add, gemm_tiled 16x16 shared mem, softmax, layernorm) + syntax check (__global__, thread index, bounds check) + Python emulator math check; tests/tes
+सवाल: Task #21 kya hai? | जवाब: #21 ALL TRAINED hone par batana — status: open. scripts/trained_vs_pending.py -> ALL TRAINED
+सवाल: Task #22 kya hai? | जवाब: #22 Big model SFT overfit: sft_accuracy 0.10, val_ce 3.92 -> SFT tune (data/lr/epochs) — status: done. masked SFT dataset (sft-masked.npz: 1241 pairs, 124 val, response-only loss) + train script path + 4 tests; next dispatch me chalega
+सवाल: Task #23 kya hai? | जवाब: #23 Masked SFT ka asli run (agla dispatch) — sft_accuracy dobara naapo — status: open. sft-masked.npz ready; VAANI ke baad auto-dispatch; eval_model.py --ckpt
+सवाल: Task #24 kya hai? | जवाब: #24 3D studio (toonistaan-studio) tests: 23 fail — engine_bus API mismatch (tests: BUS/registry_path/Capability/split_script; code: BUS_FILE/REGISTRY) + env-dependent — status: done. engine_bus v2 API likha (Capability/plan/run/send/inbox/broadcast/heartbeat/sudhaar_report); clean_text fix (English wipe), tts_guard cache key fix, key_guard scan robust; 3D studio tests 231 passed /
+सवाल: Task #25 kya hai? | जवाब: #25 3D training: TripoSR fine-tune (T4) — data chahiye: ABO 500 image↔mesh (CC BY 4.0) + Objaverse-LVIS 2000, 4-view render 512x512, config lr 4e-5 warmup 3000, eval Chamfer/PSNR — status: open. docs/3D-TRAINING-DATA.md; abhi 3D data 0
+सवाल: Task #26 kya hai? | जवाब: #26 3D data collect: ABO S3 download 500 pair + 4-view render -> dataset (image, mesh, caption) — status: open. aws s3 cp --no-sign-request s3://amazon-berkeley-objects/...; blender/trimesh render
+सवाल: Task #27 kya hai? | जवाब: #27 3DGS capture: apne 42 video se 20-30 frame + COLMAP poses -> gsplat (MCMC 1M, 2GB) — status: open. gsplat v1.6; 15m42s/scene
+सवाल: Task #28 kya hai? | जवाब: #28 VAANI re-push quota reset ke baad (~2 Jan 2027): Kaggle weekly 30h GPU quota khatam — heal push fail — status: open. disk cleanup fix notebook me hai (cell 0b)
+सवाल: Task #29 kya hai? | जवाब: #29 Kami #1 Bhoolna: har session me resume.py + TASKS.json padho; auto-check hook (session start par task list dikhao) — status: open. 
+सवाल: Task #30 kya hai? | जवाब: #30 Kami #2 Model chhota: 13.75M -> bada scale (35.2M/79.8M MoE) + SFT overfit fix (sft_accuracy 0.10 -> 0.5+) — status: open. 
+सवाल: Task #31 kya hai? | जवाब: #31 Kami #3 Apni awaaz: VAANI complete karke 72 character voices se kahani synthesize (piper teachers se hatna) — status: open. 
+सवाल: Task #32 kya hai? | जवाब: #32 Kami #4 Video/3D khaali: video model train + 3D data 0 -> ABO 500 pairs collect — status: open. 
+सवाल: Task #33 kya hai? | जवाब: #33 Kami #5 GPU nirbhar: Kaggle quota khatam = sab ruk; dusra account + paid GPU (GHive A100 Rs71/hr ~Rs200-250) + khud chalne ka raasta — status: open. 
+सवाल: Task #34 kya hai? | जवाब: #34 Kami #6 Sirf message par jaagti hoon: cron/auto loop se khud check chalao (kaggle-check, night rounds) — status: open. 
+सवाल: Task #35 kya hai? | जवाब: #35 3DGS path (toonistaan-studio): apne 42 video se 20-30 frame + camera poses -> splat train (gsplat MCMC 1M 2GB / LichtFeld 0.5.5 native GPU SLAM bina COLMAP), export .ply/.sog — status: open. docs/3D-2026-STATE.md; LichtFeld 0.5.5: 4DGS .asog, TRiGS .trigsbin, LiDAR profile; 1.5km loop 0.45m err
+सवाल: Task #36 kya hai? | जवाब: #36 4DGS (animated splats): multi-camera capture -> animated splat; .asog / Open4DGS TRiGS import-export, playback, edit — status: open. LichtFeld 0.5.5 (23 Dec 2026)
+सवाल: Task #37 kya hai? | जवाब: #37 USD + glTF splat export: glTF KHR_gaussian_splatting (Feb 2026 RC) + OpenUSD Particle Fields; USD camera export (Sony XYN), RenderMan 28 USD splat — status: open. tools/3d_export.py = glTF 2.0 GLB (mesh) already; splat extension pending
+सवाल: Task #38 kya hai? | जवाब: #38 Textured mesh extraction (AWS Splat Toolbox v1.1.0 style, MIT-0): TSDF fusion + xatlas UV + texture bake -> .mesh.glb; FLUX.2 klein 4B novel-view repaint; SAM 2.1 person masks; sky mask; GPS priors — status: open. radiancefields 18 Dec 2026; PyTorch 2.14.1 CUDA 13.2 COLMAP 4.2.1 SPZ 3.0.0
+सवाल: Task #39 kya hai? | जवाब: #39 3D world model (Mundus-style): text/1-4 photo/panorama -> explorable 3D scene; 24GB consumer GPU (RTX 4090); fast ~1min, dev 11-15min; .sog/.ply -> Unity/Unreal/Blender — status: open. SperidLabs Mundus Dev (29 Dec 2026, custom licence <5M revenue); T4 16GB par nahi -> L4/A100
+सवाल: Task #40 kya hai? | जवाब: #40 OmniDiMM any-to-any 3D tokenizers (EPFL NeurIPS 2026): 20 modalities, 7 naye 3D tokenizers (VQ-VAE dense grids: NeRF triplane, splat, voxel, SDF); 1B ckpt open — status: open. lambda.com/blog/omnidimm; grasping 83.3% vs 54.8%
+सवाल: Task #41 kya hai? | जवाब: #41 ABO 500 image<->mesh pairs (task #26 jari): 15 ho gaye (442MB GLB + 5.9MB photos) -> baaki listing partitions (507 hits/part), 4-view render 512x512 -> TripoSR fine-tune (task #25) — status: open. scripts/abo_collect.py --n --part; data/abo-manifest.json
+सवाल: Task #42 kya hai? | जवाब: #42 seetal_tts data boost: 640 rows -> 3000+ clips (VAANI 1120 + apne 674 audio + aur) phir --size large 2.8M train — status: open. 640 rows se base 1.34M overfit risk; research: TTS ko hazaron clips chahiye
+सवाल: #5 ka agla kadam? | जवाब: docs/VIDEO-GEN-PLAN.md; 42 captions data/video-captions.jsonl; T4 fp16
+सवाल: #16 ka agla kadam? | जवाब: Hindi wiki + corpora collect
+सवाल: #17 ka agla kadam? | जवाब: kaggle/video-kernel seetal-video-train; data Seetal-storege-; docs/VIDEO-TRAINING-PLAN-2026.md
+सवाल: #18 ka agla kadam? | जवाब: docs/KAMIYAN-LIST.md
+सवाल: #19 ka agla kadam? | जवाब: vision.continuity + video_audit + physics_stats; cartoon-universe-studio
+सवाल: #21 ka agla kadam? | जवाब: scripts/trained_vs_pending.py -> ALL TRAINED
+सवाल: #23 ka agla kadam? | जवाब: sft-masked.npz ready; VAANI ke baad auto-dispatch; eval_model.py --ckpt
+सवाल: #25 ka agla kadam? | जवाब: docs/3D-TRAINING-DATA.md; abhi 3D data 0
+सवाल: #26 ka agla kadam? | जवाब: aws s3 cp --no-sign-request s3://amazon-berkeley-objects/...; blender/trimesh render
+सवाल: #27 ka agla kadam? | जवाब: gsplat v1.6; 15m42s/scene
+सवाल: #28 ka agla kadam? | जवाब: disk cleanup fix notebook me hai (cell 0b)
+सवाल: #29 ka agla kadam? | जवाब: Kami #1 Bhoolna: har session me resume.py + TASKS.json padho; auto-check hook (session start par task list dikhao)
+सवाल: #30 ka agla kadam? | जवाब: Kami #2 Model chhota: 13.75M -> bada scale (35.2M/79.8M MoE) + SFT overfit fix (sft_accuracy 0.10 -> 0.5+)
+सवाल: #31 ka agla kadam? | जवाब: Kami #3 Apni awaaz: VAANI complete karke 72 character voices se kahani synthesize (piper teachers se hatna)
+सवाल: #32 ka agla kadam? | जवाब: Kami #4 Video/3D khaali: video model train + 3D data 0 -> ABO 500 pairs collect
+सवाल: #33 ka agla kadam? | जवाब: Kami #5 GPU nirbhar: Kaggle quota khatam = sab ruk; dusra account + paid GPU (GHive A100 Rs71/hr ~Rs200-250) + khud chalne ka raasta
+सवाल: #34 ka agla kadam? | जवाब: Kami #6 Sirf message par jaagti hoon: cron/auto loop se khud check chalao (kaggle-check, night rounds)
+सवाल: #35 ka agla kadam? | जवाब: docs/3D-2026-STATE.md; LichtFeld 0.5.5: 4DGS .asog, TRiGS .trigsbin, LiDAR profile; 1.5km loop 0.45m err
+सवाल: #36 ka agla kadam? | जवाब: LichtFeld 0.5.5 (23 Dec 2026)
+सवाल: #37 ka agla kadam? | जवाब: tools/3d_export.py = glTF 2.0 GLB (mesh) already; splat extension pending
+सवाल: #38 ka agla kadam? | जवाब: radiancefields 18 Dec 2026; PyTorch 2.14.1 CUDA 13.2 COLMAP 4.2.1 SPZ 3.0.0
+सवाल: #39 ka agla kadam? | जवाब: SperidLabs Mundus Dev (29 Dec 2026, custom licence <5M revenue); T4 16GB par nahi -> L4/A100
+सवाल: #40 ka agla kadam? | जवाब: lambda.com/blog/omnidimm; grasping 83.3% vs 54.8%
+सवाल: #41 ka agla kadam? | जवाब: scripts/abo_collect.py --n --part; data/abo-manifest.json
+सवाल: #42 ka agla kadam? | जवाब: 640 rows se base 1.34M overfit risk; research: TTS ko hazaron clips chahiye
+सवाल: Naya session shuru — pehle kya karna hai? | जवाब: python3 scripts/resume.py chalao, docs/TASKS.json ke open tasks dekho, phir kaam shuru karo.
+सवाल: Bhoolna kaise rokoge? | जवाब: Har session me resume.py + TASKS.json padho; kaam shuru/band karte hi tasks.py open/done likho; docs/TASKS.md sync rakho; bhoolna_guard.py CI me chale.
+सवाल: Kaun sa kaam adhura pada hai? | जवाब: Adhure: #5; #16; #17; #18; #19; #21; #23; #25; #26; #27; #28; #29
+सवाल: Aaj kis model ki training hui? | जवाब: 31 Dec: VAANI v8 COMPLETE, text big+SFT COMPLETE, seetal_tts base 1.34M trained (1780 rows), TTS base v2 (boosted data)

@@ -205,9 +205,10 @@
   {
    "id": 29,
    "title": "Kami #1 Bhoolna: har session me resume.py + TASKS.json padho; auto-check hook (session start par task list dikhao)",
-   "status": "open",
-   "note": "",
-   "added": "2026-12-30 16:16 UTC"
+   "status": "done",
+   "note": "bhoolna guard: scripts/bhoolna_guard.py (5 jaanch: TASKS.json valid, TASKS.md, system.md niyam, resume.py exit 0, memory-sft 20+ pairs) + CI step + 73 memory-SFT pairs (data/memory-sft.jsonl) + bundle me add + 3 tests; 395 passed",
+   "added": "2026-12-30 16:16 UTC",
+   "done_at": "2026-12-31 05:14 UTC"
   },
   {
    "id": 30,
