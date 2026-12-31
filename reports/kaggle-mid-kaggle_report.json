@@ -1,5 +1,5 @@
 {
- "when": "2026-12-31T09:30:55",
+ "when": "2026-12-31T17:32:45",
  "device": "cuda",
  "size": "big",
  "params": 13751424,
@@ -9,13 +9,13 @@
  "lr": 0.0003,
  "val_ce": 2.8758562445640563,
  "val_ppl": 17.74060791910566,
- "seconds": 9506.7,
+ "seconds": 9727.4,
  "sft": {
   "pairs": 1241,
   "steps": 1500,
   "lr": 0.0001,
   "loss": 0.035467134416103364
  },
- "model_sha256": "97e57e8bad5494a53f642ce0fe49a0ec3d47c964c34b8bcdd277ea82dc5667d2",
+ "model_sha256": "797ed934852e809b473bee1fbbc2b10039d7d61427f721acf41bfc096d7b3c90",
  "model_bytes": 165135900
 }
