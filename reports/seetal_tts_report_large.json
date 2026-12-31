@@ -1,0 +1,14 @@
+{
+ "when": "2026-12-31T14:51Z",
+ "size": "large",
+ "params": 2795409,
+ "steps": 600,
+ "batch": 1,
+ "rows": 1780,
+ "lr": 0.001,
+ "loss": 1.511,
+ "seconds": 87.9,
+ "ckpt": "checkpoints/seetal_tts_large.pt",
+ "bytes": 11218822,
+ "note": "batch 2 OOM (2GB RAM) -> batch 1; loss 1.51 (base 2.77 se acha)"
+}
