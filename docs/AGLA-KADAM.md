@@ -3,11 +3,11 @@
 **Nayi session me sabse pehle: `python3 scripts/resume.py` chalao** (state + khule task + agla kadam). Phir yahi file padho. (Bhoolna nahi — yeh file hi yaad hai.)
 
 <!-- STATE -->
-## Abhi ka state (auto — `scripts/update_agla_kadam.py`, 2026-12-31 14:52 UTC)
+## Abhi ka state (auto — `scripts/update_agla_kadam.py`, 2026-12-31 14:56 UTC)
 
 - `seetal-gpu-v2` (text) → **RUNNING**
 - `seetal-vaani-train` (VAANI) → **COMPLETE**
-- kaggle-status checked_at: 2026-12-31T14:52:53.479250Z
+- kaggle-status checked_at: 2026-12-31T14:56:12.248049Z
 - CI → check `gh run list --workflow=ci.yml --limit 1`
 <!-- /STATE -->
 <!-- NUMBERS -->
@@ -15,7 +15,7 @@
 - bundle: 208315 lines
 - SFT: 1241 pairs · video-sft: 210
 - shabdawali: 46480
-- tests: ? · ledger: 181 rows
+- tests: ? · ledger: 182 rows
 <!-- /NUMBERS -->
 ## Task ledger: `docs/TASKS.json` — `python3 scripts/tasks.py list --open` / `add` / `done <id>`
 
