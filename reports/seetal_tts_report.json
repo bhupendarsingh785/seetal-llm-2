@@ -1,0 +1,13 @@
+{
+ "when": "2026-12-31T03:15Z",
+ "size": "base",
+ "params": 1339345,
+ "steps": 600,
+ "batch": 2,
+ "rows": 640,
+ "lr": 0.001,
+ "loss": 2.7726,
+ "seconds": 154.1,
+ "ckpt": "checkpoints/seetal_tts_base.pt",
+ "bytes": 5394393
+}
