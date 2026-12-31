@@ -8,7 +8,7 @@ on:
       - '.github/workflows/kaggle-train.yml'
 
 concurrency:
-  group: seetal-git
+  group: seetal-git-train
   cancel-in-progress: false
 
 jobs:
@@ -66,3 +66,4 @@ jobs:
 # dataset version physics/chem/math 13:26
 # code.zip rebuild with SFT args 16:07
 # trigger 15:24
+# trigger 06:49
