@@ -31,6 +31,9 @@ jobs:
           cd /tmp/sg && git sparse-checkout set videos && cd -
           mkdir -p kaggle/video-dataset/videos
           cp /tmp/sg/videos/*.mp4 kaggle/video-dataset/videos/ 2>/dev/null || true
+          # 1 Jan permanent fix: bundle bhi isi dataset me (ek hi jagah sab)
+          cp kaggle/data-dataset/video-train-bundle.jsonl kaggle/video-dataset/ 2>/dev/null || true
+          cp kaggle/data-dataset/video-train-bundle-eval.jsonl kaggle/video-dataset/ 2>/dev/null || true
           ls kaggle/video-dataset/videos | wc -l
       - name: upload dataset + push kernel
         env:
