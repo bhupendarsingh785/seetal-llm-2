@@ -1,1 +1,1 @@
-{"checked_at": "2027-01-01T10:59:18.777678Z", "seetal-gpu-v2": "RUNNING", "seetal-vaani-train": "COMPLETE", "seetal-video-train": "RUNNING", "seetal-gpu-probe": "UNKNOWN"}
+{"checked_at": "2027-01-01T11:52:27.011595Z", "seetal-gpu-v2": "COMPLETE", "seetal-vaani-train": "COMPLETE", "seetal-video-train": "ERROR", "seetal-gpu-probe": "UNKNOWN"}
