@@ -301,6 +301,13 @@
    "note": "seetal_tts large 2.8M trained on 1780 rows (data boost done): 600 steps batch 1 loss 1.511 (base 2.77 se acha); ckpt checkpoints/seetal_tts_large.pt 11MB",
    "added": "2026-12-31 03:15 UTC",
    "done_at": "2026-12-31 14:51 UTC"
+  },
+  {
+   "id": 43,
+   "title": "ALL-DATA-BUNDLE training (68,351 rows) — jo training chal rahi hai uske BAAD, agla number",
+   "status": "open",
+   "note": "data/ALL-DATA-BUNDLE.jsonl.gz (68,351 rows: video, songs, movies, ai-news, weather, computer-use, scripts, hindi data) — bundle check OK (0 duplicate/sha1 problem). kaggle/data-dataset/ALL-DATA-BUNDLE.jsonl.gz me bhi rakha; text kernel isse utha sakta hai",
+   "added": "2027-01-01 18:00 UTC"
   }
  ],
  "next_id": 43
