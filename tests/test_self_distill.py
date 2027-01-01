@@ -36,3 +36,11 @@ def test_run_and_save(tmp_path):
 
 def test_prompts_file_exists():
     assert os.path.exists(os.path.join(ROOT, "data", "self-distill-prompts.txt"))
+
+
+def test_verify_penalises_prompt_repeat():
+    m = _m()
+    p = "video ka hook kaise banta hai?"
+    assert m.verify(p, p) < 0.6                       # sirf prompt repeat -> reject
+    good = "hook pehle do second me aata hai — pehle karan, phir asar."
+    assert m.verify(p, good) >= 0.6

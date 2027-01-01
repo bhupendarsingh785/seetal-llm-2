@@ -51,6 +51,10 @@ def gen_model(prompt: str, model) -> list[str]:
 
 
 # ---------- verifier ----------
+def _tok(s: str) -> set:
+    return {w for w in re.findall(r"[\w\u0900-\u097F]+", (s or "").lower()) if len(w) > 2}
+
+
 def verify(prompt: str, cand: str) -> float:
     """0..1 score — blank, duplicate, bahut chhota, prompt copy, bekar shabd."""
     c = (cand or "").strip()
@@ -77,7 +81,16 @@ def verify(prompt: str, cand: str) -> float:
     # 5) junk
     if not re.search(r"(asdf|xxx|lorem)", c, re.I):
         s += 0.1
-    return round(min(1.0, s), 3)
+    # 6) novelty (1 Jan upgrade): jawab me prompt ke alawa naye shabd hone chahiye
+    pt = _tok(prompt); ct = _tok(c)
+    new_words = ct - pt
+    if len(new_words) >= 3:
+        s += 0.2
+    elif len(new_words) == 0:
+        s -= 0.4            # sirf prompt repeat -> kam score
+    elif len(new_words) == 1:
+        s -= 0.2
+    return round(max(0.0, min(1.0, s)), 3)
 
 
 def best_of(prompt: str, cands: list[str]) -> tuple[str, float]:
