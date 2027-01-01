@@ -69,3 +69,14 @@ def test_video_kernel_no_loss_after_del():
     src = "".join("".join(c["source"]) for c in _nb()["cells"])
     assert "del out, loss, b" in src
     assert "float(STEP_LOG[-1])" in src     # del ke baad loss use nahi
+
+
+def test_all_workflows_git_identity_before_commit():
+    """git commit se pehle identity set honi chahiye (exit 128 se bachao)."""
+    import glob
+    for f in glob.glob(os.path.join(ROOT, ".github", "workflows", "*.yml")):
+        s = open(f, encoding="utf-8").read()
+        if "git commit" not in s:
+            continue
+        i = s.index("git commit")
+        assert "git config user.email" in s[:i], f
