@@ -1,60 +1,60 @@
-,{"stream_name":"stderr","time":61.107434987,"data":"Traceback (most recent call last):\n"}
-,{"stream_name":"stderr","time":61.108130141,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
-,{"stream_name":"stderr","time":61.108143468,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
-,{"stream_name":"stderr","time":61.108149135,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":61.108153613,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
-,{"stream_name":"stderr","time":61.108163537,"data":"    raise_for_execution_errors(nb, output_path)\n"}
-,{"stream_name":"stderr","time":61.108166245,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":61.108168787,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
-,{"stream_name":"stderr","time":61.108171455,"data":"    raise error\n"}
-,{"stream_name":"stderr","time":61.108188987,"data":"papermill.exceptions.PapermillExecutionError: \n"}
-,{"stream_name":"stderr","time":61.108206349,"data":"---------------------------------------------------------------------------\n"}
-,{"stream_name":"stderr","time":61.108210752,"data":"Exception encountered at \"In [5]\":\n"}
-,{"stream_name":"stderr","time":61.108215113,"data":"---------------------------------------------------------------------------\n"}
-,{"stream_name":"stderr","time":61.108219266,"data":"ImportError                               Traceback (most recent call last)\n"}
-,{"stream_name":"stderr","time":61.108223632,"data":"/tmp/ipykernel_23/675725539.py in \u003ccell line: 0\u003e()\n"}
-,{"stream_name":"stderr","time":61.108227935,"data":"      8 bnb = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=torch.float16,\n"}
-,{"stream_name":"stderr","time":61.108231923,"data":"      9                          bnb_4bit_quant_type='nf4', bnb_4bit_use_double_quant=True)\n"}
-,{"stream_name":"stderr","time":61.108235722,"data":"---\u003e 10 proc = AutoProcessor.from_pretrained(MODEL)\n"}
-,{"stream_name":"stderr","time":61.108239312,"data":"     11 try:                                  # transformers 5.x: torch_dtype -\u003e dtype\n"}
-,{"stream_name":"stderr","time":61.108243103,"data":"     12     model = AutoModelForVision2Seq.from_pretrained(MODEL, quantization_config=bnb,\n"}
-,{"stream_name":"stderr","time":61.108246662,"data":"\n"}
-,{"stream_name":"stderr","time":61.10824996,"data":"/usr/local/lib/python3.13/dist-packages/transformers/models/auto/processing_auto.py in from_pretrained(cls, pretrained_model_name_or_path, **kwargs)\n"}
-,{"stream_name":"stderr","time":61.108253935,"data":"    352             )\n"}
-,{"stream_name":"stderr","time":61.108257379,"data":"    353         elif processor_class is not None:\n"}
-,{"stream_name":"stderr","time":61.108260897,"data":"--\u003e 354             return processor_class.from_pretrained(\n"}
-,{"stream_name":"stderr","time":61.108264601,"data":"    355                 pretrained_model_name_or_path, trust_remote_code=trust_remote_code, **kwargs\n"}
-,{"stream_name":"stderr","time":61.108268375,"data":"    356             )\n"}
-,{"stream_name":"stderr","time":61.108287273,"data":"\n"}
-,{"stream_name":"stderr","time":61.108290089,"data":"/usr/local/lib/python3.13/dist-packages/transformers/processing_utils.py in from_pretrained(cls, pretrained_model_name_or_path, cache_dir, force_download, local_files_only, token, revision, **kwargs)\n"}
-,{"stream_name":"stderr","time":61.108293079,"data":"   1975             pretrained_model_name_or_path, processor_dict, **original_kwargs\n"}
-,{"stream_name":"stderr","time":61.10830881,"data":"   1976         )\n"}
-,{"stream_name":"stderr","time":61.108312722,"data":"-\u003e 1977         return cls.from_dict(processor_dict, **kwargs)\n"}
-,{"stream_name":"stderr","time":61.108317001,"data":"   1978 \n"}
-,{"stream_name":"stderr","time":61.108321155,"data":"   1979     @classmethod\n"}
-,{"stream_name":"stderr","time":61.108325191,"data":"\n"}
-,{"stream_name":"stderr","time":61.108329012,"data":"/usr/local/lib/python3.13/dist-packages/transformers/processing_utils.py in from_dict(cls, processor_dict, **kwargs)\n"}
-,{"stream_name":"stderr","time":61.108332887,"data":"   1700 \n"}
-,{"stream_name":"stderr","time":61.108336193,"data":"   1701         # instantiate processor with used (and valid) kwargs only\n"}
-,{"stream_name":"stderr","time":61.108339791,"data":"-\u003e 1702         processor = cls(**valid_kwargs)\n"}
-,{"stream_name":"stderr","time":61.108343395,"data":"   1703 \n"}
-,{"stream_name":"stderr","time":61.108346721,"data":"   1704         logger.info(f\"Processor {processor}\")\n"}
-,{"stream_name":"stderr","time":61.108350321,"data":"\n"}
-,{"stream_name":"stderr","time":61.108354209,"data":"/usr/local/lib/python3.13/dist-packages/transformers/models/smolvlm/processing_smolvlm.py in __init__(self, image_processor, tokenizer, video_processor, image_seq_len, chat_template, **kwargs)\n"}
-,{"stream_name":"stderr","time":61.108358185,"data":"    125 \n"}
-,{"stream_name":"stderr","time":61.108361601,"data":"    126         if not num2words:\n"}
-,{"stream_name":"stderr","time":61.108365011,"data":"--\u003e 127             raise ImportError(\n"}
-,{"stream_name":"stderr","time":61.108368497,"data":"    128                 \"Package `num2words` is required to run SmolVLM processor. Install it with `pip install num2words`.\"\n"}
-,{"stream_name":"stderr","time":61.10837227,"data":"    129             )\n"}
-,{"stream_name":"stderr","time":61.108375706,"data":"\n"}
-,{"stream_name":"stderr","time":61.108378997,"data":"ImportError: Package `num2words` is required to run SmolVLM processor. Install it with `pip install num2words`.\n"}
-,{"stream_name":"stderr","time":61.108382791,"data":"\n"}
-,{"stream_name":"stderr","time":63.478351086,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
-,{"stream_name":"stderr","time":63.47838298,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
-,{"stream_name":"stderr","time":63.637478561,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
-,{"stream_name":"stderr","time":63.63750738,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
-,{"stream_name":"stderr","time":64.438520591,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
-,{"stream_name":"stderr","time":64.528289523,"data":"[NbConvertApp] Writing 117156 bytes to __notebook__.ipynb\n"}
-,{"stream_name":"stderr","time":67.148379447,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
-,{"stream_name":"stderr","time":67.709567924,"data":"[NbConvertApp] Writing 397909 bytes to __results__.html\n"}
+,{"stream_name":"stderr","time":74.283303563,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":74.283887508,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":74.283905253,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":74.283938272,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":74.283943625,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":74.283948377,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":74.283953104,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":74.283957735,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":74.283962476,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":74.283966732,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":74.283970828,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":74.283975313,"data":"Exception encountered at \"In [5]\":\n"}
+,{"stream_name":"stderr","time":74.283979452,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":74.283983673,"data":"ImportError                               Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":74.283987745,"data":"/tmp/ipykernel_23/675725539.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":74.283992375,"data":"      8 bnb = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=torch.float16,\n"}
+,{"stream_name":"stderr","time":74.283996733,"data":"      9                          bnb_4bit_quant_type='nf4', bnb_4bit_use_double_quant=True)\n"}
+,{"stream_name":"stderr","time":74.284001288,"data":"---\u003e 10 proc = AutoProcessor.from_pretrained(MODEL)\n"}
+,{"stream_name":"stderr","time":74.284006522,"data":"     11 try:                                  # transformers 5.x: torch_dtype -\u003e dtype\n"}
+,{"stream_name":"stderr","time":74.284010711,"data":"     12     model = AutoModelForVision2Seq.from_pretrained(MODEL, quantization_config=bnb,\n"}
+,{"stream_name":"stderr","time":74.284014926,"data":"\n"}
+,{"stream_name":"stderr","time":74.284019099,"data":"/usr/local/lib/python3.13/dist-packages/transformers/models/auto/processing_auto.py in from_pretrained(cls, pretrained_model_name_or_path, **kwargs)\n"}
+,{"stream_name":"stderr","time":74.284023568,"data":"    352             )\n"}
+,{"stream_name":"stderr","time":74.284027547,"data":"    353         elif processor_class is not None:\n"}
+,{"stream_name":"stderr","time":74.284031497,"data":"--\u003e 354             return processor_class.from_pretrained(\n"}
+,{"stream_name":"stderr","time":74.284035876,"data":"    355                 pretrained_model_name_or_path, trust_remote_code=trust_remote_code, **kwargs\n"}
+,{"stream_name":"stderr","time":74.284040472,"data":"    356             )\n"}
+,{"stream_name":"stderr","time":74.28405477,"data":"\n"}
+,{"stream_name":"stderr","time":74.28405973,"data":"/usr/local/lib/python3.13/dist-packages/transformers/processing_utils.py in from_pretrained(cls, pretrained_model_name_or_path, cache_dir, force_download, local_files_only, token, revision, **kwargs)\n"}
+,{"stream_name":"stderr","time":74.284063825,"data":"   1975             pretrained_model_name_or_path, processor_dict, **original_kwargs\n"}
+,{"stream_name":"stderr","time":74.284067412,"data":"   1976         )\n"}
+,{"stream_name":"stderr","time":74.284070677,"data":"-\u003e 1977         return cls.from_dict(processor_dict, **kwargs)\n"}
+,{"stream_name":"stderr","time":74.284074389,"data":"   1978 \n"}
+,{"stream_name":"stderr","time":74.284077515,"data":"   1979     @classmethod\n"}
+,{"stream_name":"stderr","time":74.284080925,"data":"\n"}
+,{"stream_name":"stderr","time":74.284084208,"data":"/usr/local/lib/python3.13/dist-packages/transformers/processing_utils.py in from_dict(cls, processor_dict, **kwargs)\n"}
+,{"stream_name":"stderr","time":74.284087495,"data":"   1700 \n"}
+,{"stream_name":"stderr","time":74.284090553,"data":"   1701         # instantiate processor with used (and valid) kwargs only\n"}
+,{"stream_name":"stderr","time":74.284093958,"data":"-\u003e 1702         processor = cls(**valid_kwargs)\n"}
+,{"stream_name":"stderr","time":74.284097593,"data":"   1703 \n"}
+,{"stream_name":"stderr","time":74.284101106,"data":"   1704         logger.info(f\"Processor {processor}\")\n"}
+,{"stream_name":"stderr","time":74.284105033,"data":"\n"}
+,{"stream_name":"stderr","time":74.28410836,"data":"/usr/local/lib/python3.13/dist-packages/transformers/models/smolvlm/processing_smolvlm.py in __init__(self, image_processor, tokenizer, video_processor, image_seq_len, chat_template, **kwargs)\n"}
+,{"stream_name":"stderr","time":74.284112267,"data":"    125 \n"}
+,{"stream_name":"stderr","time":74.284115977,"data":"    126         if not num2words:\n"}
+,{"stream_name":"stderr","time":74.284119342,"data":"--\u003e 127             raise ImportError(\n"}
+,{"stream_name":"stderr","time":74.284122967,"data":"    128                 \"Package `num2words` is required to run SmolVLM processor. Install it with `pip install num2words`.\"\n"}
+,{"stream_name":"stderr","time":74.28412659,"data":"    129             )\n"}
+,{"stream_name":"stderr","time":74.28412993,"data":"\n"}
+,{"stream_name":"stderr","time":74.284133468,"data":"ImportError: Package `num2words` is required to run SmolVLM processor. Install it with `pip install num2words`.\n"}
+,{"stream_name":"stderr","time":74.28414097,"data":"\n"}
+,{"stream_name":"stderr","time":76.696679317,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":76.69670823,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":76.87436534,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":76.874394074,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":77.680182396,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":77.769611303,"data":"[NbConvertApp] Writing 117491 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":80.366089378,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":80.971152691,"data":"[NbConvertApp] Writing 399239 bytes to __results__.html\n"}
 ]
