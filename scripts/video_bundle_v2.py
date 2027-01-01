@@ -92,6 +92,13 @@ def main() -> int:
     rows = uniq
 
     # 12% text mix
+    # 1 Jan: video tech gyan bhi text mix me (latest videography tech 2026)
+    vtp = os.path.join(D, "hindi-video-tech-2026.txt")
+    if os.path.exists(vtp):
+        vlines = [l.strip() for l in open(vtp, encoding="utf-8") if l.strip() and not l.startswith("#")]
+        rows.extend({"kind": "text", "prompt": "video technology 2026 ke baare me batao",
+                     "response": l, "video": None, "licence": "seetal research",
+                     "type": "text"} for l in vlines)
     tp = os.path.join(D, "hindi-sft.jsonl")
     if os.path.exists(tp):
         tl = [json.loads(l) for l in open(tp, encoding="utf-8") if l.strip()]
