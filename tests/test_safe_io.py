@@ -45,4 +45,16 @@ def test_sandbox_health_ok():
 def test_silent_fail_check_ok():
     s = _m("silent_fail_check")
     r = s.check()
-    assert r["ok"] is True, r["issues"]
+    assert r["ok"] is True, [i for i in r["issues"] if i.get("sev") == "high"]
+    assert r["high"] == 0
+
+
+def test_silent_fail_rules_fire():
+    """rules kaam karti hain: except: pass aur || true pakde jaate hain."""
+    s = _m("silent_fail_check")
+    import tempfile
+    d = tempfile.mkdtemp()
+    f = os.path.join(d, "x.py")
+    open(f, "w").write("try:\n    x=1\nexcept Exception:\n    pass\n")
+    issues = s.py_issues(f)
+    assert any(i["rule"] == "no-action" for i in issues)

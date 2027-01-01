@@ -75,7 +75,7 @@ jobs:
         run: python scripts/check_duplicates.py
 
       - name: duplicate scan (content hash + same name)
-        run: python scripts/dup_scan.py || true
+        run: python scripts/dup_gate.py
 
       - name: video bundle check
         run: python scripts/video_bundle_check.py
