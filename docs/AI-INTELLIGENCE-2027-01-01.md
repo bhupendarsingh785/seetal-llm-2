@@ -34,12 +34,12 @@
 ## ABHI BHI NAHI (intelligence ke hisaab se baaki)
 | Kami | Kya chahiye | Kitna bada |
 |---|---|---|
-| **Computer-use agent** (SkyCUA 27B) | screen dekh kar mouse/keyboard chala sake | bada |
+| ~~Computer-use agent~~ | `scripts/computer_agent.py` (screen text -> plan: click/type/key/done) — **HAI** ✓ (rule-based core) | — |
 | ~~Verification module~~ | `scripts/verify_feedback.py` — **HAI** ✓ | — |
 | ~~Self-distill evidence~~ | `evidence: success/failure` — **HAI** ✓ | — |
 | ~~Memory-as-a-tool write~~ | consolidate + `contradict()` — **HAI** ✓ | — |
 | ~~MCP resources/prompts~~ | `resources/list|read`, `prompts/get` — **HAI** ✓ | — |
 | ~~A2A~~ | `scripts/a2a.py` (register/send/inbox/agents) — **HAI** ✓ | — |
-| **Tiny TTS 89KB (browser)** | hamara seetal_tts small 273k — chhota nahi | medium |
+| ~~Tiny TTS~~ | `scripts/tiny_tts.py` (formant synth, pure python, ~4KB code) — **HAI** ✓ | — |
 | **Looped model ka trained use** | cfg.loops code me hai, train/ablate me use nahi hua | chhota |
 | ~~Benchmarks~~ | `scripts/bench_suite.py` + data/bench-qa.jsonl — **HAI** ✓ | — |
