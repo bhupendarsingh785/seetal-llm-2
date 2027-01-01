@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""memory_mcp.py — memory bank ka chhota HTTP/MCP-style endpoint (1 Jan 2027).
+
+hindsight (79k stars) jaisa idea: agent memory ek server ke roop me —
+/mcp/{bank}/search  |  /mcp/{bank}/add  |  /mcp/{bank}/brief
+
+    python3 scripts/memory_mcp.py --port 8765        # server
+    python3 scripts/memory_mcp.py --selftest          # bina server test
+
+Bank: data/memory-bank/{bank}.jsonl (har line {"text":..., "ts":...})
+Search: simple token overlap (stdlib only, koi deps nahi).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import threading
+import time
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from urllib.parse import parse_qs, urlparse
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BANK_DIR = os.path.join(ROOT, "data", "memory-bank")
+TASKS = os.path.join(ROOT, "docs", "TASKS.json")
+
+
+def _tokens(s: str) -> set:
+    return {w for w in re.findall(r"[\w\u0900-\u097F]+", (s or "").lower()) if len(w) > 2}
+
+
+def bank_path(bank: str) -> str:
+    safe = re.sub(r"[^a-zA-Z0-9_-]", "_", bank or "default")
+    os.makedirs(BANK_DIR, exist_ok=True)
+    return os.path.join(BANK_DIR, f"{safe}.jsonl")
+
+
+def add(bank: str, text: str) -> dict:
+    p = bank_path(bank)
+    row = {"text": text.strip(), "ts": int(time.time())}
+    with open(p, "a", encoding="utf-8") as f:
+        f.write(json.dumps(row, ensure_ascii=False) + "\n")
+    return row
+
+
+def load(bank: str) -> list:
+    p = bank_path(bank)
+    if not os.path.exists(p):
+        return []
+    return [json.loads(l) for l in open(p, encoding="utf-8") if l.strip()]
+
+
+def search(bank: str, q: str, k: int = 5) -> list:
+    qs = _tokens(q)
+    out = []
+    for r in load(bank):
+        ts = _tokens(r.get("text", ""))
+        if not ts:
+            continue
+        score = len(qs & ts) / max(1, len(qs))
+        if score > 0:
+            out.append({"text": r["text"], "score": round(score, 3)})
+    out.sort(key=lambda x: -x["score"])
+    return out[:k]
+
+
+def brief(bank: str) -> dict:
+    rows = load(bank)
+    open_tasks = []
+    if os.path.exists(TASKS):
+        try:
+            d = json.load(open(TASKS, encoding="utf-8"))
+            ts = d.get("tasks", d)
+            open_tasks = [t.get("id") for t in ts if t.get("status") != "done"]
+        except Exception:
+            pass
+    return {"bank": bank, "rows": len(rows), "open_tasks": len(open_tasks)}
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, *a):        # chup
+        pass
+
+    def _send(self, code: int, obj):
+        body = json.dumps(obj, ensure_ascii=False).encode()
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        u = urlparse(self.path)
+        parts = [p for p in u.path.split("/") if p]
+        if len(parts) >= 3 and parts[0] == "mcp":
+            bank, action = parts[1], parts[2]
+            if action == "search":
+                q = parse_qs(u.query).get("q", [""])[0]
+                return self._send(200, {"results": search(bank, q)})
+            if action == "brief":
+                return self._send(200, brief(bank))
+        self._send(404, {"error": "not found"})
+
+    def do_POST(self):
+        u = urlparse(self.path)
+        parts = [p for p in u.path.split("/") if p]
+        if len(parts) >= 3 and parts[0] == "mcp" and parts[2] == "add":
+            n = int(self.headers.get("Content-Length") or 0)
+            try:
+                data = json.loads(self.rfile.read(n) or b"{}")
+            except Exception:
+                return self._send(400, {"error": "bad json"})
+            text = (data.get("text") or "").strip()
+            if not text:
+                return self._send(400, {"error": "text chahiye"})
+            return self._send(200, {"added": add(parts[1], text)})
+        self._send(404, {"error": "not found"})
+
+
+def make_server(port: int = 0):
+    return HTTPServer(("127.0.0.1", port), Handler)
+
+
+def selftest() -> int:
+    bank = "_selftest"
+    p = bank_path(bank)
+    if os.path.exists(p):
+        os.remove(p)
+    add(bank, "video ka hook pehle 2 second me aata hai")
+    add(bank, "physics me distance aur disha dono maap sakte hain")
+    r = search(bank, "hook video")
+    b = brief(bank)
+    ok = bool(r) and b["rows"] == 2
+    print("selftest:", "OK" if ok else "FAIL", "| search:", r[:1], "| brief:", b)
+    os.remove(p)
+    return 0 if ok else 1
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--port", type=int, default=8765)
+    ap.add_argument("--selftest", action="store_true")
+    a = ap.parse_args(argv)
+    if a.selftest:
+        return selftest()
+    srv = make_server(a.port)
+    print("memory MCP server:", f"http://127.0.0.1:{a.port}/mcp/<bank>/search?q=...")
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        srv.server_close()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

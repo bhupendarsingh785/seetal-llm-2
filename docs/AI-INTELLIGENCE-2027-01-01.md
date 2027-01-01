@@ -14,7 +14,7 @@
 | Intelligence | Hamare paas | Status |
 |---|---|---|
 | Looped model | `seetal_llm_2/model.py` me `cfg.loops` — `for _ in range(self.cfg.loops)` | **HAI** ✓ |
-| Memory server | `scripts/memory.py` (open/done/log/brief), `memory_guard.py` | **HAI** (MCP endpoint nahi) |
+| Memory server | `scripts/memory_mcp.py` — /mcp/{bank}/search|add|brief (HTTP) | **HAI** ✓ (1 Jan banaya) |
 | Agent memory (plan kare) | `scripts/tasks.py` + `TASKS.json` + `resume.py` | **HAI** |
 | Self-distilling | — | **NAHI** |
 | Recursive blocks | loops ke roop me | **HAI** (alag R-DiT nahi) |
