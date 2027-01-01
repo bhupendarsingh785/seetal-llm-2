@@ -256,6 +256,17 @@ jobs:
             -d '{"ref":"main"}' | head -3
           python3 -c "import json;json.dump({'bundle_sha1':'$H','when':'$(date -u +%FT%TZ)'},open('reports/kaggle-autodispatch.json','w'))"
           git add reports/kaggle-autodispatch.json && git -c user.email=actions@github.com -c user.name=actions commit -m "kaggle auto-dispatch: $H" && git pull --rebase --autostash -q && git push
+      - name: video chain (slot free -> video kernel push)
+        if: always()
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          t=$(kaggle kernels status shivanisharma097/seetal-gpu-v2 2>&1 | tail -1)
+          vd=$(kaggle kernels status shivanisharma097/seetal-video-train 2>&1 | tail -1)
+          echo "text: $t"; echo "video: $vd"
+          if echo "$t $vd" | grep -qE "RUNNING|QUEUED"; then echo "busy - skip video chain"; exit 0; fi
+          echo "slot free -> video kernel push (continuous chain)"
+          kaggle kernels push -p kaggle/video-kernel 2>&1 | tail -3
 # status check 05:14
 # v4 check 05:16
 # v4b 05:19
