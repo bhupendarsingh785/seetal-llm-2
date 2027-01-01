@@ -208313,3 +208313,58 @@ __global__ void add(float* a, float* b, float* c, int n) {
 सवाल: Bhoolna kaise rokoge? | जवाब: Har session me resume.py + TASKS.json padho; kaam shuru/band karte hi tasks.py open/done likho; docs/TASKS.md sync rakho; bhoolna_guard.py CI me chale.
 सवाल: Kaun sa kaam adhura pada hai? | जवाब: Adhure: #5; #16; #17; #18; #19; #21; #23; #25; #26; #27; #28; #29
 सवाल: Aaj kis model ki training hui? | जवाब: 31 Dec: VAANI v8 COMPLETE, text big+SFT COMPLETE, seetal_tts base 1.34M trained (1780 rows), TTS base v2 (boosted data)
+# Deep learning — core gyan (research-based, 1 Jan 2027)
+## 1. Training loop ka dhancha
+- forward -> loss -> backward (gradient) -> optimizer step -> zero_grad
+- loss = cross-entropy (classification) / MSE (regression) / L1 (mel, TTS)
+- gradient = dL/dW — backpropagation chain rule se
+- learning rate sabse bada knob: bahut bada = diverge, bahut chhota = atak jata hai
+## 2. Optimizer
+- SGD: simple, momentum (0.9) ke saath tez
+- AdamW: Adam + weight decay (decoupled) — transformer ka default
+- AdamW betas (0.9, 0.95) LLM me common; eps 1e-8
+- lr schedule: warmup (steps ka 1-5%) -> cosine decay -> min lr 10% tak
+- gradient clipping 1.0 — NaN se bachao
+- weight decay 0.1 (LLM), 0.05 (chhote model)
+## 3. Normalization
+- LayerNorm: per-sample, per-token — transformer me standard
+- RMSNorm: LayerNorm ka sasta roop (mean nahi, sirf RMS) — LLaMA
+- BatchNorm: CNN me; batch size par depend karta hai, chhote batch me kharab
+- pre-norm (norm_first) training stabil karta hai
+## 4. Attention
+- scaled dot-product: softmax(QK^T / sqrt(d_k)) V
+- multi-head: h heads, har head d_k = d_model / h
+- causal mask: future token nahi dikhta (decoder)
+- GQA: kv heads < q heads -> KV cache chhota
+- RoPE: rotary position embedding — relative position
+- sliding window attention: sirf pichhle w tokens (memory bachta hai)
+- flash attention: memory-efficient exact attention
+## 5. Regularization
+- dropout (0.1), weight decay, early stopping
+- data augmentation, label smoothing (0.1)
+- overfit ka signal: train loss gira, val loss utha
+- underfit: dono zyada — model chhota ya lr kam
+## 6. Mixed precision & memory
+- fp16/bf16: bf16 range bada, stable (Ampere+)
+- gradient accumulation: chhote GPU par bada effective batch
+- gradient checkpointing: memory bachao, compute badhao
+- ZeRO / FSDP: optimizer state shard karo
+## 7. Scaling laws
+- loss ~ a * N^(-alpha) + b * D^(-beta) + c
+- N = params, D = tokens; compute C ~ 6*N*D
+- Chinchilla: N aur D balanced (~20 tokens per param)
+- chhote model me zyada data > bade model me kam data
+## 8. Evaluation
+- val loss / perplexity (ppl = exp(loss))
+- accuracy, F1, exact-match (task ke hisaab se)
+- held-out split alag rakho — training me kabhi nahi
+- contamination check: test data train me na ho (13-gram overlap)
+## 9. Common bugs
+- data leakage (val train me ghus gaya)
+- tokenizer mismatch (train vs eval)
+- pad token ka loss count ho raha (mask -100)
+- lr warmup bhoolna -> NaN
+- eval mode bhoolna (dropout on rehta hai)
+- gradient zero na karna -> gradient jama hota rehta hai
+- bf16 me loss scaling nahi chahiye, fp16 me chahiye
+- dataloader shuffle off -> order se overfit
