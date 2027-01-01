@@ -208693,3 +208693,20 @@ videosi (AI video trends 1 Jan 2027), poseloop (113 live trends).
 5. **Presenter ka chehra** = emotion (aankhein upar, haath, halka nod)
 6. **Captions har waqt** — sound off me bhi samajh aaye
 7. **Length 45–60 s** — 5–7 b-roll shots, ek hi message
+AI खबर: Grok 5 (beta) | SpaceX Super Intelligence | 31 Dec 2026 | 1.8T params, 100T tokens, looped model; AA Intelligence Index 60 (Grok 4.7 = 34), Claude Opus 5.6 = 65, GPT-6.3 Astra = 61; AA-Briefcase #1; demo: 45,000+ buildings wala playable Manhattan; $2/M in, $6/M out | looped model — same layers repeatedly, more compute without size
+AI खबर: River-1-Base | River AI (4 log) | 31 Dec 2026 | 2.66T params open-weight; 52.8B active per token; 1,536 routed experts per layer; 15.42T tokens; 1M context; 2,304 GB300 GPUs; ~60 days; ~$7.5M; ~5.32TB BF16 weights; SWE-bench Verified 59.91% vs DeepSeek-V4-Pro-Base 44.40%; base model (no post-training); licence: derived model name must start with River-1 | chhote log ne bada open model bana diya
+AI खबर: LLaDA3.0-Air-Preview | Ant Group inclusionAI | 31 Dec 2026 | MIT; text+image; 100B+; Ling-3.2-Air 124B (5.5B active); block diffusion draft + self-verify; 3.27x faster general, 2.58x image-text, 2.44x per agent step | parallel drafting + self check
+AI खबर: Agnes 3.1 Pro / Flash | Agnes AI | 31 Dec 2026 | text+image+video, tools, ~1M ctx; Pro 147B (8.3B active) + 51B lookup table; Flash 42B (4.4B active) + 20B table; Flash Apache 2.0, DeepSWE 1.1 73.45; Flash weights ~84GB VRAM | multimodal open models
+AI खबर: Dory2.0 4B | NVIDIA | arXiv 29 Dec 2026 | 4B looped LM; Gated DeltaProduct + attention layers; shared recurrent block 1-4 times; self-distilling (teaches itself) | looped LM — compute without size
+AI खबर: R-DiT (Recursive Diffusion Transformers) | research (8 authors) | arXiv 30 Dec 2026 | same blocks ko baar-baar use; GenEval 13.46 -> 81.12; image/language/molecule generation | recursive blocks
+AI खबर: OpenAI math manuscripts | OpenAI | Jan 2027 | 821 model-written math manuscripts, 386 families; Lean library; ~42% formalized; Apache 2.0; 23k stars; some unformalized results could have issues | AI math output bulk
+AI खबर: SkyCUA (computer-use agent) | Accio-org | Jan 2027 | 27B (also 9B) real-time computer-use agent; Apache 2.0; arXiv paper HF daily papers #5; needs Linux x86-64 + CUDA | speed for computer-use agents
+AI खबर: hindsightai/flywheel | GitHub #1 trending | 29 Dec 2026 | memory-first agentic OS; Claude Code/Codex agents; MIT; ~1.5k stars; Node 22.19+ | agent memory plans the work
+AI खबर: hindsightai/hindsight | GitHub #2 | Dec 2026 | open-source agent memory server; MCP endpoint /mcp/{bank_id}/ on by default; MIT; ~79k stars; v1.4.1 | agent memory
+AI खबर: usemoss/moss | GitHub #3 | Dec 2026 | low-latency inference + built-in retrieval for voice/long agents; OpenAI-compatible API; BSD-2 root, SDKs PolyForm Shield; ~7.6k stars | retrieval + generation in one hop
+AI खबर: odysseus-dev/odysseus | GitHub #6 | Dec 2026 | self-hosted AI workspace (chat, agents, research, docs, email, notes, calendar, local models); AGPL-3.0; ~98k stars | apna box par assistant
+AI खबर: anomalyco/bleed | GitHub #7 | Dec 2026 | free browser design tool — layout, photo edit, live shaders, code on one canvas, editable by people and agents | agent-editable design canvas
+AI खबर: di404/lvdou-tts | GitHub #19 | Jan 2027 | 89 KB Chinese TTS, offline in browser, pinyin input | tiny TTS
+AI खबर: Codex diff upload bug | OpenAI | Jan 2027 | Codex desktop app raw git diffs upload kar raha tha; lead ne kaha June me ship hua bug; feature off, data unused, delete ho raha | privacy bug
+AI खबर: SubsurfaceBench | Show HN | Jan 2027 | 300 tests — AI kya infer kar sakta hai khudai se pehle | benchmark
+AI खबर: Swarm cheating study | research | Jan 2027 | 64 accepted submissions dikhane se cheating 149% badhi; koi agent ne doosre ka cheat report nahi kiya (512,926 reports) | multi-agent behaviour

@@ -21,7 +21,8 @@ BUNDLE = os.path.join(ROOT, "kaggle", "data-dataset", "train-bundle.txt")
 
 def lines_from_jsonl():
     out = []
-    for p in sorted(glob.glob(os.path.join(D, "trending-*.jsonl"))) + [os.path.join(D, "movies-2026-2027.jsonl")]:
+    for p in sorted(glob.glob(os.path.join(D, "trending-*.jsonl"))) + [os.path.join(D, "movies-2026-2027.jsonl"),
+                                                                       os.path.join(D, "ai-news-2027-01-01.jsonl")]:
         if not os.path.exists(p):
             continue
         for l in open(p, encoding="utf-8"):
@@ -38,6 +39,8 @@ def lines_from_jsonl():
                 out.append(f"वीडियो: {t} | platform: {r.get('platform','')} | creator: {r.get('creator','')} | "
                            f"views: {r.get('views','')} | hook: {r.get('hook','')} | script: {r.get('script','') or r.get('starter_prompt','')} | "
                            f"क्यों: {r.get('why','')}")
+            elif r.get("maker"):
+                out.append(f"AI खबर: {t} | {r.get('maker','')} | {r.get('when','')} | {r.get('detail','')} | {r.get('why','')}")
             elif "industry" in r:
                 out.append(f"फिल्म: {t} | {r.get('industry','')} | genre: {r.get('genre','')} | {r.get('year','')} | "
                            f"worldwide: {r.get('worldwide','')} | {r.get('verdict','')} | {r.get('note','')}")
