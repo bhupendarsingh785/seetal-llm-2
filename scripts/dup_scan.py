@@ -126,6 +126,29 @@ def near_dups(min_lines: int = 20):
     return sorted(out, reverse=True)
 
 
+def data_dups() -> dict:
+    """data/*.jsonl me duplicate lines (exact)."""
+    import os
+    from collections import Counter
+    out = {}
+    d = os.path.join(ROOT, "data")
+    if not os.path.isdir(d):
+        return out
+    for f in sorted(os.listdir(d)):
+        if not f.endswith((".jsonl", ".txt")):
+            continue
+        p = os.path.join(d, f)
+        try:
+            L = [l.strip() for l in open(p, encoding="utf-8") if l.strip()]
+        except OSError:
+            continue
+        c = Counter(L)
+        dup = sum(1 for k, n in c.items() if n > 1)
+        if dup:
+            out[f] = {"lines": len(L), "dup_lines": dup}
+    return out
+
+
 def main() -> int:
     dh, dn = scan()
     print(f"content duplicate groups: {len(dh)} | same-name groups: {len(dn)}")
@@ -133,6 +156,8 @@ def main() -> int:
         print("  DUP:", " | ".join(v))
     for n, v in list(dn.items())[:10]:
         print("  name:", n, "->", len(v), "jagah")
+    dd = data_dups()
+    print("data duplicate lines:", dd if dd else "koi nahi")
     nd = near_dups()
     print(f"near-duplicate pairs (Jaccard >= {JACCARD}): {len(nd)}")
     for j, a, b in nd[:8]:
