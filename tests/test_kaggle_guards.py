@@ -38,3 +38,16 @@ def test_video_kernel_github_fallback():
 def test_video_train_puts_bundle_in_video_dataset():
     s = _wf("video-train.yml")
     assert "video-train-bundle.jsonl" in s
+
+
+def test_video_kernel_response_key_and_labels():
+    src = "".join("".join(c["source"]) for c in _nb()["cells"])
+    assert "r.get('response')" in src            # 'answer' key galat tha
+    assert "b['labels'] = b['input_ids']" in src  # labels ke bina loss None
+    assert "loss None" in src
+
+
+def test_video_kernel_transformers_fallbacks():
+    src = "".join("".join(c["source"]) for c in _nb()["cells"])
+    assert "AutoModelForImageTextToText" in src
+    assert "dtype=torch.float16" in src
