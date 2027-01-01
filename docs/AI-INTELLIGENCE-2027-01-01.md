@@ -18,11 +18,11 @@
 | Agent memory (plan kare) | `scripts/tasks.py` + `TASKS.json` + `resume.py` | **HAI** |
 | Self-distilling | — | **NAHI** |
 | Recursive blocks | loops ke roop me | **HAI** (alag R-DiT nahi) |
-| Block diffusion + self-verify | — | **NAHI** |
-| Retrieval+gen ek hop | — | **NAHI** |
+| Block diffusion + self-verify | `scripts/block_diffusion.py` (draft -> verify -> retry) | **HAI** ✓ |
+| Retrieval+gen ek hop | `scripts/rag_onehop.py` (bank + data se context -> jawab) | **HAI** ✓ |
 | Computer-use agent | — | **NAHI** |
 | Tiny TTS | seetal_tts small 273k | **HAI (bada hai)** |
-| Swarm cheating guard | `council_local.py` (12 role) | **partial** |
+| Swarm cheating guard | `scripts/cheat_guard.py` (detect + report + scoreboard) | **HAI** ✓ |
 
 ## Agla (priority)
 1. **Self-distilling loop** — apne text data se model khud generate kare + best rakhe (Dory jaisa)
