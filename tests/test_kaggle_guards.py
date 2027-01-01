@@ -27,3 +27,14 @@ def test_video_chain_waits_for_dataset_file():
 def test_kaggle_train_polls_dataset_ready():
     s = _wf("kaggle-train.yml")
     assert "dataset ready" in s and "sleep 30" in s
+
+
+def test_video_kernel_github_fallback():
+    src = "".join("".join(c["source"]) for c in _nb()["cells"])
+    assert "raw.githubusercontent.com" in src and "seetal-video-data" in src
+    assert "bundle khali" in src
+
+
+def test_video_train_puts_bundle_in_video_dataset():
+    s = _wf("video-train.yml")
+    assert "video-train-bundle.jsonl" in s
