@@ -77,5 +77,8 @@ jobs:
       - name: duplicate scan (content hash + same name)
         run: python scripts/dup_scan.py || true
 
+      - name: video bundle check
+        run: python scripts/video_bundle_check.py
+
       - name: abhyas invariant
         run: python scripts/verify_abhyas.py
