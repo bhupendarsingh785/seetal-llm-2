@@ -256,6 +256,27 @@ jobs:
             -d '{"ref":"main"}' | head -3
           python3 -c "import json;json.dump({'bundle_sha1':'$H','when':'$(date -u +%FT%TZ)'},open('reports/kaggle-autodispatch.json','w'))"
           git add reports/kaggle-autodispatch.json && git -c user.email=actions@github.com -c user.name=actions commit -m "kaggle auto-dispatch: $H" && git pull --rebase --autostash -q && git push
+      - name: video v2 chain (v1 COMPLETE -> v2 bundle swap + push)
+        if: always()
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          vd=$(kaggle kernels status shivanisharma097/seetal-video-train 2>&1 | tail -1)
+          echo "video: $vd"
+          echo "$vd" | grep -q "COMPLETE" || { echo "v1 COMPLETE nahi - ruko"; exit 0; }
+          [ -f reports/video-v2-started.flag ] && { echo "v2 pehle hi start ho chuka"; exit 0; }
+          [ -f kaggle/data-dataset/video-train-bundle-v2.jsonl ] || { echo "v2 bundle taiyaar nahi"; exit 0; }
+          cp kaggle/data-dataset/video-train-bundle-v2.jsonl kaggle/data-dataset/video-train-bundle.jsonl
+          cp kaggle/data-dataset/video-train-bundle-v2-eval.jsonl kaggle/data-dataset/video-train-bundle-eval.jsonl
+          date -u +%FT%TZ > reports/video-v2-started.flag
+          git add kaggle/data-dataset/video-train-bundle.jsonl kaggle/data-dataset/video-train-bundle-eval.jsonl reports/video-v2-started.flag
+          git -c user.email=actions@github.com -c user.name=actions commit -m "video v2 bundle swap (v1 COMPLETE ke baad)" && git pull --rebase --autostash -q && git push
+          kaggle datasets version -p kaggle/data-dataset -m "video v2 bundle" 2>&1 | tail -1
+          for i in 1 2 3 4 5 6; do
+            kaggle datasets files shivanisharma097/seetal-data 2>&1 | grep -q "video-train-bundle.jsonl" && break
+            sleep 30
+          done
+          kaggle kernels push -p kaggle/video-kernel 2>&1 | tail -3
       - name: video chain (slot free -> video kernel push)
         if: always()
         env:
