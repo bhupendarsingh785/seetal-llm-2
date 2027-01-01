@@ -63,3 +63,9 @@ def test_video_kernel_eval_step():
     src = "".join("".join(c["source"]) for c in _nb()["cells"])
     assert "video-train-bundle-eval.jsonl" in src
     assert "VAL_LOSS" in src
+
+
+def test_video_kernel_no_loss_after_del():
+    src = "".join("".join(c["source"]) for c in _nb()["cells"])
+    assert "del out, loss, b" in src
+    assert "float(STEP_LOG[-1])" in src     # del ke baad loss use nahi
