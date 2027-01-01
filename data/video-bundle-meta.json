@@ -1,0 +1,19 @@
+{
+ "qa_pairs": 4489,
+ "captions": 42,
+ "text_mix": 543,
+ "train_rows": 4566,
+ "eval_rows": 508,
+ "total_rows": 5074,
+ "videos": 1053,
+ "licences": {
+  "CC BY-SA 4.0": 370,
+  "Public domain": 228,
+  "CC BY 3.0": 150,
+  "CC0": 88,
+  "CC BY 4.0": 79,
+  "CC BY-SA 3.0": 50,
+  "user-provided": 36,
+  "CC BY 2.0": 31
+ }
+}
