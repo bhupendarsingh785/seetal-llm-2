@@ -78,6 +78,39 @@ def brief(bank: str) -> dict:
     return {"bank": bank, "rows": len(rows), "open_tasks": len(open_tasks)}
 
 
+
+def consolidate(bank: str, sim: float = 0.8) -> dict:
+    """Near-duplicate memory rows ko merge karo (altk-evolve: support count).
+
+    Research: raw memory me near-duplicates bharte hain -> top-k retrieval
+    copies se bhar jata hai. Isliye merge karna zaroori hai.
+    Rule: jaccard(token) >= sim -> ek guideline, support = kitne rows mile.
+    """
+    rows = load(bank)
+    groups = []                       # [{text, support}]
+    for r in rows:
+        t = r.get("text", "")
+        ts = _tokens(t)
+        merged = False
+        for g in groups:
+            gs = _tokens(g["text"])
+            jac = len(ts & gs) / max(1, len(ts | gs))
+            if jac >= sim:
+                g["support"] += 1
+                if len(t) < len(g["text"]):
+                    g["text"] = t
+                merged = True
+                break
+        if not merged:
+            groups.append({"text": t, "support": 1})
+    p = bank_path(bank)
+    with open(p, "w", encoding="utf-8") as f:
+        for g in groups:
+            f.write(json.dumps({"text": g["text"], "support": g["support"]}, ensure_ascii=False) + "\n")
+    return {"before": len(rows), "after": len(groups),
+            "merged": sum(1 for g in groups if g["support"] > 1)}
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *a):        # chup
         pass
@@ -104,6 +137,32 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         u = urlparse(self.path)
+        if u.path.rstrip("/") == "/mcp/tools":
+            n = int(self.headers.get("Content-Length") or 0)
+            try:
+                req = json.loads(self.rfile.read(n) or b"{}")
+            except Exception:
+                return self._send(400, {"error": "bad json"})
+            m = req.get("method")
+            if m == "tools/list":
+                return self._send(200, {"tools": [
+                    {"name": "search", "args": ["bank", "q"]},
+                    {"name": "add", "args": ["bank", "text"]},
+                    {"name": "brief", "args": ["bank"]},
+                    {"name": "consolidate", "args": ["bank"]}]})
+            if m == "tools/call":
+                name = (req.get("params") or {}).get("name")
+                a = (req.get("params") or {}).get("arguments") or {}
+                if name == "search":
+                    return self._send(200, {"result": search(a.get("bank", "main"), a.get("q", ""))})
+                if name == "add":
+                    return self._send(200, {"result": add(a.get("bank", "main"), a.get("text", ""))})
+                if name == "brief":
+                    return self._send(200, {"result": brief(a.get("bank", "main"))})
+                if name == "consolidate":
+                    return self._send(200, {"result": consolidate(a.get("bank", "main"))})
+                return self._send(404, {"error": "unknown tool"})
+            return self._send(400, {"error": "unknown method"})
         parts = [p for p in u.path.split("/") if p]
         if len(parts) >= 3 and parts[0] == "mcp" and parts[2] == "add":
             n = int(self.headers.get("Content-Length") or 0)
