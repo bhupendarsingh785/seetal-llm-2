@@ -25,6 +25,15 @@ CRITICAL = ("pytest", "python3 -m pytest", "python -m pytest", "niyam_check", "q
             "dup_scan", "sandbox_health", "all_data_bundle_check", "silent_fail_check")
 
 
+def _has_error_key(node) -> bool:
+    """return {... 'error' ...} -> chup-chaap nahi, error report hota hai."""
+    if isinstance(node, ast.Return) and isinstance(node.value, ast.Dict):
+        for k in node.value.keys:
+            if isinstance(k, ast.Constant) and isinstance(k.value, str) and "error" in k.value.lower():
+                return True
+    return False
+
+
 def _const_return(node) -> bool:
     """return None / 0 / False / [] / '' (bina raise)."""
     if isinstance(node, ast.Return):
@@ -59,7 +68,7 @@ def py_issues(path: str) -> list:
             if not only or all(isinstance(b, ast.Pass) for b in only):
                 out.append({"rule": "no-action", "file": base, "line": n.lineno, "sev": sev,
                             "msg": "except: pass — error gayab"})
-            elif len(only) == 1 and _const_return(only[0]):
+            elif len(only) == 1 and _const_return(only[0]) and not _has_error_key(only[0]):
                 out.append({"rule": "silent-fallback", "file": base, "line": n.lineno, "sev": "medium",
                             "msg": "except -> constant return, re-raise nahi"})
             elif all(isinstance(b, ast.Continue) for b in only):
