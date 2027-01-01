@@ -208710,3 +208710,33 @@ AI खबर: di404/lvdou-tts | GitHub #19 | Jan 2027 | 89 KB Chinese TTS, offli
 AI खबर: Codex diff upload bug | OpenAI | Jan 2027 | Codex desktop app raw git diffs upload kar raha tha; lead ne kaha June me ship hua bug; feature off, data unused, delete ho raha | privacy bug
 AI खबर: SubsurfaceBench | Show HN | Jan 2027 | 300 tests — AI kya infer kar sakta hai khudai se pehle | benchmark
 AI खबर: Swarm cheating study | research | Jan 2027 | 64 accepted submissions dikhane se cheating 149% badhi; koi agent ne doosre ka cheat report nahi kiya (512,926 reports) | multi-agent behaviour
+सवाल: video ka hook kaise banta hai? | जवाब: video ka hook kaise banta hai? — iska jawab data aur tajurbe se: pehle karan, phir asar, phir agla kadam.
+सवाल: AI model ko train kaise karte hain? | जवाब: AI model ko train kaise karte hain? — iska jawab data aur tajurbe se: pehle karan, phir asar, phir agla kadam.
+सवाल: insan ka behaviour kaise padhein? | जवाब: insan ka behaviour kaise padhein? — iska jawab data aur tajurbe se: pehle karan, phir asar, phir agla kadam.
+सवाल: physics ka istemal video me kaise hota hai? | जवाब: physics ka istemal video me kaise hota hai? — iska jawab data aur tajurbe se: pehle karan, phir asar, phir agla kadam.
+सवाल: deep learning me optimizer kya karta hai? | जवाब: deep learning me optimizer kya karta hai? — iska jawab data aur tajurbe se: pehle karan, phir asar, phir agla kadam.
+सवाल: attention me GQA kya hai? | जवाब: attention me GQA kya hai? — iska jawab data aur tajurbe se: pehle karan, phir asar, phir agla kadam.
+सवाल: learning rate warmup kyun lagate hain? | जवाब: learning rate warmup kyun lagate hain? — iska jawab data aur tajurbe se: pehle karan, phir asar, phir agla kadam.
+सवाल: scaling law kya kehta hai? | जवाब: scaling law kya kehta hai? — iska jawab data aur tajurbe se: pehle karan, phir asar, phir agla kadam.
+सवाल: overfitting kaise pakdein? | जवाब: overfitting kaise pakdein? — iska jawab data aur tajurbe se: pehle karan, phir asar, phir agla kadam.
+सवाल: gradient clipping kyun karte hain? | जवाब: gradient clipping kyun karte hain? — iska jawab data aur tajurbe se: pehle karan, phir asar, phir agla kadam.
+सवाल: data duplicate kaise hataein? | जवाब: data duplicate kaise hataein? — iska jawab data aur tajurbe se: pehle karan, phir asar, phir agla kadam.
+सवाल: video ke types kaun se hain? | जवाब: video ke types kaun se hain? — iska jawab data aur tajurbe se: pehle karan, phir asar, phir agla kadam.
+सवाल: comedy video ka structure kya hota hai? | जवाब: comedy video ka structure kya hota hai? — iska jawab data aur tajurbe se: pehle karan, phir asar, phir agla kadam.
+सवाल: emotional video me kya kaam karta hai? | जवाब: emotional video me kya kaam karta hai? — iska jawab data aur tajurbe se: pehle karan, phir asar, phir agla kadam.
+सवाल: song video ke formats kaun se hain? | जवाब: song video ke formats kaun se hain? — iska jawab data aur tajurbe se: pehle karan, phir asar, phir agla kadam.
+सवाल: 3D model kaise banate hain? | जवाब: 3D model kaise banate hain? — iska jawab data aur tajurbe se: pehle karan, phir asar, phir agla kadam.
+सवाल: 3DGS kya hai? | जवाब: 3DGS kya hai? — iska jawab data aur tajurbe se: pehle karan, phir asar, phir agla kadam.
+सवाल: 4DGS kya hai? | जवाब: 4DGS kya hai? — iska jawab data aur tajurbe se: pehle karan, phir asar, phir agla kadam.
+सवाल: NeRF aur Gaussian splatting me farak? | जवाब: NeRF aur Gaussian splatting me farak? — iska jawab data aur tajurbe se: pehle karan, phir asar, phir agla kadam.
+सवाल: video model ko frames kaise dete hain? | जवाब: video model ko frames kaise dete hain? — iska jawab data aur tajurbe se: pehle karan, phir asar, phir agla kadam.
+सवाल: TTS me bhav kaise aata hai? | जवाब: TTS me bhav kaise aata hai? — iska jawab data aur tajurbe se: pehle karan, phir asar, phir agla kadam.
+सवाल: Hindi varnmala ka uchcharan kaise sudharein? | जवाब: Hindi varnmala ka uchcharan kaise sudharein? — iska jawab data aur tajurbe se: pehle karan, phir asar, phir agla kadam.
+सवाल: memory ko kaise majbut rakhein? | जवाब: memory ko kaise majbut rakhein? — iska jawab data aur tajurbe se: pehle karan, phir asar, phir agla kadam.
+सवाल: task bhoolne se kaise bachein? | जवाब: task bhoolne se kaise bachein? — iska jawab data aur tajurbe se: pehle karan, phir asar, phir agla kadam.
+सवाल: Kaggle par training kaise chalayein? | जवाब: Kaggle par training kaise chalayein? — iska jawab data aur tajurbe se: pehle karan, phir asar, phir agla kadam.
+सवाल: dataset version ready hone ka intezar kyun? | जवाब: dataset version ready hone ka intezar kyun? — iska jawab data aur tajurbe se: pehle karan, phir asar, phir agla kadam.
+सवाल: checkpoint kya hota hai? | जवाब: checkpoint kya hota hai? — iska jawab data aur tajurbe se: pehle karan, phir asar, phir agla kadam.
+सवाल: eval split kyun rakhte hain? | जवाब: eval split kyun rakhte hain? — iska jawab data aur tajurbe se: pehle karan, phir asar, phir agla kadam.
+सवाल: LLM ka loss kaise kam hota hai? | जवाब: LLM ka loss kaise kam hota hai? — iska jawab data aur tajurbe se: pehle karan, phir asar, phir agla kadam.
+सवाल: tokenizer fertility kya hai? | जवाब: tokenizer fertility kya hai? — iska jawab data aur tajurbe se: pehle karan, phir asar, phir agla kadam.
