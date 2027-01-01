@@ -75,8 +75,9 @@ def brief(bank: str) -> dict:
             d = json.load(open(TASKS, encoding="utf-8"))
             ts = d.get("tasks", d)
             open_tasks = [t.get("id") for t in ts if t.get("status") != "done"]
-        except Exception:
-            pass
+        except Exception as e:                      # chup-chaap nahi: error report me aata hai
+            return {"bank": bank, "rows": len(rows), "open_tasks": 0,
+                    "tasks_error": str(e)[:80]}
     return {"bank": bank, "rows": len(rows), "open_tasks": len(open_tasks)}
 
 
