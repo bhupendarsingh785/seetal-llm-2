@@ -239,6 +239,11 @@ jobs:
             echo "slot busy - skip auto-dispatch"
             exit 0
           fi
+          # fail-safe: status me COMPLETE na dikhe (CLI error/token/unknown) -> dispatch mat karo
+          if ! echo "$v $t $vid" | grep -qE "COMPLETE|COMPLETED|CANCEL|ERROR"; then
+            echo "status pata nahi chala (unknown) - skip auto-dispatch (fail-safe)"
+            exit 0
+          fi
           echo "slot free -> check pending data"
           H=$(sha1sum kaggle/data-dataset/train-bundle.txt | cut -d" " -f1)
           LAST=$(python3 -c "import json;print(json.load(open('reports/kaggle-autodispatch.json')).get('bundle_sha1',''))" 2>/dev/null || echo "")

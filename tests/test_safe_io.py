@@ -40,3 +40,9 @@ def test_sandbox_health_ok():
     h = _m("sandbox_health")
     r = h.run()
     assert r["ok"] is True, [c for c in r["checks"] if not c["ok"]]
+
+
+def test_silent_fail_check_ok():
+    s = _m("silent_fail_check")
+    r = s.check()
+    assert r["ok"] is True, r["issues"]
