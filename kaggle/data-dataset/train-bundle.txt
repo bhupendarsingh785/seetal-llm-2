@@ -208368,3 +208368,328 @@ __global__ void add(float* a, float* b, float* c, int n) {
 - gradient zero na karna -> gradient jama hota rehta hai
 - bf16 me loss scaling nahi chahiye, fp16 me chahiye
 - dataloader shuffle off -> order se overfit
+गाना: KING: Tu Mil Jaaye | कलाकार: Shah Rukh Khan, Deepika · Sachin-Jigar, Arijit, Ed Sheeran · T-Series | views: 188,245,376 | format: official MV | भाषा: Hindi/India | 2026 ka #1 — film song + big stars
+गाना: Kya Baat Hai | कलाकार: Bintu Pabra, Pranjal Dahiya · Pellet Drum Productions | views: 126,781,514 | format: official MV | भाषा: Haryanvi/India | regional viral — 7-day 25.9M
+गाना: Chupa Chupsim | कलाकार: Xamdam Sobirov | views: 118,970,713 | format: official MV | भाषा: Uzbek | global — weekly #1
+गाना: मोर करेजा हो | कलाकार: Pawan Singh, Priya Raghuwanshi | views: 112,581,336 | format: official MV | भाषा: Bhojpuri/India | bhojpuri star power
+गाना: Mahiya | कलाकार: Badshah x Shreya Ghoshal ft. Avneet Kaur | views: 100,177,553 | format: official MV | भाषा: Hindi/India | pop collab
+गाना: A MAIOR RESENHA DO MUNDO AO VIVO | कलाकार: DG e Batidão Stronda · GR6 EXPLODE | views: 97,456,868 | format: live/show | भाषा: Portuguese/Brazil | live event video
+गाना: POKITO | कलाकार: Daddy Yankee and Diljit Dosanjh | views: 81,550,499 | format: official MV | भाषा: Punjabi/Latin | cross-culture collab
+गाना: Daddy Cool (KING Version) | कलाकार: Shah Rukh Khan, Kareena · T-Series | views: 76,199,827 | format: official MV | भाषा: Hindi/India | remake/version
+गाना: เด๋อ | कलाकार: JOEY PHUWASIT · Genierock | views: 74,923,148 | format: official MV | भाषा: Thai | Thai pop
+गाना: जवानी प | कलाकार: Pramod Premi Yadav · Wave Music | views: 74,253,390 | format: official MV | भाषा: Bhojpuri/India | regional
+गाना: 60 Lakh | कलाकार: Masoom Sharma · Bajewala Records | views: 68,367,963 | format: official MV | भाषा: Haryanvi/India | number-title hook
+गाना: Risk It All | कलाकार: Bruno Mars | views: 203M | format: official MV | भाषा: English/US | global pop
+गाना: Golmaal 5: Satya Hai | कलाकार: Ajay, Akshay… Rohit Shetty · T-Series | views: 22,234,006 | format: film song | भाषा: Hindi/India | film franchise
+गाना: O.M - FA FA FA | कलाकार: Dhanush, Mammootty, Sai Pallavi · Divo Music | views: 29,754,645 | format: film song | भाषा: Tamil/India | mass film song
+गाना: Andama Chandama Lyrical | कलाकार: Kajal Aggarwal · Zee Music South | views: 23,139,614 | format: lyrical | भाषा: Telugu/India | lyrical video
+गाना: Danza Kuduro Remix | कलाकार: Don Omar · Mohib Beats | views: 6,865,833 | format: remix | भाषा: Spanish | remix — 40 country charts
+गाना: Burn This Shit Down | कलाकार: Travis Scott (GTAVI: The Album) | views: 16,596,275 | format: game soundtrack | भाषा: English/US | game album
+गाना: NEBLINA | कलाकार: Anuel AA | views: 13,027,586 | format: official MV | भाषा: Spanish | latino
+गाना: O Holy Night | कलाकार: Gaelic Whispers | views: 5,435,888 | format: carol | भाषा: English/Irish | Christmas carol
+गाना: Eja el Leil | कलाकार: Al Shami | views: 25,281,330 | format: lyric video | भाषा: Arabic | MENA
+गाना: Que Se Mueran (432Hz) | कलाकार: Romeo Santos · 432Hz VIBEz | views: 1,741,735 | format: lyrics (432Hz) | भाषा: Spanish | 432Hz niche
+गाना: Happy Xmas (War Is Over) | कलाकार: Céline Dion | views: 2,601,367 | format: lyric video | भाषा: English | Christmas
+गाना: Feliz Navidad | कलाकार: José Feliciano | views: 5,023,852 | format: lyrics | भाषा: Spanish | Christmas classic
+गाना: SIETE | कलाकार: Clave Especial | views: 10,806,175 | format: official MV | भाषा: Spanish | regional mexican
+गाना: SUZUKI | कलाकार: FUERZA REGIDA (GTAVI: The Album) | views: 26,771,384 | format: official MV | भाषा: Spanish | game album
+गाना: SLICK Afro Remix | कलाकार: Victony with Rema | views: 4,547,813 | format: remix | भाषा: Afrobeats/Nigeria | afro remix
+गाना: Dai Dai | कलाकार: Shakira, Burna Boy | views: 36,066,491 | format: official MV | भाषा: Spanish/Colombia | 7-day #1
+गाना: DILRUBA DILNASHEEN | कलाकार: Rito Riba, Siddhant Kaushal, Arjun & Zahabiya · Anshul Garg | views: 29,870,344 | format: official MV | भाषा: Hindi/India | romantic
+गाना: श्री हनुमान चालीसा | कलाकार: Gulshan Kumar · Hariharan · 8K | views: 26,266,740 | format: devotional | भाषा: Hindi/India | devotional — evergreen
+गाना: Casa Tupka Anthemo | कलाकार: Yo Yo Honey Singh feat. Priyanshi | views: 25,329,096 | format: official MV | भाषा: Hindi/India | party anthem
+गाना: Peshta | कलाकार: Xamdam Sobirov | views: 24,068,867 | format: official MV | भाषा: Uzbek | Uzbek pop
+गाना: Chapa Chapa Chung Chung (Kids Songs) | कलाकार: Momoral - Nursery Rhymes | views: - | format: kids song | भाषा: English | nursery rhyme
+गाना: Return, Ganggangsullae | कलाकार: ABM | views: 13,743,250 | format: official MV | भाषा: Korean | K-pop
+गाना: You're Under Arrest | कलाकार: ILLIT | views: 88,329,374 | format: official MV | भाषा: Korean | K-pop
+गाना: The Adult I Dreamed Of | कलाकार: MEOMURU | views: 41,162,977 | format: official MV | भाषा: Korean | K-pop ballad
+गाना: Ghost Train | कलाकार: TRAP CHICK | views: 17,711,937 | format: MV (Vocaloid) | भाषा: Japanese | vocaloid
+गाना: DEMON'S SHOT | कलाकार: Aiobahn +81 feat. DEMONDICE | views: 48,950,114 | format: MV | भाषा: Japanese | anime-style MV
+गाना: Work from Home | कलाकार: Fifth Harmony ft. Ty Dolla $ign | views: 3.15B | format: official MV | भाषा: English/US | lifetime top
+गाना: On The Floor | कलाकार: Jennifer Lopez & Pitbull | views: 3.01B | format: official MV | भाषा: English | lifetime
+गाना: Chandelier | कलाकार: Sia | views: 2.97B | format: official MV | भाषा: English | lifetime
+गाना: A Thousand Years | कलाकार: Christina Perri | views: 2.9B | format: official MV | भाषा: English | lifetime
+गाना: Starboy | कलाकार: The Weeknd ft. Daft Punk | views: 2.84B | format: official MV | भाषा: English | lifetime
+गाना: Take On Me | कलाकार: a-ha | views: 2.56B | format: official MV | भाषा: English | lifetime
+गाना: Smells Like Teen Spirit | कलाकार: Nirvana | views: 2.3B | format: official MV | भाषा: English | lifetime
+गाना: Titanium | कलाकार: David Guetta ft. Sia | views: 2.24B | format: official MV | भाषा: English | lifetime
+वीडियो:  | platform: Instagram Reels | creator: @diamonddesign_01 | views: 29.1M | hook: pehle 1 s me weird combo | script: template: khud + machine, phir punchline 'до конца' (aakhir tak) | क्यों: template + copy-paste — koi bhi bana sake; link bio/telegram me
+वीडियो:  | platform: YouTube Shorts | creator: @jugneetadevi | views: 9.3M | hook: visual hook | script: short, sound-driven | क्यों: x1701 — chhote account ka outlier
+वीडियो:  | platform: Instagram Reels | creator: @cindiezhu | views: 19.1M | hook: comment bait + 'khud ko game me dekho' | script: selfie + GTA San Andreas screenshot → ChatGPT code → swap | क्यों: 2 photo + code; comment se DM
+वीडियो:  | platform: TikTok | creator: @abc7ny | views: 3.6M | hook: news + bada naam | script: news clip + AI ka bhavishya | क्यों: authority + darr
+वीडियो:  | platform: Instagram Reels | creator: @liam.codez | views: 9.2M | hook: comparison + guess | script: dono model ne same prompt par video banai; pause karke guess | क्यों: comment bait (guess) + comparison
+वीडियो:  | platform: TikTok | creator: @studywithricho | views: 2.7M | hook: naye saal ka resolution + AI | script: 2026 me AI se poochha, 2027 me AI ko sikhana | क्यों: naya saal + seekhne ka angle
+वीडियो:  | platform: Instagram Reels | creator: @aifruitplot | views: 6.5M | hook: Part 1 + brainrot | script: fruit characters ki AI kahani, episode series | क्यों: series → next part ka intezaar
+वीडियो:  | platform: Instagram Reels | creator: @bro.and.dickens | views: 8.7M | hook: cat + 'almost' | script: do cat milkar kaam karte hain, almost ho jata hai | क्यों: AI cat comedy + higgsfield
+वीडियो:  | platform: TikTok | creator: @pilaarbc | views: 4.1M | hook: sawal + apna look | script: baal seedhe vs curly — 'haan ya na' | क्यों: poll-style comment
+वीडियो:  | platform: Instagram Reels | creator: @animated.life.stories | views: 11.1M | hook: branded AI story | script: AI animation kahani + sponsor (Cantina) | क्यों: sponsor + story series
+वीडियो:  | platform: Instagram Reels | creator: @littleluna_ai | views: 15.8M | hook: plot twist | script: napkin par number → uska phone baja → 'green flag' | क्यों: twist + romance + 'green flag' hashtag
+वीडियो:  | platform: Instagram Reels | creator: @stefanviralaiacademy | views: 28.3M | hook: ad + grandma reaction | script: AI avatar grandma shock — HeyGen | क्यों: ad format, AI avatar
+वीडियो:  | platform: Instagram Reels | creator: @bro.and.dickens | views: 6.3M | hook: AI weirdness | script: cat shortcut → bahut zyada daant | क्यों: AI ka weird look = share
+वीडियो:  | platform: Instagram Reels | creator: @camille.and.cameron | views: 5.4M | hook: comment bait + kitchen gag | script: namak ka dhabba khulta hai → dinner bigadta hai | क्यों: everyday gag + comment
+वीडियो:  | platform: Instagram Reels | creator: @adilet.fndr | views: 5.9M | hook: prompt pack | script: game look realistic prompts | क्यों: comment CITY → DM prompts
+वीडियो:  | platform: TikTok | creator: @eyeplusnews | views: 2.9M | hook: news story | script: real story + AI narration | क्यों: news + story
+वीडियो:  | platform: Instagram Reels | creator: @bysofia_ai | views: 8M | hook: emotional AI story | script: kindness ka fal — episode series | क्यों: emotional + series
+वीडियो:  | platform: TikTok | creator: @vault_clips_ | views: 1.9M | hook: sawal + Elon | script: Elon Rogan clip + sawal | क्यों: sawal se comment
+वीडियो:  | platform: Instagram Reels | creator: @stefanviralaiacademy | views: 20.8M | hook: ad | script: HeyGen AI avatar ad | क्यों: 20.8M — bade account ka ad
+वीडियो:  | platform: Instagram Reels | creator: @animated.life.stories | views: 9.3M | hook: series | script: AI story episode | क्यों: series repeat
+वीडियो:  | platform: Instagram Reels | creator: @the_family_kitchen15 | views: 9.9M | hook: comedy + rishta | script: cartoon family comedy | क्यों: family comedy
+वीडियो:  | platform: Instagram Reels | creator: @hiten.codes | views: 15.9M | hook: series + darr | script: Episode 5 — internet ka dark side | क्यों: series + warning
+वीडियो:  | platform: Instagram Reels | creator: @mike.alekss | views: 48.3M | hook: nostalgia + prompt | script: purani yaadon wala AI video | क्यों: comment NOSTALGIA
+वीडियो:  | platform: Instagram Reels | creator: @sylviavess.official | views: 3M | hook: POV + episode | script: mini movie, Slavic girl, Christmas | क्यों: POV + series
+वीडियो:  | platform: Instagram Reels | creator: @younhd_ | views: 100.6M | hook: naya saal | script: 14 s New Year reel | क्यों: comment PROMPT → DM
+ट्रेंड: Dancing Groom AI | date: 2027-01-01 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Day Day Act Up AI | date: 2027-01-01 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Impossible Ride AI | date: 2027-01-01 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Isekai AI | date: 2027-01-01 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Analog Horror AI | date: 2027-01-01 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: AI Statue Generator | date: 2027-01-01 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Step Into 2027 AI | date: 2027-01-01 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Peak 2027 AI | date: 2027-01-01 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Higgsfield Anime Studio | date: 2027-01-01 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Cat WWE AI | date: 2027-01-01 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Talking Ben AI | date: 2027-01-01 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Cat Guardian Anime AI | date: 2027-01-01 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Drunk Lion AI | date: 2027-01-01 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Spider-Man Cafeteria Scene AI | date: 2027-01-01 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: 7 Deadly Sins Art Trend | date: 2027-01-01 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Google Eye Animation | date: 2027-01-01 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Love Meter Letter Trend | date: 2027-01-01 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Dolphin Ride AI Video | date: 2027-01-01 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Stage Walk AI | date: 2027-01-01 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Aesthetic Walking AI | date: 2027-01-01 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Banquet Dance AI | date: 2027-01-01 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Single Ladies AI Dance | date: 2027-01-01 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Chinese New Year AI | date: 2027-01-01 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: 2026 Memories AI Photo Prompt | date: 2027-01-01 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Snapchat Recap 2026 AI | date: 2027-01-01 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Instagram Wrapped AI | date: 2027-01-01 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Barking News Dog AI | date: 2027-01-01 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Village Love AI | date: 2027-01-01 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Bratz TikTok Banner Trend | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Buff Santa Bathtub AI | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Doggy Doggy AI | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Elf Mailroom Dance AI | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Fallen Angel AI | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Home Alone New York Prank AI | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Car Cumbia AI | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Imitadora Funk AI Dance | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: 06 Cleveland MGK AI | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: 2027 I Am Ready AI | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Feliz Navi Dollars AI | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Lil Tony Boogers Money AI | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: The Real Dumb Shady AI | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Wake Up in the Morning Dance AI | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: 2026 Season Comes to an End AI | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Warm K-Trap AI Trend | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Westminster Thrust Ensemble AI | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Entering 2027 AI | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Mama Don't Close Your Eyes AI | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Dig in the Light AI Baby Dance | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Miss France 2027 AI | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Peak Brainrot Unicorn AI | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Ai Cê Me Liga Trend | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Hi People I Have Good News AI | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Mr and Mrs Claus AI Photo | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Bad Boys Reggie Scene AI | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: I Want a Hamburger Please Sir AI | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Theater Going Insane AI | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: 2027 Is Coming Buddy AI | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Aprovecha Que Estoy Soltero AI | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Closer Running Dance AI | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Déjame Sobre Los Labios AI | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Esports Stage Dance AI | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Gojo Hollow Purple AI | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Aw Yea Dance AI | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Don Moretti AI Dance | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Sent for a Hotdog AI | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Aini dan Dimas Dance | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: La Bamba Subway | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Mambo Lupita Dance | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Olivia La Flaca 2 | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: We Think We Top 2 | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Inmu King Dance | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Miss Mary Mack Dance | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Murder on My Mind Dance | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Okan Buruk Dusme | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Pink Shirt Snow Dance | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Siyah Saclar Violin Car | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: I Feel Like a Female Bird | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Not a Public Park Nerf | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Randy Dance | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Recorder in the Corner | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: What Does the Fox Say Hair Flip | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Whoopty Dance | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: New Year Same Me | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Passport Control | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Well Well Well Cat | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Kemusan Dance | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Ooh Tres Leches | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: IShowSpeed Dance | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Jamal Dance | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Livin' la Vida Loca | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Mariah Carey Christmas Scream | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+ट्रेंड: Blurred Lines Dance | date: 2026-12-31 | AI video trend — 1 photo/prompt se banta hai
+वीडियो:  | platform: Instagram Reels | creator: @mike.alekss | views: 48.3M | hook: comment bait / prompt DM | script: (research se — video download nahi) caption + trend structure | क्यों: small account outlier
+वीडियो:  | platform: Instagram Reels | creator: @sidehustlearian | views: 3.3M | hook: comment bait / prompt DM | script: (research se — video download nahi) caption + trend structure | क्यों: small account outlier
+वीडियो:  | platform: Instagram Reels | creator: @sylviavess.official | views: 3M | hook: comment bait / prompt DM | script: (research se — video download nahi) caption + trend structure | क्यों: small account outlier
+वीडियो:  | platform: Instagram Reels | creator: @brandons.bread | views: 3.2M | hook: comment bait / prompt DM | script: (research se — video download nahi) caption + trend structure | क्यों: small account outlier
+वीडियो:  | platform: Instagram Reels | creator: @katyal.ai | views: 3.7M | hook: comment bait / prompt DM | script: (research se — video download nahi) caption + trend structure | क्यों: small account outlier
+वीडियो:  | platform: Instagram Reels | creator: @trypromptwise | views: 4.2M | hook: comment bait / prompt DM | script: (research se — video download nahi) caption + trend structure | क्यों: small account outlier
+वीडियो:  | platform: Instagram Reels | creator: @pragmaticcoder.ai | views: 1.7M | hook: comment bait / prompt DM | script: (research se — video download nahi) caption + trend structure | क्यों: small account outlier
+वीडियो:  | platform: Instagram Reels | creator: @scarlett_vale01 | views: 1.1M | hook: comment bait / prompt DM | script: (research se — video download nahi) caption + trend structure | क्यों: small account outlier
+वीडियो:  | platform: Instagram Reels | creator: @vivian.cuttheory | views: 363.3K | hook: comment bait / prompt DM | script: (research se — video download nahi) caption + trend structure | क्यों: small account outlier
+वीडियो:  | platform: Instagram Reels | creator: @creativelyange | views: 2.1M | hook: comment bait / prompt DM | script: (research se — video download nahi) caption + trend structure | क्यों: small account outlier
+वीडियो:  | platform: Instagram Reels | creator: @connordavis.ai | views: 421.6K | hook: comment bait / prompt DM | script: (research se — video download nahi) caption + trend structure | क्यों: small account outlier
+वीडियो:  | platform: Instagram Reels | creator: @nate.b.jones | views: 340.8K | hook: comment bait / prompt DM | script: (research se — video download nahi) caption + trend structure | क्यों: small account outlier
+वीडियो:  | platform: Instagram Reels | creator: @jakedavidsai | views: 437.1K | hook: comment bait / prompt DM | script: (research se — video download nahi) caption + trend structure | क्यों: small account outlier
+वीडियो:  | platform: Instagram Reels | creator: @conceptkumar92 | views: 5.2M | hook: comment bait / prompt DM | script: (research se — video download nahi) caption + trend structure | क्यों: small account outlier
+वीडियो: Anime crossover fights | platform: YouTube | creator:  | views: 1.21M | hook:  | script: Vertical 9:16, 2D anime, stone arena. 0-3s: A vs B wide shot, 'Who wins?'. 3-7s: B charge. 7-10s: A block, contact hold. Sound: clang. | क्यों:
+वीडियो: Exam whiz problem-solving remixes | platform: Bilibili | creator:  | views: 2.55M | hook:  | script: 16:9 classroom comedy. 0-3s: student writes wrong answer '9' for x²+x=72. 3-7s: crosses out. 7-10s: turns sheet, sheepish smile. | क्यों:
+वीडियो: Dragon Ball character what-if matchups | platform: YouTube | creator:  | views: 7.21M | hook:  | script: matchup hook + fight | क्यों:
+वीडियो: Pick one: superpowers or a pile of cash | platform: Bilibili | creator:  | views: 1.53M | hook:  | script: choice poll — comment | क्यों:
+वीडियो: Absurd Toilet Shorts Series | platform: TikTok | creator:  | views: 1.28M | hook:  | script: absurd comedy series | क्यों:
+वीडियो: Turning Masha characters into babies | platform: YouTube Shorts | creator:  | views: 466K | hook:  | script: character age swap | क्यों:
+वीडियो: Opening a teppanyaki shop in another world | platform: Bilibili | creator:  | views: 1.1M | hook:  | script: isekai business | क्यों:
+वीडियो: Period romance POV | platform: Bilibili | creator:  | views: 2.94M | hook:  | script: POV romance | क्यों:
+फिल्म: Spider-Man: Brand New Day | Hollywood | genre: action/sci-fi | 2026 | worldwide: $2.54B | Blockbuster | 2026 #1 worldwide; biggest foreign film in India ₹501Cr net; Jul 31 release
+फिल्म: The Odyssey | Hollywood | genre: epic/adventure | 2026 | worldwide: $1.82B | Hit | Universal; #2
+फिल्म: Avengers: Doomsday | Hollywood | genre: action/sci-fi | 2026 | worldwide: $1.68B | Running | Dec 18 release; ₹498Cr India net
+फिल्म: Toy Story 5 | Hollywood | genre: animation | 2026 | worldwide: $1.28B | Hit |
+फिल्म: Michael | Hollywood | genre: biopic | 2026 | worldwide: $1.02B | Blockbuster |
+फिल्म: The Super Mario Galaxy Movie | Hollywood | genre: animation | 2026 | worldwide: $1.01B | Blockbuster |
+फिल्म: The Devil Wears Prada 2 | Hollywood | genre: comedy/drama | 2026 | worldwide: $690.9M | Hit |
+फिल्म: Project Hail Mary | Hollywood | genre: sci-fi/drama | 2026 | worldwide: $683.4M | Hit | Mar 20; 50/50 US vs rest
+फिल्म: The Hunger Games: Sunrise on the Reaping | Hollywood | genre: sci-fi/adventure | 2026 | worldwide: $599.9M | Hit |
+फिल्म: Minions & Monsters | Hollywood | genre: animation | 2026 | worldwide: $591.8M | Average |
+फिल्म: Obsession | Hollywood | genre: thriller | 2026 | worldwide: $501.7M | Blockbuster |
+फिल्म: Resident Evil | Hollywood | genre: action/horror/sci-fi | 2026 | worldwide: $425.7M | Hit | Sep 18
+फिल्म: Backrooms | Hollywood | genre: horror/sci-fi | 2026 | worldwide: $395.2M | Blockbuster | May 29
+फिल्म: Hoppers | Hollywood | genre: animation | 2026 | worldwide: $389.1M | Hit |
+फिल्म: Dune: Part Three | Hollywood | genre: sci-fi | 2026 | worldwide: $373.8M | Running |
+फिल्म: Star Wars: The Mandalorian and Grogu | Hollywood | genre: sci-fi | 2026 | worldwide: $345.8M | Below Average |
+फिल्म: Scream 7 | Hollywood | genre: horror | 2026 | worldwide: $213.8M | Hit |
+फिल्म: Dhurandhar: The Revenge | Bollywood | genre: action | 2026 | worldwide: ₹1,813Cr | All Time Blockbuster | 2026 ki sabse badi Indian film; all-time India list #2
+फिल्म: Ramayana (Part 1) | Bollywood | genre: mythology/epic | 2026 | worldwide: ₹1,957Cr | 55% of budget | all-time India #3
+फिल्म: Jailer 2 | Kollywood | genre: action | 2026 | worldwide: ₹836Cr | Average | all-time India #16
+फिल्म: Drishyam: The Conclusion (Drishyam 3) | Bollywood | genre: thriller | 2026 | worldwide: ₹590Cr | Superhit |
+फिल्म: Hanuman Ansh | Bollywood | genre: mythology/action | 2026 | worldwide: ₹454Cr | Blockbuster | surprise: ₹2Cr budget se ₹343Cr
+फिल्म: Border 2 | Bollywood | genre: war/action | 2026 | worldwide: ₹450Cr | Superhit |
+फिल्म: Toxic: A Fairy Tale for Grown-ups | Sandalwood | genre: action/drama | 2026 | worldwide: ₹342Cr | Disaster |
+फिल्म: Peddi | Tollywood | genre: action | 2026 | worldwide: ₹342Cr | Disaster |
+फिल्म: Mirzapur: The Movie | Bollywood | genre: crime | 2026 | worldwide: ₹340Cr | Hit |
+फिल्म: King | Bollywood | genre: action | 2026 | worldwide: ₹433Cr | In cinemas |
+फिल्म: Vishwanath & Sons | Tollywood | genre: romantic family drama | 2026 | worldwide: - | - | Suriya, Mamitha Baiju — emotional story (NDTV best of 2026)
+फिल्म: Golmaal 5 | Bollywood | genre: comedy | 2027 | worldwide:  |  | Rohit Shetty — Jan 2027
+फिल्म: Love & War | Bollywood | genre: romance/war | 2027 | worldwide:  |  | Sanjay Leela Bhansali — Jan 21; Ranbir, Alia, Vicky
+फिल्म: Beparwah | Bollywood | genre: romantic action | 2027 | worldwide:  |  | Mar 26; Ahaan Panday, Sharvari, Ali Abbas Zafar
+फिल्म: Varanasi | Tollywood | genre: adventure | 2027 | worldwide:  |  | Apr 7; SS Rajamouli, Mahesh Babu, Priyanka
+फिल्म: Lag Ja Gale | Bollywood | genre: romance | 2027 | worldwide:  |  | Apr 9; Tiger Shroff, Janhvi
+फिल्म: Fauzi | Tollywood | genre: period drama | 2027 | worldwide:  |  | Apr 14; Prabhas, Hanu Raghavapudi
+फिल्म: Dragon | Tollywood | genre: action | 2027 | worldwide:  |  | Jun 11; Jr NTR, Prashanth Neel
+फिल्म: Ranger | Bollywood | genre: adventure thriller | 2027 | worldwide:  |  | May 14; Ajay Devgn
+फिल्म: Samuk | Bollywood | genre: sci-fi | 2027 | worldwide:  |  | May 28; Akshay Kumar — alien creature in forest
+फिल्म: Sanki | Bollywood | genre: action drama | 2027 | worldwide:  |  | Ahan Shetty, Tinu Suresh Desai
+फिल्म: GENRE SUMMARY — Action 2026 | Hollywood | genre: action | 2026 | worldwide:  |  | 80 action films; top 5 = 64% of total; Spider-Man #1 ($2.5B, 31%)
+फिल्म: GENRE SUMMARY — Sci-Fi 2026 | Hollywood | genre: sci-fi | 2026 | worldwide:  |  | 51 sci-fi films, $7.9B total, +54% vs 2025; 2 films $1B+, 13 $100M+; English $7.8B
+Source: radarhit (AI TikTok/Reels top 30), lab.ytdeepsea (AI video radar), ignix (Instagram AI trends),
+videosi (AI video trends 1 Jan 2027), poseloop (113 live trends).
+1. **×80929 · 29.1M views — "До конца" (template reel)** · Instagram Reels @diamonddesign_01
+- Script: ek hi template se "khud ko aur kisi bhi machine ke saath" video — 3-5 s ka setup, phir punchline "до конца" (aakhir tak)
+- Hook: pehle 1 s me hi weird cheez; text: "template link bio me"
+- Kyun chala: template + copy-paste easy, har koi bana sakta hai
+2. **×233 · 19.1M — "comment cj" (GTA San Andreas swap)** · @cindiezhu
+- Script: "comment 'cj' and I'll send you the code to swap yourself in for CJ" — 2 photo (selfie + game scene) → AI se aap CJ ban jate ho
+- Hook: "One ChatGPT code, two photos" — code + photo
+3. **×3500 · 9.2M — "Opus 5.6 vs Astra 6.3 same video"** · @liam.codez
+- Script: "dono model ne meri likhne ki video banai — pause karke guess karo kaun sa kis ne banaya"
+- Hook: comparison + quiz → comment bait
+4. **×590 · 6.5M — "AI Story Part 1 #fruitstory"** · @aifruitplot
+- Script: AI se fruit characters ki kahani (brainrot style), Part 1 — series banao
+- Hook: "Part 1" → next part ka intezaar
+5. **×158 · 8.7M — "Teamwork, almost — bro and dickens (cat)"** · @bro.and.dickens (higgsfield.ai)
+- Script: do cat/character milkar kaam karte hain, "almost" — comedy twist
+6. **×114 · 6.3M — "Dickens Found a Shortcut With Way Too Many Teeth"**
+- Script: cat shortcut leta hai → bahut zyada daant (AI ka weird visual)
+7. **×62 · 28.3M — "Grandma saw his arms"** (HeyGen computer)
+- Script: AI avatar grandma + shock reaction — ad style
+8. **×596 · 48.3M — "Comment NOSTALGIA"** @mike.alekss (Framia)
+- Script: purani yaadon wala AI video, "comment karo prompt bhejta hoon"
+9. **×129.7 · 3M — "A CHRISTMAS TICKET | EPISODE 01"** @sylviavess.official
+- Script: POV Slavic girl ko Christmas se pehle ticket — mini movie, episode series
+10. **×271 · 100.6M — "Happy New Year 2027"** @younhd_ (Runway)
+- Script: 14 s ka New Year reel — "comment PROMPT, DM me prompt bhejta hoon"
+- **Dancing Groom AI** — ek photo se beach wedding ka entry dance (white flower aisle)
+- **Impossible Ride AI** — photo ko surreal flying bird / mythical lagoon boat / fantasy canyon ride par
+- **AI Statue Generator** — photo → statue
+- **Step Into 2027 / Entering 2027 / Peak 2027** — naye saal ka transition
+- **Analog Horror AI** — purana VHS horror look
+- **Higgsfield Anime Studio** — anime style
+- **Isekai AI** — doosri duniya me
+- **Cat WWE AI / Cat Guardian Anime** — cat ko wrestler / anime hero
+- **Google Eye Animation / Bratz Banner / Love Meter Letter** — chhote effects
+- **Talking Ben AI / Barking News Dog AI** — animal talking news anchor
+- **Anime crossover battles** (1.21M, YouTube) — "When Dracula Meets Dracula | Hellsing x Castlevania" — do characters ka fan animation; 3,500 followers wale account ne 1.21M views
+- **Dragon Ball what-if matchups** (7.21M) — "kaun jeetega" ka format
+- **Exam whiz problem-solving remixes** (2.55M, Bilibili) — exam ka sawal, remix
+- **Turning Masha characters into babies** (466K, Shorts)
+- **Pick one: superpowers or a pile of cash** (1.53M, Bilibili)
+- **Opening a teppanyaki shop in another world** (1.1M, Bilibili)
+- **Period romance POV** (2.94M, Bilibili)
+1. **Hook 0-2 s** me weird/punchline — "ye kya hai" wala sawal
+2. **Template + copy-paste** — jo koi bana sake, wo viral hota hai (×80929)
+3. **Comment bait** — "comment PROMPT / cj / NOSTALGIA" → algorithm + DM
+4. **Comparison / guess** — "kaun sa model ne banaya" (comment)
+5. **Series** — "Part 1 / Episode 01" → wapas aane ka reason
+6. **Ek photo se shuru** — user ki photo trend ka fuel hai
+7. **Trend + apna twist** — "Only with your own twist" (radar ne khud kaha)
+8. **Chhota account bhi bada view** — 3,500 followers → 1.21M (content > followers)
+9. **Length 14-60 s** — vertical 9:16
+10. **AI-generated look** — weird teeth, impossible ride, analog horror
+**Format:** vertical short · **47.9 s** · 720×1280 · 30 fps
+**Structure:** real-life (India, gali/market) comedy-reaction short — **ek hi text overlay poore video me**
+| Time | Scene | Action | Text |
+| 0–7 s | Ped ke neeche, sadak ke kinare — **white car** aur **black car** khadi hain | **Ladka** (grey sweatshirt, black cap, blue jeans) muskura ke camera ki taraf mudta hai, bolta hai | "New thing in market" (upar) · "Har jagha AI hai" (neeche) |
+| 7–14 s | Wahi jagah — car ke paas, zameen par kachra | Koi **bina sar ka**/piche se dikhta hai, car ke tyre ke paas jhukta hai | wahi do lines |
+| 14–21 s | Car ka **bonnet** khula hai | **Mistry/mechanic** (check shirt, black cap) bonnet ke andar jhaankta hai, haath andar | wahi |
+| 21–28 s | Wahi car ke paas — zameen, kachra | Log chalte hue, camera halka shake | wahi |
+| 28–35 s | **Nai dukaan** (banana/dukaan jaisa) — chhat patti ka | **Dukandar** (blue shirt, black cap) kaam kar raha, customer khada | wahi |
+| 35–42 s | **Naai ki dukaan** (barber) — chhat ke neeche | **Naai** (blue T-shirt, black cap) customer ka baal kaat raha, customer black kapda odhe | wahi |
+| 42–48 s | Wahi barber shop, machine se baal | Naai ka haath tez, customer neeche dekhta | wahi |
+- **Handheld camera** (phone), halka shake — "reel" style
+- **Natural light** — dopahar, ped ki chhaya, dhoop
+- **Ek hi jagah ke multiple shots** — jaldi-jaldi cut (~3–4 s per shot)
+- **Har shot me naya aadmi** (ladka, mistry, dukandar, naai) — "har jagah AI hai" joke
+- **Text:** same do lines poore video me (upar + neeche), white bold + black outline
+- **Audio:** background noise (gali, gaadi, dukaan), koi music nahi dikha
+- **Comedy timing:** jab jab kaam dikhta hai, wahi text dikhta hai
+1. **Ek hi punchline** poore video me repeat — hook + message same
+2. **Real jagah** (market, barber, mechanic) — natural light, handheld
+3. **Har shot me ek kaam/action** dikhao (kaatna, kholna, bechna) — 3–4 s
+4. **Log ka reaction** — muskurata ladka, kaam karta aadmi
+5. **Text hamesha screen par** — sound off me bhi punchline
+6. **Cuts tez, camera halka shake** — real feel
+**Format:** vertical short · **59.5 s** · 720×1280 · 29.97 fps · stereo audio
+**Structure:** split-screen short — **upar news clip / b-roll, neeche female presenter** (talking head, chest-up)
+| Time | Upar (b-roll) | Neeche (presenter) | On-screen text |
+| 0–8 s | Elon Musk + Tesla Optimus humanoid robot (silver) + ek aur aadmi, white studio | Aurat, kaali shirt (silver buttons), seedhi camera me, bol rahi | "BENZINGA" logo · "Elon Musk Predicts Humans Could Live Forever In Tesla Optimus Robots Using 'Snapshots' Of Their Minds... If You Want to Be U
+| 8–16 s | Neuralink logo animation (white waveform) + **brain image** (MRI jaisa) | Wahi aurat, ab haath camera ke qareeb, bol rahi | "NEURALINK" · background text "Breakthrough technology of the brain" |
+| 16–24 s | **Optimus robot** khali kamre me, haath utha ke — "Optimus – December 20…" | Wahi aurat, aankhein upar (soch), bol rahi | "Optimus – December 20…" |
+| 24–32 s | **Patient** (red beanie, grey sweatshirt) kitchen me, **robot arm** se laptop chala raha hai (mug pakda hua) | Wahi aurat, bol rahi | caption line: "an… my body." |
+| 32–40 s | Wahi kitchen clip — robot arm + laptop + mug | Wahi aurat | caption: "Whereas… just feels like…" |
+| 40–48 s | **Yahoo Tech** news card: Elon Musk quote ("It's not immediate… a snapshot of someone's mind… less than 20 years") — red highlight line | Wahi aurat, bol rahi | "yahoo/tech" · quote text |
+| 48–59 s | (news card / b-roll jari) | Wahi aurat, closing line | quote |
+- **Split screen:** upar 50% b-roll, neeche 50% presenter — dono ek hi waqt me (reaction style)
+- Presenter: **chest-up**, eye-line camera se, kaali shirt, **background plain cream/beige wall** (halka blur), roshni side se
+- Haath: bolte waqt haath utha ke gesture (2–3 baar) — natural, slow
+- Head: halka tilt + nod; aankhein kabhi upar (recall), kabhi camera
+- **Text overlays:** top pe news headline (white on dark strip), niche captions (white, bold, black outline)
+- **Audio:** presenter ki voice + b-roll ka halka audio; koi music nahi dikha
+- **Cut rhythm:** ~4–8 s me b-roll badalta hai; presenter lagatar
+1. **Hook 0–3 s:** headline + b-roll (celebrity/robot) — "kya hoga" question
+2. **Presenter neeche, b-roll upar** — sasta aur asardar format (reaction short)
+3. **Har claim ke saath b-roll** — robot, brain, patient, quote card
+4. **Quote card** (news screenshot + red highlight) = credibility
+5. **Presenter ka chehra** = emotion (aankhein upar, haath, halka nod)
+6. **Captions har waqt** — sound off me bhi samajh aaye
+7. **Length 45–60 s** — 5–7 b-roll shots, ek hi message
