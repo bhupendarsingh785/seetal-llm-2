@@ -51,3 +51,9 @@ def test_video_kernel_transformers_fallbacks():
     src = "".join("".join(c["source"]) for c in _nb()["cells"])
     assert "AutoModelForImageTextToText" in src
     assert "dtype=torch.float16" in src
+
+
+def test_video_kernel_text_mix_no_video():
+    src = "".join("".join(c["source"]) for c in _nb()["cells"])
+    assert "r.get('kind') == 'text'" in src       # text mix ko video frames nahi
+    assert "vids[(start + j) % len(vids)]" in src  # video None -> cycle (vids[0] fix)
