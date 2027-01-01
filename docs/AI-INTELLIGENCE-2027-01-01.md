@@ -37,9 +37,9 @@
 | **Computer-use agent** (SkyCUA 27B) | screen dekh kar mouse/keyboard chala sake | bada |
 | ~~Verification module~~ | `scripts/verify_feedback.py` — **HAI** ✓ | — |
 | ~~Self-distill evidence~~ | `evidence: success/failure` — **HAI** ✓ | — |
-| **Memory-as-a-tool write** | abstraction + contradiction resolve (consolidate hai, contradiction nahi) | chhota |
+| ~~Memory-as-a-tool write~~ | consolidate + `contradict()` — **HAI** ✓ | — |
 | ~~MCP resources/prompts~~ | `resources/list|read`, `prompts/get` — **HAI** ✓ | — |
-| **Agent-to-agent (A2A)** | agent se agent baat (identity, capability) | medium |
+| ~~A2A~~ | `scripts/a2a.py` (register/send/inbox/agents) — **HAI** ✓ | — |
 | **Tiny TTS 89KB (browser)** | hamara seetal_tts small 273k — chhota nahi | medium |
 | **Looped model ka trained use** | cfg.loops code me hai, train/ablate me use nahi hua | chhota |
-| **Benchmarks** (SubsurfaceBench jaise) | apna eval set video/3D ke liye | medium |
+| ~~Benchmarks~~ | `scripts/bench_suite.py` + data/bench-qa.jsonl — **HAI** ✓ | — |
