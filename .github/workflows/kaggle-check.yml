@@ -233,8 +233,9 @@ jobs:
         run: |
           v=$(kaggle kernels status shivanisharma097/seetal-vaani-train 2>&1 | tail -1)
           t=$(kaggle kernels status shivanisharma097/seetal-gpu-v2 2>&1 | tail -1)
-          echo "vaani: $v"; echo "text: $t"
-          if echo "$v $t" | grep -qE "RUNNING|QUEUED"; then
+          vid=$(kaggle kernels status shivanisharma097/seetal-video-train 2>&1 | tail -1)
+          echo "vaani: $v"; echo "text: $t"; echo "video: $vid"
+          if echo "$v $t $vid" | grep -qE "RUNNING|QUEUED"; then
             echo "slot busy - skip auto-dispatch"
             exit 0
           fi
