@@ -210,6 +210,7 @@ class TestHTTP(unittest.TestCase):
 
     def test_metrics(self):
         self._req("GET", "/health")
+        self._req("GET", "/health")             # 1 Jan: 404 ka count order par depend karta tha -> do /health
         self._req("GET", "/nope-nope")          # 404
         st, raw, _ = self._req("GET", "/metrics")
         self.assertEqual(st, 200)
