@@ -55,7 +55,11 @@ def _type_of(name: str) -> str:
 
 
 def main() -> int:
-    sft = [json.loads(l) for l in open(os.path.join(D, "video-sft.jsonl"), encoding="utf-8") if l.strip()]
+    src = os.path.join(D, "video-sft-v2.jsonl")
+    if not os.path.exists(src):
+        src = os.path.join(D, "video-sft.jsonl")
+    print("sft source:", src)
+    sft = [json.loads(l) for l in open(src, encoding="utf-8") if l.strip()]
     caps = [json.loads(l) for l in open(os.path.join(D, "video-captions.jsonl"), encoding="utf-8") if l.strip()] \
         if os.path.exists(os.path.join(D, "video-captions.jsonl")) else []
     man = [json.loads(l) for l in open(os.path.join(D, "audio-video", "manifest.jsonl"), encoding="utf-8") if l.strip()]
