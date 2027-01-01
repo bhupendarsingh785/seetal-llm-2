@@ -24,9 +24,22 @@
 | Tiny TTS | seetal_tts small 273k | **HAI (bada hai)** |
 | Swarm cheating guard | `scripts/cheat_guard.py` (detect + report + scoreboard) | **HAI** ✓ |
 
-## Agla (priority)
-1. **Self-distilling loop** — apne text data se model khud generate kare + best rakhe (Dory jaisa)
-2. **Memory MCP endpoint** — `memory.py` ko `/mcp/{bank}/` jaisa simple HTTP se do (agent plug kar sake)
-3. **Retrieval + generation one hop** — hamare rag/notes ko generation ke saath jodo
-4. **Block diffusion** — draft block + self-verify (tez inference)
-5. **Cheat guard** — council/agent me doosre agent ka galat report karne ki ability
+## Ho gaya (1 Jan, code + tests)
+1. Self-distilling loop — `scripts/self_distill.py` (gen -> verify -> best -> bundle) ✓
+2. Memory MCP endpoint — `scripts/memory_mcp.py` (/mcp/{bank}/search|add|brief, consolidate, /mcp/tools list+call) ✓
+3. Retrieval + generation one hop — `scripts/rag_onehop.py` (best line + confidence) ✓
+4. Block diffusion — `scripts/block_diffusion.py` (draft -> verify -> retry) ✓
+5. Cheat guard — `scripts/cheat_guard.py` (detect + report + scoreboard, normalize + severity) ✓
+
+## ABHI BHI NAHI (intelligence ke hisaab se baaki)
+| Kami | Kya chahiye | Kitna bada |
+|---|---|---|
+| **Computer-use agent** (SkyCUA 27B) | screen dekh kar mouse/keyboard chala sake | bada |
+| **Verification module + structured feedback** (agentic RAG SoK) | galat fact par structured feedback de | medium |
+| **Self-distill evidence polarity** | success/failure outcome se lesson (LLM self-report se nahi) | chhota |
+| **Memory-as-a-tool write** | abstraction + contradiction resolve (consolidate hai, contradiction nahi) | chhota |
+| **MCP resources/read + prompts/get** | tools ke saath resources aur prompts bhi | chhota |
+| **Agent-to-agent (A2A)** | agent se agent baat (identity, capability) | medium |
+| **Tiny TTS 89KB (browser)** | hamara seetal_tts small 273k — chhota nahi | medium |
+| **Looped model ka trained use** | cfg.loops code me hai, train/ablate me use nahi hua | chhota |
+| **Benchmarks** (SubsurfaceBench jaise) | apna eval set video/3D ke liye | medium |
