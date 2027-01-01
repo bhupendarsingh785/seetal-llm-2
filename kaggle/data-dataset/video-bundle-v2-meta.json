@@ -1,0 +1,52 @@
+{
+ "version": 2,
+ "train_rows": 4596,
+ "eval_rows": 511,
+ "videos": 1173,
+ "kinds": {
+  "qa": 4040,
+  "caption": 37,
+  "text": 519
+ },
+ "text_mix": 0.113,
+ "types": {
+  "other": 2337,
+  "text": 519,
+  "weather": 223,
+  "wildlife": 210,
+  "people": 160,
+  "urban": 122,
+  "food": 116,
+  "science": 107,
+  "music": 97,
+  "sports": 95,
+  "rural": 92,
+  "timelapse": 75,
+  "animation_2d": 65,
+  "slowmo": 52,
+  "industry": 51,
+  "stopmotion": 48,
+  "night": 45,
+  "drone_aerial": 43,
+  "festival": 34,
+  "screencast": 31,
+  "medical": 30,
+  "underwater": 23,
+  "macro": 9,
+  "360_vr": 7,
+  "virtual_production": 5
+ },
+ "missing_types": [
+  "cgi_3d"
+ ],
+ "licences": {
+  "CC BY-SA 4.0": 421,
+  "Public domain": 242,
+  "CC BY 3.0": 180,
+  "CC0": 97,
+  "CC BY 4.0": 87,
+  "CC BY-SA 3.0": 52,
+  "user-provided": 36,
+  "CC BY 2.0": 36
+ }
+}
