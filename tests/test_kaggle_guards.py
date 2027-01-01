@@ -1,0 +1,29 @@
+"""tests/test_kaggle_guards.py — Kaggle dataset race se bachav (1 Jan 2027)."""
+import json
+import os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def _nb():
+    return json.load(open(os.path.join(ROOT, "kaggle", "video-kernel", "video_train.ipynb"), encoding="utf-8"))
+
+
+def _wf(name):
+    return open(os.path.join(ROOT, ".github", "workflows", name), encoding="utf-8").read()
+
+
+def test_video_kernel_autodetect_and_failfast():
+    src = "".join("".join(c["source"]) for c in _nb()["cells"])
+    assert "/kaggle/input/datasets/" in src          # dusra mount path bhi
+    assert "raise FileNotFoundError" in src          # silent fallback nahi
+
+
+def test_video_chain_waits_for_dataset_file():
+    s = _wf("kaggle-check.yml")
+    assert "video-sft.jsonl" in s and "skip" in s
+
+
+def test_kaggle_train_polls_dataset_ready():
+    s = _wf("kaggle-train.yml")
+    assert "dataset ready" in s and "sleep 30" in s
