@@ -1,60 +1,60 @@
-,{"stream_name":"stdout","time":10.77123081,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n"}
-,{"stream_name":"stdout","time":10.771234085,"data":"|                                         |                        |               MIG M. |\n"}
-,{"stream_name":"stdout","time":10.771236782999999,"data":"|=========================================+========================+======================|\n"}
-,{"stream_name":"stdout","time":10.771239258,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n"}
-,{"stream_name":"stdout","time":10.771241566,"data":"| N/A   38C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
-,{"stream_name":"stdout","time":10.771243806,"data":"|                                         |                        |                  N/A |\n"}
-,{"stream_name":"stdout","time":10.771246105,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
-,{"stream_name":"stdout","time":10.771248346,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n"}
-,{"stream_name":"stdout","time":10.771250571,"data":"| N/A   34C    P8              8W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
-,{"stream_name":"stdout","time":10.771252817,"data":"|                                         |                        |                  N/A |\n"}
-,{"stream_name":"stdout","time":10.771255119,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
-,{"stream_name":"stdout","time":10.771257357,"data":"\n"}
-,{"stream_name":"stdout","time":10.771259482,"data":"+-----------------------------------------------------------------------------------------+\n"}
-,{"stream_name":"stdout","time":10.771272579,"data":"| Processes:                                                                              |\n"}
-,{"stream_name":"stdout","time":10.771275402,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n"}
-,{"stream_name":"stdout","time":10.771277665,"data":"|        ID   ID                                                               Usage      |\n"}
-,{"stream_name":"stdout","time":10.771279943,"data":"|=========================================================================================|\n"}
-,{"stream_name":"stdout","time":10.771282188,"data":"|  No running processes found                                                             |\n"}
-,{"stream_name":"stdout","time":10.771288414,"data":"+-----------------------------------------------------------------------------------------+\n"}
-,{"stream_name":"stdout","time":10.978099747,"data":"GPU + internet OK\n"}
-,{"stream_name":"stdout","time":35.56127003,"data":"\u001b[31mERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\r\n"}
-,{"stream_name":"stdout","time":35.561305605,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.9.0 which is incompatible.\r\n"}
-,{"stream_name":"stdout","time":35.561310168,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.9.0 which is incompatible.\r\n"}
-,{"stream_name":"stdout","time":35.561313162,"data":"moviepy 1.0.3 requires decorator\u003c5.0,\u003e=4.0.2, but you have decorator 5.3.1 which is incompatible.\r\n"}
-,{"stream_name":"stdout","time":35.561316208,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\u001b[0m\u001b[31m\r\n"}
-,{"stream_name":"stdout","time":44.759654341,"data":"\u001b[0mtorch 2.11.0+cu130 cuda True Tesla T4\n"}
-,{"stream_name":"stdout","time":44.774978552,"data":"/kaggle/input/seetal-data False []\n"}
-,{"stream_name":"stdout","time":44.775006604,"data":"/kaggle/input/seetal-video-data False []\n"}
-,{"stream_name":"stderr","time":47.909582928,"data":"Traceback (most recent call last):\n"}
-,{"stream_name":"stderr","time":47.910401381,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
-,{"stream_name":"stderr","time":47.91042831,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
-,{"stream_name":"stderr","time":47.910434756,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":47.910438605,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
-,{"stream_name":"stderr","time":47.910442764,"data":"    raise_for_execution_errors(nb, output_path)\n"}
-,{"stream_name":"stderr","time":47.910446065,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":47.910449344,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
-,{"stream_name":"stderr","time":47.910452753,"data":"    raise error\n"}
-,{"stream_name":"stderr","time":47.910999305,"data":"papermill.exceptions.PapermillExecutionError: \n"}
-,{"stream_name":"stderr","time":47.911023507,"data":"---------------------------------------------------------------------------\n"}
-,{"stream_name":"stderr","time":47.911049205,"data":"Exception encountered at \"In [3]\":\n"}
-,{"stream_name":"stderr","time":47.911053907,"data":"---------------------------------------------------------------------------\n"}
-,{"stream_name":"stderr","time":47.911058353,"data":"FileNotFoundError                         Traceback (most recent call last)\n"}
-,{"stream_name":"stderr","time":47.911062604,"data":"/tmp/ipykernel_23/2877386462.py in \u003ccell line: 0\u003e()\n"}
-,{"stream_name":"stderr","time":47.911067127,"data":"      4     print(d, os.path.exists(d), (os.listdir(d)[:3] if os.path.exists(d) else []))\n"}
-,{"stream_name":"stderr","time":47.911071704,"data":"      5 p = '/kaggle/input/seetal-data/video-sft.jsonl'\n"}
-,{"stream_name":"stderr","time":47.911076221,"data":"----\u003e 6 rows = [json.loads(l) for l in open(p, encoding='utf-8') if l.strip()]\n"}
-,{"stream_name":"stderr","time":47.911080624,"data":"      7 print('video-sft pairs:', len(rows))\n"}
-,{"stream_name":"stderr","time":47.911084921,"data":"      8 print(json.dumps(rows[0], ensure_ascii=False)[:300])\n"}
-,{"stream_name":"stderr","time":47.911089104,"data":"\n"}
-,{"stream_name":"stderr","time":47.911093211,"data":"FileNotFoundError: [Errno 2] No such file or directory: '/kaggle/input/seetal-data/video-sft.jsonl'\n"}
-,{"stream_name":"stderr","time":47.911097922,"data":"\n"}
-,{"stream_name":"stderr","time":50.382661383,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
-,{"stream_name":"stderr","time":50.382695669,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
-,{"stream_name":"stderr","time":50.567644534,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
-,{"stream_name":"stderr","time":50.567694187,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
-,{"stream_name":"stderr","time":51.494678976,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
-,{"stream_name":"stderr","time":51.575078895,"data":"[NbConvertApp] Writing 17835 bytes to __notebook__.ipynb\n"}
-,{"stream_name":"stderr","time":54.374934679,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
-,{"stream_name":"stderr","time":54.950361732,"data":"[NbConvertApp] Writing 311694 bytes to __results__.html\n"}
+,{"stream_name":"stdout","time":14.54350426,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n"}
+,{"stream_name":"stdout","time":14.543507672,"data":"|                                         |                        |               MIG M. |\n"}
+,{"stream_name":"stdout","time":14.543511152,"data":"|=========================================+========================+======================|\n"}
+,{"stream_name":"stdout","time":14.543514605,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":14.543517999,"data":"| N/A   54C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":14.543523099,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":14.54353112,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":14.543533571,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":14.543535901,"data":"| N/A   52C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":14.543538367,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":14.543540724,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":14.54354319,"data":"\n"}
+,{"stream_name":"stdout","time":14.54354789,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":14.543557414,"data":"| Processes:                                                                              |\n"}
+,{"stream_name":"stdout","time":14.543560782,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n"}
+,{"stream_name":"stdout","time":14.543577792,"data":"|        ID   ID                                                               Usage      |\n"}
+,{"stream_name":"stdout","time":14.543581985,"data":"|=========================================================================================|\n"}
+,{"stream_name":"stdout","time":14.543585957,"data":"|  No running processes found                                                             |\n"}
+,{"stream_name":"stdout","time":14.543591072,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":14.755751297,"data":"GPU + internet OK\n"}
+,{"stream_name":"stdout","time":42.190138797,"data":"\u001b[31mERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\r\n"}
+,{"stream_name":"stdout","time":42.190169553,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.9.0 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":42.190175481,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.9.0 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":42.190184656,"data":"moviepy 1.0.3 requires decorator\u003c5.0,\u003e=4.0.2, but you have decorator 5.3.1 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":42.190188501,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\u001b[0m\u001b[31m\r\n"}
+,{"stream_name":"stdout","time":58.447228393,"data":"\u001b[0mtorch 2.11.0+cu130 cuda True Tesla T4\n"}
+,{"stream_name":"stdout","time":58.460739826,"data":"/kaggle/input/seetal-data False []\n"}
+,{"stream_name":"stdout","time":58.460766191,"data":"/kaggle/input/seetal-video-data False []\n"}
+,{"stream_name":"stderr","time":61.453376175,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":61.454026305,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":61.454043948,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":61.454051077,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":61.454056388,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":61.454061572,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":61.454066576,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":61.454071765,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":61.454076948,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":61.454081602,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":61.454086927,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":61.454112283,"data":"Exception encountered at \"In [3]\":\n"}
+,{"stream_name":"stderr","time":61.45411702,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":61.454121005,"data":"FileNotFoundError                         Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":61.45413638,"data":"/tmp/ipykernel_23/2877386462.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":61.454140223,"data":"      4     print(d, os.path.exists(d), (os.listdir(d)[:3] if os.path.exists(d) else []))\n"}
+,{"stream_name":"stderr","time":61.45414407,"data":"      5 p = '/kaggle/input/seetal-data/video-sft.jsonl'\n"}
+,{"stream_name":"stderr","time":61.454147647,"data":"----\u003e 6 rows = [json.loads(l) for l in open(p, encoding='utf-8') if l.strip()]\n"}
+,{"stream_name":"stderr","time":61.45415163,"data":"      7 print('video-sft pairs:', len(rows))\n"}
+,{"stream_name":"stderr","time":61.45415512,"data":"      8 print(json.dumps(rows[0], ensure_ascii=False)[:300])\n"}
+,{"stream_name":"stderr","time":61.454158704,"data":"\n"}
+,{"stream_name":"stderr","time":61.454162534,"data":"FileNotFoundError: [Errno 2] No such file or directory: '/kaggle/input/seetal-data/video-sft.jsonl'\n"}
+,{"stream_name":"stderr","time":61.454166177,"data":"\n"}
+,{"stream_name":"stderr","time":63.829508744,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":63.829540928,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":64.02438646,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":64.024413122,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":64.872346649,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":64.949196202,"data":"[NbConvertApp] Writing 17835 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":67.518456843,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":68.062863962,"data":"[NbConvertApp] Writing 311694 bytes to __results__.html\n"}
 ]
