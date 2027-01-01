@@ -119,7 +119,9 @@ def run(n: int = 20, generator=None, min_score: float = MIN_SCORE) -> list[dict]
         cands = generator(p)
         best, sc = best_of(p, cands)
         rows.append({"prompt": p, "response": best, "score": sc, "kept": sc >= min_score,
-                     "n_candidates": len(cands)})
+                     "n_candidates": len(cands),
+                     # research: evidence outcome se aata hai (success/failure), self-report se nahi
+                     "evidence": "success" if sc >= min_score else "failure"})
         if sc >= min_score:
             kept += 1
     return rows

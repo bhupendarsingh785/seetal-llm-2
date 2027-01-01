@@ -90,3 +90,24 @@ def test_tools_list_and_call():
         os.remove(p)
     finally:
         srv.shutdown(); srv.server_close()
+
+
+def test_resources_and_prompts():
+    m = _m()
+    srv = m.make_server(0); port = srv.server_address[1]
+    t = threading.Thread(target=srv.serve_forever, daemon=True); t.start()
+    try:
+        def post(obj):
+            req = urllib.request.Request(f"http://127.0.0.1:{port}/mcp/tools",
+                                         data=json.dumps(obj).encode(),
+                                         headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=5) as r:
+                return json.loads(r.read())
+        rl = post({"method": "resources/list"})
+        assert {x["uri"] for x in rl["resources"]} >= {"seetal://tasks", "seetal://memory-bank"}
+        rd = post({"method": "resources/read", "params": {"uri": "seetal://tasks"}})
+        assert "contents" in rd and rd["contents"][0]["text"]
+        pr = post({"method": "prompts/get", "params": {"name": "recall"}})
+        assert "prompt" in pr
+    finally:
+        srv.shutdown(); srv.server_close()

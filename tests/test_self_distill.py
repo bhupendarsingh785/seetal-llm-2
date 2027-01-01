@@ -44,3 +44,10 @@ def test_verify_penalises_prompt_repeat():
     assert m.verify(p, p) < 0.6                       # sirf prompt repeat -> reject
     good = "hook pehle do second me aata hai — pehle karan, phir asar."
     assert m.verify(p, good) >= 0.6
+
+
+def test_evidence_polarity():
+    m = _m()
+    rows = m.run(2)
+    assert all(r.get("evidence") in ("success", "failure") for r in rows)
+    assert all((r["evidence"] == "success") == r["kept"] for r in rows)

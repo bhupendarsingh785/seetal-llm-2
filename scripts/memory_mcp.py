@@ -150,6 +150,26 @@ class Handler(BaseHTTPRequestHandler):
                     {"name": "add", "args": ["bank", "text"]},
                     {"name": "brief", "args": ["bank"]},
                     {"name": "consolidate", "args": ["bank"]}]})
+            if m == "resources/list":
+                return self._send(200, {"resources": [
+                    {"uri": "seetal://tasks", "name": "TASKS.json"},
+                    {"uri": "seetal://memory-bank", "name": "memory bank"}]})
+            if m == "resources/read":
+                uri = (req.get("params") or {}).get("uri", "")
+                if uri == "seetal://tasks":
+                    d = json.load(open(TASKS, encoding="utf-8")) if os.path.exists(TASKS) else {}
+                    return self._send(200, {"contents": [{"uri": uri, "text": json.dumps(d)[:4000]}]})
+                if uri == "seetal://memory-bank":
+                    return self._send(200, {"contents": [{"uri": uri,
+                                                          "text": json.dumps(load("main"))[:4000]}]})
+                return self._send(404, {"error": "unknown resource"})
+            if m == "prompts/get":
+                name = (req.get("params") or {}).get("name", "")
+                if name == "recall":
+                    return self._send(200, {"prompt": "Pichhli baat yaad karo aur batao kya adhura hai."})
+                if name == "verify":
+                    return self._send(200, {"prompt": "Jawab ko context ke against verify karo."})
+                return self._send(404, {"error": "unknown prompt"})
             if m == "tools/call":
                 name = (req.get("params") or {}).get("name")
                 a = (req.get("params") or {}).get("arguments") or {}

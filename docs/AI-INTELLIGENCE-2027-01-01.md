@@ -35,10 +35,10 @@
 | Kami | Kya chahiye | Kitna bada |
 |---|---|---|
 | **Computer-use agent** (SkyCUA 27B) | screen dekh kar mouse/keyboard chala sake | bada |
-| **Verification module + structured feedback** (agentic RAG SoK) | galat fact par structured feedback de | medium |
-| **Self-distill evidence polarity** | success/failure outcome se lesson (LLM self-report se nahi) | chhota |
+| ~~Verification module~~ | `scripts/verify_feedback.py` — **HAI** ✓ | — |
+| ~~Self-distill evidence~~ | `evidence: success/failure` — **HAI** ✓ | — |
 | **Memory-as-a-tool write** | abstraction + contradiction resolve (consolidate hai, contradiction nahi) | chhota |
-| **MCP resources/read + prompts/get** | tools ke saath resources aur prompts bhi | chhota |
+| ~~MCP resources/prompts~~ | `resources/list|read`, `prompts/get` — **HAI** ✓ | — |
 | **Agent-to-agent (A2A)** | agent se agent baat (identity, capability) | medium |
 | **Tiny TTS 89KB (browser)** | hamara seetal_tts small 273k — chhota nahi | medium |
 | **Looped model ka trained use** | cfg.loops code me hai, train/ablate me use nahi hua | chhota |
