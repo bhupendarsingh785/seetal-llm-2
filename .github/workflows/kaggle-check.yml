@@ -265,7 +265,8 @@ jobs:
           vd=$(kaggle kernels status shivanisharma097/seetal-video-train 2>&1 | tail -1)
           echo "text: $t"; echo "video: $vd"
           if echo "$t $vd" | grep -qE "RUNNING|QUEUED"; then echo "busy - skip video chain"; exit 0; fi
-          echo "slot free -> video kernel push (continuous chain)"
+          if echo "$vd" | grep -q "COMPLETE"; then echo "video COMPLETE hai - dobara push nahi (loop se bachao)"; exit 0; fi
+          echo "slot free + video ERROR/UNKNOWN -> video kernel push (continuous chain)"
           # 1 Jan: dataset version ready hone se pehle push karne par kernel ko file nahi milti
           echo "--- seetal-data files ---"
           kaggle datasets files shivanisharma097/seetal-data 2>&1 | head -30
