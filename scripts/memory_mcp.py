@@ -16,6 +16,9 @@ import argparse
 import json
 import os
 import re
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from safe_io import atomic_append, atomic_write
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -39,8 +42,7 @@ def bank_path(bank: str) -> str:
 def add(bank: str, text: str) -> dict:
     p = bank_path(bank)
     row = {"text": text.strip(), "ts": int(time.time())}
-    with open(p, "a", encoding="utf-8") as f:
-        f.write(json.dumps(row, ensure_ascii=False) + "\n")
+    atomic_append(p, [json.dumps(row, ensure_ascii=False)])
     return row
 
 
@@ -104,9 +106,7 @@ def consolidate(bank: str, sim: float = 0.8) -> dict:
         if not merged:
             groups.append({"text": t, "support": 1})
     p = bank_path(bank)
-    with open(p, "w", encoding="utf-8") as f:
-        for g in groups:
-            f.write(json.dumps({"text": g["text"], "support": g["support"]}, ensure_ascii=False) + "\n")
+    atomic_write(p, "".join(json.dumps({"text": g["text"], "support": g["support"]}, ensure_ascii=False) + "\n" for g in groups))
     return {"before": len(rows), "after": len(groups),
             "merged": sum(1 for g in groups if g["support"] > 1)}
 
@@ -135,9 +135,7 @@ def contradict(bank: str) -> dict:
             kept.append(rs[-1]); resolved += len(rs) - 1
         else:
             kept.extend(rs)
-    with open(bank_path(bank), "w", encoding="utf-8") as f:
-        for r in kept:
-            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    atomic_write(bank_path(bank), "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in kept))
     return {"resolved": resolved, "rows_after": len(kept)}
 
 

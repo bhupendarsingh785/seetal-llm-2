@@ -39,15 +39,24 @@ def _load(name: str):
 
 
 def round_once() -> dict:
+    """ek step fail ho to bhi baaki chalte rahein (error record hota hai)."""
     out = {}
-    out["auto_collect"] = _run("auto_collect.py")
-    out["all_data_bundle"] = _run("all_data_bundle.py")
-    sd = _load("self_distill")
-    rows = sd.run(30)
-    kept = sum(1 for r in rows if r["kept"])
-    sd.save(rows)
-    out["self_distill_kept"] = kept
-    out["bundle_lines_added"] = sd.to_bundle()
+    try:
+        out["auto_collect"] = _run("auto_collect.py")
+    except Exception as e:                       # noqa: BLE001
+        out["auto_collect"] = f"error: {str(e)[:80]}"
+    try:
+        out["all_data_bundle"] = _run("all_data_bundle.py")
+    except Exception as e:                       # noqa: BLE001
+        out["all_data_bundle"] = f"error: {str(e)[:80]}"
+    try:
+        sd = _load("self_distill")
+        rows = sd.run(30)
+        out["self_distill_kept"] = sum(1 for r in rows if r["kept"])
+        sd.save(rows)
+        out["bundle_lines_added"] = sd.to_bundle()
+    except Exception as e:                       # noqa: BLE001
+        out["self_distill_kept"] = f"error: {str(e)[:80]}"
     return out
 
 

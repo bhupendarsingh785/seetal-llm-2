@@ -17,6 +17,9 @@ import json
 import os
 import re
 import urllib.request
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from safe_io import retry
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = os.path.join(ROOT, "data")
@@ -31,13 +34,14 @@ def load_sources() -> list:
     return json.load(open(SRC, encoding="utf-8"))
 
 
-def fetch(url: str, timeout: int = 20) -> str:
-    try:
+def fetch(url: str, timeout: int = 20, tries: int = 2) -> str:
+    """network transient fail par 1 retry; phir bhi fail to '' (crash nahi)."""
+    def _go():
         req = urllib.request.Request(url, headers=UA)
-        return urllib.request.urlopen(req, timeout=timeout).read().decode("utf-8", "ignore")
-    except Exception as e:
-        print("skip", url, str(e)[:60])
-        return ""
+        data = urllib.request.urlopen(req, timeout=timeout).read(5_000_000)   # 5MB cap
+        return data.decode("utf-8", "ignore")
+    out = retry(_go, tries=tries, delay=1.0, on_error=lambda e: (print("skip", url, str(e)[:60]), "")[1])
+    return out
 
 
 def extract(html: str, pattern: str) -> list:
