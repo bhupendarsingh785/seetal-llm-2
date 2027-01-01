@@ -1,2 +1,60 @@
-The log is empty. A queued or running session has no saved log yet; to stream it, run: kaggle kernels logs shivanisharma097/seetal-video-train -f
-
+,{"stream_name":"stdout","time":2105.120033839,"data":"ep 1 step 3640 loss 0.2888\n"}
+,{"stream_name":"stdout","time":2109.663337044,"data":"ep 1 step 3650 loss 0.2046\n"}
+,{"stream_name":"stdout","time":2116.080178362,"data":"ep 1 step 3660 loss 0.38\n"}
+,{"stream_name":"stdout","time":2123.010861602,"data":"ep 1 step 3670 loss 0.4175\n"}
+,{"stream_name":"stdout","time":2127.762354015,"data":"ep 1 step 3680 loss 0.3708\n"}
+,{"stream_name":"stdout","time":2133.953061257,"data":"ep 1 step 3690 loss 0.3827\n"}
+,{"stream_name":"stdout","time":2138.736895348,"data":"ep 1 step 3700 loss 0.2216\n"}
+,{"stream_name":"stdout","time":2143.3667957,"data":"ep 1 step 3710 loss 0.2484\n"}
+,{"stream_name":"stdout","time":2148.133353142,"data":"ep 1 step 3720 loss 0.2814\n"}
+,{"stream_name":"stdout","time":2153.346754056,"data":"ep 1 step 3730 loss 0.2805\n"}
+,{"stream_name":"stdout","time":2158.132606277,"data":"ep 1 step 3740 loss 0.3752\n"}
+,{"stream_name":"stdout","time":2164.802618886,"data":"ep 1 step 3750 loss 0.4134\n"}
+,{"stream_name":"stdout","time":2169.336787152,"data":"ep 1 step 3760 loss 0.3499\n"}
+,{"stream_name":"stdout","time":2175.44229296,"data":"ep 1 step 3770 loss 0.3516\n"}
+,{"stream_name":"stdout","time":2180.572966383,"data":"ep 1 step 3780 loss 0.346\n"}
+,{"stream_name":"stdout","time":2185.633809742,"data":"ep 1 step 3790 loss 0.2303\n"}
+,{"stream_name":"stdout","time":2191.318766023,"data":"ep 1 step 3800 loss 0.3182\n"}
+,{"stream_name":"stdout","time":2196.085034933,"data":"ep 1 step 3810 loss 0.2543\n"}
+,{"stream_name":"stdout","time":2200.964963121,"data":"ep 1 step 3820 loss 0.2474\n"}
+,{"stream_name":"stdout","time":2207.591040249,"data":"ep 1 step 3830 loss 0.1673\n"}
+,{"stream_name":"stdout","time":2213.221210066,"data":"ep 1 step 3840 loss 0.2983\n"}
+,{"stream_name":"stdout","time":2217.807693551,"data":"ep 1 step 3850 loss 0.301\n"}
+,{"stream_name":"stdout","time":2222.712383969,"data":"ep 1 step 3860 loss 0.404\n"}
+,{"stream_name":"stdout","time":2227.607976805,"data":"ep 1 step 3870 loss 0.2806\n"}
+,{"stream_name":"stdout","time":2234.173104697,"data":"ep 1 step 3880 loss 0.4287\n"}
+,{"stream_name":"stdout","time":2239.499333382,"data":"ep 1 step 3890 loss 0.2194\n"}
+,{"stream_name":"stdout","time":2244.527818281,"data":"ep 1 step 3900 loss 0.281\n"}
+,{"stream_name":"stdout","time":2249.834260198,"data":"ep 1 step 3910 loss 0.1716\n"}
+,{"stream_name":"stdout","time":2254.450065745,"data":"ep 1 step 3920 loss 0.354\n"}
+,{"stream_name":"stdout","time":2260.17359339,"data":"ep 1 step 3930 loss 0.1919\n"}
+,{"stream_name":"stdout","time":2265.827637436,"data":"ep 1 step 3940 loss 0.3808\n"}
+,{"stream_name":"stdout","time":2273.281810318,"data":"ep 1 step 3950 loss 0.3539\n"}
+,{"stream_name":"stdout","time":2277.82630426,"data":"ep 1 step 3960 loss 0.3487\n"}
+,{"stream_name":"stdout","time":2283.372750056,"data":"ep 1 step 3970 loss 0.3611\n"}
+,{"stream_name":"stdout","time":2289.645978875,"data":"ep 1 step 3980 loss 0.2191\n"}
+,{"stream_name":"stdout","time":2295.029338215,"data":"ep 1 step 3990 loss 0.287\n"}
+,{"stream_name":"stdout","time":2300.511066487,"data":"ep 1 step 4000 loss 0.4178\n"}
+,{"stream_name":"stdout","time":2308.127864943,"data":"ep 1 step 4010 loss 0.3707\n"}
+,{"stream_name":"stdout","time":2315.038455721,"data":"ep 1 step 4020 loss 0.1734\n"}
+,{"stream_name":"stdout","time":2319.919486507,"data":"ep 1 step 4030 loss 0.2083\n"}
+,{"stream_name":"stdout","time":2325.943441846,"data":"ep 1 step 4040 loss 0.2543\n"}
+,{"stream_name":"stdout","time":2330.650608828,"data":"ep 1 step 4050 loss 0.6212\n"}
+,{"stream_name":"stdout","time":2338.712431359,"data":"ep 1 step 4060 loss 0.3741\n"}
+,{"stream_name":"stdout","time":2347.012105897,"data":"ep 1 step 4070 loss 0.2182\n"}
+,{"stream_name":"stdout","time":2351.822824684,"data":"ep 1 step 4080 loss 0.4301\n"}
+,{"stream_name":"stdout","time":2356.777095496,"data":"ep 1 step 4090 loss 0.3889\n"}
+,{"stream_name":"stdout","time":2362.025466283,"data":"ep 1 step 4100 loss 0.9324\n"}
+,{"stream_name":"stdout","time":2366.849767715,"data":"ep 1 step 4110 loss 1.1404\n"}
+,{"stream_name":"stdout","time":2366.849801851,"data":"avg loss 0.32513990898383216\n"}
+,{"stream_name":"stdout","time":2371.534606947,"data":"eval rows 508 val loss 0.5343\n"}
+,{"stream_name":"stdout","time":2372.610218412,"data":"saved ['video_report.json', 'video-lora']\n"}
+,{"stream_name":"stderr","time":2378.820788383,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2378.820820598,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2378.983397239,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2378.983424497,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2379.827590545,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":2379.992735516,"data":"[NbConvertApp] Writing 376078 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":2382.668525886,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2383.278471886,"data":"[NbConvertApp] Writing 610992 bytes to __results__.html\n"}
+]
