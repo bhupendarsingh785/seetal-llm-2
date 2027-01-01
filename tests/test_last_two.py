@@ -33,3 +33,17 @@ def test_computer_agent_plans():
     d = c.plan("kuch aur karo", "Button: X")
     assert d["action"] == "done"
     assert c.parse_screen(screen)[0]["role"] == "button"
+
+
+def test_computer_agent_risk_veto_verify():
+    c = _m("computer_agent")
+    screen = "Button: Send\nInput: Search\nButton: Delete (disabled)"
+    a = c.plan("click send", screen)
+    assert a["action"] == "click" and a["risk"] == "destructive" and a["needs_human_gate"] is True
+    d = c.plan("click delete", screen)          # disabled -> veto -> koi match nahi
+    assert d["action"] == "done"
+    assert c.verify_after("x", "x") == "NO_CHANGE"
+    assert c.verify_after("x", "y") == "SUCCESS"
+    assert c.verify_after("x", "y", expect="z") == "NO_CHANGE"
+    assert c.retry_plan("click send", screen, fails=2)["action"] == "done"
+    assert c.parse_screen(screen)[2]["disabled"] is True
