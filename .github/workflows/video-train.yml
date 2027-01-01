@@ -45,3 +45,4 @@ jobs:
           kaggle kernels push -p kaggle/video-kernel 2>&1 | tail -4
           sleep 20
           kaggle kernels status shivanisharma097/seetal-video-train 2>&1 | tail -3
+# trigger 05:01
