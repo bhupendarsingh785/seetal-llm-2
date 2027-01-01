@@ -57,3 +57,9 @@ def test_video_kernel_text_mix_no_video():
     src = "".join("".join(c["source"]) for c in _nb()["cells"])
     assert "r.get('kind') == 'text'" in src       # text mix ko video frames nahi
     assert "vids[(start + j) % len(vids)]" in src  # video None -> cycle (vids[0] fix)
+
+
+def test_video_kernel_eval_step():
+    src = "".join("".join(c["source"]) for c in _nb()["cells"])
+    assert "video-train-bundle-eval.jsonl" in src
+    assert "VAL_LOSS" in src
