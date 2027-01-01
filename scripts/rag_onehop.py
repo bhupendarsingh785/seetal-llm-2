@@ -48,12 +48,25 @@ def retrieve(query: str, bank: str = "main", k: int = 3, extra_files: list | Non
     return out[:k]
 
 
+def _overlap(q: str, c: str) -> float:
+    qs, cs = _tok(q), _tok(c)
+    return len(qs & cs) / max(1, len(qs))
+
+
 def generate(query: str, ctx: list) -> str:
-    """Grounded answer — context se (koi context na ho to saaf batao)."""
+    """Grounded answer — best line pehle, phir baaki context (1 Jan upgrade).
+
+    Research: retrieval me "similarity" se zyada "informativeness" matter karti hai
+    (RAG survey). Isliye best line ko sabse pehle rakhte hain + confidence.
+    """
     if not ctx:
         return "इस सवाल का जवाब मेरे पास नहीं है — डेटा में नहीं मिला।"
-    body = " ".join(f"({i+1}) {c}" for i, c in enumerate(ctx))
-    return f"सवाल: {query}\nजवाब: {body}"
+    ranked = sorted(ctx, key=lambda c: -_overlap(query, c))
+    best = ranked[0]
+    conf = round(_overlap(query, best), 2)
+    rest = " ".join(f"({i+2}) {c}" for i, c in enumerate(ranked[1:]))
+    tail = f" {rest}" if rest else ""
+    return f"सवाल: {query}\nजवाब: {best}{tail}\n(confidence {conf}, {len(ctx)} source)"
 
 
 def ask(query: str, bank: str = "main", k: int = 3, extra_files: list | None = None) -> dict:

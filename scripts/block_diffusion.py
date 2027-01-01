@@ -39,7 +39,15 @@ def verifier_rule(tokens: list) -> float:
 
 def draft_blocks(prompt: str, n_blocks: int = 2, drafter=None, verifier=None,
                  thresh: float = 0.6, retries: int = 2) -> dict:
-    """Har block draft -> verify -> kam score ho to dobara (retries tak)."""
+    """Har block draft -> verify -> kam score ho to dobara (retries tak).
+
+    1 Jan upgrade: n_blocks/retries validate (0 ya negative par ValueError),
+    aur har block ka `tries` bhi record hota hai (pata chale kitna retry laga).
+    """
+    if n_blocks < 1:
+        raise ValueError("n_blocks >= 1 chahiye")
+    if retries < 0:
+        raise ValueError("retries >= 0 chahiye")
     drafter = drafter or drafter_rule
     verifier = verifier or verifier_rule
     blocks, tries = [], 0
@@ -53,7 +61,8 @@ def draft_blocks(prompt: str, n_blocks: int = 2, drafter=None, verifier=None,
                 best, best_sc = cand, sc
             if sc >= thresh:
                 break
-        blocks.append({"tokens": best, "score": best_sc, "ok": best_sc >= thresh})
+        blocks.append({"tokens": best, "score": best_sc, "ok": best_sc >= thresh,
+                       "tries": tries})
     return {"prompt": prompt, "blocks": blocks, "tries": tries}
 
 

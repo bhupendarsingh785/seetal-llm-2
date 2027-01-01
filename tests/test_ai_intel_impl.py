@@ -35,3 +35,37 @@ def test_cheat_guard_detect_and_report(tmp_path):
     ch = c.detect(subs)
     assert any(x["why"] == "duplicate chhota answer" for x in ch)
     assert c.detect([{"agent": "x", "task": "t", "answer": ""}])[0]["why"] == "khali answer"
+
+
+def test_rag_onehop_confidence_and_order():
+    r = _m("rag_onehop")
+    out = r.ask("hook kaise banta hai", bank="_nope_bank_xyz", k=2)
+    assert "confidence" in out["answer"] and "source" in out["answer"]
+    # best (sabse zyada overlap wala) pehle aata hai
+    ctx = out["context"]
+    if len(ctx) > 1:
+        from importlib import import_module
+        assert out["answer"].index(ctx[0]) < out["answer"].index(ctx[-1])
+
+
+def test_cheat_guard_normalises_and_severity():
+    c = _m("cheat_guard")
+    subs = [{"agent": "a", "task": "t", "answer": "42"},
+            {"agent": "b", "task": "t", "answer": "  42 "}]
+    ch = c.detect(subs)
+    assert ch and ch[0]["severity"] == "high"
+    big = "ek lamba jawab jo bilkul same hai dono agents ke paas"
+    ch2 = c.detect([{"agent": "a", "task": "t", "answer": big},
+                    {"agent": "b", "task": "t", "answer": big}])
+    assert ch2 and ch2[0]["severity"] == "medium"
+
+
+def test_block_diffusion_validation_and_tries():
+    b = _m("block_diffusion")
+    import pytest
+    with pytest.raises(ValueError):
+        b.draft_blocks("x", n_blocks=0)
+    with pytest.raises(ValueError):
+        b.draft_blocks("x", retries=-1)
+    res = b.draft_blocks("video hook", n_blocks=1)
+    assert "tries" in res["blocks"][0]

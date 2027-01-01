@@ -16,26 +16,39 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOG = os.path.join(ROOT, "data", "cheat-log.jsonl")
 
 
-def detect(submissions: list) -> list:
-    """submissions: [{"agent":..., "task":..., "answer":...}] -> cheats ki list."""
+def _norm(a: str) -> str:
+    """1 Jan upgrade: ' 42 ' aur '42' ek maane — whitespace/case/extra space normalise."""
+    return re.sub(r"\s+", " ", (a or "").strip().lower())
+
+
+def detect(submissions: list, short_len: int = 20) -> list:
+    """submissions: [{"agent":..., "task":..., "answer":...}] -> cheats ki list.
+
+    severity: high = khali/duplicate chhota · medium = same answer bade text me bhi copy
+    """
     cheats = []
     by_task = {}
     for s in submissions:
         by_task.setdefault(s.get("task"), []).append(s)
     for task, subs in by_task.items():
-        seen = Counter((s.get("answer") or "").strip() for s in subs)
+        seen = Counter(_norm(s.get("answer")) for s in subs)
         for s in subs:
-            ans = (s.get("answer") or "").strip()
+            ans = _norm(s.get("answer"))
             if not ans:
-                cheats.append({"agent": s.get("agent"), "task": task, "why": "khali answer"})
-            elif seen[ans] > 1 and len(ans) < 20:
-                cheats.append({"agent": s.get("agent"), "task": task, "why": "duplicate chhota answer"})
+                cheats.append({"agent": s.get("agent"), "task": task, "why": "khali answer",
+                               "severity": "high"})
+            elif seen[ans] > 1:
+                sev = "high" if len(ans) < short_len else "medium"
+                cheats.append({"agent": s.get("agent"), "task": task,
+                               "why": "duplicate chhota answer" if sev == "high" else "duplicate answer",
+                               "severity": sev})
     return cheats
 
 
