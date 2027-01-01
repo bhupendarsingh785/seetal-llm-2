@@ -668,5 +668,16 @@
   "val_ppl": 342.2406647945593,
   "train_loss": 0.0641140565276146,
   "params": 2045440
+ },
+ {
+  "when": "2027-01-01T13:10:16Z",
+  "dataset": "skill-investor-materials",
+  "steps": 6000,
+  "exit": 0,
+  "seconds": 1577.9,
+  "val_ce": 9.917620420455933,
+  "val_ppl": 20284.664180859865,
+  "train_loss": 0.06244637072086334,
+  "params": 2045440
  }
 ]
