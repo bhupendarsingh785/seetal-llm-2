@@ -1,60 +1,60 @@
-,{"stream_name":"stdout","time":8.379657736,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n"}
-,{"stream_name":"stdout","time":8.379660021,"data":"| N/A   33C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
-,{"stream_name":"stdout","time":8.379662212,"data":"|                                         |                        |                  N/A |\n"}
-,{"stream_name":"stdout","time":8.379664406,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
-,{"stream_name":"stdout","time":8.379666625,"data":"\n"}
-,{"stream_name":"stdout","time":8.379668798,"data":"+-----------------------------------------------------------------------------------------+\n"}
-,{"stream_name":"stdout","time":8.379682476,"data":"| Processes:                                                                              |\n"}
-,{"stream_name":"stdout","time":8.379684914,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n"}
-,{"stream_name":"stdout","time":8.379687138,"data":"|        ID   ID                                                               Usage      |\n"}
-,{"stream_name":"stdout","time":8.379689388,"data":"|=========================================================================================|\n"}
-,{"stream_name":"stdout","time":8.379691573,"data":"|  No running processes found                                                             |\n"}
-,{"stream_name":"stdout","time":8.379695463000001,"data":"+-----------------------------------------------------------------------------------------+\n"}
-,{"stream_name":"stdout","time":8.562980409,"data":"GPU + internet OK\n"}
-,{"stream_name":"stdout","time":29.284500622,"data":"\u001b[31mERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\r\n"}
-,{"stream_name":"stdout","time":29.284538471,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.9.0 which is incompatible.\r\n"}
-,{"stream_name":"stdout","time":29.284542564,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.9.0 which is incompatible.\r\n"}
-,{"stream_name":"stdout","time":29.2845454,"data":"moviepy 1.0.3 requires decorator\u003c5.0,\u003e=4.0.2, but you have decorator 5.3.1 which is incompatible.\r\n"}
-,{"stream_name":"stdout","time":29.284548124,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\u001b[0m\u001b[31m\r\n"}
-,{"stream_name":"stdout","time":37.322988904,"data":"\u001b[0mtorch 2.11.0+cu130 cuda True Tesla T4\n"}
-,{"stream_name":"stdout","time":37.523698648,"data":"/kaggle/input/seetal-data False []\n"}
-,{"stream_name":"stdout","time":37.523736167,"data":"/kaggle/input/seetal-video-data False []\n"}
-,{"stream_name":"stdout","time":37.523742189000004,"data":"base: /kaggle/input/datasets/shivanisharma097/seetal-data | /kaggle/input: ['datasets']\n"}
-,{"stream_name":"stdout","time":37.523747183,"data":"files: ['corpus-open-val.txt', 'corpus-open.txt', 'hindi-behaviour.txt', 'hindi-bhavna.txt', 'hindi-gyan.txt', 'hindi-physics-math.txt', 'hindi-sab.txt', 'hindi-sft.jsonl', 'hindi-varnmala.txt', 'sft-masked.npz', 'tokenizer.json', 'train-bundle.txt', 'video-captions.jsonl', 'video-sft.jsonl', 'video-train-bundle-eval.jsonl', 'video-train-bundle.jsonl']\n"}
-,{"stream_name":"stdout","time":37.523752805,"data":"data file: /kaggle/input/datasets/shivanisharma097/seetal-data/video-train-bundle.jsonl\n"}
-,{"stream_name":"stdout","time":37.901516181,"data":"video-sft pairs: 4566\n"}
-,{"stream_name":"stdout","time":37.90155037,"data":"{\"kind\": \"qa\", \"prompt\": \"कितने चलते-फिरते objects दिखे?\", \"response\": \"91 moving object/track dikhe (119 frames, 2.0 fps).\", \"video\": null, \"licence\": \"see manifest\"}\n"}
-,{"stream_name":"stdout","time":37.901558370000004,"data":"videos: 0\n"}
-,{"stream_name":"stdout","time":37.936793052,"data":"no video\n"}
-,{"stream_name":"stderr","time":48.689041505,"data":"Traceback (most recent call last):\n"}
-,{"stream_name":"stderr","time":48.689749691,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
-,{"stream_name":"stderr","time":48.689790738,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
-,{"stream_name":"stderr","time":48.689821364,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":48.689827566,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
-,{"stream_name":"stderr","time":48.689831584,"data":"    raise_for_execution_errors(nb, output_path)\n"}
-,{"stream_name":"stderr","time":48.689834959,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":48.689838392,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
-,{"stream_name":"stderr","time":48.689842001,"data":"    raise error\n"}
-,{"stream_name":"stderr","time":48.689845304,"data":"papermill.exceptions.PapermillExecutionError: \n"}
-,{"stream_name":"stderr","time":48.689848558,"data":"---------------------------------------------------------------------------\n"}
-,{"stream_name":"stderr","time":48.689853956,"data":"Exception encountered at \"In [5]\":\n"}
-,{"stream_name":"stderr","time":48.689860924,"data":"---------------------------------------------------------------------------\n"}
-,{"stream_name":"stderr","time":48.689863251,"data":"ImportError                               Traceback (most recent call last)\n"}
-,{"stream_name":"stderr","time":48.689865456,"data":"/tmp/ipykernel_23/1312295863.py in \u003ccell line: 0\u003e()\n"}
-,{"stream_name":"stderr","time":48.689867749,"data":"      1 # 5) model: SmolVLM2-2.2B (video-capable VLM) 4-bit + LoRA\n"}
-,{"stream_name":"stderr","time":48.689869936,"data":"----\u003e 2 from transformers import AutoProcessor, AutoModelForVision2Seq, BitsAndBytesConfig\n"}
-,{"stream_name":"stderr","time":48.689872308,"data":"      3 MODEL = 'HuggingFaceTB/SmolVLM2-2.2B-Instruct'\n"}
-,{"stream_name":"stderr","time":48.689874498,"data":"      4 bnb = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=torch.float16,\n"}
-,{"stream_name":"stderr","time":48.689876709,"data":"      5                          bnb_4bit_quant_type='nf4', bnb_4bit_use_double_quant=True)\n"}
-,{"stream_name":"stderr","time":48.689878963,"data":"\n"}
-,{"stream_name":"stderr","time":48.689881148,"data":"ImportError: cannot import name 'AutoModelForVision2Seq' from 'transformers' (/usr/local/lib/python3.13/dist-packages/transformers/__init__.py)\n"}
-,{"stream_name":"stderr","time":48.689883587,"data":"\n"}
-,{"stream_name":"stderr","time":50.908051866,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
-,{"stream_name":"stderr","time":50.908081804,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
-,{"stream_name":"stderr","time":51.069383392,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
-,{"stream_name":"stderr","time":51.069411025,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
-,{"stream_name":"stderr","time":51.82586361,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
-,{"stream_name":"stderr","time":51.90254686,"data":"[NbConvertApp] Writing 18674 bytes to __notebook__.ipynb\n"}
-,{"stream_name":"stderr","time":54.481205023,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
-,{"stream_name":"stderr","time":54.999409179,"data":"[NbConvertApp] Writing 315046 bytes to __results__.html\n"}
+,{"stream_name":"stdout","time":8.408748465,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":8.408751873,"data":"| N/A   43C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":8.408755232,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":8.408758524,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":8.408761928,"data":"\n"}
+,{"stream_name":"stdout","time":8.408765057,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":8.408782352,"data":"| Processes:                                                                              |\n"}
+,{"stream_name":"stdout","time":8.408784988,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n"}
+,{"stream_name":"stdout","time":8.408787355,"data":"|        ID   ID                                                               Usage      |\n"}
+,{"stream_name":"stdout","time":8.408789641,"data":"|=========================================================================================|\n"}
+,{"stream_name":"stdout","time":8.408791907,"data":"|  No running processes found                                                             |\n"}
+,{"stream_name":"stdout","time":8.408795484,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":8.598463891,"data":"GPU + internet OK\n"}
+,{"stream_name":"stdout","time":30.709755776,"data":"\u001b[31mERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\r\n"}
+,{"stream_name":"stdout","time":30.709788297,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.9.0 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":30.709793573,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.9.0 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":30.709797829,"data":"moviepy 1.0.3 requires decorator\u003c5.0,\u003e=4.0.2, but you have decorator 5.3.1 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":30.709801986,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\u001b[0m\u001b[31m\r\n"}
+,{"stream_name":"stdout","time":37.274417152,"data":"\u001b[0mtorch 2.11.0+cu130 cuda True Tesla T4\n"}
+,{"stream_name":"stdout","time":37.474882659,"data":"/kaggle/input/seetal-data False []\n"}
+,{"stream_name":"stdout","time":37.474915325,"data":"/kaggle/input/seetal-video-data False []\n"}
+,{"stream_name":"stdout","time":37.474918828,"data":"base: /kaggle/input/datasets/shivanisharma097/seetal-data | /kaggle/input: ['datasets']\n"}
+,{"stream_name":"stdout","time":37.591383181,"data":"files: ['corpus-open-val.txt', 'corpus-open.txt', 'hindi-behaviour.txt', 'hindi-bhavna.txt', 'hindi-gyan.txt', 'hindi-physics-math.txt', 'hindi-sab.txt', 'hindi-sft.jsonl', 'hindi-varnmala.txt', 'sft-masked.npz', 'tokenizer.json', 'train-bundle.txt', 'video-captions.jsonl', 'video-sft.jsonl', 'video-train-bundle-eval.jsonl', 'video-train-bundle.jsonl']\n"}
+,{"stream_name":"stdout","time":37.591416531,"data":"data file: /kaggle/input/datasets/shivanisharma097/seetal-data/video-train-bundle.jsonl 2494185 bytes\n"}
+,{"stream_name":"stdout","time":37.591422135,"data":"video-sft pairs: 4566\n"}
+,{"stream_name":"stdout","time":37.591427344,"data":"{\"kind\": \"qa\", \"prompt\": \"कितने चलते-फिरते objects दिखे?\", \"response\": \"91 moving object/track dikhe (119 frames, 2.0 fps).\", \"video\": null, \"licence\": \"see manifest\"}\n"}
+,{"stream_name":"stdout","time":37.591434521,"data":"videos: 0\n"}
+,{"stream_name":"stdout","time":37.625831305,"data":"no video\n"}
+,{"stream_name":"stderr","time":47.748294909,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":47.748884046,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":47.748902276,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":47.748917343,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":47.748936844,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":47.748940987,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":47.748944288,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":47.7489478,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":47.748952069,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":47.748955766,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":47.748959038,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":47.748962368,"data":"Exception encountered at \"In [5]\":\n"}
+,{"stream_name":"stderr","time":47.748965729,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":47.748969003,"data":"ImportError                               Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":47.748972192,"data":"/tmp/ipykernel_25/1312295863.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":47.748975526,"data":"      1 # 5) model: SmolVLM2-2.2B (video-capable VLM) 4-bit + LoRA\n"}
+,{"stream_name":"stderr","time":47.748978991,"data":"----\u003e 2 from transformers import AutoProcessor, AutoModelForVision2Seq, BitsAndBytesConfig\n"}
+,{"stream_name":"stderr","time":47.748987958,"data":"      3 MODEL = 'HuggingFaceTB/SmolVLM2-2.2B-Instruct'\n"}
+,{"stream_name":"stderr","time":47.748990446,"data":"      4 bnb = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=torch.float16,\n"}
+,{"stream_name":"stderr","time":47.748992747,"data":"      5                          bnb_4bit_quant_type='nf4', bnb_4bit_use_double_quant=True)\n"}
+,{"stream_name":"stderr","time":47.748995099,"data":"\n"}
+,{"stream_name":"stderr","time":47.748997238,"data":"ImportError: cannot import name 'AutoModelForVision2Seq' from 'transformers' (/usr/local/lib/python3.13/dist-packages/transformers/__init__.py)\n"}
+,{"stream_name":"stderr","time":47.748999709,"data":"\n"}
+,{"stream_name":"stderr","time":49.962602784,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":49.962630253,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":50.101137181,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":50.101183745,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":50.848140527,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":50.925306455,"data":"[NbConvertApp] Writing 19349 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":53.537183603,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":54.053999311,"data":"[NbConvertApp] Writing 316866 bytes to __results__.html\n"}
 ]
