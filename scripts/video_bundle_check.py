@@ -52,6 +52,25 @@ def main() -> int:
         meta = json.load(open(mp, encoding="utf-8"))
     if not meta.get("videos"):
         fails.append("meta me videos nahi")
+    # 1 Jan: v2 bundle bhi jaancho (agar hai)
+    import os as _os
+    if _os.path.exists(os.path.join(D, "video-train-bundle-v2.jsonl")):
+        v2 = load("video-train-bundle-v2.jsonl")
+        v2e = load("video-train-bundle-v2-eval.jsonl")
+        if not v2:
+            fails.append("v2 bundle khali")
+        p2 = [(r.get("prompt"), r.get("response")) for r in v2]
+        if len(p2) != len(set(p2)):
+            fails.append("v2 me duplicate pairs")
+        if set(p2) & {(r.get("prompt"), r.get("response")) for r in v2e}:
+            fails.append("v2 train/eval overlap")
+        m2 = {}
+        mp2 = os.path.join(D, "video-bundle-v2-meta.json")
+        if os.path.exists(mp2):
+            m2 = json.load(open(mp2, encoding="utf-8"))
+        if m2.get("missing_types"):
+            fails.append(f"v2 missing types: {m2['missing_types']}")
+        print("v2: train", len(v2), "eval", len(v2e), "missing_types", m2.get("missing_types"))
     for f in fails:
         print("FAIL:", f)
     print("bundle: train", len(tr), "eval", len(ev), "kinds", dict(kinds), "| text mix %.1f%%" % (mix * 100))
