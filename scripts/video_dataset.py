@@ -44,7 +44,11 @@ def main(argv=None) -> int:
     rows = []
     for v in vids:
         try:
-            rows += pairs_for_video(v["path"])
+            ps = pairs_for_video(v["path"])
+            for r in ps:                     # 1 Jan: har pair me video ka naam (v2 bundle ke liye)
+                r["video"] = os.path.basename(v.get("path", ""))
+                r["licence"] = v.get("licence", "see manifest")
+            rows += ps
         except Exception as e:
             print("skip", v.get("name"), str(e)[:80])
     with open(a.out, "w", encoding="utf-8") as f:
