@@ -111,6 +111,36 @@ def consolidate(bank: str, sim: float = 0.8) -> dict:
             "merged": sum(1 for g in groups if g["support"] > 1)}
 
 
+
+def contradict(bank: str) -> dict:
+    """Contradiction resolve (memory-as-a-tool write, 1 Jan 2027).
+
+    Simple rule: do rows jinka subject (pehle 2 shabd) same ho aur numbers alag ho
+    -> contradiction. Naya row jeetta hai (ts bada), purana hata diya jaata hai.
+    """
+    rows = load(bank)
+    def key(t):
+        return " ".join((t or "").lower().split()[:2])
+    by = {}
+    for r in rows:
+        by.setdefault(key(r.get("text")), []).append(r)
+    kept, resolved = [], 0
+    for k, rs in by.items():
+        if len(rs) == 1:
+            kept.append(rs[0]); continue
+        # numbers compare
+        nums = {tuple(sorted(set(__import__("re").findall(r"\d+", r.get("text", ""))))) for r in rs}
+        if len(nums) > 1:
+            # ts same second ho sakta hai -> file me jo baad me aaya wahi naya (rs[-1])
+            kept.append(rs[-1]); resolved += len(rs) - 1
+        else:
+            kept.extend(rs)
+    with open(bank_path(bank), "w", encoding="utf-8") as f:
+        for r in kept:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    return {"resolved": resolved, "rows_after": len(kept)}
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *a):        # chup
         pass
@@ -149,7 +179,8 @@ class Handler(BaseHTTPRequestHandler):
                     {"name": "search", "args": ["bank", "q"]},
                     {"name": "add", "args": ["bank", "text"]},
                     {"name": "brief", "args": ["bank"]},
-                    {"name": "consolidate", "args": ["bank"]}]})
+                    {"name": "consolidate", "args": ["bank"]},
+                    {"name": "contradict", "args": ["bank"]}]})
             if m == "resources/list":
                 return self._send(200, {"resources": [
                     {"uri": "seetal://tasks", "name": "TASKS.json"},
@@ -181,6 +212,8 @@ class Handler(BaseHTTPRequestHandler):
                     return self._send(200, {"result": brief(a.get("bank", "main"))})
                 if name == "consolidate":
                     return self._send(200, {"result": consolidate(a.get("bank", "main"))})
+                if name == "contradict":
+                    return self._send(200, {"result": contradict(a.get("bank", "main"))})
                 return self._send(404, {"error": "unknown tool"})
             return self._send(400, {"error": "unknown method"})
         parts = [p for p in u.path.split("/") if p]
