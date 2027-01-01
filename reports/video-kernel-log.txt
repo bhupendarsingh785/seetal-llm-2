@@ -1,2 +1,60 @@
-The log is empty. A queued or running session has no saved log yet; to stream it, run: kaggle kernels logs shivanisharma097/seetal-video-train -f
-
+,{"stream_name":"stdout","time":42.892481655,"data":"base: /kaggle/input/datasets/shivanisharma097/seetal-data | /kaggle/input: ['datasets']\n"}
+,{"stream_name":"stdout","time":42.892491972,"data":"files: ['corpus-open-val.txt', 'corpus-open.txt', 'hindi-behaviour.txt', 'hindi-bhavna.txt', 'hindi-gyan.txt', 'hindi-physics-math.txt', 'hindi-sab.txt', 'hindi-sft.jsonl', 'hindi-varnmala.txt', 'sft-masked.npz', 'tokenizer.json', 'train-bundle.txt', 'video-captions.jsonl', 'video-sft.jsonl', 'video-train-bundle-eval.jsonl', 'video-train-bundle.jsonl']\n"}
+,{"stream_name":"stdout","time":42.892496906,"data":"data file: /kaggle/input/datasets/shivanisharma097/seetal-data/video-train-bundle.jsonl 2494185 bytes\n"}
+,{"stream_name":"stdout","time":43.011726412,"data":"video-sft pairs: 4566\n"}
+,{"stream_name":"stdout","time":43.011753515,"data":"{\"kind\": \"qa\", \"prompt\": \"कितने चलते-फिरते objects दिखे?\", \"response\": \"91 moving object/track dikhe (119 frames, 2.0 fps).\", \"video\": null, \"licence\": \"see manifest\"}\n"}
+,{"stream_name":"stdout","time":43.01177373,"data":"videos: 0\n"}
+,{"stream_name":"stdout","time":43.050506218,"data":"no video\n"}
+,{"stream_name":"stderr","time":50.991295174,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":50.991320118,"data":"\n"}
+,{"stream_name":"stderr","time":50.991324675,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":51.602927189,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":51.602955558,"data":"\n"}
+,{"stream_name":"stderr","time":51.602965815,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stdout","time":107.94651928,"data":"gradient checkpointing ON\n"}
+,{"stream_name":"stdout","time":107.94658736,"data":"trainable params: 21,073,920 || all params: 2,267,858,800 || trainable%: 0.9292\n"}
+,{"stream_name":"stderr","time":107.947577526,"data":"/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py:3207: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.\n"}
+,{"stream_name":"stderr","time":107.947593317,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":107.947598497,"data":"\n"}
+,{"stream_name":"stderr","time":107.947603395,"data":"/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py:3207: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.\n"}
+,{"stream_name":"stderr","time":107.947609282,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":108.143770642,"data":"train 4109 val 457\n"}
+,{"stream_name":"stderr","time":113.999400406,"data":"/tmp/ipykernel_23/794250976.py:41: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stderr","time":113.999432503,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)\n"}
+,{"stream_name":"stderr","time":113.99943949,"data":"  STEP_LOG.append(float(loss))\n"}
+,{"stream_name":"stderr","time":113.999444919,"data":"\n"}
+,{"stream_name":"stderr","time":113.999449909,"data":"/tmp/ipykernel_23/794250976.py:41: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stderr","time":113.999455624,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)\n"}
+,{"stream_name":"stderr","time":113.999461334,"data":"  STEP_LOG.append(float(loss))\n"}
+,{"stream_name":"stderr","time":121.816528921,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":121.817114406,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":121.817141837,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":121.817147715,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":121.817162411,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":121.817166859,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":121.817169931,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":121.817173058,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":121.817177071,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":121.817180519,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":121.817183806,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":121.817187649,"data":"Exception encountered at \"In [6]\":\n"}
+,{"stream_name":"stderr","time":121.817190838,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":121.817193921,"data":"NameError                                 Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":121.817197236,"data":"/tmp/ipykernel_23/794250976.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":121.81720058,"data":"     43         torch.cuda.empty_cache()          # 1 Jan: OOM fix\n"}
+,{"stream_name":"stderr","time":121.817203727,"data":"     44         if len(STEP_LOG) % 10 == 0:\n"}
+,{"stream_name":"stderr","time":121.817207139,"data":"---\u003e 45             print('ep', ep, 'step', len(STEP_LOG), 'loss', round(float(loss), 4))\n"}
+,{"stream_name":"stderr","time":121.817210776,"data":"     46 print('avg loss', sum(STEP_LOG)/max(1,len(STEP_LOG)))\n"}
+,{"stream_name":"stderr","time":121.817214005,"data":"     47 \n"}
+,{"stream_name":"stderr","time":121.817217333,"data":"\n"}
+,{"stream_name":"stderr","time":121.817220337,"data":"NameError: name 'loss' is not defined\n"}
+,{"stream_name":"stderr","time":121.817223539,"data":"\n"}
+,{"stream_name":"stderr","time":123.975860653,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":123.975891837,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":124.123355751,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":124.123380784,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":124.880388868,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":124.992684068,"data":"[NbConvertApp] Writing 362260 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":127.490027884,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":128.045255209,"data":"[NbConvertApp] Writing 602101 bytes to __results__.html\n"}
+]
