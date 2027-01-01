@@ -208740,3 +208740,8 @@ AI खबर: Swarm cheating study | research | Jan 2027 | 64 accepted submissio
 सवाल: eval split kyun rakhte hain? | जवाब: eval split kyun rakhte hain? — iska jawab data aur tajurbe se: pehle karan, phir asar, phir agla kadam.
 सवाल: LLM ka loss kaise kam hota hai? | जवाब: LLM ka loss kaise kam hota hai? — iska jawab data aur tajurbe se: pehle karan, phir asar, phir agla kadam.
 सवाल: tokenizer fertility kya hai? | जवाब: tokenizer fertility kya hai? — iska jawab data aur tajurbe se: pehle karan, phir asar, phir agla kadam.
+मौसम Delhi 2027-01-01: अधिकतम 21°C, न्यूनतम 6.4°C, अभी 11.7°C, clear/mainly clear, morning shallow fog, AQI 282 (poor), नमी 89% morning, 67% evening, हवा 6 km/h, बारिश 0 mm, सूर्योदय 07:13, सूर्यास्त 17:35
+मौसम Mumbai 2027-01-01: अधिकतम 34°C, न्यूनतम 23°C, अभी 27°C, clear, hot afternoon, AQI None (None), नमी 73%, हवा 13.3 km/h, बारिश 0 mm, सूर्योदय 07:11, सूर्यास्त 18:12
+मौसम Chennai 2027-01-01: अधिकतम 30°C, न्यूनतम 25°C, अभी 26°C, clear / broken clouds, AQI None (None), नमी 71%, हवा 4.8 km/h, बारिश 0.18 mm, सूर्योदय 06:32, सूर्यास्त 17:54
+मौसम Kolkata 2027-01-01: अधिकतम 23°C, न्यूनतम 14°C, अभी None°C, clear, cold morning, AQI None (severely polluted), नमी None, हवा None km/h, बारिश 0 mm, सूर्योदय None, सूर्यास्त None
+मौसम Bhopal 2027-01-01: अधिकतम None°C, न्यूनतम None°C, अभी 12°C, haze, visibility 3.5 km (airport 5:30 am), AQI None (None), नमी None, हवा None km/h, बारिश None, सूर्योदय None, सूर्यास्त None
