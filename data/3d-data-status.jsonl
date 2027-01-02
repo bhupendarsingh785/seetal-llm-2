@@ -1,2 +1,2 @@
-{"name": "ABO collected (hamara)", "kind": "3d-data", "detail": "259 image<->mesh pairs: 259 GLB (g_*.glb) + 246 images; github.com/bhupendarsingh785/Seetal-3d-data; Kaggle dataset shivanisharma097/seetal-3d-data; median faces 17,664; CC BY 4.0; 259/500 target", "date": "2027-01-02"}
-{"name": "ABO 3D training kernel", "kind": "3d-train", "detail": "kaggle/3d-kernel seetal_3d_train.py — TripoSR LoRA (r16) + chamfer loss loop 2 ep x 60 pairs, T4, checkpoint triposr_abo_lora.pt", "date": "2027-01-02"}
+{"name": "ABO collected (hamara)", "kind": "3d-data", "detail": "379 image<->mesh pairs: Seetal-3d-data 259 + Seetal-3d-data-2 120 (GLB + images + manifest); median faces 17,664; CC BY 4.0; 379/500 target (76%)", "date": "2027-01-02"}
+{"name": "ABO 3D training kernel", "kind": "3d-train", "detail": "kaggle/3d-kernel seetal_3d_train.py — TripoSR LoRA (r16) + chamfer loss loop, T4", "date": "2027-01-02"}

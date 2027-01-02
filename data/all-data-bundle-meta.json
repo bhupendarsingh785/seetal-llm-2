@@ -1,6 +1,6 @@
 {
- "rows": 68366,
- "naye": 2,
+ "rows": 68397,
+ "naye": 31,
  "by_src": {
   "hindi-shabdawali.jsonl": 46480,
   "video-train-bundle-v2.jsonl": 5096,
@@ -27,6 +27,7 @@
   "hindi-bhav-gehrai.jsonl": 30,
   "self-distill.jsonl": 30,
   "trending-emotions-2027-01-01.jsonl": 30,
+  "docs/DATA-GAP-2027.md": 29,
   "hindi-bolne-ke-tarike.jsonl": 25,
   "docs/VIDEO-SCRIPTS/neuralink-short.md": 24,
   "docs/VIDEO-SCRIPTS/how-ai-model-trained-short.md": 23,
@@ -42,14 +43,14 @@
   "hindi-swar-uchcharan.jsonl": 11,
   "hindi-emotion-lexicon.jsonl": 10,
   "weather-2027-01-01.jsonl": 5,
-  "3d-data-status.jsonl": 2,
+  "3d-data-status.jsonl": 4,
   "cheat-log.jsonl": 1
  },
  "by_kind": {
   "data": 58258,
   "qa": 8483,
   "text": 1179,
-  "note": 135,
+  "note": 164,
   "trend": 92,
   "song": 45,
   "caption": 43,
@@ -61,6 +62,8 @@
   "dialect": 6,
   "model": 3,
   "dataset+model": 2,
+  "3d-data": 2,
+  "3d-train": 2,
   "report": 1,
   "method": 1,
   "fact": 1,
@@ -86,8 +89,6 @@
   "scared": 1,
   "formal": 1,
   "rural": 1,
-  "urban": 1,
-  "3d-data": 1,
-  "3d-train": 1
+  "urban": 1
  }
 }

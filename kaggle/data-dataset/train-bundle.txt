@@ -277050,3 +277050,34 @@ data: 3D-FUTURE / 3D-FRONT | {"name": "3D-FUTURE / 3D-FRONT", "year": 0.99901039
 data: MeshLex-Data-Source (HF) | {"name": "MeshLex-Data-Source (HF)", "year": 2026, "scale": "158,588 GLB meshes, 281.5 GB", "fmt": "geometry-only GLB", "licence": "mixed (ABO CC-BY, Objaverse per-object, ShapeNet/3D-Front research)", "note": "ABO 7,952 · ShapeNet 52,472 · Objaverse 45,975 · 3D-Front 52,189; median faces 18,584"}
 3d-data: ABO collected (hamara) | {"name": "ABO collected (hamara)", "kind": "3d-data", "detail": "259 image<->mesh pairs: 259 GLB (g_*.glb) + 246 images; github.com/bhupendarsingh785/Seetal-3d-data; Kaggle dataset shivanisharma097/seetal-3d-data; median faces 17,664; CC BY 4.0; 259/500 target", "date": "2027-01-02"}
 3d-train: ABO 3D training kernel | {"name": "ABO 3D training kernel", "kind": "3d-train", "detail": "kaggle/3d-kernel seetal_3d_train.py — TripoSR LoRA (r16) + chamfer loss loop 2 ep x 60 pairs, T4, checkpoint triposr_abo_lora.pt", "date": "2027-01-02"}
+3d-data: ABO collected (hamara) | {"name": "ABO collected (hamara)", "kind": "3d-data", "detail": "379 image<->mesh pairs: Seetal-3d-data 259 + Seetal-3d-data-2 120 (GLB + images + manifest); median faces 17,664; CC BY 4.0; 379/500 target (76%)", "date": "2027-01-02"}
+3d-train: ABO 3D training kernel | {"name": "ABO 3D training kernel", "kind": "3d-train", "detail": "kaggle/3d-kernel seetal_3d_train.py — TripoSR LoRA (r16) + chamfer loss loop, T4", "date": "2027-01-02"}
+| **OverMaps (OVR)** | 213K+ real scenes · 106M images · ~832 TB; 360Cam 2,712 scenes · 29 countries · 60 TB · 2,200 km | smartphone ARKit/ARCore · RGB, 4x4 poses, **3DGS**, COLMAP, depth, Qwen3-VL captions |
+| **WorldRover-10M** | 10M sequences | Unreal Engine render · RGB + metric depth + camera trajectory + action signals + optical flow + 2D/3D tracks |
+| **WildWorld** | 108M+ frames · 450+ actions | AAA game (Monster Hunter Wilds) · skeleton, world state, camera pose, depth |
+| **SceneScribe-1M** | 1M videos | text + camera params + dense depth + 3D point tracks |
+| **SpatialVID** | 21,000 h raw → 2.7M clips (7,089 h) | per-frame camera pose, depth, dynamic masks, motion instructions |
+| **NVIDIA Lyra-SDG** | 59,031 images + 7,378 videos → 354,186 + 44,268 videos | 6 camera trajectories per sample, RGB + poses + depth (CC-BY-4.0) |
+| **NVIDIA SDG-SynHuman** | 236,937 clips · 5,841 h | 4,050 digital humans, 8,184 animations, 198 indoor + 200 outdoor environments |
+| **OmniWorld** (ICLR 2026) | multi-domain 4D | 4D world modeling: geometry + temporal dynamics |
+| **Objaverse-XL** | 10.85M objects | 3D mesh (ODC-By) |
+| **ABO** | 7,953 models · 147,702 listings | real product 3D (hamara source) |
+| **MeshLex (HF)** | 158,588 GLB · 281.5 GB | ABO + ShapeNet + Objaverse + 3D-FRONT |
+| **OmniObject3D** | 6,000 scans · 190 cat | mesh + point cloud + multi-view + video |
+- **ABO: 259 image<->mesh pairs** (259 GLB + 246 images) — **ABO ke 7,953 ka 3.3%**
+- Video: 1173 open-licence videos (Wikimedia), video-sft 5,250 pairs, video bundle v2 (5101 train / 567 eval)
+- Text: 277,052 lines train-bundle; ALL-DATA-BUNDLE 68,366 rows
+- Weather, movies, songs, trending videos, AI news, computer-use data (research se)
+| Cheez | Industry | Hamare paas | Gap |
+| 3D mesh pairs | Objaverse-XL 10.85M / ABO 7,953 | **259** | **~30,000×** |
+| Multi-view + camera pose | SpatialVID 2.7M clips / Lyra 354K | 0 | **0** |
+| Depth + point track | SceneScribe 1M | 0 | 0 |
+| 4D world model data | OmniWorld / WorldRover 10M | 0 | 0 |
+| 3DGS scenes | OverMaps 213K | 0 | 0 |
+| Human animation (digital humans) | NVIDIA SynHuman 236,937 clips | 0 | 0 |
+| Action-conditioned world | WildWorld 108M frames | 0 | 0 |
+1. **ABO 7,953 tak** — S3 par sab available (CC BY 4.0) → 259 → 500 → 7,953 (disk/GitHub space chahiye)
+2. **Objaverse** (HF `allenai/objaverse`) — shard 5,000 obj = 14.6 GB; ek shard se 5,000 pairs
+3. **NVIDIA Lyra-SDG** (CC-BY-4.0, HF) — multi-view + poses + depth, 59K images → 354K videos
+4. **SceneScribe-1M / SpatialVID** — camera pose + depth video (bad me)
+5. **OverMaps / WorldRover / WildWorld** — bade (TB-scale), baad me
