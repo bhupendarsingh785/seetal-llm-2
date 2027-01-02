@@ -291,7 +291,7 @@
    "id": 41,
    "title": "ABO 500 image<->mesh pairs (task #26 jari): 15 ho gaye (442MB GLB + 5.9MB photos) -> baaki listing partitions (507 hits/part), 4-view render 512x512 -> TripoSR fine-tune (task #25)",
    "status": "open",
-   "note": "scripts/abo_collect.py --n --part; data/abo-manifest.json",
+   "note": "ABO 131 image<->mesh pairs ho gaye (40 -> 131; 116 me image hai; 131 GLB / 2.8GB /scratch/work/abo). Disk: 2.0GB free — 500 tak jaane se pehle space chahiye (ya GLB chhote subset). script: scripts/abo_collect.py --n N --part P (listings part 0,1,2...)",
    "added": "2026-12-30 17:13 UTC"
   },
   {
