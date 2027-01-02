@@ -1,6 +1,6 @@
 {
- "rows": 68526,
- "naye": 0,
+ "rows": 68539,
+ "naye": 13,
  "by_src": {
   "hindi-shabdawali.jsonl": 46480,
   "video-train-bundle-v2.jsonl": 5096,
@@ -42,6 +42,7 @@
   "hindi-matra-uchcharan.jsonl": 14,
   "self-understanding.jsonl": 14,
   "3d-datasets-2027.jsonl": 13,
+  "session-gyan-2027-01-02.jsonl": 13,
   "hindi-chalna.jsonl": 12,
   "hindi-sambandh.jsonl": 12,
   "hindi-uchcharan-niyam.jsonl": 12,
@@ -63,6 +64,7 @@
   "video": 39,
   "framework": 17,
   "benchmark": 16,
+  "gyan": 13,
   "dataset": 12,
   "topic": 8,
   "dialect": 6,
