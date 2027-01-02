@@ -261,5 +261,19 @@
   "ok": false,
   "at": 1798886172,
   "when": "2027-01-02T10:36:12Z"
+ },
+ {
+  "action": "status",
+  "api_ok": false,
+  "kernels": {
+   "shivanisharma097/seetal-gpu-probe": "UNKNOWN",
+   "shivanisharma097/seetal-gpu-v2": "QUEUED"
+  },
+  "active_kernel": "shivanisharma097/seetal-gpu-v2",
+  "kernels_ok": true,
+  "note": "COMPLETE = kernel khatam; training success ke liye push ka gpu field dekho",
+  "ok": false,
+  "at": 1798886328,
+  "when": "2027-01-02T10:38:48Z"
  }
 ]
