@@ -24,6 +24,21 @@ def load_voices(path: str = VOICES_PATH) -> dict:
     return {v["id"]: v for v in d.get("voices", [])}
 
 
+KOKORO_HINDI = ("hf_alpha", "hf_beta", "hm_omega", "hm_psi")
+FEM_KOKORO = ("hf_alpha", "hf_beta")
+MALE_KOKORO = ("hm_omega", "hm_psi")
+
+
+def resolve_base_voice(v: dict, idx: int = 0) -> str:
+    """Kokoro Hindi ke 4 hi voices hain. Piper/Prakriti wale naam Kokoro me 404 dete hain
+    -> gender ke hisaab se Kokoro voice par fallback, pitch/rate se alag rakhte hain."""
+    bv = v.get("base_voice", "")
+    if bv in KOKORO_HINDI:
+        return bv
+    pool = FEM_KOKORO if v.get("gender") == "f" else MALE_KOKORO
+    return pool[idx % len(pool)]
+
+
 def pitch_shift(a: np.ndarray, semitones: float) -> np.ndarray:
     """Resample se pitch shift (duration bhi badalta hai, par bhav me theek)."""
     if abs(semitones) < 0.05:
@@ -51,6 +66,8 @@ def synth(text: str, voice_id: str, bhav: str = "neutral", intensity: float = 1.
     from kokoro import KPipeline
     voices = voices or load_voices()
     v = voices.get(voice_id) or next(iter(voices.values()))
+    idx = list(voices).index(voice_id) if voice_id in voices else 0
+    bv = resolve_base_voice(v, idx)
     if pipe is None:
         pipe = KPipeline(lang_code="h")
     rate_b, pitch_b = prosody(bhav)
@@ -58,7 +75,7 @@ def synth(text: str, voice_id: str, bhav: str = "neutral", intensity: float = 1.
     pitch = (v.get("pitch_st") or 0) + pitch_b * intensity
     parts = []
     for sent in split_sentences(text):
-        outs = list(pipe(sent, voice=v.get("base_voice", "hf_alpha"), speed=max(0.6, min(1.6, rate))))
+        outs = list(pipe(sent, voice=bv, speed=max(0.6, min(1.6, rate))))
         a = np.concatenate([o.audio.numpy() if hasattr(o.audio, "numpy") else np.asarray(o.audio) for o in outs]).astype(np.float32)
         a = pitch_shift(a, pitch)
         parts.append(a)

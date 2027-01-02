@@ -1,7 +1,7 @@
 {
  "count": 72,
  "sr": 24000,
- "note": "VAANI character voices — har character ki apni awaaz (teacher base + pitch + rate + bhav)",
+ "note": "VAANI character voices — har character ki apni awaaz (teacher base + pitch + rate + bhav) | 2 Jan 2027: har voice unique (base_voice+pitch+rate+bhav); non-Kokoro base_voice -> Kokoro fallback",
  "voices": [
   {
    "id": "sita",
@@ -662,7 +662,7 @@
    "role": "बच्चा/बच्ची (12)",
    "teacher": "kokoro",
    "base_voice": "hm_omega",
-   "pitch_st": -2,
+   "pitch_st": -1.75,
    "rate": 1.08,
    "bhav": "prem"
   },
@@ -675,7 +675,7 @@
    "role": "बच्चा/बच्ची (12)",
    "teacher": "kokoro",
    "base_voice": "hf_alpha",
-   "pitch_st": -2,
+   "pitch_st": -1.75,
    "rate": 1.08,
    "bhav": "prem"
   },
@@ -714,7 +714,7 @@
    "role": "लड़का/लड़की (18)",
    "teacher": "kokoro",
    "base_voice": "hm_omega",
-   "pitch_st": 1,
+   "pitch_st": 1.25,
    "rate": 1.08,
    "bhav": "prem"
   },
@@ -727,7 +727,7 @@
    "role": "लड़का/लड़की (18)",
    "teacher": "kokoro",
    "base_voice": "hf_alpha",
-   "pitch_st": 1,
+   "pitch_st": 1.25,
    "rate": 1.08,
    "bhav": "prem"
   },
@@ -766,7 +766,7 @@
    "role": "जवान (28)",
    "teacher": "kokoro",
    "base_voice": "hm_omega",
-   "pitch_st": -1,
+   "pitch_st": -0.75,
    "rate": 0.95,
    "bhav": "prem"
   },
@@ -779,7 +779,7 @@
    "role": "जवान (28)",
    "teacher": "kokoro",
    "base_voice": "hf_alpha",
-   "pitch_st": -1,
+   "pitch_st": -0.75,
    "rate": 0.95,
    "bhav": "prem"
   },
@@ -792,7 +792,7 @@
    "role": "बड़ा (35)",
    "teacher": "kokoro",
    "base_voice": "hm_omega",
-   "pitch_st": -1,
+   "pitch_st": -0.5,
    "rate": 0.95,
    "bhav": "prem"
   },
@@ -805,7 +805,7 @@
    "role": "बड़ा (35)",
    "teacher": "kokoro",
    "base_voice": "hf_alpha",
-   "pitch_st": -1,
+   "pitch_st": -0.5,
    "rate": 0.95,
    "bhav": "prem"
   },
@@ -818,7 +818,7 @@
    "role": "आदमी/औरत (45)",
    "teacher": "kokoro",
    "base_voice": "hm_omega",
-   "pitch_st": -1,
+   "pitch_st": -0.25,
    "rate": 0.95,
    "bhav": "prem"
   },
@@ -831,7 +831,7 @@
    "role": "आदमी/औरत (45)",
    "teacher": "kokoro",
    "base_voice": "hf_alpha",
-   "pitch_st": -1,
+   "pitch_st": -0.25,
    "rate": 0.95,
    "bhav": "prem"
   },
@@ -870,7 +870,7 @@
    "role": "बुजुर्ग (60)",
    "teacher": "kokoro",
    "base_voice": "hm_omega",
-   "pitch_st": -2,
+   "pitch_st": -1.75,
    "rate": 0.88,
    "bhav": "prem"
   },
@@ -883,7 +883,7 @@
    "role": "बुजुर्ग (60)",
    "teacher": "kokoro",
    "base_voice": "hf_alpha",
-   "pitch_st": -2,
+   "pitch_st": -1.75,
    "rate": 0.88,
    "bhav": "prem"
   },
@@ -896,7 +896,7 @@
    "role": "बुजुर्ग (68)",
    "teacher": "kokoro",
    "base_voice": "hm_omega",
-   "pitch_st": -2,
+   "pitch_st": -1.5,
    "rate": 0.88,
    "bhav": "prem"
   },
@@ -909,7 +909,7 @@
    "role": "बुजुर्ग (68)",
    "teacher": "kokoro",
    "base_voice": "hf_alpha",
-   "pitch_st": -2,
+   "pitch_st": -1.5,
    "rate": 0.88,
    "bhav": "prem"
   },
@@ -922,7 +922,7 @@
    "role": "वृद्ध (75)",
    "teacher": "kokoro",
    "base_voice": "hm_omega",
-   "pitch_st": -2,
+   "pitch_st": -1.25,
    "rate": 0.88,
    "bhav": "prem"
   },
@@ -935,7 +935,7 @@
    "role": "वृद्ध (75)",
    "teacher": "kokoro",
    "base_voice": "hf_alpha",
-   "pitch_st": -2,
+   "pitch_st": -1.25,
    "rate": 0.88,
    "bhav": "prem"
   }
