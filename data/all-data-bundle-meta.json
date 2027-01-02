@@ -1,6 +1,6 @@
 {
- "rows": 73725,
- "naye": 5186,
+ "rows": 74420,
+ "naye": 695,
  "by_src": {
   "hindi-shabdawali.jsonl": 46480,
   "wiki-hi-2027-01-02.jsonl": 5160,
@@ -9,6 +9,7 @@
   "video-sft-all.jsonl": 4489,
   "video-train-bundle.jsonl": 3644,
   "hindi-sft.jsonl": 1241,
+  "fineweb2-hi-2027-01-02.jsonl": 695,
   "video-train-bundle-eval.jsonl": 508,
   "video-train-bundle-v2-eval.jsonl": 457,
   "vaani-sentences.jsonl": 400,
@@ -58,7 +59,7 @@
  "by_kind": {
   "data": 58296,
   "qa": 8483,
-  "gyan": 5173,
+  "gyan": 5868,
   "text": 1179,
   "note": 281,
   "trend": 92,
