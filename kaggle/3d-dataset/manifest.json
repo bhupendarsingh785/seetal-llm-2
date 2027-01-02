@@ -2537,5 +2537,1205 @@
   "faces": 20764,
   "vertices": 11470,
   "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B071777YN3",
+  "glb": "B071777YN3.glb",
+  "image": "B071777YN3.jpg",
+  "faces": 5000,
+  "vertices": 2778,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07QHYDDS1",
+  "glb": "B07QHYDDS1.glb",
+  "image": "B07QHYDDS1.jpg",
+  "faces": 38274,
+  "vertices": 20424,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07B4WR39P",
+  "glb": "B07B4WR39P.glb",
+  "image": "B07B4WR39P.jpg",
+  "faces": 1504,
+  "vertices": 894,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07P5LMG29",
+  "glb": "B07P5LMG29.glb",
+  "image": "B07P5LMG29.jpg",
+  "faces": 28952,
+  "vertices": 15764,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07QBQCG1R",
+  "glb": "B07QBQCG1R.glb",
+  "image": "B07QBQCG1R.jpg",
+  "faces": 41240,
+  "vertices": 22788,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B0719STLL8",
+  "glb": "B0719STLL8.glb",
+  "image": "B0719STLL8.jpg",
+  "faces": 1408,
+  "vertices": 818,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B078JGLJMQ",
+  "glb": "B078JGLJMQ.glb",
+  "image": "B078JGLJMQ.jpg",
+  "faces": 10368,
+  "vertices": 5505,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07B4WKMB1",
+  "glb": "B07B4WKMB1.glb",
+  "image": "B07B4WKMB1.jpg",
+  "faces": 9472,
+  "vertices": 5208,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07B3XXD3P",
+  "glb": "B07B3XXD3P.glb",
+  "image": "B07B3XXD3P.jpg",
+  "faces": 39490,
+  "vertices": 28805,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07JLZC571",
+  "glb": "B07JLZC571.glb",
+  "image": "B07JLZC571.jpg",
+  "faces": 5768,
+  "vertices": 2992,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07VSV4783",
+  "glb": "B07VSV4783.glb",
+  "image": "B07VSV4783.jpg",
+  "faces": 45054,
+  "vertices": 24926,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07B515Q6F",
+  "glb": "B07B515Q6F.glb",
+  "image": "B07B515Q6F.jpg",
+  "faces": 960,
+  "vertices": 530,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07DBHCKHY",
+  "glb": "B07DBHCKHY.glb",
+  "image": "B07DBHCKHY.jpg",
+  "faces": 37773,
+  "vertices": 20293,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07NR2M291",
+  "glb": "B07NR2M291.glb",
+  "image": "B07NR2M291.jpg",
+  "faces": 79640,
+  "vertices": 55593,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07B4MG9H2",
+  "glb": "B07B4MG9H2.glb",
+  "image": "B07B4MG9H2.jpg",
+  "faces": 51604,
+  "vertices": 28675,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B075YLSBMR",
+  "glb": "B075YLSBMR.glb",
+  "image": "B075YLSBMR.jpg",
+  "faces": 1040,
+  "vertices": 738,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B0725Z9MXM",
+  "glb": "B0725Z9MXM.glb",
+  "image": "B0725Z9MXM.jpg",
+  "faces": 11864,
+  "vertices": 11245,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B082VLYQWX",
+  "glb": "B082VLYQWX.glb",
+  "image": "B082VLYQWX.jpg",
+  "faces": 1161464,
+  "vertices": 609185,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07JLSNZ1K",
+  "glb": "B07JLSNZ1K.glb",
+  "image": "B07JLSNZ1K.jpg",
+  "faces": 29736,
+  "vertices": 16922,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07L8DQQ4Q",
+  "glb": "B07L8DQQ4Q.glb",
+  "image": "B07L8DQQ4Q.jpg",
+  "faces": 12566,
+  "vertices": 7733,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B0725Z9MX3",
+  "glb": "B0725Z9MX3.glb",
+  "image": "B0725Z9MX3.jpg",
+  "faces": 500,
+  "vertices": 412,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07TZMWH8M",
+  "glb": "B07TZMWH8M.glb",
+  "image": "B07TZMWH8M.jpg",
+  "faces": 17664,
+  "vertices": 9710,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07P5LLX43",
+  "glb": "B07P5LLX43.glb",
+  "image": "B07P5LLX43.jpg",
+  "faces": 41888,
+  "vertices": 23925,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07VDD538M",
+  "glb": "B07VDD538M.glb",
+  "image": "B07VDD538M.jpg",
+  "faces": 25468,
+  "vertices": 19337,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07QGG3PVY",
+  "glb": "B07QGG3PVY.glb",
+  "image": "B07QGG3PVY.jpg",
+  "faces": 1968,
+  "vertices": 1174,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07P6JV16D",
+  "glb": "B07P6JV16D.glb",
+  "image": "B07P6JV16D.jpg",
+  "faces": 37872,
+  "vertices": 20720,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B075YP4WVQ",
+  "glb": "B075YP4WVQ.glb",
+  "image": "B075YP4WVQ.jpg",
+  "faces": 34544,
+  "vertices": 19404,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07HPQ7HB5",
+  "glb": "B07HPQ7HB5.glb",
+  "image": "B07HPQ7HB5.jpg",
+  "faces": 37372,
+  "vertices": 22952,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07K4YXTZH",
+  "glb": "B07K4YXTZH.glb",
+  "image": "B07K4YXTZH.jpg",
+  "faces": 19582,
+  "vertices": 11813,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B071PDYKYB",
+  "glb": "B071PDYKYB.glb",
+  "image": "B071PDYKYB.jpg",
+  "faces": 7680,
+  "vertices": 4400,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B075YLTDZP",
+  "glb": "B075YLTDZP.glb",
+  "image": "B075YLTDZP.jpg",
+  "faces": 394,
+  "vertices": 309,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07QC85X9C",
+  "glb": "B07QC85X9C.glb",
+  "image": "B07QC85X9C.jpg",
+  "faces": 94008,
+  "vertices": 55587,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B072C5WNZF",
+  "glb": "B072C5WNZF.glb",
+  "image": "B072C5WNZF.jpg",
+  "faces": 1328,
+  "vertices": 942,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B075YLTFH9",
+  "glb": "B075YLTFH9.glb",
+  "image": "B075YLTFH9.jpg",
+  "faces": 1020,
+  "vertices": 792,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07CB54MM3",
+  "glb": "B07CB54MM3.glb",
+  "image": "B07CB54MM3.jpg",
+  "faces": 47428,
+  "vertices": 28219,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07B4W5V3C",
+  "glb": "B07B4W5V3C.glb",
+  "image": "B07B4W5V3C.jpg",
+  "faces": 34412,
+  "vertices": 19271,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B00NO73Q84",
+  "glb": "B00NO73Q84.glb",
+  "image": "B00NO73Q84.jpg",
+  "faces": 29768,
+  "vertices": 17812,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07B4SC2KW",
+  "glb": "B07B4SC2KW.glb",
+  "image": "B07B4SC2KW.jpg",
+  "faces": 39732,
+  "vertices": 25258,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07TJVTZRF",
+  "glb": "B07TJVTZRF.glb",
+  "image": "B07TJVTZRF.jpg",
+  "faces": 41494,
+  "vertices": 24493,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B082Q9C9YJ",
+  "glb": "B082Q9C9YJ.glb",
+  "image": "B082Q9C9YJ.jpg",
+  "faces": 130044,
+  "vertices": 72519,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07TZ9BMJG",
+  "glb": "B07TZ9BMJG.glb",
+  "image": "B07TZ9BMJG.jpg",
+  "faces": 27368,
+  "vertices": 25913,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07HSKY87X",
+  "glb": "B07HSKY87X.glb",
+  "image": "B07HSKY87X.jpg",
+  "faces": 2870,
+  "vertices": 1757,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B071SHLFLM",
+  "glb": "B071SHLFLM.glb",
+  "image": "B071SHLFLM.jpg",
+  "faces": 2416,
+  "vertices": 1318,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07JGPK68C",
+  "glb": "B07JGPK68C.glb",
+  "image": "B07JGPK68C.jpg",
+  "faces": 8704,
+  "vertices": 5864,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B073P1S8VZ",
+  "glb": "B073P1S8VZ.glb",
+  "image": "B073P1S8VZ.jpg",
+  "faces": 1760,
+  "vertices": 1026,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07SJ75Y1M",
+  "glb": "B07SJ75Y1M.glb",
+  "image": "B07SJ75Y1M.jpg",
+  "faces": 2860,
+  "vertices": 2140,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B075NP5K3L",
+  "glb": "B075NP5K3L.glb",
+  "image": "B075NP5K3L.jpg",
+  "faces": 15828,
+  "vertices": 9821,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B082JH6LSF",
+  "glb": "B082JH6LSF.glb",
+  "image": "B082JH6LSF.jpg",
+  "faces": 14425,
+  "vertices": 9875,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B0728NWFGY",
+  "glb": "B0728NWFGY.glb",
+  "image": "B0728NWFGY.jpg",
+  "faces": 10376,
+  "vertices": 6256,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B075X1T4ZS",
+  "glb": "B075X1T4ZS.glb",
+  "image": "B075X1T4ZS.jpg",
+  "faces": 30072,
+  "vertices": 16141,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07DB92HMS",
+  "glb": "B07DB92HMS.glb",
+  "image": "B07DB92HMS.jpg",
+  "faces": 46480,
+  "vertices": 25909,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07MM5H3HX",
+  "glb": "B07MM5H3HX.glb",
+  "image": "B07MM5H3HX.jpg",
+  "faces": 6392,
+  "vertices": 4474,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07QV18T5Y",
+  "glb": "B07QV18T5Y.glb",
+  "image": "B07QV18T5Y.jpg",
+  "faces": 9433,
+  "vertices": 6703,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07HYY8ZGY",
+  "glb": "B07HYY8ZGY.glb",
+  "image": "B07HYY8ZGY.jpg",
+  "faces": 15422,
+  "vertices": 9419,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B084T9X9NN",
+  "glb": "B084T9X9NN.glb",
+  "image": "B084T9X9NN.jpg",
+  "faces": 14696,
+  "vertices": 8490,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07QFRSLZB",
+  "glb": "B07QFRSLZB.glb",
+  "image": "B07QFRSLZB.jpg",
+  "faces": 23648,
+  "vertices": 12817,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B075YZ16V7",
+  "glb": "B075YZ16V7.glb",
+  "image": "B075YZ16V7.jpg",
+  "faces": 25064,
+  "vertices": 16864,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07MBFD87N",
+  "glb": "B07MBFD87N.glb",
+  "image": "B07MBFD87N.jpg",
+  "faces": 21456,
+  "vertices": 12635,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07QJXW4VD",
+  "glb": "B07QJXW4VD.glb",
+  "image": "B07QJXW4VD.jpg",
+  "faces": 58128,
+  "vertices": 31920,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07QTD9VPM",
+  "glb": "B07QTD9VPM.glb",
+  "image": "B07QTD9VPM.jpg",
+  "faces": 47932,
+  "vertices": 27341,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07BWK7JWZ",
+  "glb": "B07BWK7JWZ.glb",
+  "image": "B07BWK7JWZ.jpg",
+  "faces": 81256,
+  "vertices": 43902,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07JY3NNPK",
+  "glb": "B07JY3NNPK.glb",
+  "image": "B07JY3NNPK.jpg",
+  "faces": 46186,
+  "vertices": 25156,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B082BL4G1J",
+  "glb": "B082BL4G1J.glb",
+  "image": "B082BL4G1J.jpg",
+  "faces": 107036,
+  "vertices": 60228,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07K6S2G6J",
+  "glb": "B07K6S2G6J.glb",
+  "image": "B07K6S2G6J.jpg",
+  "faces": 5272,
+  "vertices": 3298,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B0853JGLT7",
+  "glb": "B0853JGLT7.glb",
+  "image": "B0853JGLT7.jpg",
+  "faces": 35376,
+  "vertices": 20358,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07JQWN95V",
+  "glb": "B07JQWN95V.glb",
+  "image": "B07JQWN95V.jpg",
+  "faces": 42328,
+  "vertices": 22577,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07WL2VHTG",
+  "glb": "B07WL2VHTG.glb",
+  "image": "B07WL2VHTG.jpg",
+  "faces": 15018,
+  "vertices": 10018,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07HSDXLTW",
+  "glb": "B07HSDXLTW.glb",
+  "image": "B07HSDXLTW.jpg",
+  "faces": 8100,
+  "vertices": 4349,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07QD6V1VT",
+  "glb": "B07QD6V1VT.glb",
+  "image": "B07QD6V1VT.jpg",
+  "faces": 8952,
+  "vertices": 5574,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07QHKYCVB",
+  "glb": "B07QHKYCVB.glb",
+  "image": "B07QHKYCVB.jpg",
+  "faces": 1504,
+  "vertices": 882,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B075Z8769G",
+  "glb": "B075Z8769G.glb",
+  "image": "B075Z8769G.jpg",
+  "faces": 18770,
+  "vertices": 9984,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B015IPNVFW",
+  "glb": "B015IPNVFW.glb",
+  "image": "B015IPNVFW.jpg",
+  "faces": 5904,
+  "vertices": 5832,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B073P5PZ5P",
+  "glb": "B073P5PZ5P.glb",
+  "image": "B073P5PZ5P.jpg",
+  "faces": 252,
+  "vertices": 184,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07MF1SRH5",
+  "glb": "B07MF1SRH5.glb",
+  "image": "B07MF1SRH5.jpg",
+  "faces": 22400,
+  "vertices": 12051,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07B4ZFD1C",
+  "glb": "B07B4ZFD1C.glb",
+  "image": "B07B4ZFD1C.jpg",
+  "faces": 65470,
+  "vertices": 36803,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07MBFDHRY",
+  "glb": "B07MBFDHRY.glb",
+  "image": "B07MBFDHRY.jpg",
+  "faces": 79784,
+  "vertices": 45294,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07DBHF136",
+  "glb": "B07DBHF136.glb",
+  "image": "B07DBHF136.jpg",
+  "faces": 4856,
+  "vertices": 4664,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07HSMN691",
+  "glb": "B07HSMN691.glb",
+  "image": "B07HSMN691.jpg",
+  "faces": 8100,
+  "vertices": 4349,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B0825DC7JP",
+  "glb": "B0825DC7JP.glb",
+  "image": "B0825DC7JP.jpg",
+  "faces": 8946,
+  "vertices": 7167,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07TX2D4WW",
+  "glb": "B07TX2D4WW.glb",
+  "image": "B07TX2D4WW.jpg",
+  "faces": 12124,
+  "vertices": 7586,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07B4MF6YH",
+  "glb": "B07B4MF6YH.glb",
+  "image": "B07B4MF6YH.jpg",
+  "faces": 13488,
+  "vertices": 7328,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B073P6DSCR",
+  "glb": "B073P6DSCR.glb",
+  "image": "B073P6DSCR.jpg",
+  "faces": 300,
+  "vertices": 176,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07P5LN16X",
+  "glb": "B07P5LN16X.glb",
+  "image": "B07P5LN16X.jpg",
+  "faces": 28333,
+  "vertices": 15289,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B073P5XJLH",
+  "glb": "B073P5XJLH.glb",
+  "image": "B073P5XJLH.jpg",
+  "faces": 1116,
+  "vertices": 1227,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07DBDV3FH",
+  "glb": "B07DBDV3FH.glb",
+  "image": "B07DBDV3FH.jpg",
+  "faces": 17102,
+  "vertices": 11373,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B073P1HZQM",
+  "glb": "B073P1HZQM.glb",
+  "image": "B073P1HZQM.jpg",
+  "faces": 244,
+  "vertices": 176,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B071J4VYJL",
+  "glb": "B071J4VYJL.glb",
+  "image": "B071J4VYJL.jpg",
+  "faces": 2672,
+  "vertices": 1410,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07B4M364Y",
+  "glb": "B07B4M364Y.glb",
+  "image": "B07B4M364Y.jpg",
+  "faces": 43932,
+  "vertices": 27734,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07FJVXVNW",
+  "glb": "B07FJVXVNW.glb",
+  "image": "B07FJVXVNW.jpg",
+  "faces": 39860,
+  "vertices": 41081,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B075X33RZL",
+  "glb": "B075X33RZL.glb",
+  "image": "B075X33RZL.jpg",
+  "faces": 22152,
+  "vertices": 12616,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07MBFDJQ3",
+  "glb": "B07MBFDJQ3.glb",
+  "image": "B07MBFDJQ3.jpg",
+  "faces": 17359,
+  "vertices": 11304,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B073P1JNZZ",
+  "glb": "B073P1JNZZ.glb",
+  "image": "B073P1JNZZ.jpg",
+  "faces": 544,
+  "vertices": 365,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07QFB4XBP",
+  "glb": "B07QFB4XBP.glb",
+  "image": "B07QFB4XBP.jpg",
+  "faces": 1968,
+  "vertices": 1174,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B075YLXVJC",
+  "glb": "B075YLXVJC.glb",
+  "image": "B075YLXVJC.jpg",
+  "faces": 618,
+  "vertices": 480,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07JPG7K3N",
+  "glb": "B07JPG7K3N.glb",
+  "image": "B07JPG7K3N.jpg",
+  "faces": 38668,
+  "vertices": 19727,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B082VMDZKZ",
+  "glb": "B082VMDZKZ.glb",
+  "image": "B082VMDZKZ.jpg",
+  "faces": 54960,
+  "vertices": 29427,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B0735SK5LP",
+  "glb": "B0735SK5LP.glb",
+  "image": "B0735SK5LP.jpg",
+  "faces": 2560,
+  "vertices": 1462,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07NXTJV7L",
+  "glb": "B07NXTJV7L.glb",
+  "image": "B07NXTJV7L.jpg",
+  "faces": 1577,
+  "vertices": 1178,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B075YNL7HD",
+  "glb": "B075YNL7HD.glb",
+  "image": "B075YNL7HD.jpg",
+  "faces": 200,
+  "vertices": 272,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07P5LMN2C",
+  "glb": "B07P5LMN2C.glb",
+  "image": "B07P5LMN2C.jpg",
+  "faces": 28565,
+  "vertices": 16353,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B075X1T517",
+  "glb": "B075X1T517.glb",
+  "image": "B075X1T517.jpg",
+  "faces": 9640,
+  "vertices": 6884,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07QBMQQ34",
+  "glb": "B07QBMQQ34.glb",
+  "image": "B07QBMQQ34.jpg",
+  "faces": 40600,
+  "vertices": 22346,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07B4ZM2J8",
+  "glb": "B07B4ZM2J8.glb",
+  "image": "B07B4ZM2J8.jpg",
+  "faces": 9472,
+  "vertices": 5195,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07JLBF277",
+  "glb": "B07JLBF277.glb",
+  "image": "B07JLBF277.jpg",
+  "faces": 768,
+  "vertices": 534,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07HSK7MXZ",
+  "glb": "B07HSK7MXZ.glb",
+  "image": "B07HSK7MXZ.jpg",
+  "faces": 9066,
+  "vertices": 4712,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07M6PKCM3",
+  "glb": "B07M6PKCM3.glb",
+  "image": "B07M6PKCM3.jpg",
+  "faces": 22400,
+  "vertices": 12051,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B073P1LP93",
+  "glb": "B073P1LP93.glb",
+  "image": "B073P1LP93.jpg",
+  "faces": 228,
+  "vertices": 188,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07GFFY4TQ",
+  "glb": "B07GFFY4TQ.glb",
+  "image": "B07GFFY4TQ.jpg",
+  "faces": 26739,
+  "vertices": 15073,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07DBHCKKS",
+  "glb": "B07DBHCKKS.glb",
+  "image": "B07DBHCKKS.jpg",
+  "faces": 37272,
+  "vertices": 20088,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07B4SCPMY",
+  "glb": "B07B4SCPMY.glb",
+  "image": "B07B4SCPMY.jpg",
+  "faces": 40370,
+  "vertices": 23011,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07HSMYNYF",
+  "glb": "B07HSMYNYF.glb",
+  "image": "B07HSMYNYF.jpg",
+  "faces": 3232,
+  "vertices": 2688,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07M6PKCQQ",
+  "glb": "B07M6PKCQQ.glb",
+  "image": "B07M6PKCQQ.jpg",
+  "faces": 22368,
+  "vertices": 15277,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B075X4T472",
+  "glb": "B075X4T472.glb",
+  "image": "B075X4T472.jpg",
+  "faces": 43560,
+  "vertices": 31782,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07QFRSM3N",
+  "glb": "B07QFRSM3N.glb",
+  "image": "B07QFRSM3N.jpg",
+  "faces": 15696,
+  "vertices": 8979,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07B4MSYPS",
+  "glb": "B07B4MSYPS.glb",
+  "image": "B07B4MSYPS.jpg",
+  "faces": 78940,
+  "vertices": 43372,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07DB8XGY2",
+  "glb": "B07DB8XGY2.glb",
+  "image": "B07DB8XGY2.jpg",
+  "faces": 49848,
+  "vertices": 29130,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07DBDX5VT",
+  "glb": "B07DBDX5VT.glb",
+  "image": "B07DBDX5VT.jpg",
+  "faces": 19030,
+  "vertices": 11798,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07QFB1L2P",
+  "glb": "B07QFB1L2P.glb",
+  "image": "B07QFB1L2P.jpg",
+  "faces": 10756,
+  "vertices": 6768,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B073P6DSCK",
+  "glb": "B073P6DSCK.glb",
+  "image": "B073P6DSCK.jpg",
+  "faces": 540,
+  "vertices": 396,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07PBZ9CLJ",
+  "glb": "B07PBZ9CLJ.glb",
+  "image": "B07PBZ9CLJ.jpg",
+  "faces": 13666,
+  "vertices": 7799,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07TTY3FYP",
+  "glb": "B07TTY3FYP.glb",
+  "image": "B07TTY3FYP.jpg",
+  "faces": 4084,
+  "vertices": 2736,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07K7LZVPT",
+  "glb": "B07K7LZVPT.glb",
+  "image": "B07K7LZVPT.jpg",
+  "faces": 8544,
+  "vertices": 5678,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07HSLQY2F",
+  "glb": "B07HSLQY2F.glb",
+  "image": "B07HSLQY2F.jpg",
+  "faces": 6212,
+  "vertices": 4501,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B0825CP3NS",
+  "glb": "B0825CP3NS.glb",
+  "image": "B0825CP3NS.jpg",
+  "faces": 82372,
+  "vertices": 42888,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07M7NRPZR",
+  "glb": "B07M7NRPZR.glb",
+  "image": "B07M7NRPZR.jpg",
+  "faces": 54764,
+  "vertices": 28810,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07DBF3TWR",
+  "glb": "B07DBF3TWR.glb",
+  "image": "B07DBF3TWR.jpg",
+  "faces": 46480,
+  "vertices": 25911,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07DBDZ3WW",
+  "glb": "B07DBDZ3WW.glb",
+  "image": "B07DBDZ3WW.jpg",
+  "faces": 20076,
+  "vertices": 13589,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07B4ZXKFQ",
+  "glb": "B07B4ZXKFQ.glb",
+  "image": "B07B4ZXKFQ.jpg",
+  "faces": 9130,
+  "vertices": 7303,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07F2HNX7W",
+  "glb": "B07F2HNX7W.glb",
+  "image": "B07F2HNX7W.jpg",
+  "faces": 33832,
+  "vertices": 17997,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B073P5C7HT",
+  "glb": "B073P5C7HT.glb",
+  "image": "B073P5C7HT.jpg",
+  "faces": 252,
+  "vertices": 196,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07QBMQ729",
+  "glb": "B07QBMQ729.glb",
+  "image": "B07QBMQ729.jpg",
+  "faces": 53024,
+  "vertices": 28529,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07QD5G1KC",
+  "glb": "B07QD5G1KC.glb",
+  "image": "B07QD5G1KC.jpg",
+  "faces": 10080,
+  "vertices": 5390,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07YM1FJ1M",
+  "glb": "B07YM1FJ1M.glb",
+  "image": "B07YM1FJ1M.jpg",
+  "faces": 245946,
+  "vertices": 137301,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07GFS1R7X",
+  "glb": "B07GFS1R7X.glb",
+  "image": "B07GFS1R7X.jpg",
+  "faces": 2562,
+  "vertices": 2454,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B00EUL2B16",
+  "glb": "B00EUL2B16.glb",
+  "image": "B00EUL2B16.jpg",
+  "faces": 13924,
+  "vertices": 8763,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07B4YZWKD",
+  "glb": "B07B4YZWKD.glb",
+  "image": "B07B4YZWKD.jpg",
+  "faces": 42772,
+  "vertices": 27313,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B073P3562J",
+  "glb": "B073P3562J.glb",
+  "image": "B073P3562J.jpg",
+  "faces": 63483,
+  "vertices": 35254,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B073P1JGM2",
+  "glb": "B073P1JGM2.glb",
+  "image": "B073P1JGM2.jpg",
+  "faces": 220,
+  "vertices": 194,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B0824FH9GS",
+  "glb": "B0824FH9GS.glb",
+  "image": "B0824FH9GS.jpg",
+  "faces": 12480,
+  "vertices": 6473,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B071NHXGFY",
+  "glb": "B071NHXGFY.glb",
+  "image": "B071NHXGFY.jpg",
+  "faces": 10240,
+  "vertices": 5464,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B071ZJ6BGG",
+  "glb": "B071ZJ6BGG.glb",
+  "image": "B071ZJ6BGG.jpg",
+  "faces": 440,
+  "vertices": 310,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07K7NYB8K",
+  "glb": "B07K7NYB8K.glb",
+  "image": "B07K7NYB8K.jpg",
+  "faces": 39724,
+  "vertices": 24584,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B075X33RTB",
+  "glb": "B075X33RTB.glb",
+  "image": "B075X33RTB.jpg",
+  "faces": 100784,
+  "vertices": 54628,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B082JHXMHL",
+  "glb": "B082JHXMHL.glb",
+  "image": "B082JHXMHL.jpg",
+  "faces": 79908,
+  "vertices": 49820,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B073F7GGK9",
+  "glb": "B073F7GGK9.glb",
+  "image": "B073F7GGK9.jpg",
+  "faces": 1076,
+  "vertices": 672,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B0735XMSZ8",
+  "glb": "B0735XMSZ8.glb",
+  "image": "B0735XMSZ8.jpg",
+  "faces": 28364,
+  "vertices": 25950,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07B4NVYM9",
+  "glb": "B07B4NVYM9.glb",
+  "image": "B07B4NVYM9.jpg",
+  "faces": 14625,
+  "vertices": 8696,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B07BWLJRCD",
+  "glb": "B07BWLJRCD.glb",
+  "image": "B07BWLJRCD.jpg",
+  "faces": 667456,
+  "vertices": 347091,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B071ZJ6CK3",
+  "glb": "B071ZJ6CK3.glb",
+  "image": "B071ZJ6CK3.jpg",
+  "faces": 5000,
+  "vertices": 2778,
+  "repo": "Seetal-3d-data-2"
+ },
+ {
+  "item_id": "B075X4YDJT",
+  "glb": "B075X4YDJT.glb",
+  "image": "B075X4YDJT.jpg",
+  "faces": 9004,
+  "vertices": 4888,
+  "repo": "Seetal-3d-data-2"
  }
 ]
