@@ -19,6 +19,9 @@ jobs:
           git clone --depth 1 https://github.com/bhupendarsingh785/Seetal-3d-data.git /tmp/s3d
           cp /tmp/s3d/*.glb kaggle/3d-dataset/ 2>/dev/null || true
           cp /tmp/s3d/*.jpg kaggle/3d-dataset/ 2>/dev/null || true
+          git clone --depth 1 https://github.com/bhupendarsingh785/Seetal-3d-data-2.git /tmp/s3d2
+          cp /tmp/s3d2/*.glb kaggle/3d-dataset/ 2>/dev/null || true
+          cp /tmp/s3d2/*.jpg kaggle/3d-dataset/ 2>/dev/null || true
           cp /tmp/s3d/manifest.json kaggle/3d-dataset/manifest.json 2>/dev/null || true
           echo "glb: $(ls kaggle/3d-dataset/*.glb 2>/dev/null | wc -l) | jpg: $(ls kaggle/3d-dataset/*.jpg 2>/dev/null | wc -l)"
       - name: kaggle dataset create/version
