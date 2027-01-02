@@ -1,7 +1,7 @@
 {
  "count": 102,
  "sr": 24000,
- "note": "VAANI character voices — har character ki apni awaaz (teacher base + pitch + rate + bhav) | 2 Jan 2027: har voice unique (base_voice+pitch+rate+bhav); non-Kokoro base_voice -> Kokoro fallback | profiles: 30 khaas character timbre (voice_profiles.py) isi list me",
+ "note": "VAANI = hamara main voice system. Isme 102 awaaz hain: 72 kirdaar (sita, ram, dadi, sipahi...) + 30 khaas character profile (raakshas, bhoot, phusphus...). Har awaaz har bhav bol sakti hai (11 bhav, vaani-bhav-matrix.json).",
  "voices": [
   {
    "id": "sita",
@@ -14,7 +14,8 @@
    "pitch_st": 0,
    "rate": 1.0,
    "bhav": "prem",
-   "age_years": 22
+   "age_years": 22,
+   "system": "VAANI"
   },
   {
    "id": "ram",
@@ -27,7 +28,8 @@
    "pitch_st": 0,
    "rate": 1.0,
    "bhav": "utsaah",
-   "age_years": 22
+   "age_years": 22,
+   "system": "VAANI"
   },
   {
    "id": "dadi",
@@ -40,7 +42,8 @@
    "pitch_st": -1,
    "rate": 0.9,
    "bhav": "prem",
-   "age_years": 65
+   "age_years": 65,
+   "system": "VAANI"
   },
   {
    "id": "dada",
@@ -53,7 +56,8 @@
    "pitch_st": -2,
    "rate": 0.9,
    "bhav": "shok",
-   "age_years": 65
+   "age_years": 65,
+   "system": "VAANI"
   },
   {
    "id": "maa",
@@ -66,7 +70,8 @@
    "pitch_st": 0,
    "rate": 0.98,
    "bhav": "prem",
-   "age_years": 35
+   "age_years": 35,
+   "system": "VAANI"
   },
   {
    "id": "pita",
@@ -79,7 +84,8 @@
    "pitch_st": -1,
    "rate": 0.95,
    "bhav": "shok",
-   "age_years": 35
+   "age_years": 35,
+   "system": "VAANI"
   },
   {
    "id": "bachcha",
@@ -92,7 +98,8 @@
    "pitch_st": 3,
    "rate": 1.12,
    "bhav": "haasya",
-   "age_years": 10
+   "age_years": 10,
+   "system": "VAANI"
   },
   {
    "id": "bachchi",
@@ -105,7 +112,8 @@
    "pitch_st": 3,
    "rate": 1.12,
    "bhav": "haasya",
-   "age_years": 10
+   "age_years": 10,
+   "system": "VAANI"
   },
   {
    "id": "shikshak",
@@ -118,7 +126,8 @@
    "pitch_st": 1,
    "rate": 0.98,
    "bhav": "vismay",
-   "age_years": 35
+   "age_years": 35,
+   "system": "VAANI"
   },
   {
    "id": "doctor",
@@ -131,7 +140,8 @@
    "pitch_st": 1,
    "rate": 1.02,
    "bhav": "chinta",
-   "age_years": 35
+   "age_years": 35,
+   "system": "VAANI"
   },
   {
    "id": "police",
@@ -144,7 +154,8 @@
    "pitch_st": -2,
    "rate": 1.02,
    "bhav": "krodh",
-   "age_years": 35
+   "age_years": 35,
+   "system": "VAANI"
   },
   {
    "id": "sipahi",
@@ -157,7 +168,8 @@
    "pitch_st": -1,
    "rate": 1.05,
    "bhav": "utsaah",
-   "age_years": 22
+   "age_years": 22,
+   "system": "VAANI"
   },
   {
    "id": "raja",
@@ -170,7 +182,8 @@
    "pitch_st": -3,
    "rate": 0.92,
    "bhav": "vismay",
-   "age_years": 35
+   "age_years": 35,
+   "system": "VAANI"
   },
   {
    "id": "rani",
@@ -183,7 +196,8 @@
    "pitch_st": -1,
    "rate": 0.95,
    "bhav": "prem",
-   "age_years": 35
+   "age_years": 35,
+   "system": "VAANI"
   },
   {
    "id": "mantri",
@@ -196,7 +210,8 @@
    "pitch_st": 0,
    "rate": 0.95,
    "bhav": "chinta",
-   "age_years": 35
+   "age_years": 35,
+   "system": "VAANI"
   },
   {
    "id": "pujari",
@@ -209,7 +224,8 @@
    "pitch_st": -1,
    "rate": 0.88,
    "bhav": "prem",
-   "age_years": 65
+   "age_years": 65,
+   "system": "VAANI"
   },
   {
    "id": "vyapari",
@@ -222,7 +238,8 @@
    "pitch_st": 1,
    "rate": 1.0,
    "bhav": "utsaah",
-   "age_years": 35
+   "age_years": 35,
+   "system": "VAANI"
   },
   {
    "id": "kisan",
@@ -235,7 +252,8 @@
    "pitch_st": 0,
    "rate": 0.95,
    "bhav": "shok",
-   "age_years": 35
+   "age_years": 35,
+   "system": "VAANI"
   },
   {
    "id": "mazdoor",
@@ -248,7 +266,8 @@
    "pitch_st": 1,
    "rate": 1.05,
    "bhav": "krodh",
-   "age_years": 22
+   "age_years": 22,
+   "system": "VAANI"
   },
   {
    "id": "lohar",
@@ -261,7 +280,8 @@
    "pitch_st": -1,
    "rate": 1.02,
    "bhav": "utsaah",
-   "age_years": 35
+   "age_years": 35,
+   "system": "VAANI"
   },
   {
    "id": "badhai",
@@ -274,7 +294,8 @@
    "pitch_st": 0,
    "rate": 1.0,
    "bhav": "vismay",
-   "age_years": 35
+   "age_years": 35,
+   "system": "VAANI"
   },
   {
    "id": "darji",
@@ -287,7 +308,8 @@
    "pitch_st": 1,
    "rate": 1.02,
    "bhav": "haasya",
-   "age_years": 35
+   "age_years": 35,
+   "system": "VAANI"
   },
   {
    "id": "nai",
@@ -300,7 +322,8 @@
    "pitch_st": 2,
    "rate": 1.05,
    "bhav": "haasya",
-   "age_years": 22
+   "age_years": 22,
+   "system": "VAANI"
   },
   {
    "id": "dhobi",
@@ -313,7 +336,8 @@
    "pitch_st": 0,
    "rate": 1.0,
    "bhav": "shok",
-   "age_years": 35
+   "age_years": 35,
+   "system": "VAANI"
   },
   {
    "id": "mali",
@@ -326,7 +350,8 @@
    "pitch_st": 1,
    "rate": 0.98,
    "bhav": "prem",
-   "age_years": 35
+   "age_years": 35,
+   "system": "VAANI"
   },
   {
    "id": "chaukidar",
@@ -339,7 +364,8 @@
    "pitch_st": -2,
    "rate": 0.95,
    "bhav": "bhay",
-   "age_years": 65
+   "age_years": 65,
+   "system": "VAANI"
   },
   {
    "id": "dakiya",
@@ -352,7 +378,8 @@
    "pitch_st": 1,
    "rate": 1.05,
    "bhav": "utsaah",
-   "age_years": 22
+   "age_years": 22,
+   "system": "VAANI"
   },
   {
    "id": "navik",
@@ -365,7 +392,8 @@
    "pitch_st": -1,
    "rate": 0.98,
    "bhav": "shok",
-   "age_years": 35
+   "age_years": 35,
+   "system": "VAANI"
   },
   {
    "id": "gwala",
@@ -378,7 +406,8 @@
    "pitch_st": 0,
    "rate": 1.02,
    "bhav": "haasya",
-   "age_years": 22
+   "age_years": 22,
+   "system": "VAANI"
   },
   {
    "id": "charwaha",
@@ -391,7 +420,8 @@
    "pitch_st": 1,
    "rate": 1.0,
    "bhav": "prem",
-   "age_years": 22
+   "age_years": 22,
+   "system": "VAANI"
   },
   {
    "id": "sadhu",
@@ -404,7 +434,8 @@
    "pitch_st": -2,
    "rate": 0.88,
    "bhav": "vismay",
-   "age_years": 65
+   "age_years": 65,
+   "system": "VAANI"
   },
   {
    "id": "jyotishi",
@@ -417,7 +448,8 @@
    "pitch_st": -1,
    "rate": 0.95,
    "bhav": "vismay",
-   "age_years": 65
+   "age_years": 65,
+   "system": "VAANI"
   },
   {
    "id": "vaidya",
@@ -430,7 +462,8 @@
    "pitch_st": 0,
    "rate": 0.92,
    "bhav": "chinta",
-   "age_years": 65
+   "age_years": 65,
+   "system": "VAANI"
   },
   {
    "id": "sunar",
@@ -443,7 +476,8 @@
    "pitch_st": 1,
    "rate": 1.0,
    "bhav": "prem",
-   "age_years": 35
+   "age_years": 35,
+   "system": "VAANI"
   },
   {
    "id": "bunkar",
@@ -456,7 +490,8 @@
    "pitch_st": 0,
    "rate": 0.98,
    "bhav": "shok",
-   "age_years": 35
+   "age_years": 35,
+   "system": "VAANI"
   },
   {
    "id": "kumhar",
@@ -469,7 +504,8 @@
    "pitch_st": 1,
    "rate": 0.98,
    "bhav": "haasya",
-   "age_years": 35
+   "age_years": 35,
+   "system": "VAANI"
   },
   {
    "id": "didi",
@@ -482,7 +518,8 @@
    "pitch_st": 1,
    "rate": 1.02,
    "bhav": "prem",
-   "age_years": 22
+   "age_years": 22,
+   "system": "VAANI"
   },
   {
    "id": "chhoti_behen",
@@ -495,7 +532,8 @@
    "pitch_st": 2,
    "rate": 1.1,
    "bhav": "haasya",
-   "age_years": 10
+   "age_years": 10,
+   "system": "VAANI"
   },
   {
    "id": "saheli",
@@ -508,7 +546,8 @@
    "pitch_st": 1,
    "rate": 1.05,
    "bhav": "haasya",
-   "age_years": 22
+   "age_years": 22,
+   "system": "VAANI"
   },
   {
    "id": "bua",
@@ -521,7 +560,8 @@
    "pitch_st": -1,
    "rate": 0.95,
    "bhav": "chinta",
-   "age_years": 35
+   "age_years": 35,
+   "system": "VAANI"
   },
   {
    "id": "mausi",
@@ -534,7 +574,8 @@
    "pitch_st": 0,
    "rate": 0.95,
    "bhav": "prem",
-   "age_years": 35
+   "age_years": 35,
+   "system": "VAANI"
   },
   {
    "id": "chachi",
@@ -547,7 +588,8 @@
    "pitch_st": -1,
    "rate": 0.98,
    "bhav": "krodh",
-   "age_years": 35
+   "age_years": 35,
+   "system": "VAANI"
   },
   {
    "id": "nurse",
@@ -560,7 +602,8 @@
    "pitch_st": 1,
    "rate": 1.0,
    "bhav": "chinta",
-   "age_years": 22
+   "age_years": 22,
+   "system": "VAANI"
   },
   {
    "id": "guru_ma",
@@ -573,7 +616,8 @@
    "pitch_st": -2,
    "rate": 0.9,
    "bhav": "vismay",
-   "age_years": 65
+   "age_years": 65,
+   "system": "VAANI"
   },
   {
    "id": "nartaki",
@@ -586,7 +630,8 @@
    "pitch_st": 2,
    "rate": 1.05,
    "bhav": "utsaah",
-   "age_years": 22
+   "age_years": 22,
+   "system": "VAANI"
   },
   {
    "id": "devi",
@@ -599,7 +644,8 @@
    "pitch_st": 0,
    "rate": 0.92,
    "bhav": "vismay",
-   "age_years": 35
+   "age_years": 35,
+   "system": "VAANI"
   },
   {
    "id": "jogan",
@@ -612,7 +658,8 @@
    "pitch_st": -2,
    "rate": 0.9,
    "bhav": "bhay",
-   "age_years": 65
+   "age_years": 65,
+   "system": "VAANI"
   },
   {
    "id": "gwalin",
@@ -625,7 +672,8 @@
    "pitch_st": 1,
    "rate": 1.02,
    "bhav": "haasya",
-   "age_years": 22
+   "age_years": 22,
+   "system": "VAANI"
   },
   {
    "id": "ladka_8",
@@ -638,7 +686,8 @@
    "base_voice": "hm_omega",
    "pitch_st": -2,
    "rate": 1.08,
-   "bhav": "prem"
+   "bhav": "prem",
+   "system": "VAANI"
   },
   {
    "id": "ladki_8",
@@ -651,7 +700,8 @@
    "base_voice": "hf_alpha",
    "pitch_st": -2,
    "rate": 1.08,
-   "bhav": "prem"
+   "bhav": "prem",
+   "system": "VAANI"
   },
   {
    "id": "ladka_12",
@@ -664,7 +714,8 @@
    "base_voice": "hm_omega",
    "pitch_st": -1.75,
    "rate": 1.08,
-   "bhav": "prem"
+   "bhav": "prem",
+   "system": "VAANI"
   },
   {
    "id": "ladki_12",
@@ -677,7 +728,8 @@
    "base_voice": "hf_alpha",
    "pitch_st": -1.75,
    "rate": 1.08,
-   "bhav": "prem"
+   "bhav": "prem",
+   "system": "VAANI"
   },
   {
    "id": "ladka_16",
@@ -690,7 +742,8 @@
    "base_voice": "hm_omega",
    "pitch_st": 1,
    "rate": 1.08,
-   "bhav": "prem"
+   "bhav": "prem",
+   "system": "VAANI"
   },
   {
    "id": "ladki_16",
@@ -703,7 +756,8 @@
    "base_voice": "hf_alpha",
    "pitch_st": 1,
    "rate": 1.08,
-   "bhav": "prem"
+   "bhav": "prem",
+   "system": "VAANI"
   },
   {
    "id": "ladka_18",
@@ -716,7 +770,8 @@
    "base_voice": "hm_omega",
    "pitch_st": 1.25,
    "rate": 1.08,
-   "bhav": "prem"
+   "bhav": "prem",
+   "system": "VAANI"
   },
   {
    "id": "ladki_18",
@@ -729,7 +784,8 @@
    "base_voice": "hf_alpha",
    "pitch_st": 1.25,
    "rate": 1.08,
-   "bhav": "prem"
+   "bhav": "prem",
+   "system": "VAANI"
   },
   {
    "id": "ladka_22",
@@ -742,7 +798,8 @@
    "base_voice": "hm_omega",
    "pitch_st": -1,
    "rate": 0.95,
-   "bhav": "prem"
+   "bhav": "prem",
+   "system": "VAANI"
   },
   {
    "id": "ladki_22",
@@ -755,7 +812,8 @@
    "base_voice": "hf_alpha",
    "pitch_st": -1,
    "rate": 0.95,
-   "bhav": "prem"
+   "bhav": "prem",
+   "system": "VAANI"
   },
   {
    "id": "ladka_28",
@@ -768,7 +826,8 @@
    "base_voice": "hm_omega",
    "pitch_st": -0.75,
    "rate": 0.95,
-   "bhav": "prem"
+   "bhav": "prem",
+   "system": "VAANI"
   },
   {
    "id": "ladki_28",
@@ -781,7 +840,8 @@
    "base_voice": "hf_alpha",
    "pitch_st": -0.75,
    "rate": 0.95,
-   "bhav": "prem"
+   "bhav": "prem",
+   "system": "VAANI"
   },
   {
    "id": "ladka_35",
@@ -794,7 +854,8 @@
    "base_voice": "hm_omega",
    "pitch_st": -0.5,
    "rate": 0.95,
-   "bhav": "prem"
+   "bhav": "prem",
+   "system": "VAANI"
   },
   {
    "id": "ladki_35",
@@ -807,7 +868,8 @@
    "base_voice": "hf_alpha",
    "pitch_st": -0.5,
    "rate": 0.95,
-   "bhav": "prem"
+   "bhav": "prem",
+   "system": "VAANI"
   },
   {
    "id": "ladka_45",
@@ -820,7 +882,8 @@
    "base_voice": "hm_omega",
    "pitch_st": -0.25,
    "rate": 0.95,
-   "bhav": "prem"
+   "bhav": "prem",
+   "system": "VAANI"
   },
   {
    "id": "ladki_45",
@@ -833,7 +896,8 @@
    "base_voice": "hf_alpha",
    "pitch_st": -0.25,
    "rate": 0.95,
-   "bhav": "prem"
+   "bhav": "prem",
+   "system": "VAANI"
   },
   {
    "id": "ladka_52",
@@ -846,7 +910,8 @@
    "base_voice": "hm_omega",
    "pitch_st": -2,
    "rate": 0.88,
-   "bhav": "prem"
+   "bhav": "prem",
+   "system": "VAANI"
   },
   {
    "id": "ladki_52",
@@ -859,7 +924,8 @@
    "base_voice": "hf_alpha",
    "pitch_st": -2,
    "rate": 0.88,
-   "bhav": "prem"
+   "bhav": "prem",
+   "system": "VAANI"
   },
   {
    "id": "ladka_60",
@@ -872,7 +938,8 @@
    "base_voice": "hm_omega",
    "pitch_st": -1.75,
    "rate": 0.88,
-   "bhav": "prem"
+   "bhav": "prem",
+   "system": "VAANI"
   },
   {
    "id": "ladki_60",
@@ -885,7 +952,8 @@
    "base_voice": "hf_alpha",
    "pitch_st": -1.75,
    "rate": 0.88,
-   "bhav": "prem"
+   "bhav": "prem",
+   "system": "VAANI"
   },
   {
    "id": "ladka_68",
@@ -898,7 +966,8 @@
    "base_voice": "hm_omega",
    "pitch_st": -1.5,
    "rate": 0.88,
-   "bhav": "prem"
+   "bhav": "prem",
+   "system": "VAANI"
   },
   {
    "id": "ladki_68",
@@ -911,7 +980,8 @@
    "base_voice": "hf_alpha",
    "pitch_st": -1.5,
    "rate": 0.88,
-   "bhav": "prem"
+   "bhav": "prem",
+   "system": "VAANI"
   },
   {
    "id": "ladka_75",
@@ -924,7 +994,8 @@
    "base_voice": "hm_omega",
    "pitch_st": -1.25,
    "rate": 0.88,
-   "bhav": "prem"
+   "bhav": "prem",
+   "system": "VAANI"
   },
   {
    "id": "ladki_75",
@@ -937,7 +1008,8 @@
    "base_voice": "hf_alpha",
    "pitch_st": -1.25,
    "rate": 0.88,
-   "bhav": "prem"
+   "bhav": "prem",
+   "system": "VAANI"
   },
   {
    "id": "p_raakshas",
@@ -951,7 +1023,8 @@
    "rate": 0.82,
    "bhav": "neutral",
    "profile": "raakshas",
-   "note": "bhari, dheemi, darawani"
+   "note": "bhari, dheemi, darawani",
+   "system": "VAANI"
   },
   {
    "id": "p_bhoot",
@@ -965,7 +1038,8 @@
    "rate": 0.72,
    "bhav": "neutral",
    "profile": "bhoot",
-   "note": "patli, hawa jaisi"
+   "note": "patli, hawa jaisi",
+   "system": "VAANI"
   },
   {
    "id": "p_phusphus",
@@ -979,7 +1053,8 @@
    "rate": 0.85,
    "bhav": "neutral",
    "profile": "phusphus",
-   "note": "kaan me phusphus"
+   "note": "kaan me phusphus",
+   "system": "VAANI"
   },
   {
    "id": "p_senapati",
@@ -993,7 +1068,8 @@
    "rate": 0.92,
    "bhav": "neutral",
    "profile": "senapati",
-   "note": "bhari hukmi"
+   "note": "bhari hukmi",
+   "system": "VAANI"
   },
   {
    "id": "p_cheekh",
@@ -1007,7 +1083,8 @@
    "rate": 1.18,
    "bhav": "neutral",
    "profile": "cheekh",
-   "note": "tez cheekh"
+   "note": "tez cheekh",
+   "system": "VAANI"
   },
   {
    "id": "p_dahaad",
@@ -1021,7 +1098,8 @@
    "rate": 1.1,
    "bhav": "neutral",
    "profile": "dahaad",
-   "note": "sher jaisi dahaad"
+   "note": "sher jaisi dahaad",
+   "system": "VAANI"
   },
   {
    "id": "p_buzurg",
@@ -1035,7 +1113,8 @@
    "rate": 0.8,
    "bhav": "neutral",
    "profile": "buzurg",
-   "note": "kamzor budha"
+   "note": "kamzor budha",
+   "system": "VAANI"
   },
   {
    "id": "p_baccha",
@@ -1049,7 +1128,8 @@
    "rate": 1.1,
    "bhav": "neutral",
    "profile": "baccha",
-   "note": "nanha bachcha"
+   "note": "nanha bachcha",
+   "system": "VAANI"
   },
   {
    "id": "p_chhota_gremlin",
@@ -1063,7 +1143,8 @@
    "rate": 1.25,
    "bhav": "neutral",
    "profile": "chhota_gremlin",
-   "note": "chhota, tez"
+   "note": "chhota, tez",
+   "system": "VAANI"
   },
   {
    "id": "p_khatarnak",
@@ -1077,7 +1158,8 @@
    "rate": 0.78,
    "bhav": "neutral",
    "profile": "khatarnak",
-   "note": "shant par khatarnak"
+   "note": "shant par khatarnak",
+   "system": "VAANI"
   },
   {
    "id": "p_ghabrahat",
@@ -1091,7 +1173,8 @@
    "rate": 1.22,
    "bhav": "neutral",
    "profile": "ghabrahat",
-   "note": "dara hua, tez saans"
+   "note": "dara hua, tez saans",
+   "system": "VAANI"
   },
   {
    "id": "p_dukh",
@@ -1105,7 +1188,8 @@
    "rate": 0.78,
    "bhav": "neutral",
    "profile": "dukh",
-   "note": "rona, dheemi"
+   "note": "rona, dheemi",
+   "system": "VAANI"
   },
   {
    "id": "p_gussa",
@@ -1119,7 +1203,8 @@
    "rate": 1.15,
    "bhav": "neutral",
    "profile": "gussa",
-   "note": "bhari gussa"
+   "note": "bhari gussa",
+   "system": "VAANI"
   },
   {
    "id": "p_hasna",
@@ -1133,7 +1218,8 @@
    "rate": 1.12,
    "bhav": "neutral",
    "profile": "hasna",
-   "note": "hansi wali"
+   "note": "hansi wali",
+   "system": "VAANI"
   },
   {
    "id": "p_prem",
@@ -1147,7 +1233,8 @@
    "rate": 0.94,
    "bhav": "neutral",
    "profile": "prem",
-   "note": "narm pyaar"
+   "note": "narm pyaar",
+   "system": "VAANI"
   },
   {
    "id": "p_sherni",
@@ -1161,7 +1248,8 @@
    "rate": 0.95,
    "bhav": "neutral",
    "profile": "sherni",
-   "note": "majboot aurat"
+   "note": "majboot aurat",
+   "system": "VAANI"
   },
   {
    "id": "p_jadu",
@@ -1175,7 +1263,8 @@
    "rate": 0.8,
    "bhav": "neutral",
    "profile": "jadu",
-   "note": "jadu wali"
+   "note": "jadu wali",
+   "system": "VAANI"
   },
   {
    "id": "p_yoddha",
@@ -1189,7 +1278,8 @@
    "rate": 1.02,
    "bhav": "neutral",
    "profile": "yoddha",
-   "note": "ladaku"
+   "note": "ladaku",
+   "system": "VAANI"
   },
   {
    "id": "p_sant",
@@ -1203,7 +1293,8 @@
    "rate": 0.82,
    "bhav": "neutral",
    "profile": "sant",
-   "note": "shant sant"
+   "note": "shant sant",
+   "system": "VAANI"
   },
   {
    "id": "p_majdoor",
@@ -1217,7 +1308,8 @@
    "rate": 0.98,
    "bhav": "neutral",
    "profile": "majdoor",
-   "note": "bhari, thaka"
+   "note": "bhari, thaka",
+   "system": "VAANI"
   },
   {
    "id": "p_dara_hua",
@@ -1231,7 +1323,8 @@
    "rate": 1.28,
    "bhav": "neutral",
    "profile": "dara_hua",
-   "note": "bilkul dara hua"
+   "note": "bilkul dara hua",
+   "system": "VAANI"
   },
   {
    "id": "p_shant",
@@ -1245,7 +1338,8 @@
    "rate": 0.88,
    "bhav": "neutral",
    "profile": "shant",
-   "note": "shant, saaf"
+   "note": "shant, saaf",
+   "system": "VAANI"
   },
   {
    "id": "p_tez",
@@ -1259,7 +1353,8 @@
    "rate": 1.15,
    "bhav": "neutral",
    "profile": "tez",
-   "note": "jaldi bolne wala"
+   "note": "jaldi bolne wala",
+   "system": "VAANI"
   },
   {
    "id": "p_dhimi",
@@ -1273,7 +1368,8 @@
    "rate": 0.8,
    "bhav": "neutral",
    "profile": "dhimi",
-   "note": "dheemi"
+   "note": "dheemi",
+   "system": "VAANI"
   },
   {
    "id": "p_cheekh_dar",
@@ -1287,7 +1383,8 @@
    "rate": 0.7,
    "bhav": "neutral",
    "profile": "cheekh_dar",
-   "note": "darawani, bhari"
+   "note": "darawani, bhari",
+   "system": "VAANI"
   },
   {
    "id": "p_gambhir",
@@ -1301,7 +1398,8 @@
    "rate": 0.86,
    "bhav": "neutral",
    "profile": "gambhir",
-   "note": "gambhir"
+   "note": "gambhir",
+   "system": "VAANI"
   },
   {
    "id": "p_chhota",
@@ -1315,7 +1413,8 @@
    "rate": 1.05,
    "bhav": "neutral",
    "profile": "chhota",
-   "note": "chhoti awaaz"
+   "note": "chhoti awaaz",
+   "system": "VAANI"
   },
   {
    "id": "p_bhaari",
@@ -1329,7 +1428,8 @@
    "rate": 0.88,
    "bhav": "neutral",
    "profile": "bhaari",
-   "note": "bahut bhaari"
+   "note": "bahut bhaari",
+   "system": "VAANI"
   },
   {
    "id": "p_halki",
@@ -1343,7 +1443,8 @@
    "rate": 1.0,
    "bhav": "neutral",
    "profile": "halki",
-   "note": "halki, saaf"
+   "note": "halki, saaf",
+   "system": "VAANI"
   },
   {
    "id": "p_khiladi",
@@ -1357,7 +1458,8 @@
    "rate": 1.1,
    "bhav": "neutral",
    "profile": "khiladi",
-   "note": "khelkud wali"
+   "note": "khelkud wali",
+   "system": "VAANI"
   }
  ],
  "age_bands": [
@@ -1373,5 +1475,6 @@
   60,
   68,
   75
- ]
+ ],
+ "system": "VAANI"
 }
