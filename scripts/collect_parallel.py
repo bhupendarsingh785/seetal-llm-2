@@ -50,11 +50,11 @@ def worker(wid: int, start: int, batches: int, seen: set) -> None:
                 break
             except Exception as e:
                 stats["err"] += 1
-                if "429" in str(e):
-                    time.sleep(delay + random.random())
-                    delay *= 2
-                else:
-                    time.sleep(1)
+                is429 = "429" in str(e)
+                delay = delay * 2 if is429 else 1.0
+                time.sleep(delay + (random.random() if is429 else 0.0))
+                print("  fetch err:", str(e)[:60], flush=True)
+                continue
         if rows is None:
             off += 100
             continue
