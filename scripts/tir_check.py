@@ -71,3 +71,5 @@ if __name__ == "__main__":
 # recheck after support call
 
 # recheck after E2E setup
+
+# recheck after token recreate
