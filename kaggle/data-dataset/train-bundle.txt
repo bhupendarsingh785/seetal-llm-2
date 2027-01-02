@@ -277035,3 +277035,18 @@ same layers ko baar-baar chalana = compute bina size badhaye. Dory self-distilli
 | ~~Tiny TTS~~ | `scripts/tiny_tts.py` (formant synth, pure python, ~4KB code) — **HAI** ✓ | — |
 | **Looped model ka trained use** | cfg.loops code me hai, train/ablate me use nahi hua | chhota |
 | ~~Benchmarks~~ | `scripts/bench_suite.py` + data/bench-qa.jsonl — **HAI** ✓ | — |
+data: ABO | {"name": "ABO", "year": 2022, "scale": "7,953 3D models; 147,702 listings; 398,212 images; 8,222 turntables", "fmt": "glTF mesh + images", "licence": "CC BY 4.0 (paper says CC BY-NC 4.0)", "note": "hamara 142/7,953 — S3 se direct download"}
+data: Objaverse 1.0 | {"name": "Objaverse 1.0", "year": 2023, "scale": "800K objects", "fmt": "mesh + texture + UV PBR", "licence": "per-object (mostly CC-BY 4.0)", "note": "HF allenai/objaverse; ek shard 5,000 obj = 14.6 GB"}
+data: Objaverse-XL | {"name": "Objaverse-XL", "year": 2023, "scale": "10.2M-10.85M objects", "fmt": "mesh + multi-view", "licence": "ODC-By 1.0 (per-object varies)", "note": "HF allenai/objaverse-xl metadata 1.37 GB; 100x sab datasets se bada"}
+data: ShapeNet | {"name": "ShapeNet", "year": 2015, "scale": "51K objects, 55 categories", "fmt": "mesh", "licence": "research only", "note": "ShapeNetCore v2 52,472 meshes"}
+data: OmniObject3D | {"name": "OmniObject3D", "year": 2023, "scale": "6,000 scans, 190 categories", "fmt": "mesh + point cloud + multi-view + video", "licence": "research (openxlab login)", "note": "1.2 TB compressed; real scans"}
+data: GSO (Google Scanned Objects) | {"name": "GSO (Google Scanned Objects)", "year": 2022, "scale": "1,000 objects, 17 categories", "fmt": "mesh + PBR", "licence": "CC-BY 4.0", "note": "high-quality scans"}
+data: CO3D | {"name": "CO3D", "year": 2021, "scale": "1.5M frames, 19K objects", "fmt": "multi-view + point cloud", "licence": "CC-BY-NC", "note": "real video"}
+data: MVImgNet | {"name": "MVImgNet", "year": 2023, "scale": "6.5M frames, 238 categories", "fmt": "multi-view video", "licence": "research", "note": "real captured"}
+data: Cap3D | {"name": "Cap3D", "year": 2023, "scale": "660K text-3D pairs", "fmt": "mesh + text", "licence": "—", "note": "text labels"}
+data: Thingi10K | {"name": "Thingi10K", "year": 2016, "scale": "10K meshes", "fmt": "mesh", "licence": "open", "note": ""}
+data: Toys4K | {"name": "Toys4K", "year": 2022, "scale": "4K objects, 105 categories", "fmt": "mesh", "licence": "—", "note": ""}
+data: 3D-FUTURE / 3D-FRONT | {"name": "3D-FUTURE / 3D-FRONT", "year": 0.9990103908955963, "scale": "16K/52,189 meshes", "fmt": "mesh", "licence": "research only", "note": "indoor furniture"}
+data: MeshLex-Data-Source (HF) | {"name": "MeshLex-Data-Source (HF)", "year": 2026, "scale": "158,588 GLB meshes, 281.5 GB", "fmt": "geometry-only GLB", "licence": "mixed (ABO CC-BY, Objaverse per-object, ShapeNet/3D-Front research)", "note": "ABO 7,952 · ShapeNet 52,472 · Objaverse 45,975 · 3D-Front 52,189; median faces 18,584"}
+3d-data: ABO collected (hamara) | {"name": "ABO collected (hamara)", "kind": "3d-data", "detail": "259 image<->mesh pairs: 259 GLB (g_*.glb) + 246 images; github.com/bhupendarsingh785/Seetal-3d-data; Kaggle dataset shivanisharma097/seetal-3d-data; median faces 17,664; CC BY 4.0; 259/500 target", "date": "2027-01-02"}
+3d-train: ABO 3D training kernel | {"name": "ABO 3D training kernel", "kind": "3d-train", "detail": "kaggle/3d-kernel seetal_3d_train.py — TripoSR LoRA (r16) + chamfer loss loop 2 ep x 60 pairs, T4, checkpoint triposr_abo_lora.pt", "date": "2027-01-02"}

@@ -1,6 +1,6 @@
 {
- "rows": 68351,
- "naye": 0,
+ "rows": 68366,
+ "naye": 2,
  "by_src": {
   "hindi-shabdawali.jsonl": 46480,
   "video-train-bundle-v2.jsonl": 5096,
@@ -35,16 +35,18 @@
   "ai-news-2027-01-01.jsonl": 17,
   "hindi-bhav-ichchha.jsonl": 16,
   "hindi-matra-uchcharan.jsonl": 14,
+  "3d-datasets-2027.jsonl": 13,
   "hindi-chalna.jsonl": 12,
   "hindi-sambandh.jsonl": 12,
   "hindi-uchcharan-niyam.jsonl": 12,
   "hindi-swar-uchcharan.jsonl": 11,
   "hindi-emotion-lexicon.jsonl": 10,
   "weather-2027-01-01.jsonl": 5,
+  "3d-data-status.jsonl": 2,
   "cheat-log.jsonl": 1
  },
  "by_kind": {
-  "data": 58245,
+  "data": 58258,
   "qa": 8483,
   "text": 1179,
   "note": 135,
@@ -84,6 +86,8 @@
   "scared": 1,
   "formal": 1,
   "rural": 1,
-  "urban": 1
+  "urban": 1,
+  "3d-data": 1,
+  "3d-train": 1
  }
 }
