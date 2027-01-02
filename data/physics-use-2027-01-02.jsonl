@@ -1,0 +1,400 @@
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "495 m ki doori 5 s me — speed?", "formula": "v = d / t", "steps": "v = 495/5 = 99.00", "a": "99.00 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "84 g ka mass, 2 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 84/2 = 42.00", "a": "42.00 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "35 kg dher par 2 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 35×2 = 70", "a": "70 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "308 m ki doori 2 s me — speed?", "formula": "v = d / t", "steps": "v = 308/2 = 154.00", "a": "154.00 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "2 kg ka bora 3 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 2×10×3 = 60", "a": "60 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "54 g ka mass, 3 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 54/3 = 18.00", "a": "18.00 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "3 kg ka bora 18 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 3×10×18 = 540", "a": "540 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "8 g ka mass, 19 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 8/19 = 0.42", "a": "0.42 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "15 kg dher par 10 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 15×10 = 150", "a": "150 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 18 m/s se chali aur 5 m/s² tez hui 7 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 18 + 5×7 = 53", "a": "53 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 7 m/s se chali aur 1 m/s² tez hui 9 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 7 + 1×9 = 16", "a": "16 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "10 kg ki cheez 15 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×10×15² = 1125.0", "a": "1125 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "18 kg ki cheez 5 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×18×5² = 225.0", "a": "225 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "9 A current 89 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 9×89 = 801", "a": "801 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "4 kg ki cheez 20 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×4×20² = 800.0", "a": "800 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "12 kg ka bora 4 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 12×10×4 = 480", "a": "480 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "37 kg dher par 1 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 37×1 = 37", "a": "37 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "16 kg ka bora 22 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 16×10×22 = 3520", "a": "3520 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "100 g ka mass, 11 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 100/11 = 9.09", "a": "9.09 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 75 Hz aur wavelength 8 m — speed?", "formula": "v = f·λ", "steps": "v = 75×8 = 600", "a": "600 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "163 m ki doori 8 s me — speed?", "formula": "v = d / t", "steps": "v = 163/8 = 20.38", "a": "20.38 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "8 kg ki cheez 4 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×8×4² = 64.0", "a": "64 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "9 A current 65 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 9×65 = 585", "a": "585 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "383 m ki doori 15 s me — speed?", "formula": "v = d / t", "steps": "v = 383/15 = 25.53", "a": "25.53 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "10 A current 11 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 10×11 = 110", "a": "110 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "33 kg dher par 7 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 33×7 = 231", "a": "231 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "11 kg ki cheez 6 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×11×6² = 198.0", "a": "198 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 54 Hz aur wavelength 1 m — speed?", "formula": "v = f·λ", "steps": "v = 54×1 = 54", "a": "54 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "49 kg dher par 9 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 49×9 = 441", "a": "441 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "184 m ki doori 12 s me — speed?", "formula": "v = d / t", "steps": "v = 184/12 = 15.33", "a": "15.33 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 75 Hz aur wavelength 8 m — speed?", "formula": "v = f·λ", "steps": "v = 75×8 = 600", "a": "600 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "6 kg dher par 5 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 6×5 = 30", "a": "30 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 90 Hz aur wavelength 2 m — speed?", "formula": "v = f·λ", "steps": "v = 90×2 = 180", "a": "180 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 9 m/s se chali aur 5 m/s² tez hui 8 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 9 + 5×8 = 49", "a": "49 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "7 A current 87 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 7×87 = 609", "a": "609 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "21 m ki doori 15 s me — speed?", "formula": "v = d / t", "steps": "v = 21/15 = 1.40", "a": "1.40 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "96 m ki doori 20 s me — speed?", "formula": "v = d / t", "steps": "v = 96/20 = 4.80", "a": "4.80 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "32 kg dher par 1 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 32×1 = 32", "a": "32 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "10 kg ka bora 5 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 10×10×5 = 500", "a": "500 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "13 kg ka bora 13 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 13×10×13 = 1690", "a": "1690 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 11 Hz aur wavelength 3 m — speed?", "formula": "v = f·λ", "steps": "v = 11×3 = 33", "a": "33 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 52 Hz aur wavelength 9 m — speed?", "formula": "v = f·λ", "steps": "v = 52×9 = 468", "a": "468 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "3 A current 57 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 3×57 = 171", "a": "171 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "7 A current 47 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 7×47 = 329", "a": "329 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "30 g ka mass, 5 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 30/5 = 6.00", "a": "6.00 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "12 kg dher par 3 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 12×3 = 36", "a": "36 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "8 kg ka bora 1 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 8×10×1 = 80", "a": "80 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 76 Hz aur wavelength 3 m — speed?", "formula": "v = f·λ", "steps": "v = 76×3 = 228", "a": "228 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "5 A current 2 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 5×2 = 10", "a": "10 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "14 kg ki cheez 19 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×14×19² = 2527.0", "a": "2527 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "322 m ki doori 19 s me — speed?", "formula": "v = d / t", "steps": "v = 322/19 = 16.95", "a": "16.95 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "497 m ki doori 5 s me — speed?", "formula": "v = d / t", "steps": "v = 497/5 = 99.40", "a": "99.40 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 14 m/s se chali aur 5 m/s² tez hui 7 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 14 + 5×7 = 49", "a": "49 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "52 g ka mass, 13 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 52/13 = 4.00", "a": "4.00 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "31 kg dher par 7 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 31×7 = 217", "a": "217 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 6 m/s se chali aur 1 m/s² tez hui 4 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 6 + 1×4 = 10", "a": "10 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 21 Hz aur wavelength 2 m — speed?", "formula": "v = f·λ", "steps": "v = 21×2 = 42", "a": "42 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "317 m ki doori 2 s me — speed?", "formula": "v = d / t", "steps": "v = 317/2 = 158.50", "a": "158.50 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "1 kg dher par 10 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 1×10 = 10", "a": "10 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "18 kg ki cheez 5 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×18×5² = 225.0", "a": "225 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "324 m ki doori 1 s me — speed?", "formula": "v = d / t", "steps": "v = 324/1 = 324.00", "a": "324.00 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "14 kg dher par 10 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 14×10 = 140", "a": "140 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "20 g ka mass, 9 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 20/9 = 2.22", "a": "2.22 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "318 m ki doori 12 s me — speed?", "formula": "v = d / t", "steps": "v = 318/12 = 26.50", "a": "26.50 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 16 Hz aur wavelength 2 m — speed?", "formula": "v = f·λ", "steps": "v = 16×2 = 32", "a": "32 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 60 Hz aur wavelength 8 m — speed?", "formula": "v = f·λ", "steps": "v = 60×8 = 480", "a": "480 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 40 Hz aur wavelength 2 m — speed?", "formula": "v = f·λ", "steps": "v = 40×2 = 80", "a": "80 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "4 kg ki cheez 12 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×4×12² = 288.0", "a": "288 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "8 A current 90 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 8×90 = 720", "a": "720 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "17 kg ki cheez 2 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×17×2² = 34.0", "a": "34 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "17 kg ka bora 12 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 17×10×12 = 2040", "a": "2040 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "18 kg ki cheez 2 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×18×2² = 36.0", "a": "36 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "2 A current 91 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 2×91 = 182", "a": "182 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "9 A current 48 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 9×48 = 432", "a": "432 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "12 kg ki cheez 9 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×12×9² = 486.0", "a": "486 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "335 m ki doori 8 s me — speed?", "formula": "v = d / t", "steps": "v = 335/8 = 41.88", "a": "41.88 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "8 kg ka bora 27 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 8×10×27 = 2160", "a": "2160 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "95 g ka mass, 8 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 95/8 = 11.88", "a": "11.88 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "17 kg ka bora 16 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 17×10×16 = 2720", "a": "2720 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "384 m ki doori 1 s me — speed?", "formula": "v = d / t", "steps": "v = 384/1 = 384.00", "a": "384.00 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 8 m/s se chali aur 4 m/s² tez hui 5 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 8 + 4×5 = 28", "a": "28 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "20 kg ka bora 12 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 20×10×12 = 2400", "a": "2400 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 93 Hz aur wavelength 6 m — speed?", "formula": "v = f·λ", "steps": "v = 93×6 = 558", "a": "558 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "51 m ki doori 8 s me — speed?", "formula": "v = d / t", "steps": "v = 51/8 = 6.38", "a": "6.38 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "15 kg dher par 8 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 15×8 = 120", "a": "120 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "11 kg ka bora 7 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 11×10×7 = 770", "a": "770 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 80 Hz aur wavelength 10 m — speed?", "formula": "v = f·λ", "steps": "v = 80×10 = 800", "a": "800 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 15 m/s se chali aur 3 m/s² tez hui 2 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 15 + 3×2 = 21", "a": "21 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "25 kg dher par 4 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 25×4 = 100", "a": "100 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 23 Hz aur wavelength 7 m — speed?", "formula": "v = f·λ", "steps": "v = 23×7 = 161", "a": "161 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "54 m ki doori 13 s me — speed?", "formula": "v = d / t", "steps": "v = 54/13 = 4.15", "a": "4.15 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 52 Hz aur wavelength 2 m — speed?", "formula": "v = f·λ", "steps": "v = 52×2 = 104", "a": "104 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "6 kg ki cheez 6 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×6×6² = 108.0", "a": "108 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 4 m/s se chali aur 5 m/s² tez hui 8 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 4 + 5×8 = 44", "a": "44 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "20 kg ki cheez 17 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×20×17² = 2890.0", "a": "2890 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "89 m ki doori 18 s me — speed?", "formula": "v = d / t", "steps": "v = 89/18 = 4.94", "a": "4.94 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "1 kg ki cheez 2 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×1×2² = 2.0", "a": "2 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "34 kg dher par 3 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 34×3 = 102", "a": "102 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "25 g ka mass, 7 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 25/7 = 3.57", "a": "3.57 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 8 m/s se chali aur 2 m/s² tez hui 5 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 8 + 2×5 = 18", "a": "18 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "19 kg ka bora 11 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 19×10×11 = 2090", "a": "2090 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "9 A current 55 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 9×55 = 495", "a": "495 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "2 kg ki cheez 13 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×2×13² = 169.0", "a": "169 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 85 Hz aur wavelength 10 m — speed?", "formula": "v = f·λ", "steps": "v = 85×10 = 850", "a": "850 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "65 g ka mass, 5 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 65/5 = 13.00", "a": "13.00 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "17 kg ki cheez 18 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×17×18² = 2754.0", "a": "2754 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 14 m/s se chali aur 2 m/s² tez hui 10 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 14 + 2×10 = 34", "a": "34 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 4 m/s se chali aur 2 m/s² tez hui 3 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 4 + 2×3 = 10", "a": "10 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 80 Hz aur wavelength 2 m — speed?", "formula": "v = f·λ", "steps": "v = 80×2 = 160", "a": "160 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 10 m/s se chali aur 5 m/s² tez hui 9 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 10 + 5×9 = 55", "a": "55 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 100 Hz aur wavelength 2 m — speed?", "formula": "v = f·λ", "steps": "v = 100×2 = 200", "a": "200 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 7 m/s se chali aur 2 m/s² tez hui 5 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 7 + 2×5 = 17", "a": "17 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 3 m/s se chali aur 5 m/s² tez hui 8 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 3 + 5×8 = 43", "a": "43 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 2 m/s se chali aur 4 m/s² tez hui 6 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 2 + 4×6 = 26", "a": "26 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "9 kg ka bora 15 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 9×10×15 = 1350", "a": "1350 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 65 Hz aur wavelength 4 m — speed?", "formula": "v = f·λ", "steps": "v = 65×4 = 260", "a": "260 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "9 A current 27 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 9×27 = 243", "a": "243 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 18 Hz aur wavelength 7 m — speed?", "formula": "v = f·λ", "steps": "v = 18×7 = 126", "a": "126 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "26 kg dher par 8 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 26×8 = 208", "a": "208 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "47 m ki doori 8 s me — speed?", "formula": "v = d / t", "steps": "v = 47/8 = 5.88", "a": "5.88 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "10 g ka mass, 7 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 10/7 = 1.43", "a": "1.43 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "2 A current 21 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 2×21 = 42", "a": "42 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "83 m ki doori 9 s me — speed?", "formula": "v = d / t", "steps": "v = 83/9 = 9.22", "a": "9.22 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "15 kg ki cheez 9 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×15×9² = 607.5", "a": "607.5 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "26 kg dher par 8 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 26×8 = 208", "a": "208 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "8 kg ki cheez 7 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×8×7² = 196.0", "a": "196 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "66 g ka mass, 13 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 66/13 = 5.08", "a": "5.08 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "225 m ki doori 7 s me — speed?", "formula": "v = d / t", "steps": "v = 225/7 = 32.14", "a": "32.14 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "173 m ki doori 3 s me — speed?", "formula": "v = d / t", "steps": "v = 173/3 = 57.67", "a": "57.67 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "19 m ki doori 11 s me — speed?", "formula": "v = d / t", "steps": "v = 19/11 = 1.73", "a": "1.73 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 57 Hz aur wavelength 1 m — speed?", "formula": "v = f·λ", "steps": "v = 57×1 = 57", "a": "57 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "43 g ka mass, 17 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 43/17 = 2.53", "a": "2.53 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "9 A current 10 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 9×10 = 90", "a": "90 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "15 kg dher par 2 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 15×2 = 30", "a": "30 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "17 kg dher par 5 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 17×5 = 85", "a": "85 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 5 m/s se chali aur 3 m/s² tez hui 3 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 5 + 3×3 = 14", "a": "14 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "87 g ka mass, 9 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 87/9 = 9.67", "a": "9.67 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "20 g ka mass, 18 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 20/18 = 1.11", "a": "1.11 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 90 Hz aur wavelength 6 m — speed?", "formula": "v = f·λ", "steps": "v = 90×6 = 540", "a": "540 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "18 kg dher par 1 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 18×1 = 18", "a": "18 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "14 kg ki cheez 4 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×14×4² = 112.0", "a": "112 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "1 A current 83 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 1×83 = 83", "a": "83 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "17 kg dher par 2 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 17×2 = 34", "a": "34 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "3 kg ka bora 9 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 3×10×9 = 270", "a": "270 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "30 kg dher par 1 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 30×1 = 30", "a": "30 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "293 m ki doori 14 s me — speed?", "formula": "v = d / t", "steps": "v = 293/14 = 20.93", "a": "20.93 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "10 A current 18 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 10×18 = 180", "a": "180 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 16 m/s se chali aur 2 m/s² tez hui 2 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 16 + 2×2 = 20", "a": "20 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "9 kg ki cheez 3 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×9×3² = 40.5", "a": "40.5 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "7 kg ki cheez 11 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×7×11² = 423.5", "a": "423.5 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "9 A current 99 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 9×99 = 891", "a": "891 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "10 kg ka bora 15 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 10×10×15 = 1500", "a": "1500 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "9 kg ki cheez 13 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×9×13² = 760.5", "a": "760.5 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 8 m/s se chali aur 1 m/s² tez hui 1 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 8 + 1×1 = 9", "a": "9 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 16 m/s se chali aur 5 m/s² tez hui 4 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 16 + 5×4 = 36", "a": "36 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 32 Hz aur wavelength 8 m — speed?", "formula": "v = f·λ", "steps": "v = 32×8 = 256", "a": "256 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "43 kg dher par 7 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 43×7 = 301", "a": "301 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 70 Hz aur wavelength 7 m — speed?", "formula": "v = f·λ", "steps": "v = 70×7 = 490", "a": "490 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "4 A current 31 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 4×31 = 124", "a": "124 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "111 m ki doori 5 s me — speed?", "formula": "v = d / t", "steps": "v = 111/5 = 22.20", "a": "22.20 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "45 g ka mass, 2 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 45/2 = 22.50", "a": "22.50 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "1 kg ki cheez 4 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×1×4² = 8.0", "a": "8 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "7 A current 22 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 7×22 = 154", "a": "154 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 2 m/s se chali aur 4 m/s² tez hui 9 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 2 + 4×9 = 38", "a": "38 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "10 A current 33 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 10×33 = 330", "a": "330 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "1 A current 60 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 1×60 = 60", "a": "60 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "6 kg ki cheez 10 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×6×10² = 300.0", "a": "300 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 1 Hz aur wavelength 5 m — speed?", "formula": "v = f·λ", "steps": "v = 1×5 = 5", "a": "5 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "178 m ki doori 18 s me — speed?", "formula": "v = d / t", "steps": "v = 178/18 = 9.89", "a": "9.89 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "135 m ki doori 2 s me — speed?", "formula": "v = d / t", "steps": "v = 135/2 = 67.50", "a": "67.50 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "4 A current 47 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 4×47 = 188", "a": "188 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "1 kg ki cheez 12 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×1×12² = 72.0", "a": "72 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "11 g ka mass, 16 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 11/16 = 0.69", "a": "0.69 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "9 A current 85 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 9×85 = 765", "a": "765 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "8 kg ka bora 17 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 8×10×17 = 1360", "a": "1360 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 2 m/s se chali aur 3 m/s² tez hui 2 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 2 + 3×2 = 8", "a": "8 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "13 kg ki cheez 20 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×13×20² = 2600.0", "a": "2600 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 12 m/s se chali aur 1 m/s² tez hui 5 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 12 + 1×5 = 17", "a": "17 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "4 A current 12 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 4×12 = 48", "a": "48 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "20 kg ki cheez 14 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×20×14² = 1960.0", "a": "1960 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "378 m ki doori 16 s me — speed?", "formula": "v = d / t", "steps": "v = 378/16 = 23.62", "a": "23.62 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "10 kg ki cheez 6 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×10×6² = 180.0", "a": "180 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 16 m/s se chali aur 4 m/s² tez hui 9 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 16 + 4×9 = 52", "a": "52 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "17 kg ki cheez 18 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×17×18² = 2754.0", "a": "2754 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 18 m/s se chali aur 2 m/s² tez hui 2 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 18 + 2×2 = 22", "a": "22 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 1 m/s se chali aur 2 m/s² tez hui 6 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 1 + 2×6 = 13", "a": "13 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "25 kg dher par 8 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 25×8 = 200", "a": "200 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 20 m/s se chali aur 1 m/s² tez hui 9 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 20 + 1×9 = 29", "a": "29 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "16 kg ka bora 9 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 16×10×9 = 1440", "a": "1440 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 14 m/s se chali aur 1 m/s² tez hui 9 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 14 + 1×9 = 23", "a": "23 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "43 kg dher par 9 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 43×9 = 387", "a": "387 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "48 kg dher par 8 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 48×8 = 384", "a": "384 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "2 A current 35 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 2×35 = 70", "a": "70 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "7 kg ka bora 8 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 7×10×8 = 560", "a": "560 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 64 Hz aur wavelength 7 m — speed?", "formula": "v = f·λ", "steps": "v = 64×7 = 448", "a": "448 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "31 kg dher par 5 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 31×5 = 155", "a": "155 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 19 m/s se chali aur 2 m/s² tez hui 2 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 19 + 2×2 = 23", "a": "23 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "11 kg ki cheez 10 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×11×10² = 550.0", "a": "550 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "10 A current 74 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 10×74 = 740", "a": "740 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "1 kg ki cheez 17 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×1×17² = 144.5", "a": "144.5 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 15 m/s se chali aur 3 m/s² tez hui 2 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 15 + 3×2 = 21", "a": "21 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "16 kg ka bora 10 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 16×10×10 = 1600", "a": "1600 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "8 A current 61 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 8×61 = 488", "a": "488 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 99 Hz aur wavelength 2 m — speed?", "formula": "v = f·λ", "steps": "v = 99×2 = 198", "a": "198 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "10 kg ka bora 3 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 10×10×3 = 300", "a": "300 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 3 Hz aur wavelength 5 m — speed?", "formula": "v = f·λ", "steps": "v = 3×5 = 15", "a": "15 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 10 Hz aur wavelength 9 m — speed?", "formula": "v = f·λ", "steps": "v = 10×9 = 90", "a": "90 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 35 Hz aur wavelength 7 m — speed?", "formula": "v = f·λ", "steps": "v = 35×7 = 245", "a": "245 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "7 kg ka bora 3 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 7×10×3 = 210", "a": "210 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "10 kg dher par 9 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 10×9 = 90", "a": "90 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "6 A current 18 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 6×18 = 108", "a": "108 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "2 A current 92 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 2×92 = 184", "a": "184 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "128 m ki doori 16 s me — speed?", "formula": "v = d / t", "steps": "v = 128/16 = 8.00", "a": "8.00 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 51 Hz aur wavelength 1 m — speed?", "formula": "v = f·λ", "steps": "v = 51×1 = 51", "a": "51 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "1 kg ki cheez 17 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×1×17² = 144.5", "a": "144.5 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 52 Hz aur wavelength 5 m — speed?", "formula": "v = f·λ", "steps": "v = 52×5 = 260", "a": "260 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "14 kg ki cheez 13 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×14×13² = 1183.0", "a": "1183 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "41 g ka mass, 4 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 41/4 = 10.25", "a": "10.25 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "10 m ki doori 11 s me — speed?", "formula": "v = d / t", "steps": "v = 10/11 = 0.91", "a": "0.91 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "439 m ki doori 13 s me — speed?", "formula": "v = d / t", "steps": "v = 439/13 = 33.77", "a": "33.77 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "13 kg dher par 1 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 13×1 = 13", "a": "13 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "5 A current 49 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 5×49 = 245", "a": "245 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "26 kg dher par 7 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 26×7 = 182", "a": "182 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "24 kg dher par 7 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 24×7 = 168", "a": "168 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "1 A current 37 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 1×37 = 37", "a": "37 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "4 kg dher par 5 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 4×5 = 20", "a": "20 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "8 kg ki cheez 10 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×8×10² = 400.0", "a": "400 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "66 g ka mass, 11 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 66/11 = 6.00", "a": "6.00 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "12 kg ka bora 26 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 12×10×26 = 3120", "a": "3120 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "4 g ka mass, 13 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 4/13 = 0.31", "a": "0.31 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "3 kg ka bora 2 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 3×10×2 = 60", "a": "60 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "58 g ka mass, 20 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 58/20 = 2.90", "a": "2.90 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "10 kg ki cheez 17 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×10×17² = 1445.0", "a": "1445 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 17 m/s se chali aur 2 m/s² tez hui 3 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 17 + 2×3 = 23", "a": "23 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 54 Hz aur wavelength 6 m — speed?", "formula": "v = f·λ", "steps": "v = 54×6 = 324", "a": "324 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "5 A current 34 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 5×34 = 170", "a": "170 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "7 A current 85 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 7×85 = 595", "a": "595 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "10 kg ka bora 16 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 10×10×16 = 1600", "a": "1600 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "16 g ka mass, 6 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 16/6 = 2.67", "a": "2.67 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "3 kg ki cheez 8 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×3×8² = 96.0", "a": "96 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 71 Hz aur wavelength 4 m — speed?", "formula": "v = f·λ", "steps": "v = 71×4 = 284", "a": "284 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 43 Hz aur wavelength 8 m — speed?", "formula": "v = f·λ", "steps": "v = 43×8 = 344", "a": "344 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "18 g ka mass, 18 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 18/18 = 1.00", "a": "1.00 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "8 kg ka bora 3 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 8×10×3 = 240", "a": "240 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "11 kg ki cheez 19 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×11×19² = 1985.5", "a": "1985.5 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "21 kg dher par 4 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 21×4 = 84", "a": "84 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "142 m ki doori 19 s me — speed?", "formula": "v = d / t", "steps": "v = 142/19 = 7.47", "a": "7.47 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "1 kg ka bora 24 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 1×10×24 = 240", "a": "240 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "50 g ka mass, 14 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 50/14 = 3.57", "a": "3.57 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "13 kg ka bora 9 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 13×10×9 = 1170", "a": "1170 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "395 m ki doori 2 s me — speed?", "formula": "v = d / t", "steps": "v = 395/2 = 197.50", "a": "197.50 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 36 Hz aur wavelength 10 m — speed?", "formula": "v = f·λ", "steps": "v = 36×10 = 360", "a": "360 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "74 m ki doori 17 s me — speed?", "formula": "v = d / t", "steps": "v = 74/17 = 4.35", "a": "4.35 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "3 kg ka bora 9 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 3×10×9 = 270", "a": "270 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "13 kg ka bora 13 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 13×10×13 = 1690", "a": "1690 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 56 Hz aur wavelength 5 m — speed?", "formula": "v = f·λ", "steps": "v = 56×5 = 280", "a": "280 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 4 m/s se chali aur 1 m/s² tez hui 7 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 4 + 1×7 = 11", "a": "11 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 76 Hz aur wavelength 8 m — speed?", "formula": "v = f·λ", "steps": "v = 76×8 = 608", "a": "608 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 2 m/s se chali aur 4 m/s² tez hui 9 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 2 + 4×9 = 38", "a": "38 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 58 Hz aur wavelength 4 m — speed?", "formula": "v = f·λ", "steps": "v = 58×4 = 232", "a": "232 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "15 kg dher par 3 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 15×3 = 45", "a": "45 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "17 kg ki cheez 5 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×17×5² = 212.5", "a": "212.5 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 11 Hz aur wavelength 9 m — speed?", "formula": "v = f·λ", "steps": "v = 11×9 = 99", "a": "99 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 0 m/s se chali aur 2 m/s² tez hui 4 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 0 + 2×4 = 8", "a": "8 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 20 m/s se chali aur 3 m/s² tez hui 3 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 20 + 3×3 = 29", "a": "29 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "9 A current 83 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 9×83 = 747", "a": "747 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "90 g ka mass, 4 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 90/4 = 22.50", "a": "22.50 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "5 kg dher par 5 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 5×5 = 25", "a": "25 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "13 kg ka bora 9 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 13×10×9 = 1170", "a": "1170 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "20 kg ka bora 1 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 20×10×1 = 200", "a": "200 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 17 m/s se chali aur 3 m/s² tez hui 8 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 17 + 3×8 = 41", "a": "41 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "6 A current 84 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 6×84 = 504", "a": "504 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "16 kg ka bora 17 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 16×10×17 = 2720", "a": "2720 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "18 kg ka bora 8 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 18×10×8 = 1440", "a": "1440 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 13 m/s se chali aur 3 m/s² tez hui 1 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 13 + 3×1 = 16", "a": "16 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 6 m/s se chali aur 4 m/s² tez hui 7 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 6 + 4×7 = 34", "a": "34 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "17 kg dher par 4 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 17×4 = 68", "a": "68 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "48 g ka mass, 8 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 48/8 = 6.00", "a": "6.00 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 5 Hz aur wavelength 6 m — speed?", "formula": "v = f·λ", "steps": "v = 5×6 = 30", "a": "30 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "47 g ka mass, 13 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 47/13 = 3.62", "a": "3.62 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "1 kg ka bora 26 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 1×10×26 = 260", "a": "260 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "9 A current 10 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 9×10 = 90", "a": "90 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "16 kg ka bora 7 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 16×10×7 = 1120", "a": "1120 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "4 A current 31 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 4×31 = 124", "a": "124 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 29 Hz aur wavelength 5 m — speed?", "formula": "v = f·λ", "steps": "v = 29×5 = 145", "a": "145 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "2 A current 81 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 2×81 = 162", "a": "162 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 79 Hz aur wavelength 3 m — speed?", "formula": "v = f·λ", "steps": "v = 79×3 = 237", "a": "237 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "16 kg ka bora 14 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 16×10×14 = 2240", "a": "2240 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 19 m/s se chali aur 2 m/s² tez hui 7 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 19 + 2×7 = 33", "a": "33 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 6 m/s se chali aur 1 m/s² tez hui 10 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 6 + 1×10 = 16", "a": "16 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "14 kg ki cheez 3 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×14×3² = 63.0", "a": "63 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 5 m/s se chali aur 4 m/s² tez hui 8 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 5 + 4×8 = 37", "a": "37 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "385 m ki doori 4 s me — speed?", "formula": "v = d / t", "steps": "v = 385/4 = 96.25", "a": "96.25 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "11 kg dher par 6 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 11×6 = 66", "a": "66 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "6 kg ka bora 21 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 6×10×21 = 1260", "a": "1260 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 5 Hz aur wavelength 5 m — speed?", "formula": "v = f·λ", "steps": "v = 5×5 = 25", "a": "25 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "48 g ka mass, 11 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 48/11 = 4.36", "a": "4.36 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 22 Hz aur wavelength 2 m — speed?", "formula": "v = f·λ", "steps": "v = 22×2 = 44", "a": "44 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 2 m/s se chali aur 3 m/s² tez hui 2 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 2 + 3×2 = 8", "a": "8 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "225 m ki doori 4 s me — speed?", "formula": "v = d / t", "steps": "v = 225/4 = 56.25", "a": "56.25 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "13 kg ka bora 12 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 13×10×12 = 1560", "a": "1560 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "7 A current 13 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 7×13 = 91", "a": "91 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 15 m/s se chali aur 2 m/s² tez hui 6 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 15 + 2×6 = 27", "a": "27 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 25 Hz aur wavelength 6 m — speed?", "formula": "v = f·λ", "steps": "v = 25×6 = 150", "a": "150 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "387 m ki doori 16 s me — speed?", "formula": "v = d / t", "steps": "v = 387/16 = 24.19", "a": "24.19 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 20 m/s se chali aur 4 m/s² tez hui 4 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 20 + 4×4 = 36", "a": "36 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "6 g ka mass, 13 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 6/13 = 0.46", "a": "0.46 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 14 m/s se chali aur 1 m/s² tez hui 1 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 14 + 1×1 = 15", "a": "15 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "4 A current 97 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 4×97 = 388", "a": "388 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "39 kg dher par 6 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 39×6 = 234", "a": "234 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "149 m ki doori 11 s me — speed?", "formula": "v = d / t", "steps": "v = 149/11 = 13.55", "a": "13.55 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 8 m/s se chali aur 3 m/s² tez hui 5 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 8 + 3×5 = 23", "a": "23 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "1 A current 94 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 1×94 = 94", "a": "94 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "2 kg dher par 4 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 2×4 = 8", "a": "8 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "31 kg dher par 8 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 31×8 = 248", "a": "248 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "33 g ka mass, 14 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 33/14 = 2.36", "a": "2.36 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 17 Hz aur wavelength 8 m — speed?", "formula": "v = f·λ", "steps": "v = 17×8 = 136", "a": "136 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "1 kg ki cheez 11 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×1×11² = 60.5", "a": "60.5 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "20 kg ki cheez 9 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×20×9² = 810.0", "a": "810 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "450 m ki doori 11 s me — speed?", "formula": "v = d / t", "steps": "v = 450/11 = 40.91", "a": "40.91 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 47 Hz aur wavelength 10 m — speed?", "formula": "v = f·λ", "steps": "v = 47×10 = 470", "a": "470 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "33 kg dher par 4 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 33×4 = 132", "a": "132 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "97 g ka mass, 6 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 97/6 = 16.17", "a": "16.17 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "14 kg ka bora 3 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 14×10×3 = 420", "a": "420 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 15 m/s se chali aur 5 m/s² tez hui 9 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 15 + 5×9 = 60", "a": "60 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "92 m ki doori 14 s me — speed?", "formula": "v = d / t", "steps": "v = 92/14 = 6.57", "a": "6.57 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "5 kg dher par 5 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 5×5 = 25", "a": "25 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "14 kg dher par 2 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 14×2 = 28", "a": "28 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "64 g ka mass, 15 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 64/15 = 4.27", "a": "4.27 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "8 kg ki cheez 6 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×8×6² = 144.0", "a": "144 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "59 g ka mass, 20 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 59/20 = 2.95", "a": "2.95 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "18 kg ka bora 28 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 18×10×28 = 5040", "a": "5040 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "50 kg dher par 5 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 50×5 = 250", "a": "250 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "5 A current 74 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 5×74 = 370", "a": "370 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "6 A current 34 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 6×34 = 204", "a": "204 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "4 A current 58 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 4×58 = 232", "a": "232 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "6 kg ka bora 8 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 6×10×8 = 480", "a": "480 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "5 kg ka bora 10 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 5×10×10 = 500", "a": "500 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "11 kg ka bora 3 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 11×10×3 = 330", "a": "330 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "33 g ka mass, 8 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 33/8 = 4.12", "a": "4.12 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "4 kg ka bora 21 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 4×10×21 = 840", "a": "840 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 5 Hz aur wavelength 2 m — speed?", "formula": "v = f·λ", "steps": "v = 5×2 = 10", "a": "10 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 15 m/s se chali aur 2 m/s² tez hui 8 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 15 + 2×8 = 31", "a": "31 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "30 m ki doori 10 s me — speed?", "formula": "v = d / t", "steps": "v = 30/10 = 3.00", "a": "3.00 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "4 kg ka bora 2 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 4×10×2 = 80", "a": "80 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "20 kg ka bora 27 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 20×10×27 = 5400", "a": "5400 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "3 kg ka bora 12 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 3×10×12 = 360", "a": "360 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "15 kg ki cheez 10 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×15×10² = 750.0", "a": "750 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 3 m/s se chali aur 5 m/s² tez hui 10 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 3 + 5×10 = 53", "a": "53 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "121 m ki doori 2 s me — speed?", "formula": "v = d / t", "steps": "v = 121/2 = 60.50", "a": "60.50 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "184 m ki doori 5 s me — speed?", "formula": "v = d / t", "steps": "v = 184/5 = 36.80", "a": "36.80 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 6 m/s se chali aur 3 m/s² tez hui 1 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 6 + 3×1 = 9", "a": "9 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "1 kg ka bora 27 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 1×10×27 = 270", "a": "270 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "219 m ki doori 12 s me — speed?", "formula": "v = d / t", "steps": "v = 219/12 = 18.25", "a": "18.25 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "20 kg ki cheez 11 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×20×11² = 1210.0", "a": "1210 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "14 kg dher par 1 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 14×1 = 14", "a": "14 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 71 Hz aur wavelength 8 m — speed?", "formula": "v = f·λ", "steps": "v = 71×8 = 568", "a": "568 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "27 kg dher par 2 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 27×2 = 54", "a": "54 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "85 g ka mass, 18 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 85/18 = 4.72", "a": "4.72 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "18 kg ki cheez 4 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×18×4² = 144.0", "a": "144 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "13 kg ki cheez 10 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×13×10² = 650.0", "a": "650 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "37 g ka mass, 10 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 37/10 = 3.70", "a": "3.70 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "7 g ka mass, 10 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 7/10 = 0.70", "a": "0.70 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "222 m ki doori 14 s me — speed?", "formula": "v = d / t", "steps": "v = 222/14 = 15.86", "a": "15.86 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 11 m/s se chali aur 2 m/s² tez hui 7 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 11 + 2×7 = 25", "a": "25 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "27 g ka mass, 1 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 27/1 = 27.00", "a": "27.00 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "21 g ka mass, 14 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 21/14 = 1.50", "a": "1.50 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "6 kg dher par 7 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 6×7 = 42", "a": "42 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "245 m ki doori 6 s me — speed?", "formula": "v = d / t", "steps": "v = 245/6 = 40.83", "a": "40.83 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "1 kg ki cheez 3 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×1×3² = 4.5", "a": "4.5 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "13 kg ki cheez 4 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×13×4² = 104.0", "a": "104 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "387 m ki doori 17 s me — speed?", "formula": "v = d / t", "steps": "v = 387/17 = 22.76", "a": "22.76 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "5 kg ki cheez 13 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×5×13² = 422.5", "a": "422.5 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "3 A current 68 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 3×68 = 204", "a": "204 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "3 kg ki cheez 5 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×3×5² = 37.5", "a": "37.5 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "63 g ka mass, 7 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 63/7 = 9.00", "a": "9.00 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "3 A current 7 Ω ke resistor me — voltage?", "formula": "V = I·R", "steps": "V = 3×7 = 21", "a": "21 V"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 41 Hz aur wavelength 1 m — speed?", "formula": "v = f·λ", "steps": "v = 41×1 = 41", "a": "41 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "12 g ka mass, 20 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 12/20 = 0.60", "a": "0.60 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "8 kg ki cheez 14 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×8×14² = 784.0", "a": "784 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "16 kg ka bora 6 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 16×10×6 = 960", "a": "960 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "2 kg ka bora 13 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 2×10×13 = 260", "a": "260 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "13 kg ki cheez 13 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×13×13² = 1098.5", "a": "1098.5 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "10 kg dher par 4 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 10×4 = 40", "a": "40 N"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "2 kg ka bora 29 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 2×10×29 = 580", "a": "580 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 10 m/s se chali aur 1 m/s² tez hui 7 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 10 + 1×7 = 17", "a": "17 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 71 Hz aur wavelength 5 m — speed?", "formula": "v = f·λ", "steps": "v = 71×5 = 355", "a": "355 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "40 g ka mass, 19 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 40/19 = 2.11", "a": "2.11 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "14 kg ka bora 13 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 14×10×13 = 1820", "a": "1820 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "238 m ki doori 17 s me — speed?", "formula": "v = d / t", "steps": "v = 238/17 = 14.00", "a": "14.00 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 23 Hz aur wavelength 1 m — speed?", "formula": "v = f·λ", "steps": "v = 23×1 = 23", "a": "23 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 19 m/s se chali aur 4 m/s² tez hui 8 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 19 + 4×8 = 51", "a": "51 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "15 kg ka bora 25 m upar hai (g=10) — potential energy?", "formula": "PE = m·g·h", "steps": "PE = 15×10×25 = 3750", "a": "3750 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "wave ki frequency 23 Hz aur wavelength 8 m — speed?", "formula": "v = f·λ", "steps": "v = 23×8 = 184", "a": "184 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "14 g ka mass, 3 cm³ volume — density?", "formula": "ρ = m / V", "steps": "ρ = 14/3 = 4.67", "a": "4.67 g/cm³"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "12 kg ki cheez 15 m/s se chal rahi hai — kinetic energy?", "formula": "KE = ½·m·v²", "steps": "KE = 0.5×12×15² = 1350.0", "a": "1350 J"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "56 m ki doori 15 s me — speed?", "formula": "v = d / t", "steps": "v = 56/15 = 3.73", "a": "3.73 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "ek gaadi 1 m/s se chali aur 2 m/s² tez hui 2 s tak. aakhri speed?", "formula": "v = u + a·t", "steps": "v = 1 + 2×2 = 5", "a": "5 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "408 m ki doori 17 s me — speed?", "formula": "v = d / t", "steps": "v = 408/17 = 24.00", "a": "24.00 m/s"}
+{"kind": "gyan", "topic": "physics-use", "date": "2027-01-02", "q": "4 kg dher par 9 m/s² ka acceleration dene ke liye kitna force?", "formula": "F = m·a", "steps": "F = 4×9 = 36", "a": "36 N"}
