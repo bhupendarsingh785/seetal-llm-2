@@ -39,6 +39,8 @@ def write_pairs() -> int:
 def train(steps: int = 200) -> int:
     """chhota SFT — agar torch + model available ho."""
     try:
+        import sys
+        sys.path.insert(0, ROOT)
         import torch
         from seetal_llm_2.model import ModelConfig, SEETAL2
         from seetal_llm_2.train import train as train_fn
