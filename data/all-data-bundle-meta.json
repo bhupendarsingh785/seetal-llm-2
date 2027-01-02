@@ -1,5 +1,5 @@
 {
- "rows": 68578,
+ "rows": 68526,
  "naye": 0,
  "by_src": {
   "hindi-shabdawali.jsonl": 46480,
@@ -19,7 +19,6 @@
   "docs/VIDEO-SCRIPTS/TRENDING-2027-01-01.md": 54,
   "hindi-tool-use.jsonl": 52,
   "hindi-ras-bhav.jsonl": 50,
-  "observation-log.jsonl": 49,
   "trending-songs-2027-01-01.jsonl": 45,
   "video-captions.jsonl": 42,
   "movies-2026-2027.jsonl": 40,
@@ -51,12 +50,10 @@
   "weather-2027-01-01.jsonl": 5,
   "3d-data-status.jsonl": 4,
   "identity-history.jsonl": 4,
-  "experience.jsonl": 2,
-  "cheat-log.jsonl": 1,
-  "self-predictions.jsonl": 1
+  "cheat-log.jsonl": 1
  },
  "by_kind": {
-  "data": 58348,
+  "data": 58296,
   "qa": 8483,
   "text": 1179,
   "note": 255,
