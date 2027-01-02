@@ -5,6 +5,9 @@ on:
   push:
     paths:
       - 'kaggle/kernel2/**'
+      - 'kaggle/seetal_train_gpu.py'
+      - 'seetal_llm_v3/**'
+      - 'scripts/build_code_zip.py'
       - '.github/workflows/kaggle-train.yml'
 
 concurrency:
@@ -20,6 +23,8 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -U -q kaggle
+      - name: code.zip fresh banao (stale code se large60 missing tha — 2 Jan fix)
+        run: python3 scripts/build_code_zip.py
       - name: push kernel + status
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
