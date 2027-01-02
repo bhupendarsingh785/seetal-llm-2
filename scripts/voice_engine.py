@@ -81,6 +81,10 @@ def synth(text: str, voice_id: str, bhav: str = "neutral", intensity: float = 1.
         parts.append(a)
         parts.append(np.zeros(int(SR * (0.45 if bhav in ("shok", "chinta") else 0.28)), dtype=np.float32))
     out = np.concatenate(parts)
+    prof = v.get("profile")
+    if prof:
+        from voice_profiles import apply as apply_profile
+        out = apply_profile(out, prof)
     m = float(np.abs(out).max()) or 1.0
     return (out / m * 0.85).astype(np.float32)
 
