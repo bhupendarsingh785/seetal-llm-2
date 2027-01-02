@@ -305,9 +305,10 @@
   {
    "id": 43,
    "title": "ALL-DATA-BUNDLE training (68,351 rows) — jo training chal rahi hai uske BAAD, agla number",
-   "status": "open",
-   "note": "data/ALL-DATA-BUNDLE.jsonl.gz (68,351 rows: video, songs, movies, ai-news, weather, computer-use, scripts, hindi data) — bundle check OK (0 duplicate/sha1 problem). kaggle/data-dataset/ALL-DATA-BUNDLE.jsonl.gz me bhi rakha; text kernel isse utha sakta hai",
-   "added": "2027-01-01 18:00 UTC"
+   "status": "done",
+   "note": "text kernel (seetal-gpu-v2) COMPLETE — 13.75M params, 20000 steps, 277,037-line bundle (68,234 naye lines), val_ce 2.4844 / ppl 11.99 (pehle 2.8759 / 17.74), SFT 1241 pairs loss 0.0352, 9682.8s; auto-dispatch sha 67fb63f5 at 19:55Z",
+   "added": "2027-01-01 18:00 UTC",
+   "done_at": "2027-01-02 01:14 UTC"
   }
  ],
  "next_id": 43
