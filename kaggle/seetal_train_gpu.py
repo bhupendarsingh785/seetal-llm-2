@@ -111,7 +111,7 @@ def main():
     ap.add_argument("--size", choices=list(SIZES), default="mid")
     ap.add_argument("--sft", action="store_true", help="SFT stage (hindi-sft.jsonl)")
     ap.add_argument("--sft-steps", type=int, default=1500)
-    ap.add_argument("--sft-lr", type=float, default=1e-4)
+    ap.add_argument("--sft-lr", type=float, default=2e-5)   # research: 2e-5 best (arXiv 2412.13337)
     ap.add_argument("--steps", type=int, default=20000)
     ap.add_argument("--block", type=int, default=128)
     ap.add_argument("--batch", type=int, default=32)
