@@ -72,6 +72,40 @@ def find_tokenizer(data_dir: str) -> str:
     raise SystemExit("tokenizer.json nahi mila — Kaggle Dataset me bhejo")
 
 
+
+GIT_LIMIT = 90 * 1024 * 1024
+
+
+def should_git_push(size_bytes: int) -> bool:
+    """model.pt git me ja sakta hai? (GitHub 100MB limit)"""
+    return size_bytes <= GIT_LIMIT
+
+
+def push_model_release(token: str, path: str, asset_name: str, tag: str,
+                       repo: str = "bhupendarsingh785/Seetal-store") -> bool:
+    """bada model GitHub Release me daalo (git limit se bachne ke liye)."""
+    import urllib.request, json as _json
+    api = f"https://api.github.com/repos/{repo}"
+    hdr = {"Authorization": f"token {token}", "Accept": "application/vnd.github+json"}
+    body = _json.dumps({"tag_name": tag, "name": tag}).encode()
+    req = urllib.request.Request(f"{api}/releases", data=body,
+                                 headers={**hdr, "Content-Type": "application/json"}, method="POST")
+    try:
+        rel = _json.loads(urllib.request.urlopen(req, timeout=60).read())
+    except Exception:
+        req = urllib.request.Request(f"{api}/releases/tags/{tag}", headers=hdr)
+        rel = _json.loads(urllib.request.urlopen(req, timeout=60).read())
+    up = rel["upload_url"].split("{")[0]
+    data = open(path, "rb").read()
+    req = urllib.request.Request(f"{up}?name={asset_name}", data=data,
+                                 headers={**hdr, "Content-Type": "application/octet-stream"}, method="POST")
+    try:
+        urllib.request.urlopen(req, timeout=600)
+        return True
+    except Exception as e:
+        print("release upload fail:", str(e)[:120])
+        return False
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--size", choices=list(SIZES), default="mid")
@@ -234,8 +268,16 @@ def main():
         token = os.environ["GITHUB_TOKEN"]
         for f in ("model.pt", "kaggle_report.json"):
             src = os.path.join(a.out, f)
-            if os.path.exists(src):
-                shutil.copy(src, os.path.join(ROOT, "reports", f"kaggle-{a.size}-{f}"))
+            if not os.path.exists(src):
+                continue
+            if f == "model.pt" and not should_git_push(os.path.getsize(src)):
+                # 100MB se bada -> git me nahi, GitHub Release me
+                import time as _t
+                tag = f"model-{a.size}-{_t.strftime('%Y%m%d')}"
+                ok = push_model_release(token, src, f"kaggle-{a.size}-model.pt", tag)
+                print("bada model -> release", tag, "ok" if ok else "FAIL")
+                continue
+            shutil.copy(src, os.path.join(ROOT, "reports", f"kaggle-{a.size}-{f}"))
         subprocess.run(["git", "add", "-A"], cwd=ROOT, check=False)
         subprocess.run(["git", "-c", "user.email=bhupendarsingh785@gmail.com",
                         "-c", "user.name=bhupendarsingh785", "commit", "-m",
