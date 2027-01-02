@@ -114,3 +114,5 @@ try:
     print("saved /kaggle/working/triposr_abo_lora.pt")
 except Exception as e:
     print("TripoSR load/train fail:", str(e)[:300])
+
+# run 2: 529-pair dataset (2 Jan 2027)
