@@ -1,9 +1,9 @@
 {
- "rows": 90191,
- "naye": 3840,
+ "rows": 124569,
+ "naye": 34378,
  "by_src": {
   "hindi-shabdawali.jsonl": 46480,
-  "fineweb2-hi-2027-01-02.jsonl": 10586,
+  "fineweb2-hi-2027-01-02.jsonl": 44964,
   "wiki-hi-2027-01-02.jsonl": 9000,
   "video-train-bundle-v2.jsonl": 5096,
   "video-sft-v2.jsonl": 4904,
@@ -61,7 +61,7 @@
  },
  "by_kind": {
   "data": 58296,
-  "gyan": 21617,
+  "gyan": 55995,
   "qa": 8483,
   "text": 1179,
   "note": 303,
