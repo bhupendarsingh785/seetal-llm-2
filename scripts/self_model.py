@@ -60,7 +60,8 @@ def build() -> dict:
             "tiny_tts": _exists("scripts/tiny_tts.py"),
         },
         "limitations": [
-            "sirf message par chalti hoon (continuous monitoring nahi)",
+            # 2 Jan: continuous_monitor.py + night workflow (schedule par khud check) — 24x7 nahi, schedule par
+            "monitoring schedule par hota hai (night workflow + cron) — 24x7 nahi",
             "self-report verified nahi — health check se verify karna padta hai",
             "bade 3D datasets (Objaverse-XL, Lyra-SDG) abhi nahi hain",
         ],
