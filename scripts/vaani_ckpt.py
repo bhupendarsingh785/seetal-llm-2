@@ -39,7 +39,10 @@ def latest_tag() -> str | None:
                            capture_output=True, text=True, timeout=60)
         for line in r.stdout.splitlines():
             if "vaani-ckpt-" in line:
-                return line.split()[0]
+                for f in line.split("\t"):
+                    f = f.strip()
+                    if f.startswith("vaani-ckpt-"):
+                        return f
     except Exception:
         pass
     return None
