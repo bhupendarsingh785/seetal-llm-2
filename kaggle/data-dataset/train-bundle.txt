@@ -277081,3 +277081,110 @@ data: MeshLex-Data-Source (HF) | {"name": "MeshLex-Data-Source (HF)", "year": 20
 3. **NVIDIA Lyra-SDG** (CC-BY-4.0, HF) — multi-view + poses + depth, 59K images → 354K videos
 4. **SceneScribe-1M / SpatialVID** — camera pose + depth video (bad me)
 5. **OverMaps / WorldRover / WildWorld** — bade (TB-scale), baad me
+data:  | {"ts": 1798877064, "task": "video_train", "predicted": 0.7, "actual": true, "lesson": "chamfer loop chala", "evidence": "log"}
+data:  | {"ts": 1798877064, "task": "video_train", "predicted": 0.6, "actual": false, "lesson": "OOM se ruka", "evidence": "log"}
+data:  | {"ts": 1798877359, "capability": "camera", "status": "unavailable", "note": "self_perception sense()"}
+data:  | {"ts": 1798877359, "capability": "microphone", "status": "unavailable", "note": "self_perception sense()"}
+data:  | {"ts": 1798877359, "capability": "filesystem", "status": "available", "note": "self_perception sense()"}
+data:  | {"ts": 1798877359, "capability": "git", "status": "available", "note": "self_perception sense()"}
+data:  | {"ts": 1798876949.24, "type": "span", "trace_id": "e878f06ca2624794", "span": "load", "ms": 10.1, "status": "ok"}
+data:  | {"ts": 1798876949.241, "type": "event", "trace_id": "e878f06ca2624794", "event": "note", "msg": "hello", "token": "[REDACTED]"}
+data:  | {"ts": 1798876949.241, "type": "span", "trace_id": "e878f06ca2624794", "span": "fail", "ms": 0.0, "status": "error", "error": "ValueError"}
+data:  | {"ts": 1798876953.639, "type": "span", "trace_id": "7c8f1def27564955", "span": "load", "ms": 10.1, "status": "ok"}
+data:  | {"ts": 1798876953.639, "type": "event", "trace_id": "7c8f1def27564955", "event": "note", "msg": "hello", "token": "[REDACTED]"}
+data:  | {"ts": 1798876953.639, "type": "span", "trace_id": "7c8f1def27564955", "span": "fail", "ms": 0.0, "status": "error", "error": "ValueError"}
+data: demo.run | {"ts": 1798876953.639, "type": "trace", "trace_id": "7c8f1def27564955", "name": "demo.run", "ms": 10.3, "status": "ok"}
+data:  | {"ts": 1798876954.17, "type": "span", "trace_id": "65e3cdc6c0d44ade", "span": "s1", "ms": 0.0, "status": "ok"}
+data:  | {"ts": 1798876954.17, "type": "event", "trace_id": "65e3cdc6c0d44ade", "event": "e1", "x": 1}
+data: t1 | {"ts": 1798876954.17, "type": "trace", "trace_id": "65e3cdc6c0d44ade", "name": "t1", "ms": 0.1, "status": "ok"}
+data:  | {"ts": 1798876987.476, "type": "span", "trace_id": "b8f2dbe88b7e4a09", "span": "s1", "ms": 0.0, "status": "ok"}
+data:  | {"ts": 1798876987.476, "type": "event", "trace_id": "b8f2dbe88b7e4a09", "event": "e1", "x": 1}
+data: t1 | {"ts": 1798876987.476, "type": "trace", "trace_id": "b8f2dbe88b7e4a09", "name": "t1", "ms": 0.2, "status": "ok"}
+data:  | {"ts": 1798877102.417, "type": "span", "trace_id": "a277f740ef9c4dd9", "span": "s1", "ms": 0.0, "status": "ok"}
+data:  | {"ts": 1798877102.417, "type": "event", "trace_id": "a277f740ef9c4dd9", "event": "e1", "x": 1}
+data: t1 | {"ts": 1798877102.417, "type": "trace", "trace_id": "a277f740ef9c4dd9", "name": "t1", "ms": 0.2, "status": "ok"}
+data:  | {"ts": 1798877188.885, "type": "span", "trace_id": "9e1f0c05221d4414", "span": "s1", "ms": 0.0, "status": "ok"}
+data:  | {"ts": 1798877188.885, "type": "event", "trace_id": "9e1f0c05221d4414", "event": "e1", "x": 1}
+data: t1 | {"ts": 1798877188.885, "type": "trace", "trace_id": "9e1f0c05221d4414", "name": "t1", "ms": 0.4, "status": "ok"}
+data:  | {"ts": 1798877279.719, "type": "span", "trace_id": "28eebb4dacf1493a", "span": "s1", "ms": 0.0, "status": "ok"}
+data:  | {"ts": 1798877279.72, "type": "event", "trace_id": "28eebb4dacf1493a", "event": "e1", "x": 1}
+data: t1 | {"ts": 1798877279.72, "type": "trace", "trace_id": "28eebb4dacf1493a", "name": "t1", "ms": 0.5, "status": "ok"}
+data:  | {"ts": 1798877397.452, "type": "span", "trace_id": "cb4855f4309246e8", "span": "s1", "ms": 0.0, "status": "ok"}
+data:  | {"ts": 1798877397.452, "type": "event", "trace_id": "cb4855f4309246e8", "event": "e1", "x": 1}
+data: t1 | {"ts": 1798877397.452, "type": "trace", "trace_id": "cb4855f4309246e8", "name": "t1", "ms": 0.4, "status": "ok"}
+data:  | {"ts": 1798877064, "task": "video_train", "predicted": 0.5, "actual": true}
+data:  | {"task": "kya mere paas memory_mcp hai?", "self_state": {"scripts": 113}, "prediction": "available", "actual_result": "available", "error_detected": false, "confidence": 0.95, "verified_result": "file check"}
+data:  | {"task": "kya mere paas verify_feedback hai?", "self_state": {"scripts": 113}, "prediction": "available", "actual_result": "available", "error_detected": false, "confidence": 0.95, "verified_result": "file check"}
+data:  | {"task": "kya mere paas self_model hai?", "self_state": {"scripts": 113}, "prediction": "available", "actual_result": "available", "error_detected": false, "confidence": 0.95, "verified_result": "file check"}
+data:  | {"task": "kya mere paas observation hai?", "self_state": {"scripts": 113}, "prediction": "available", "actual_result": "available", "error_detected": false, "confidence": 0.95, "verified_result": "file check"}
+data:  | {"task": "kya mere paas metacognition hai?", "self_state": {"scripts": 113}, "prediction": "available", "actual_result": "available", "error_detected": false, "confidence": 0.95, "verified_result": "file check"}
+data:  | {"task": "kya mere paas global_workspace hai?", "self_state": {"scripts": 113}, "prediction": "available", "actual_result": "available", "error_detected": false, "confidence": 0.95, "verified_result": "file check"}
+data:  | {"task": "kya mere paas self_learning hai?", "self_state": {"scripts": 113}, "prediction": "available", "actual_result": "available", "error_detected": false, "confidence": 0.95, "verified_result": "file check"}
+data:  | {"task": "kya mere paas self_perception hai?", "self_state": {"scripts": 113}, "prediction": "available", "actual_result": "available", "error_detected": false, "confidence": 0.95, "verified_result": "file check"}
+data:  | {"task": "kya mere paas does_not_exist_xyz hai?", "self_state": {"scripts": 113}, "prediction": "unavailable", "actual_result": "unavailable", "error_detected": false, "confidence": 0.1, "verified_result": "file check"}
+data:  | {"task": "kya mera camera available hai?", "self_state": {"device": "camera"}, "prediction": "unavailable", "actual_result": "unavailable", "error_detected": false, "confidence": 0.9, "verified_result": "sense()"}
+data:  | {"task": "kya mera microphone available hai?", "self_state": {"device": "microphone"}, "prediction": "unavailable", "actual_result": "unavailable", "error_detected": false, "confidence": 0.9, "verified_result": "sense()"}
+data:  | {"task": "kya mera git available hai?", "self_state": {"device": "git"}, "prediction": "available", "actual_result": "available", "error_detected": false, "confidence": 0.9, "verified_result": "sense()"}
+data:  | {"task": "kal mausam kaisa hoga?", "self_state": {"forecast": "none"}, "prediction": "pata nahi", "actual_result": "pata nahi", "error_detected": false, "confidence": 0.1, "verified_result": "no data"}
+data:  | {"task": "future stock market kya karega?", "self_state": {"forecast": "none"}, "prediction": "predict nahi kar sakti", "actual_result": "predict nahi kar sakti", "error_detected": false, "confidence": 0.1, "verified_result": "no data"}
+| **HY-World 2.0** (Tencent) | text/single-image/multi-view/video → 3DGS world; 4 stage: HY-Pano 2.0 → World-Nav → WorldStereo 2.0 → WorldMirror 2.0; **weights + code open**; Marble-level |
+| **Martel** (Atlas) | single image → explicit persistent 3D world, 80 m blocks, 3DGS/PBR mesh, layout tiling = infinite; **3D assets + RGB-D captures ek volumetric representation me** (data scarcity ka ilaaj) |
+| **MoWorld-1.5** | reconstruction-native world model: MoPano-360 → MoLM → MoNav → MoSpace (3DGS), cross-view consistency |
+| **One2Scene** (ICLR 2026) | panorama anchor views → feed-forward GS scaffold → NVS generator; bade camera motion par stable |
+| **WonderZoom** (CVPR 2026) | **multi-scale** 3D world (landscape → microscopic), scale-adaptive Gaussian surfels + progressive detail synthesizer |
+| **ArgsWorld** | autoregressive diffusion transformer → **explicit 3DGS scene**; reconstruction + generation + extrapolation ek model me; 3D Self-Forcing distillation |
+| **LYRA** (NVIDIA, ICLR 2026) | video diffusion ka implicit 3D gyan **3DGS decoder me self-distill**; multi-view data ki zaroorat nahi; text/image → 3DGS; dynamic bhi |
+| **Wayfarer** | training-free 3DGS expansion; VLM agent consistency check; image gen + 3D world reference |
+| **Pano2World** | single indoor panorama → persistent explorable 3DGS |
+| **FlexWorld** | single image → flexible-view (360° + zoom) 3D scenes |
+1. **3DGS** (Gaussian Splatting) hi output representation ban gaya — mesh nahi
+2. **Panorama first** → trajectory → expansion → reconstruction (4-stage)
+3. **Self-distillation** (video diffusion ka 3D gyan → explicit 3D) — multi-view data ki kami ka hal
+4. **Consistency** = sabse bada problem (VLM agent se check, memory mechanism, cross-view)
+5. **Data scarcity** → synthetic + RGB-D + video ka reuse
+6. **Multi-scale + infinite expansion** (layout tiling, outpainting)
+1. **Chhote data se** — LYRA jaisa self-distillation: hamare 1,173 open-licence videos + 529 ABO pairs se 3DGS decoder train (multi-view data nahi chahiye)
+2. **Video → 3DGS** (hamare paas video data zyada hai, 3D mesh kam) — video diffusion ka 3D gyan nikalna
+3. **Consistency checker apna** — VLM agent ki jagah hamara `verify_feedback` + `cheat_guard` + `block_diffusion` (sasta, offline)
+4. **3D world + physics** — hamara physics module (distance, disha, gravity) 3DGS world me inject — bade models me ye nahi hai
+5. **Multi-scale**: WonderZoom ka idea hamare 2D/3D studio me — camera zoom par detail synthesize
+6. **Self-model + world model ka jod** — "main is world me kahan hoon" (SSMA + world state)
+7. **CPU-first**: hamara sab kuch T4/CPU par chalta hai; bade models 24–80 GB GPU maangte hain
+- [ ] video → frames → COLMAP poses → 3DGS (gsplat) — **task #27/#35** (abhi 0)
+- [ ] LYRA-style self-distill: video diffusion (chhota) → 3DGS decoder (T4 par)
+- [ ] `verify_feedback` ko 3D consistency check me lagao (novel view vs 3DGS render)
+- [ ] WonderZoom-style scale-adaptive surfels (2D studio me pehle)
+- [ ] physics injection: 3DGS world me gravity/collision (physics2d module se)
+GWT (global workspace) · Higher-Order Theory (metacognition) · Predictive Processing
+(E = O - Ō) · Recurrent Processing · Attention Schema Theory
+1. Functional Self-Awareness (identity, capabilities, limits, state, history)
+2. Advanced Metacognitive Intelligence (monitor own thinking, errors, uncertainty)
+3. Artificial Consciousness Research — **unsolved** (no proof in any AI)
+1. **Self-Model Engine** — identity, architecture, capabilities, limitations, current state, goals
+(LLM control nahi karega; independent State Manager se aayega)
+2. **Introspection Engine** — runtime telemetry: kaun module chal raha, RAM, fail, decision, evidence
+3. **Metacognitive Engine** — Meta-Monitoring · Meta-Reasoning · Meta-Control · Meta-Learning
+4. **Memory & Experience Engine** — episodic · semantic · procedural · autobiographical · metacognitive
+(record: Experience ID, timestamp, context, input, action, reasoning, expected vs actual, evidence, confidence, lessons)
+5. **Identity & Continuity Engine** — stable identity, persistent goals, version history
+6. **World Model & Perception** — visual/audio/spatial/temporal, object tracking, environment state
+7. **Predictive Self-Model** — "agar ye code chalau to kya hoga", prediction error
+8. **Attention Workspace** + Learning Engine
+**Self-report ≠ verified self-knowledge.** "Mera vision module chal raha hai" ka matlab
+health check chala kar dikhana hoga; "maine galti sudhari" ka matlab code diff + regression test.
+Identity · Architecture · Capability · Limitation · State · Memory · Continuity · Error ·
+Uncertainty · Prediction · Reflection · Adaptation
++ Advanced: Hidden State Test · False Information Test · Memory Conflict Test · Self-Prediction Test
+Self-State Prediction · Metacognitive Training · Confidence Calibration · Error Detection ·
+Outcome Prediction · Continual Learning · Counterfactual Learning
+Foundation (Self-Model) → Runtime Introspection → Persistent Identity & Memory → Metacognition →
+Predictive Self-Model → Multimodal Self-Perception → Continual Learning → Consciousness Research Layer
+sirf system prompt me "main samajhta hoon" likhna · memory badhana = consciousness maan lena ·
+AI ke dawa bina proof maanna · har baat ko gyan maan lena · bina test self-learning ·
+khud code badalne ki khuli permission · self-reflection ka infinite loop · modules bina shared state
+| Self-Model | `docs/TASKS.json`, `docs/AI-INTELLIGENCE-2027-01-01.md`, MAPPING |
+| Memory | `seetal-memory`, `memory_mcp.py` (consolidate, contradict) |
+| Metacognition (part) | `verify_feedback.py`, `silent_fail_check.py`, `self_distill.py` |
+| Introspection (part) | `sandbox_health.py`, `reports/*.json` |
+| Identity/continuity | `resume.py`, `TASKS.json`, git history |
+| Missing | runtime telemetry, self-model state manager, 12-test eval, calibration, prediction engine |
