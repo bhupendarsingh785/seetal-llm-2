@@ -1,0 +1,33 @@
+name: vaani-ckpt
+
+# VAANI fine-tuned checkpoint ko Kaggle se nikaal kar release me upload karta hai (permanent).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 6 * * *"     # roz ek baar
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kaggle output -> checkpoint
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          pip install -q kaggle
+          mkdir -p out
+          kaggle kernels output shivanisharma097/seetal-vaani-train -p out || true
+          CK=$(find out -name "*.pth" -size +100k | head -1)
+          echo "CK=$CK" >> $GITHUB_ENV
+          ls -la out || true
+      - name: Release me upload
+        if: env.CK != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="vaani-ckpt-$(date -u +%Y%m%d)"
+          gh release view "$TAG" -R bhupendarsingh785/seetal-llm-2 >/dev/null 2>&1 || \
+            gh release create "$TAG" -R bhupendarsingh785/seetal-llm-2 -t "VAANI checkpoint (resume)" -n "auto sync"
+          cp "$CK" vaani-ckpt.pth
+          gh release upload "$TAG" vaani-ckpt.pth -R bhupendarsingh785/seetal-llm-2 --clobber

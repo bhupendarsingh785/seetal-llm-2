@@ -70,6 +70,11 @@ def synth(text: str, voice_id: str, bhav: str = "neutral", intensity: float = 1.
     bv = resolve_base_voice(v, idx)
     if pipe is None:
         pipe = KPipeline(lang_code="h")
+        try:                      # VAANI fine-tuned ckpt ho to chadhao (na ho to Kokoro base)
+            from vaani_ckpt import apply as apply_ckpt
+            apply_ckpt(pipe)
+        except Exception:
+            pass
     rate_b, pitch_b = prosody(bhav)
     rate = (v.get("rate") or 1.0) * (1 + (rate_b - 1) * intensity)
     pitch = (v.get("pitch_st") or 0) + pitch_b * intensity
