@@ -60,7 +60,10 @@ def main() -> int:
         have.add(h)
         rows.append({"src": src, "kind": kind, "text": text, "date": date, "sha1": h})
 
-    files = sorted(glob.glob(os.path.join(D, "*.jsonl")))
+    # runtime logs training data nahi hain (2 Jan: observation-log, experience, self-predictions)
+    SKIP = {"observation-log.jsonl", "experience.jsonl", "self-predictions.jsonl"}
+    files = [f for f in sorted(glob.glob(os.path.join(D, "*.jsonl")))
+             if os.path.basename(f) not in SKIP]
     for f in files:
         if os.path.basename(f) in ("ALL-DATA-BUNDLE.jsonl",):
             continue
