@@ -28,3 +28,21 @@ Har voice: `base_voice` (4 Kokoro Hindi me se) x `pitch_st` (-3..+3 + unique ste
 3. **Viseme** lip-sync (seetal_tts/visemes.py) video ke saath
 4. Per-voice **pitch calibration** (recording ke against)
 5. 30-voice demo mp3 — `30-awaaz-bhav.mp3`
+
+## 30 khaas character profiles — `scripts/voice_profiles.py`
+Research (voxbooster, aiscaryvoice, sonusgearflow, 2 Jan 2027):
+- sirf pitch badalna = "sped-down tape" artifact -> **formant bhi shift karo** (demon 0.75-0.85x)
+- Demon: -7 st, slow, dark reverb 20%, octave-down copy -14 dB
+- Ghost: +2 st, bahut slow, breathy, long hall 40% wet
+- Whisper: -2 st, slow, close-mic
+- Gremlin: +3..5 st, tez
+- Shout: +2..3 st, rate +15%
+- Calm scary: dheemi, ruki hui, pause — chillaana nahi
+- pitch -9 st + formant +1..+3 st -> samajh me aata hai
+
+Profiles (30): raakshas, bhoot, phusphus, senapati, cheekh, dahaad, buzurg, baccha, chhota_gremlin,
+khatarnak, ghabrahat, dukh, gussa, hasna, prem, sherni, jadu, yoddha, sant, majdoor, dara_hua,
+shant, tez, dhimi, cheekh_dar, gambhir, chhota, bhaari, halki, khiladi
+
+Har profile: pitch_st, formant ratio, rate, reverb wet, breath, octave layer.
+**Profile (timbre) x bhav (emotion) = 30 x 11 = 330 combinations** — har kirdaar har bhav bol sakta hai.
