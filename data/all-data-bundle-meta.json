@@ -1,6 +1,6 @@
 {
- "rows": 84697,
- "naye": 5386,
+ "rows": 86351,
+ "naye": 1654,
  "by_src": {
   "hindi-shabdawali.jsonl": 46480,
   "fineweb2-hi-2027-01-02.jsonl": 10586,
@@ -9,6 +9,7 @@
   "video-sft-v2.jsonl": 4904,
   "video-sft-all.jsonl": 4489,
   "video-train-bundle.jsonl": 3644,
+  "wiki-cat-2027-01-02.jsonl": 1632,
   "hindi-sft.jsonl": 1241,
   "video-train-bundle-eval.jsonl": 508,
   "video-train-bundle-v2-eval.jsonl": 457,
@@ -38,6 +39,7 @@
   "hindi-bolne-ke-tarike.jsonl": 25,
   "docs/VIDEO-SCRIPTS/neuralink-short.md": 24,
   "docs/VIDEO-SCRIPTS/how-ai-model-trained-short.md": 23,
+  "docs/TRAINING-RECIPE-2027.md": 22,
   "hindi-awaz-realism.jsonl": 20,
   "hindi-awareness-qa.jsonl": 20,
   "hindi-vatavaran-bhav.jsonl": 18,
@@ -59,10 +61,10 @@
  },
  "by_kind": {
   "data": 58296,
-  "gyan": 16145,
+  "gyan": 17777,
   "qa": 8483,
   "text": 1179,
-  "note": 281,
+  "note": 303,
   "trend": 92,
   "song": 45,
   "caption": 43,
