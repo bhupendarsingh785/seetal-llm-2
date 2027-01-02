@@ -29,11 +29,14 @@ def good(t: str) -> bool:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--rows", type=int, default=2000)
-    ap.add_argument("--config", default="verified/hin")
+    ap.add_argument("--config", default="verified")
+    ap.add_argument("--data-dir", default="verified/hin")
     ap.add_argument("--out", default=OUT)
     a = ap.parse_args(argv)
     from datasets import load_dataset
-    ds = load_dataset("ai4bharat/sangraha", data_dir=a.config, split="train", streaming=True)
+    ds = load_dataset("ai4bharat/sangraha", a.config, data_dir=a.data_dir,
+                      split="train", streaming=True)
+    print("dataset load ho gaya — stream shuru", flush=True)
     seen = set()
     if os.path.exists(a.out):
         seen = {l.strip()[:120] for l in open(a.out, encoding="utf-8")}
