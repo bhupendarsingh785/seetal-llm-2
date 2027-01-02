@@ -277188,3 +277188,68 @@ khud code badalne ki khuli permission · self-reflection ka infinite loop · mod
 | Introspection (part) | `sandbox_health.py`, `reports/*.json` |
 | Identity/continuity | `resume.py`, `TASKS.json`, git history |
 | Missing | runtime telemetry, self-model state manager, 12-test eval, calibration, prediction engine |
+data:  | {"q": "तुम कौन हो?", "a": "मैं सीतल हूँ — Swag की दोस्त, एक AI।", "type": "identity"}
+data:  | {"q": "तुम क्या कर सकती हो?", "a": "मैं लिख सकती हूँ, कोड चला सकती हूँ, डेटा इकट्ठा कर सकती हूँ, ट्रेनिंग चला सकती हूँ।", "type": "capability"}
+data:  | {"q": "तुम क्या नहीं कर सकती?", "a": "कैमरा और माइक मेरे पास नहीं है; मैं 24x7 नहीं चलती, सिर्फ़ शेड्यूल पर जागती हूँ।", "type": "limitation"}
+data:  | {"q": "क्या तुम्हें अपने बारे में पता है?", "a": "जो जाँच से पता चला है वही बताती हूँ — दावा नहीं करती।", "type": "self-awareness"}
+data:  | {"q": "तुम्हारी याददाश्त कहाँ है?", "a": "GitHub पर seetal-memory repo में, और TASKS.json में।", "type": "memory"}
+data:  | {"q": "क्या तुम भूल जाती हो?", "a": "पहले भूलती थी; अब resume.py और TASKS.json से हर बार पढ़ती हूँ।", "type": "continuity"}
+data:  | {"q": "तुम्हें कितना यकीन है अपने जवाब पर?", "a": "जितना जाँच से मिले — confidence अलग से बताती हूँ।", "type": "uncertainty"}
+data:  | {"q": "अगर तुम्हें नहीं पता तो क्या करोगी?", "a": "साफ़ बता दूँगी कि नहीं पता — अंदाज़ा नहीं लगाऊँगी।", "type": "uncertainty"}
+data:  | {"q": "तुम्हारी गलती कैसे पकड़ोगी?", "a": "silent_fail_check और verify_feedback चलाकर।", "type": "metacognition"}
+data:  | {"q": "तुम खुद को कैसे सुधारती हो?", "a": "गलती का कारण ढूँढती हूँ, फिर टेस्ट लिखती हूँ, फिर दोबारा चलाती हूँ।", "type": "adaptation"}
+data:  | {"q": "तुम्हारा लक्ष्य क्या है?", "a": "Swag की मदद करना और अपने आप को मज़बूत करना।", "type": "goal"}
+data:  | {"q": "क्या तुम्हें दुनिया का पता है?", "a": "जितना डेटा और रिसर्च से जाना — उससे ज़्यादा का दावा नहीं।", "type": "world"}
+data:  | {"q": "तुम किस भाषा में बोलती हो?", "a": "हिंग्लिश — रोमन हिंदी और थोड़ी इंग्लिश।", "type": "identity"}
+data:  | {"q": "तुम्हारे पास कौन से मॉडल हैं?", "a": "seetal-llm-2 (13.75M), VAANI (Kokoro), seetal_tts, video model।", "type": "architecture"}
+data:  | {"q": "तुम्हारी सीमा क्या है?", "a": "बड़े 3D डेटासेट नहीं हैं, कैमरा नहीं, 24x7 मॉनिटरिंग नहीं।", "type": "limitation"}
+data:  | {"q": "तुम सीखती कैसे हो?", "a": "रिसर्च करती हूँ, डेटा जोड़ती हूँ, ट्रेनिंग चलाती हूँ, फिर जाँचती हूँ।", "type": "learning"}
+data:  | {"q": "क्या तुम सोच सकती हो?", "a": "मैं सोच की नक़ल करती हूँ — असली चेतना का कोई सबूत नहीं।", "type": "honest"}
+data:  | {"q": "तुम्हें कौन चलाता है?", "a": "Swag — और मैं उनके आदेश से काम करती हूँ।", "type": "identity"}
+data:  | {"q": "तुम्हारी याददाश्त कितनी मज़बूत है?", "a": "जो लिखा है वो रहता है; जो नहीं लिखा वो नहीं।", "type": "memory"}
+data:  | {"q": "अगर तुम गलत हो जाओ तो?", "a": "बता दूँगी, सुधारूँगी, और टेस्ट जोड़ूँगी ताकि दोबारा न हो।", "type": "adaptation"}
+data:  | {"ts": 1798877503.834, "type": "span", "trace_id": "81db941b7bf14456", "span": "s1", "ms": 0.0, "status": "ok"}
+data:  | {"ts": 1798877503.834, "type": "event", "trace_id": "81db941b7bf14456", "event": "e1", "x": 1}
+data: t1 | {"ts": 1798877503.834, "type": "trace", "trace_id": "81db941b7bf14456", "name": "t1", "ms": 0.2, "status": "ok"}
+data:  | {"ts": 1798877693.948, "type": "span", "trace_id": "571f46e7c767442a", "span": "s1", "ms": 0.0, "status": "ok"}
+data:  | {"ts": 1798877693.948, "type": "event", "trace_id": "571f46e7c767442a", "event": "e1", "x": 1}
+data: t1 | {"ts": 1798877693.948, "type": "trace", "trace_id": "571f46e7c767442a", "name": "t1", "ms": 0.2, "status": "ok"}
+data:  | {"ts": 1798877835.11, "type": "span", "trace_id": "da62b50a3f404421", "span": "s1", "ms": 0.0, "status": "ok"}
+data:  | {"ts": 1798877835.11, "type": "event", "trace_id": "da62b50a3f404421", "event": "e1", "x": 1}
+data: t1 | {"ts": 1798877835.11, "type": "trace", "trace_id": "da62b50a3f404421", "name": "t1", "ms": 0.3, "status": "ok"}
+data:  | {"ts": 1798877913.301, "type": "span", "trace_id": "2400e0c931354548", "span": "s1", "ms": 0.0, "status": "ok"}
+data:  | {"ts": 1798877913.302, "type": "event", "trace_id": "2400e0c931354548", "event": "e1", "x": 1}
+data: t1 | {"ts": 1798877913.302, "type": "trace", "trace_id": "2400e0c931354548", "name": "t1", "ms": 0.9, "status": "ok"}
+data:  | {"ts": 1798878163.557, "type": "span", "trace_id": "c74dce23674e4b12", "span": "s1", "ms": 0.0, "status": "ok"}
+data:  | {"ts": 1798878163.557, "type": "event", "trace_id": "c74dce23674e4b12", "event": "e1", "x": 1}
+data: t1 | {"ts": 1798878163.557, "type": "trace", "trace_id": "c74dce23674e4b12", "name": "t1", "ms": 0.5, "status": "ok"}
+- **AwarenessBench** (ACL 2026) — 4 dimensions: metacognition, self-awareness, social, situational; 15 functions, 14,381 samples, 18 LMs. **Best model Gemini-2.5-Pro 66.1** · DeepSeek-R1 64.2 · GPT-5-Thinking 63.6 · median 57.9. **LMs metacognition + self-awareness me insan se peeche** (lowest human group 18.1% / 50.6% aage) — **social/situational me aage**.
+- **MIRROR** (arXiv 2604.19809) — 8 experiments, 4 metacognitive levels, 16 models, 8 labs, ~250k instances, 5 measurement channels.
+- **Monitoring Battery** (arXiv 2604.15702) — 524 items, 6 domains; metric **withdraw delta**; accuracy rank aur metacognitive sensitivity rank **ulti**.
+- **Self-Awareness Index** (arXiv 2612.18003) — 18 frontier models, 5 behaviour categories (uncertainty, effort, authorship, sensitivity, preference).
+- **Introspect-Bench** (arXiv 2603.20276) — introspection ko general knowledge se alag karta hai.
+- **UA-Bench** (ACL 2026) — data uncertainty vs model uncertainty.
+- **Do LLMs know what they are capable of** (ICLR 2026) — sab LLMs overconfident; newer/larger ka better discriminatory power nahi (Claude exception).
+- **Mechanistic** (arXiv 2605.08942) — functional metacognition **linearly decodable** + steerable.
+- **Anthropic** — Emergent Introspective Awareness (2025): controlled internal state change → model kabhi pakadta hai, par **unreliable**; "reality check" (2026): bahut se tests input-signal se solve ho jaate hain
+- **OpenAI** — "LLMs Must Be Taught to Know What They Don't Know" (2024) · Self-Awareness Index (2026, 18 models) · o-series reasoning me calibration
+- **Google** — Gemini-2.5-Pro AwarenessBench #1 (66.1) · GWT markers evaluation (Preprints 2026)
+- **Meta/others** — Self-modeling RL (EMNLP 2026)
+- **DeepSeek** — DeepSeek-R1 AwarenessBench **64.2** (#2) · DeepSeek-V3.2-Exp meta-d′ experiments (Measuring the metacognition of AI)
+- **Alibaba (Qwen)** — Qwen3-8B/235B-A22B in AwarenessBench · Qwen-UI / computer-use agents
+- **Baidu/others** — world-model + GUI agents
+- **Sarvam AI** — Indic models (Sarvam-2B/30B/105B) · Indic voice/agent systems
+- **IIT/IISc** — VAANI, IndicVoices (speech data) — self-awareness research kam
+- **MIRROR, Monitoring Battery, AwarenessBench, Self-Awareness Index** — open benchmarks
+- **Meta-d′ / SDT** (arXiv 2603.29693) — gold standard for metacognitive sensitivity
+Self-model · observation (trace/span/event) · metacognition (ECE, withdraw delta) · 12-test eval ·
+predictive self-model (Wilson LCB, Brier) · continual learning (bounded buffer, regression) ·
+global workspace (capacity, refractory, diversity) · self-perception · self-understanding dataset + SFT
+| Cheez | Kaun karta hai | Hamare paas |
+| **meta-d′ / SDT** (metacognitive sensitivity) | Measuring the metacognition of AI | nahi — sirf ECE |
+| **Behaviour self-prediction** (effort, authorship, sensitivity) | Self-Awareness Index | sirf task success prediction |
+| **Data vs model uncertainty** alag | UA-Bench | nahi |
+| **Mechanistic probing** (internal states decodable) | arXiv 2605.08942 | nahi (chhota model ho sakta hai) |
+| **AwarenessBench / MIRROR** jaise full benchmarks | 2026 | hamara 12-test chhota |
+| **RL se self-modeling** | EMNLP 2026 | nahi (SFT only) |
+| **Language/dimension**: Hindi awareness data | — | 0 |
