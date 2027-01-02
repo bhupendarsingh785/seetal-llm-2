@@ -1,0 +1,14 @@
+{
+  "id": "shivanisharma097/seetal-3d-train",
+  "title": "seetal-3d-train",
+  "code_file": "seetal_3d_train.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": ["shivanisharma097/seetal-3d-data"],
+  "competition_sources": [],
+  "kernel_sources": []
+}

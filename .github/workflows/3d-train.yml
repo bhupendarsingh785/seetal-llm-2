@@ -1,0 +1,23 @@
+name: 3d-train
+on:
+  push:
+    paths:
+      - 'kaggle/3d-kernel/**'
+      - '.github/workflows/3d-train.yml'
+  workflow_dispatch:
+concurrency:
+  group: seetal-3d-train
+  cancel-in-progress: false
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: push 3d kernel
+        env:
+          KAGGLE_USERNAME: shivanisharma097
+          KAGGLE_KEY: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          pip install -q kaggle
+          kaggle kernels push -p kaggle/3d-kernel 2>&1 | tail -3
