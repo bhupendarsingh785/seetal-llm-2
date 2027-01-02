@@ -76,6 +76,62 @@ def prediction_error() -> float:
     return round(sum(abs(r["predicted"] - (1.0 if r["actual"] else 0.0)) for r in rows) / len(rows), 3)
 
 
+
+# ---------- world-level upgrade (2 Jan 2027) ----------
+def _tok(t: str) -> set:
+    import re
+    return {w for w in re.findall(r"[\w]+", (t or "").lower()) if len(w) > 2}
+
+
+def wilson_lcb(ok: int, n: int, z: float = 1.96) -> float:
+    """Wilson lower bound — chhote sample par andaza jyada imandaar (overconfident nahi)."""
+    if n == 0:
+        return 0.0
+    p = ok / n
+    d = 1 + z * z / n
+    c = p + z * z / (2 * n)
+    r = z * ((p * (1 - p) + z * z / (4 * n)) / n) ** 0.5
+    return round(max(0.0, (c - r) / d), 3)
+
+
+def predict_similar(task: str, k: int = 5) -> dict:
+    """Similar tasks se anumaan (exact match nahi) + Wilson LCB (conservative)."""
+    rows = load_experiences()
+    if not rows:
+        return {"p": 0.5, "n": 0, "lcb": 0.0, "source": "no data"}
+    qt = _tok(task)
+    scored = []
+    for r in rows:
+        t = _tok(r.get("task", ""))
+        j = len(qt & t) / max(1, len(qt | t))
+        scored.append((j, r))
+    scored.sort(key=lambda x: -x[0])
+    top = [r for j, r in scored[:k] if j > 0] or [r for _, r in scored[:k]]
+    ok = sum(1 for r in top if r["actual"])
+    n = len(top)
+    return {"p": round(ok / n, 3), "n": n, "lcb": wilson_lcb(ok, n),
+            "source": f"top-{n} similar"}
+
+
+def brier() -> float:
+    """Brier score (proper scoring rule; kam = acha). ECE se alag."""
+    if not os.path.exists(PRED):
+        return 0.0
+    rows = [json.loads(l) for l in open(PRED, encoding="utf-8") if l.strip()]
+    if not rows:
+        return 0.0
+    return round(sum((r["predicted"] - (1.0 if r["actual"] else 0.0)) ** 2 for r in rows) / len(rows), 4)
+
+
+def regression_check(before: float, after: float, tol: float = 0.02) -> str:
+    """Continual learning ka rule: improvement ke saath regression na ho."""
+    if after + tol < before:
+        return "REGRESSION"
+    if after > before + tol:
+        return "IMPROVED"
+    return "FLAT"
+
+
 def demo() -> int:
     add_experience("video_train", 0.7, True, "chamfer loop chala", "log")
     add_experience("video_train", 0.6, False, "OOM se ruka", "log")

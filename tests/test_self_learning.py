@@ -28,3 +28,21 @@ def test_prediction_error():
     m.record_prediction("t", 0.9, True)
     m.record_prediction("t", 0.1, False)
     assert m.prediction_error() == 0.1
+
+
+def test_wilson_lcb_conservative():
+    m = _m()
+    assert m.wilson_lcb(10, 10) < 1.0          # 100% par bhi LCB < 1 (imandaar)
+    assert m.wilson_lcb(0, 0) == 0.0
+    assert m.wilson_lcb(8, 10) > m.wilson_lcb(1, 2)
+
+
+def test_predict_similar_and_brier_and_regression():
+    m = _m()
+    m.add_experience("video train abo", 0.7, True)
+    r = m.predict_similar("video train")
+    assert r["n"] >= 1 and "lcb" in r
+    m.record_prediction("t", 0.9, True)
+    assert m.brier() == 0.01
+    assert m.regression_check(0.5, 0.3) == "REGRESSION"
+    assert m.regression_check(0.5, 0.7) == "IMPROVED"
