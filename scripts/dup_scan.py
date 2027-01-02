@@ -95,6 +95,8 @@ def near_dups(min_lines: int = 20):
                 continue
             p = os.path.join(dp, f)
             try:
+                if os.path.getsize(p) > 20 * 1024 * 1024:
+                    continue          # 20MB+ data files skip (warna OOM — 2 Jan)
                 t = open(p, encoding="utf-8", errors="ignore").read()
             except OSError:
                 continue
