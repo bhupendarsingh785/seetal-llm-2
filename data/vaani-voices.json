@@ -66,12 +66,13 @@
    "age": "adult",
    "role": "mother",
    "teacher": "prakriti",
-   "base_voice": "Rasa_F",
+   "base_voice": "hf_alpha",
    "pitch_st": 0,
    "rate": 0.98,
    "bhav": "prem",
    "age_years": 35,
-   "system": "VAANI"
+   "system": "VAANI",
+   "teacher_voice": "Rasa_F"
   },
   {
    "id": "pita",
@@ -80,12 +81,13 @@
    "age": "adult",
    "role": "father",
    "teacher": "piper",
-   "base_voice": "hi_IN-rohan",
+   "base_voice": "hm_psi",
    "pitch_st": -1,
    "rate": 0.95,
    "bhav": "shok",
    "age_years": 35,
-   "system": "VAANI"
+   "system": "VAANI",
+   "teacher_voice": "hi_IN-rohan"
   },
   {
    "id": "bachcha",
@@ -122,12 +124,13 @@
    "age": "adult",
    "role": "teacher",
    "teacher": "piper",
-   "base_voice": "hi_IN-rohan",
+   "base_voice": "hm_omega",
    "pitch_st": 1,
    "rate": 0.98,
    "bhav": "vismay",
    "age_years": 35,
-   "system": "VAANI"
+   "system": "VAANI",
+   "teacher_voice": "hi_IN-rohan"
   },
   {
    "id": "doctor",
@@ -136,12 +139,13 @@
    "age": "adult",
    "role": "doctor",
    "teacher": "prakriti",
-   "base_voice": "Rasa_F",
+   "base_voice": "hf_beta",
    "pitch_st": 1,
    "rate": 1.02,
    "bhav": "chinta",
    "age_years": 35,
-   "system": "VAANI"
+   "system": "VAANI",
+   "teacher_voice": "Rasa_F"
   },
   {
    "id": "police",
@@ -150,12 +154,13 @@
    "age": "adult",
    "role": "police",
    "teacher": "piper",
-   "base_voice": "hi_IN-rohan",
+   "base_voice": "hm_omega",
    "pitch_st": -2,
    "rate": 1.02,
    "bhav": "krodh",
    "age_years": 35,
-   "system": "VAANI"
+   "system": "VAANI",
+   "teacher_voice": "hi_IN-rohan"
   },
   {
    "id": "sipahi",
@@ -192,12 +197,13 @@
    "age": "adult",
    "role": "queen",
    "teacher": "prakriti",
-   "base_voice": "Rasa_F",
+   "base_voice": "hf_beta",
    "pitch_st": -1,
    "rate": 0.95,
    "bhav": "prem",
    "age_years": 35,
-   "system": "VAANI"
+   "system": "VAANI",
+   "teacher_voice": "Rasa_F"
   },
   {
    "id": "mantri",
@@ -206,12 +212,13 @@
    "age": "adult",
    "role": "minister",
    "teacher": "piper",
-   "base_voice": "hi_IN-rohan",
+   "base_voice": "hm_omega",
    "pitch_st": 0,
    "rate": 0.95,
    "bhav": "chinta",
    "age_years": 35,
-   "system": "VAANI"
+   "system": "VAANI",
+   "teacher_voice": "hi_IN-rohan"
   },
   {
    "id": "pujari",
@@ -234,12 +241,13 @@
    "age": "adult",
    "role": "trader",
    "teacher": "piper",
-   "base_voice": "hi_IN-rohan",
+   "base_voice": "hm_omega",
    "pitch_st": 1,
    "rate": 1.0,
    "bhav": "utsaah",
    "age_years": 35,
-   "system": "VAANI"
+   "system": "VAANI",
+   "teacher_voice": "hi_IN-rohan"
   },
   {
    "id": "kisan",
@@ -248,12 +256,13 @@
    "age": "adult",
    "role": "farmer",
    "teacher": "piper",
-   "base_voice": "hi_IN-rohan",
+   "base_voice": "hm_psi",
    "pitch_st": 0,
    "rate": 0.95,
    "bhav": "shok",
    "age_years": 35,
-   "system": "VAANI"
+   "system": "VAANI",
+   "teacher_voice": "hi_IN-rohan"
   },
   {
    "id": "mazdoor",
@@ -276,12 +285,13 @@
    "age": "adult",
    "role": "blacksmith",
    "teacher": "piper",
-   "base_voice": "hi_IN-rohan",
+   "base_voice": "hm_psi",
    "pitch_st": -1,
    "rate": 1.02,
    "bhav": "utsaah",
    "age_years": 35,
-   "system": "VAANI"
+   "system": "VAANI",
+   "teacher_voice": "hi_IN-rohan"
   },
   {
    "id": "badhai",
@@ -304,12 +314,13 @@
    "age": "adult",
    "role": "tailor",
    "teacher": "piper",
-   "base_voice": "hi_IN-rohan",
+   "base_voice": "hm_psi",
    "pitch_st": 1,
    "rate": 1.02,
    "bhav": "haasya",
    "age_years": 35,
-   "system": "VAANI"
+   "system": "VAANI",
+   "teacher_voice": "hi_IN-rohan"
   },
   {
    "id": "nai",
@@ -332,12 +343,13 @@
    "age": "adult",
    "role": "washerman",
    "teacher": "piper",
-   "base_voice": "hi_IN-rohan",
+   "base_voice": "hm_psi",
    "pitch_st": 0,
    "rate": 1.0,
    "bhav": "shok",
    "age_years": 35,
-   "system": "VAANI"
+   "system": "VAANI",
+   "teacher_voice": "hi_IN-rohan"
   },
   {
    "id": "mali",
@@ -360,12 +372,13 @@
    "age": "old",
    "role": "watchman",
    "teacher": "piper",
-   "base_voice": "hi_IN-rohan",
+   "base_voice": "hm_psi",
    "pitch_st": -2,
    "rate": 0.95,
    "bhav": "bhay",
    "age_years": 65,
-   "system": "VAANI"
+   "system": "VAANI",
+   "teacher_voice": "hi_IN-rohan"
   },
   {
    "id": "dakiya",
@@ -388,12 +401,13 @@
    "age": "adult",
    "role": "boatman",
    "teacher": "piper",
-   "base_voice": "hi_IN-rohan",
+   "base_voice": "hm_psi",
    "pitch_st": -1,
    "rate": 0.98,
    "bhav": "shok",
    "age_years": 35,
-   "system": "VAANI"
+   "system": "VAANI",
+   "teacher_voice": "hi_IN-rohan"
   },
   {
    "id": "gwala",
@@ -444,12 +458,13 @@
    "age": "old",
    "role": "astrologer",
    "teacher": "piper",
-   "base_voice": "hi_IN-rohan",
+   "base_voice": "hm_psi",
    "pitch_st": -1,
    "rate": 0.95,
    "bhav": "vismay",
    "age_years": 65,
-   "system": "VAANI"
+   "system": "VAANI",
+   "teacher_voice": "hi_IN-rohan"
   },
   {
    "id": "vaidya",
@@ -472,12 +487,13 @@
    "age": "adult",
    "role": "goldsmith",
    "teacher": "piper",
-   "base_voice": "hi_IN-rohan",
+   "base_voice": "hm_psi",
    "pitch_st": 1,
    "rate": 1.0,
    "bhav": "prem",
    "age_years": 35,
-   "system": "VAANI"
+   "system": "VAANI",
+   "teacher_voice": "hi_IN-rohan"
   },
   {
    "id": "bunkar",
@@ -500,12 +516,13 @@
    "age": "adult",
    "role": "potter",
    "teacher": "piper",
-   "base_voice": "hi_IN-rohan",
+   "base_voice": "hm_psi",
    "pitch_st": 1,
    "rate": 0.98,
    "bhav": "haasya",
    "age_years": 35,
-   "system": "VAANI"
+   "system": "VAANI",
+   "teacher_voice": "hi_IN-rohan"
   },
   {
    "id": "didi",
@@ -542,12 +559,13 @@
    "age": "young",
    "role": "friend",
    "teacher": "prakriti",
-   "base_voice": "Rasa_F",
+   "base_voice": "hf_alpha",
    "pitch_st": 1,
    "rate": 1.05,
    "bhav": "haasya",
    "age_years": 22,
-   "system": "VAANI"
+   "system": "VAANI",
+   "teacher_voice": "Rasa_F"
   },
   {
    "id": "bua",
@@ -556,12 +574,13 @@
    "age": "adult",
    "role": "aunt",
    "teacher": "prakriti",
-   "base_voice": "Rasa_F",
+   "base_voice": "hf_beta",
    "pitch_st": -1,
    "rate": 0.95,
    "bhav": "chinta",
    "age_years": 35,
-   "system": "VAANI"
+   "system": "VAANI",
+   "teacher_voice": "Rasa_F"
   },
   {
    "id": "mausi",
@@ -570,12 +589,13 @@
    "age": "adult",
    "role": "aunt (maternal)",
    "teacher": "prakriti",
-   "base_voice": "Rasa_F",
+   "base_voice": "hf_alpha",
    "pitch_st": 0,
    "rate": 0.95,
    "bhav": "prem",
    "age_years": 35,
-   "system": "VAANI"
+   "system": "VAANI",
+   "teacher_voice": "Rasa_F"
   },
   {
    "id": "chachi",
@@ -598,12 +618,13 @@
    "age": "young",
    "role": "nurse",
    "teacher": "prakriti",
-   "base_voice": "Rasa_F",
+   "base_voice": "hf_alpha",
    "pitch_st": 1,
    "rate": 1.0,
    "bhav": "chinta",
    "age_years": 22,
-   "system": "VAANI"
+   "system": "VAANI",
+   "teacher_voice": "Rasa_F"
   },
   {
    "id": "guru_ma",
@@ -612,12 +633,13 @@
    "age": "old",
    "role": "teacher (female)",
    "teacher": "prakriti",
-   "base_voice": "Rasa_F",
+   "base_voice": "hf_beta",
    "pitch_st": -2,
    "rate": 0.9,
    "bhav": "vismay",
    "age_years": 65,
-   "system": "VAANI"
+   "system": "VAANI",
+   "teacher_voice": "Rasa_F"
   },
   {
    "id": "nartaki",
@@ -640,12 +662,13 @@
    "age": "adult",
    "role": "goddess",
    "teacher": "prakriti",
-   "base_voice": "Rasa_F",
+   "base_voice": "hf_beta",
    "pitch_st": 0,
    "rate": 0.92,
    "bhav": "vismay",
    "age_years": 35,
-   "system": "VAANI"
+   "system": "VAANI",
+   "teacher_voice": "Rasa_F"
   },
   {
    "id": "jogan",
