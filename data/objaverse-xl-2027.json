@@ -1,0 +1,21 @@
+{
+ "source": "allenai/objaverse-xl sketchfab parquet",
+ "objects": 796031,
+ "licenses": {
+  "Creative Commons - Attribution": 702400,
+  "Creative Commons - Attribution - Non-Commercial - Share Alike": 50677,
+  "Creative Commons - Attribution - Non-Commercial": 24148,
+  "Creative Commons - Attribution - Share Alike": 15350,
+  "Creative Commons Zero v1.0 Universal": 3456
+ },
+ "fileTypes": {
+  "glb": 796031
+ },
+ "note": "metadata 79.6 MB; poora Objaverse-XL ~10.85M (github 797MB + thingiverse 340MB + sketchfab 80MB parquet)",
+ "objaverse1_downloaded": {
+  "objects": 30,
+  "mb": 41.8,
+  "repo": "Seetal-3d-world/objaverse",
+  "source": "HF allenai/objaverse glbs/000-000, 000-001"
+ }
+}
