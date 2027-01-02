@@ -42,6 +42,7 @@ SIZES = {
                     mlp_type="moe", num_experts=8, top_k_experts=2),
     # bade tiers (Sarvam-2B se compare: 28L/2048d = 2B) — T4 par large/xl, 30B+ IndiaAI
     "large": dict(dim=512, layers=12, heads=8, kv_heads=4, hidden=1344),   # 35.2M
+    "large60": dict(dim=640, layers=14, heads=8, kv_heads=4, hidden=1728),  # 64.95M (2 Jan)
     "xl": dict(dim=768, layers=16, heads=12, kv_heads=4, hidden=2048),     # 102.2M
     "xxl": dict(dim=1024, layers=24, heads=16, kv_heads=8, hidden=2816),   # 285M
 }
