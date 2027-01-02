@@ -1,0 +1,13 @@
+{"name": "ABO", "year": 2022, "scale": "7,953 3D models; 147,702 listings; 398,212 images; 8,222 turntables", "fmt": "glTF mesh + images", "licence": "CC BY 4.0 (paper says CC BY-NC 4.0)", "note": "hamara 142/7,953 — S3 se direct download"}
+{"name": "Objaverse 1.0", "year": 2023, "scale": "800K objects", "fmt": "mesh + texture + UV PBR", "licence": "per-object (mostly CC-BY 4.0)", "note": "HF allenai/objaverse; ek shard 5,000 obj = 14.6 GB"}
+{"name": "Objaverse-XL", "year": 2023, "scale": "10.2M-10.85M objects", "fmt": "mesh + multi-view", "licence": "ODC-By 1.0 (per-object varies)", "note": "HF allenai/objaverse-xl metadata 1.37 GB; 100x sab datasets se bada"}
+{"name": "ShapeNet", "year": 2015, "scale": "51K objects, 55 categories", "fmt": "mesh", "licence": "research only", "note": "ShapeNetCore v2 52,472 meshes"}
+{"name": "OmniObject3D", "year": 2023, "scale": "6,000 scans, 190 categories", "fmt": "mesh + point cloud + multi-view + video", "licence": "research (openxlab login)", "note": "1.2 TB compressed; real scans"}
+{"name": "GSO (Google Scanned Objects)", "year": 2022, "scale": "1,000 objects, 17 categories", "fmt": "mesh + PBR", "licence": "CC-BY 4.0", "note": "high-quality scans"}
+{"name": "CO3D", "year": 2021, "scale": "1.5M frames, 19K objects", "fmt": "multi-view + point cloud", "licence": "CC-BY-NC", "note": "real video"}
+{"name": "MVImgNet", "year": 2023, "scale": "6.5M frames, 238 categories", "fmt": "multi-view video", "licence": "research", "note": "real captured"}
+{"name": "Cap3D", "year": 2023, "scale": "660K text-3D pairs", "fmt": "mesh + text", "licence": "—", "note": "text labels"}
+{"name": "Thingi10K", "year": 2016, "scale": "10K meshes", "fmt": "mesh", "licence": "open", "note": ""}
+{"name": "Toys4K", "year": 2022, "scale": "4K objects, 105 categories", "fmt": "mesh", "licence": "—", "note": ""}
+{"name": "3D-FUTURE / 3D-FRONT", "year": 0.9990103908955963, "scale": "16K/52,189 meshes", "fmt": "mesh", "licence": "research only", "note": "indoor furniture"}
+{"name": "MeshLex-Data-Source (HF)", "year": 2026, "scale": "158,588 GLB meshes, 281.5 GB", "fmt": "geometry-only GLB", "licence": "mixed (ABO CC-BY, Objaverse per-object, ShapeNet/3D-Front research)", "note": "ABO 7,952 · ShapeNet 52,472 · Objaverse 45,975 · 3D-Front 52,189; median faces 18,584"}
