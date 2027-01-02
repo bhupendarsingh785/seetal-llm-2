@@ -78,7 +78,39 @@ try:
     cfg = LoraConfig(r=16, lora_alpha=32, target_modules=["to_q", "to_k", "to_v", "to_out.0"], lora_dropout=0.05)
     model.tokenizer = get_peft_model(model.tokenizer, cfg) if hasattr(model, "tokenizer") else model.tokenizer
     opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=1e-4)
-    print("trainable params:", sum(p.numel() for p in model.parameters() if p.requires_grad))
-    print("TRAIN LOOP READY — (renders + images dataset ready; next: batching)")
+    ntr = sum(p.numel() for p in model.parameters() if p.requires_grad)
+    print("trainable params:", ntr)
+
+    # 6) TRAIN LOOP: chamfer loss (pred vertices vs GT mesh vertices), 1 view -> mesh
+    import glob as _g, random
+    import torch.nn.functional as F
+    import trimesh
+    pairs2 = [m for m in pairs if os.path.exists(f"{out}/{m['item_id']}_v0.png")]
+    random.shuffle(pairs2)
+    print("train pairs:", len(pairs2))
+    for ep in range(2):
+        tot, nb = 0.0, 0
+        for m in pairs2[:60]:
+            gp = next((g for g in glbs if g.endswith(m["glb"])), None)
+            if not gp: continue
+            gt = trimesh.load(gp, force="mesh")
+            v = torch.tensor(gt.vertices, dtype=torch.float32)
+            v = v[torch.randperm(len(v))[:2048]].cuda()
+            v = (v - v.mean(0)) / (v.std() + 1e-6)
+            img = Image.open(f"{out}/{m['item_id']}_v0.png").convert("RGB").resize((512, 512))
+            scene_codes = model([img], device="cuda")          # encode image -> triplane
+            meshes = model.extract_mesh(scene_codes, has_uv=False, resolution=64)
+            pv = torch.tensor(meshes[0].vertices, dtype=torch.float32).cuda()
+            if len(pv) < 16: continue
+            pv = (pv - pv.mean(0)) / (pv.std() + 1e-6)
+            pv = pv[torch.randperm(len(pv))[:2048]]
+            d1 = torch.cdist(pv, v).min(1).values.mean()
+            d2 = torch.cdist(v, pv).min(1).values.mean()
+            loss = d1 + d2
+            opt.zero_grad(); loss.backward(); opt.step()
+            tot += float(loss); nb += 1
+        print(f"ep {ep} chamfer {tot/max(1,nb):.4f} n {nb}")
+    torch.save(model.state_dict(), "/kaggle/working/triposr_abo_lora.pt")
+    print("saved /kaggle/working/triposr_abo_lora.pt")
 except Exception as e:
     print("TripoSR load/train fail:", str(e)[:300])
