@@ -1,0 +1,34 @@
+name: 3d-data
+on:
+  push:
+    paths:
+      - 'kaggle/3d-dataset/**'
+      - '.github/workflows/3d-data.yml'
+  workflow_dispatch:
+concurrency:
+  group: seetal-3d-data
+  cancel-in-progress: false
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: clone ABO data repo
+        run: |
+          git clone --depth 1 https://github.com/bhupendarsingh785/Seetal-3d-data.git /tmp/s3d
+          cp /tmp/s3d/*.glb kaggle/3d-dataset/ 2>/dev/null || true
+          cp /tmp/s3d/*.jpg kaggle/3d-dataset/ 2>/dev/null || true
+          cp /tmp/s3d/manifest.json kaggle/3d-dataset/manifest.json 2>/dev/null || true
+          echo "glb: $(ls kaggle/3d-dataset/*.glb 2>/dev/null | wc -l) | jpg: $(ls kaggle/3d-dataset/*.jpg 2>/dev/null | wc -l)"
+      - name: kaggle dataset create/version
+        env:
+          KAGGLE_USERNAME: shivanisharma097
+          KAGGLE_KEY: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          pip install -q kaggle
+          if kaggle datasets list -m 2>/dev/null | grep -q seetal-3d-data; then
+            kaggle datasets version -p kaggle/3d-dataset --dir-mode zip -m "3d data update" 2>&1 | tail -2
+          else
+            kaggle datasets create -p kaggle/3d-dataset --dir-mode zip 2>&1 | tail -2
+          fi
