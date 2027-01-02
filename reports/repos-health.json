@@ -1,70 +1,102 @@
 {
- "when": "2026-12-31T05:39:42Z",
- "count": 38,
- "total_mb": 3160,
+ "when": "2027-01-02T05:23:33Z",
+ "count": 41,
+ "total_mb": 8306,
  "repos": [
   {
-   "name": "Seetal-data-2",
+   "name": "Seetal-3d-world",
    "visibility": "PUBLIC",
    "size_kb": 0,
-   "pushed": "2026-12-31",
+   "pushed": "2027-01-02",
+   "last_workflow": "-",
+   "last_status": "-"
+  },
+  {
+   "name": "Seetal-3d-data-2",
+   "visibility": "PUBLIC",
+   "size_kb": 0,
+   "pushed": "2027-01-02",
    "last_workflow": "-",
    "last_status": "-"
   },
   {
    "name": "seetal-llm-2",
    "visibility": "PUBLIC",
-   "size_kb": 572173,
-   "pushed": "2026-12-31",
-   "last_workflow": "ci",
-   "last_status": "success"
+   "size_kb": 638266,
+   "pushed": "2027-01-02",
+   "last_workflow": "kaggle-check",
+   "last_status": "in_progress"
   },
   {
-   "name": "toonistaan-studio",
+   "name": "astra-master",
+   "visibility": "PRIVATE",
+   "size_kb": 73856,
+   "pushed": "2027-01-02",
+   "last_workflow": "-",
+   "last_status": "-"
+  },
+  {
+   "name": "Seetal-3d-data",
    "visibility": "PUBLIC",
-   "size_kb": 876010,
-   "pushed": "2026-12-31",
-   "last_workflow": "claude-oidc-test",
-   "last_status": "success"
+   "size_kb": 5198920,
+   "pushed": "2027-01-02",
+   "last_workflow": "-",
+   "last_status": "-"
+  },
+  {
+   "name": "seetal-memory",
+   "visibility": "PRIVATE",
+   "size_kb": 97836,
+   "pushed": "2027-01-02",
+   "last_workflow": "-",
+   "last_status": "-"
   },
   {
    "name": "Seetal-store",
    "visibility": "PUBLIC",
    "size_kb": 13,
-   "pushed": "2026-12-31",
+   "pushed": "2027-01-02",
    "last_workflow": "mirror-model",
-   "last_status": "success"
-  },
-  {
-   "name": "seetal-memory",
-   "visibility": "PRIVATE",
-   "size_kb": 93335,
-   "pushed": "2026-12-31",
-   "last_workflow": "-",
-   "last_status": "-"
-  },
-  {
-   "name": "seetal-trader",
-   "visibility": "PUBLIC",
-   "size_kb": 1958,
-   "pushed": "2026-12-31",
-   "last_workflow": "Connections \u2014 sab jude hain?",
    "last_status": "success"
   },
   {
    "name": "seetal-llm",
    "visibility": "PUBLIC",
-   "size_kb": 1921,
-   "pushed": "2026-12-31",
+   "size_kb": 1927,
+   "pushed": "2027-01-02",
    "last_workflow": "self-upgrade",
+   "last_status": "success"
+  },
+  {
+   "name": "seetal-trader",
+   "visibility": "PUBLIC",
+   "size_kb": 1661,
+   "pushed": "2027-01-02",
+   "last_workflow": "Connections \u2014 sab jude hain?",
    "last_status": "success"
   },
   {
    "name": "openyug",
    "visibility": "PUBLIC",
-   "size_kb": 251,
-   "pushed": "2026-12-31",
+   "size_kb": 304,
+   "pushed": "2027-01-01",
    "last_workflow": "OpenYug",
+   "last_status": "success"
+  },
+  {
+   "name": "Seetal-data-2",
+   "visibility": "PUBLIC",
+   "size_kb": 1,
+   "pushed": "2026-12-31",
+   "last_workflow": "-",
+   "last_status": "-"
+  },
+  {
+   "name": "toonistaan-studio",
+   "visibility": "PUBLIC",
+   "size_kb": 876141,
+   "pushed": "2026-12-31",
+   "last_workflow": "system-doctor",
    "last_status": "success"
   },
   {
@@ -122,14 +154,6 @@
    "pushed": "2026-12-20",
    "last_workflow": "URI Core CI",
    "last_status": "success"
-  },
-  {
-   "name": "astra-master",
-   "visibility": "PRIVATE",
-   "size_kb": 73820,
-   "pushed": "2026-12-16",
-   "last_workflow": "-",
-   "last_status": "-"
   },
   {
    "name": "full-data-",
