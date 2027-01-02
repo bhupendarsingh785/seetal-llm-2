@@ -13,16 +13,17 @@ import os
 import urllib.parse
 import urllib.request
 
-BASE = "https://api.e2enetworks.com/myaccount/publicapi/v1"
+BASE = "https://api.e2enetworks.com/myaccount/api/v1/gpu"   # docs: base URL
+ALT = "https://api.e2enetworks.com/myaccount/publicapi/v1"   # purana path
 
 
-def call(path: str, params: dict) -> tuple:
+def call(path: str, params: dict, base: str | None = None) -> tuple:
     key = os.environ.get("TIR_API_KEY", "")
     tok = os.environ.get("TIR_API_TOKEN", "")
     if not key or not tok:
         return 0, {"error": "TIR_API_KEY / TIR_API_TOKEN missing"}
     q = urllib.parse.urlencode({**params, "apikey": key})
-    req = urllib.request.Request(f"{BASE}/{path}?{q}",
+    req = urllib.request.Request(f"{(base or BASE)}/{path}?{q}",
                                  headers={"Authorization": f"Bearer {tok}",
                                           "Content-Type": "application/json"})
     try:
@@ -39,10 +40,12 @@ def call(path: str, params: dict) -> tuple:
 
 
 def main() -> int:
-    for loc in ("Delhi", "Chennai"):
-        st, data = call("gpu/plans-and-pricing/list/",
-                        {"service": "container", "location": loc, "currency": "INR"})
-        print(f"== {loc}: HTTP {st}")
+    # dono base try karo (docs ka naya base pehle)
+    for base in (BASE, ALT):
+        for loc in ("Delhi", "Chennai"):
+            st, data = call("plans-and-pricing/list/", {"service": "container", "location": loc,
+                                                        "currency": "INR"}, base=base)
+            print(f"== {base.split('/myaccount/')[1]} {loc}: HTTP {st}")
         if isinstance(data, dict) and "error" in data:
             print("  ", data["error"], data.get("body", "")[:200])
             continue
